@@ -23,7 +23,9 @@ image yang dibangun CI (usulan M5-B), dan Cloudflare R2 sebagai tujuan backup
 
 1. **Satu VPS, Docker Compose** (`deploy/compose.prod.yml`): `caddy`, `app`,
    `db` (PostgreSQL 18, tanpa port ke luar), dan `tools` (profil, sekali jalan).
-   Spesifikasi awal 2 vCPU / 4 GB RAM / Ubuntu 24.04, lokasi Singapura.
+   Spesifikasi awal 2 vCPU / 4 GB RAM / Ubuntu 24.04. Lokasi: Indonesia
+   (Biznet Gio NEO Lite, West Java; semula direncanakan Singapura, diganti
+   28 Nov 2026 karena pembaca di Indonesia dan harga setara).
 2. **Satu replika aplikasi** (usulan M5-I) selama pembatas login dan draf
    pratinjau ada di memori. Penyimpanan bersama baru dibahas bila trafik
    menuntut lebih dari satu replika.
