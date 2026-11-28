@@ -1,8 +1,9 @@
 # Runbook operasional produksi
 
 Keputusan di balik susunan ini: [ADR-012](adr/012-infrastruktur-produksi.md).
-Semua perintah dijalankan di VPS sebagai root (`ssh root@<ip>`), kecuali
-disebut lain. Folder kerja: `/srv/blog`.
+VPS: `139.190.109.46` (Ubuntu 24.04, 2 vCPU, 4 GB). Login `ssh bangnaga@139.190.109.46`
+(key saja, sudo tanpa password), lalu `sudo -i`: semua perintah di bawah
+dijalankan sebagai root, kecuali disebut lain. Folder kerja: `/srv/blog`.
 
 | Berkas di VPS | Isi |
 | --- | --- |
