@@ -11,7 +11,7 @@
 # 3. Role aplikasi dan role agent dipasang ulang (app_role.sh,
 #    agent_role.sh) bila env-nya ada, seperti setelah migration.
 # 4. Jumlah baris per tabel dibandingkan dengan .counts saat backup.
-# 5. Media diekstrak ke MEDIA_RESTORE (bawaan /media-restore, harus kosong)
+# 5. Media diekstrak ke MEDIA_RESTORE (bawaan $TMPDIR/media-restore-<pid>, harus kosong)
 #    dan jumlah file dibandingkan dengan isi arsip.
 # Gagal di langkah mana pun = exit bukan 0. Database tujuan tidak dihapus,
 # agar bisa diperiksa; hapus sendiri dengan dropdb.
@@ -23,7 +23,9 @@ set -eu
 
 DIR=$(cd "$(dirname "$0")" && pwd)
 BACKUP_DIR=${BACKUP_DIR:-/backups}
-MEDIA_RESTORE=${MEDIA_RESTORE:-/media-restore}
+# Bawaan di bawah TMPDIR: container tools produksi tidak berjalan sebagai root,
+# jadi tidak bisa membuat folder di / (ditemukan saat restore pertama di VPS).
+MEDIA_RESTORE=${MEDIA_RESTORE:-${TMPDIR:-/tmp}/media-restore-$$}
 export PGOPTIONS="${PGOPTIONS:-} -c client_min_messages=warning"
 
 [ $# -eq 2 ] || { echo "pemakaian: restore.sh <nama-set atau file .dump> <database-tujuan>" >&2; exit 1; }
