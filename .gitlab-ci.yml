@@ -3,14 +3,14 @@
 #   check : lint, typecheck, unit test (Node 24 + pnpm dari corepack),
 #           termasuk test repository yang membaca PostgreSQL 18 yang sudah
 #           di-migrate dan di-seed, sebagai role aplikasi blog_app
-#   db    : uji lengkap packages/db (run_all.sh, 84 pemeriksaan) di
+#   db    : uji lengkap packages/db (run_all.sh, 85 pemeriksaan) di
 #           PostgreSQL 18 sebagai service
 #   build : nuxt build apps/web + smoke test hasil build: tanpa database
 #           (/api/health 503, bukan crash), lalu dengan database ber-seed
 #           (health 200 + halaman tekno/kuliner dirender), lalu gate M2:
 #           request SSR paralel ke dua domain tidak saling tertukar; gate admin
 #           (M4) dan gate konten AI (M5a)
-#   image : (main saja, setelah semua job check lulus) build image produksi
+#   image : job build-image (main saja, setelah semua job check lulus) build image produksi
 #           runtime + tools, uji image itu tanpa source repo
 #           (deploy/ci-image-check.sh), push ke GitLab Container Registry
 #           bertag commit SHA (ADR-012)
@@ -170,7 +170,9 @@ db:
     - for i in $(seq 1 30); do pg_isready -q && break; sleep 1; done
     - bash packages/db/run_all.sh blog_framework_test
 
-image:
+# Nama job tidak boleh `image`: di tingkat atas itu kata kunci global GitLab
+# (image bawaan), sehingga seluruh file CI ditolak tanpa job sama sekali.
+build-image:
   stage: image
   image: docker:28
   services:
@@ -198,7 +200,7 @@ image:
 deploy:
   stage: deploy
   image: alpine:3.22
-  needs: ["image"]
+  needs: ["build-image"]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: manual
