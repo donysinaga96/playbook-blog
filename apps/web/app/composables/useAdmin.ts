@@ -89,6 +89,13 @@ export function fieldError(errors: Record<string, string>, field: string): strin
   return key ? (errors[key] ?? null) : null
 }
 
+/** Asal hasil AI di Antrian terbit (generated_articles.source). */
+export const SOURCE_LABELS: Record<string, string> = {
+  AGENT: 'Agent (Claude API)',
+  CHAT: 'Claude Chat',
+  CLAUDE_CODE: 'Claude Code',
+}
+
 export const STATUS_LABELS: Record<string, string> = {
   DRAFT: 'Draf',
   REVIEW: 'Perlu ditinjau',

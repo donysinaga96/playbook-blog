@@ -181,7 +181,37 @@ try {
   const cookie = [login.headers['set-cookie'] ?? []].flat().find((c) => c.startsWith('blog_admin='))?.split(';')[0] ?? ''
   check('login admin', login.status === 200 && Boolean(cookie), String(login.status))
 
-  let r = await admin('/api/admin/generated', { cookie })
+  // ---- Jalur cadangan tanpa Claude API (Mode A): prompt + jawaban ditempel ----
+  const fallback = `/api/admin/sites/${siteId}/generated`
+  let r = await admin(`${fallback}/brief`, { method: 'POST', body: {} })
+  check('cadangan: prompt tanpa sesi 401', r.status === 401, String(r.status))
+  r = await admin(`${fallback}/brief`, { cookie })
+  check('cadangan: pilihan kategori aktif', r.status === 200 && JSON.stringify(json(r.body)['categories']).includes('"resep"'), String(r.status))
+  r = await admin(`${fallback}/brief`, { method: 'POST', cookie, body: { topic: `topik gate ${run}`, category: 'resep' } })
+  const prompt = r.status === 200 ? String(json(r.body)['prompt']) : ''
+  check('cadangan: prompt memuat topik, kategori, dan skema', prompt.includes(`topik gate ${run}`) && prompt.includes('- resep:') && prompt.includes('JSON Schema'), `${r.status} ${r.body.slice(0, 120)}`)
+  const tempelSlug = `gate-tempel-${run}`
+  const pasted = (overrides: Record<string, unknown> = {}) => `Berikut artikelnya.\n\`\`\`json\n${JSON.stringify({
+    title: `Gate tempel ${run}`, slug: tempelSlug, excerpt: 'Uji jalur cadangan.', category: 'resep', tags: ['Pedas'],
+    blocks: [{ type: 'paragraph', text: 'Pembuka.' }, { type: 'heading', level: 2, text: 'Bagian' }, { type: 'paragraph', text: 'Isi.' }],
+    references: [{ title: 'Sumber tempel', url: `https://contoh.test/tempel/${run}`, kind: 'ARTICLE' }],
+    seoDescription: 'Uji.', agentNote: 'Catatan gate.', ...overrides,
+  })}\n\`\`\`\nSemoga membantu.`
+  r = await admin(`${fallback}/import`, { method: 'POST', cookie, body: { text: pasted({ category: 'tidak-ada' }), source: 'CHAT' } })
+  check('cadangan: jawaban salah ditolak dengan prompt perbaikan', r.status === 200 && json(r.body)['ok'] === false && String(json(r.body)['repairPrompt']).includes('category'), `${r.status} ${r.body.slice(0, 160)}`)
+  r = await admin(`${fallback}/import`, { method: 'POST', cookie, body: { text: pasted(), source: 'CHAT', dryRun: true } })
+  check('cadangan: periksa lolos tanpa menyimpan', r.status === 200 && json(r.body)['ok'] === true && json(r.body)['record'] === null, `${r.status} ${r.body.slice(0, 160)}`)
+  r = await admin(`${fallback}/import`, { method: 'POST', cookie, body: { text: pasted(), source: 'CHAT' } })
+  const tempel = json(r.body)['record'] as Record<string, string> | null
+  check('cadangan: tersimpan di antrian sebagai CHAT, menunggu approve', r.status === 200 && tempel?.['status'] === 'READY_TO_PUBLISH' && tempel['source'] === 'CHAT', `${r.status} ${r.body.slice(0, 160)}`)
+  const tempelPage = await site(`/resep/${tempelSlug}`)
+  check('cadangan: belum tampil di web sebelum approve', tempelPage.status === 404, String(tempelPage.status))
+  if (tempel?.['id']) {
+    r = await admin(`${fallback}/${tempel['id']}/reject`, { method: 'POST', cookie, body: { note: 'Uji gate (dibersihkan)', expectedUpdatedAt: tempel['updatedAt'] } })
+    check('cadangan: hasil uji ditolak (bersih-bersih)', r.status === 200, String(r.status))
+  }
+
+  r = await admin('/api/admin/generated', { cookie })
   check('antrian memuat kedua hasil AI', r.status === 200 && [ids.valid, ids.broken].every((id) => r.body.includes(id)), String(r.status))
 
   const base = `/api/admin/sites/${siteId}/generated`

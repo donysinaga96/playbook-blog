@@ -12,6 +12,7 @@ type Item = Json<GeneratedListItem> & { site?: { id: string; code: string; name:
 type QueuePage = Json<Page<GeneratedListItem>> & { items: Item[]; ready: Record<string, number> }
 
 const me = useAdminMe()
+const currentSite = useAdminSite()
 const route = useRoute()
 const router = useRouter()
 
@@ -80,6 +81,13 @@ async function publishSelected() {
     <header class="adm-head">
       <h1>Antrian terbit</h1>
       <div class="adm-head__actions">
+        <NuxtLink
+          v-if="currentSite"
+          class="btn"
+          :to="`/admin/${currentSite.code}/queue/buat`"
+        >
+          Buat dengan Claude (tanpa API)
+        </NuxtLink>
         <button
           v-if="ready"
           type="button"
@@ -204,7 +212,9 @@ async function publishSelected() {
                   {{ item.title ?? '(tanpa judul)' }}
                 </NuxtLink>
                 <div class="mono muted">
-                  {{ item.externalId }}
+                  {{ item.externalId }}<template v-if="item.source !== 'AGENT'">
+                    · {{ SOURCE_LABELS[item.source] }}
+                  </template>
                 </div>
               </td>
               <td>{{ item.site?.name ?? '-' }}</td>

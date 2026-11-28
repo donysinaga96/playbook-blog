@@ -140,7 +140,7 @@ function reject() {
         <AdminStatusBadge :status="record.status" />
       </header>
       <p class="muted">
-        {{ site.name }} · <span class="mono">{{ record.externalId }}</span> · dibuat {{ formatSiteDate(record.generatedAt, site) }}
+        {{ site.name }} · <span class="mono">{{ record.externalId }}</span> · {{ SOURCE_LABELS[record.source] }} · dibuat {{ formatSiteDate(record.generatedAt, site) }}
       </p>
 
       <div

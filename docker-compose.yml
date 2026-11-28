@@ -2,7 +2,7 @@
 # Development stack - framework web artikel multi-site / multi-template
 #
 #   docker compose up -d                              # db + migration + role app + seed
-#   docker compose --profile test  run --rm db-test   # 84 pemeriksaan packages/db
+#   docker compose --profile test  run --rm db-test   # 85 pemeriksaan packages/db
 #   docker compose --profile tools up -d adminer      # UI database di http://localhost:8080
 #
 # Aplikasi Nuxt TIDAK jalan di sini saat development: jalankan `pnpm dev`

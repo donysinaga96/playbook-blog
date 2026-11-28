@@ -45,6 +45,7 @@ Hanya kategori dan penulis dengan `status = 'ACTIVE'` yang lolos pemeriksaan app
 | `agent_note` | agent | Opsional. Ringkasan tinjauan AI (sumber yang dicek, keraguan), tampil di layar approval |
 | `generated_at` | agent | Waktu hasil dibuat; bawaan `now()` |
 | `status` | aplikasi | `READY_TO_PUBLISH` → `APPROVED` / `ARCHIVED` |
+| `source` | aplikasi | `AGENT` (bawaan, semua tulisan agent), `CHAT` / `CLAUDE_CODE` (jawaban yang ditempel admin lewat jalur cadangan). Agent tidak bisa mengisinya |
 | `review_note`, `reviewed_by`, `reviewed_at` | aplikasi | Keputusan pemilik proyek; `review_note` wajib bila ditolak |
 | `article_id` | aplikasi | Artikel hasil approve |
 
@@ -166,6 +167,10 @@ Semua sumber yang dipakai AI untuk menulis isi dicantumkan di sini. Semuanya tam
   "seo": { "description": "Sejarah saksang dan bumbu andaliman khas Batak." }
 }
 ```
+
+## Jalur cadangan tanpa Claude API
+
+Bila kredit Claude API habis, admin bisa membuat konten lewat **Antrian terbit → Buat dengan Claude (tanpa API)**. Dashboard menyusun prompt dari data site (aturan redaksi, kategori, judul terbaru, alasan penolakan, JSON Schema jawaban). Admin menjalankannya di Claude Chat atau Claude Code, lalu menempel jawabannya. Aplikasi memeriksa jawaban itu dan menyimpannya ke `generated_articles` dengan `source` `CHAT` atau `CLAUDE_CODE`. Status, pemeriksaan, dan approval sama dengan hasil agent. Aturan dan skema jawabannya ada di `packages/core/src/generated/brief.ts`; latar belakangnya di [usulan-agent-cadangan.md](usulan-agent-cadangan.md).
 
 ## Pemeriksaan saat approval
 

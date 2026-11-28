@@ -334,4 +334,82 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository hasil AI (database dev
       expect((await generated.list([SITE])).items.map((i) => i.id)).not.toContain(id)
     })
   })
+
+  describe('jalur cadangan: jawaban yang ditempel admin', () => {
+    const answer = (overrides: Record<string, unknown> = {}) => JSON.stringify({
+      title: `Sambal tempel ${run}`,
+      slug: `sambal-tempel-${run}`,
+      excerpt: 'Ringkasan.',
+      category: 'resep',
+      tags: ['Pedas'],
+      blocks: [
+        { type: 'paragraph', text: 'Pembuka.' },
+        { type: 'heading', level: 2, text: 'Bahan' },
+        { type: 'list', style: 'bullet', items: ['Cabai'] },
+      ],
+      references: [{ title: 'Sumber', url: 'https://contoh.test/tempel', kind: 'ARTICLE' }],
+      seoDescription: 'Sambal.',
+      agentNote: 'Satu sumber dicek.',
+      ...overrides,
+    })
+
+    it('konteks brief: hanya kategori dan penulis aktif, alasan penolakan', async () => {
+      const ctx = await generated.briefContext(SITE)
+      expect(ctx.site.code).toBe(code)
+      expect(ctx.categories.map((c) => c.slug)).toEqual(['resep'])
+      expect(ctx.authors.map((a) => a.slug)).toEqual(['redaksi'])
+      expect(ctx.tags).toContain('Pedas')
+      await reject(await ingest(), `Alasan uji ${run}`)
+      expect((await generated.briefContext(SITE)).rejections).toContain(`Alasan uji ${run}`)
+    })
+
+    it('periksa (dryRun) tidak menyimpan; simpan = READY_TO_PUBLISH dengan source CHAT', async () => {
+      const dry = await generated.importAnswer(SITE, { text: `Hasil:\n\`\`\`json\n${answer()}\n\`\`\``, source: 'CHAT', author: 'redaksi', dryRun: true }, storage)
+      expect(dry).toMatchObject({ ok: true, record: null, repairPrompt: null, title: `Sambal tempel ${run}` })
+      expect((await generated.list([SITE])).items.some((i) => i.title === `Sambal tempel ${run}`)).toBe(false)
+
+      const saved = await generated.importAnswer(SITE, { text: answer(), source: 'CHAT', author: 'redaksi' }, storage)
+      expect(saved.ok).toBe(true)
+      expect(saved.record).toMatchObject({ status: 'READY_TO_PUBLISH', source: 'CHAT' })
+      expect(saved.record?.externalId).toMatch(/^chat-\d{8}-sambal-tempel-/)
+      expect(saved.record?.agentNote).toContain('Claude Chat')
+      expect(saved.record?.payload).toMatchObject({ author: 'redaksi', body: { version: 2 } })
+      const review = await generated.review(SITE, saved.record!.id, storage)
+      expect(review.canApprove).toBe(true)
+
+      // Tempel ulang (mis. setelah perbaikan) = memperbarui baris yang sama.
+      const again = await generated.importAnswer(SITE, { text: answer({ excerpt: 'Diperbaiki.' }), source: 'CHAT' }, storage)
+      expect(again.record?.id).toBe(saved.record?.id)
+      expect(again.record?.payload).toMatchObject({ excerpt: 'Diperbaiki.' })
+
+      // Sudah ditolak: tempel lagi menjadi hasil baru, yang lama tetap ARCHIVED.
+      await reject(saved.record!.id, 'uji')
+      const fresh = await generated.importAnswer(SITE, { text: answer(), source: 'CLAUDE_CODE' }, storage)
+      expect(fresh.record?.id).not.toBe(saved.record?.id)
+      expect(fresh.record).toMatchObject({ source: 'CLAUDE_CODE', status: 'READY_TO_PUBLISH' })
+    })
+
+    it('galat skema dan galat database tidak disimpan, dengan prompt perbaikan', async () => {
+      const bad = await generated.importAnswer(SITE, { text: answer({ category: 'lama' }), source: 'CHAT' }, storage)
+      expect(bad.ok).toBe(false)
+      expect(errors(bad.issues)).toContain('category')
+      expect(bad.repairPrompt).toContain('category')
+
+      const { article } = await approve(await ingest(payload({ slug: `slug-dipakai-${run}` })), { mode: 'draft' })
+      const taken = await generated.importAnswer(SITE, { text: answer({ slug: article.slug }), source: 'CHAT' }, storage)
+      expect(taken.ok).toBe(false)
+      expect(errors(taken.issues)).toContain('slug')
+      expect(taken.repairPrompt).toContain('sudah dipakai')
+    })
+
+    it('penulis tidak aktif dan asal AGENT ditolak', async () => {
+      await rejects(generated.importAnswer(SITE, { text: answer(), source: 'CHAT', author: 'tidak-ada' }, storage), 'invalid', 'author')
+      await rejects(generated.importAnswer(SITE, { text: answer(), source: 'AGENT' as never }, storage), 'invalid', 'source')
+    })
+
+    it('hasil agent tetap AGENT', async () => {
+      const id = await ingest()
+      expect((await generated.get(SITE, id)).source).toBe('AGENT')
+    })
+  })
 })

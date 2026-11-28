@@ -40,7 +40,9 @@ import { MAX_IMAGE_BYTES, sniffImage } from '../media/image-info'
 import type { MediaStorage } from '../media/local-storage'
 import { normalizePaging, toPage, type Page, type RepositoryContext, type SiteId } from '../repositories/types'
 import { parseSiteSettings } from '../site/settings'
-import { parseGeneratedPayload, type GeneratedImage, type GeneratedPayload, type GeneratedStatus } from './payload'
+import type { BriefContext } from './brief'
+import { buildRepairPrompt, parseAnswerText } from './import'
+import { parseGeneratedPayload, type GeneratedImage, type GeneratedPayload, type GeneratedSource, type GeneratedStatus } from './payload'
 
 type Db = RepositoryContext['db'] | Tx
 
@@ -56,6 +58,8 @@ export interface GeneratedListItem {
   siteId: string
   externalId: string
   status: GeneratedStatus
+  /** AGENT = ditulis agent; CHAT/CLAUDE_CODE = jawaban yang ditempel admin (jalur cadangan). */
+  source: GeneratedSource
   /** Judul dari payload; null bila payload tidak punya judul berupa teks. */
   title: string | null
   agentNote: string | null
@@ -119,6 +123,30 @@ export interface ApproveResult {
   generated: GeneratedRecord
 }
 
+/** Jawaban AI yang ditempel admin (jalur cadangan Mode A). */
+export interface ImportAnswerInput {
+  /** Jawaban apa adanya (boleh dengan pagar ```json dan kalimat lain). */
+  text: string
+  source: Exclude<GeneratedSource, 'AGENT'>
+  /** Slug penulis ACTIVE; null/kosong = tanpa byline. */
+  author?: string | null
+  /** true = hanya periksa, tidak menyimpan. */
+  dryRun?: boolean
+}
+
+export interface ImportAnswerResult {
+  /** Lolos pemeriksaan (dan tersimpan bila bukan dryRun). */
+  ok: boolean
+  /** Galat memblokir; peringatan hanya ditampilkan. */
+  issues: ReviewIssue[]
+  /** Judul dari jawaban bila lolos skema. */
+  title: string | null
+  /** Hasil yang tersimpan (null untuk dryRun atau bila gagal). */
+  record: GeneratedRecord | null
+  /** Prompt untuk ditempel ke percakapan yang sama bila ada galat. */
+  repairPrompt: string | null
+}
+
 /** Penyimpanan yang dibaca saat memeriksa gambar. null = storage belum diatur di server. */
 export type ImageReader = Pick<MediaStorage, 'read' | 'size'> | null
 
@@ -130,6 +158,7 @@ const recordColumns = {
   siteId: generatedArticles.siteId,
   externalId: generatedArticles.externalId,
   status: generatedArticles.status,
+  source: generatedArticles.source,
   title: sql<string | null>`CASE WHEN jsonb_typeof(${generatedArticles.payload}->'title') = 'string' THEN ${generatedArticles.payload}->>'title' END`,
   agentNote: generatedArticles.agentNote,
   generatedAt: generatedArticles.generatedAt,
@@ -150,7 +179,7 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
       .limit(1)
     const [row] = await (lock ? query.for('update') : query)
     if (!row) throw notFound('Hasil AI')
-    return { ...row, status: row.status as GeneratedStatus }
+    return { ...row, status: row.status as GeneratedStatus, source: row.source as GeneratedSource }
   }
 
   /** Pemeriksaan yang butuh database dan storage; payload sudah lolos skema. */
@@ -392,7 +421,7 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
       const [total] = await db.select({ n: count() }).from(generatedArticles).where(where)
       const rows = await db.select(recordColumns).from(generatedArticles).where(where)
         .orderBy(desc(generatedArticles.generatedAt), desc(generatedArticles.id)).limit(paging.pageSize).offset(paging.offset)
-      return toPage(rows.map((r) => ({ ...r, status: r.status as GeneratedStatus })), total?.n ?? 0, paging.page, paging.pageSize)
+      return toPage(rows.map((r) => ({ ...r, status: r.status as GeneratedStatus, source: r.source as GeneratedSource })), total?.n ?? 0, paging.page, paging.pageSize)
     },
 
     /** Jumlah yang menunggu keputusan per site (untuk navigasi admin). */
@@ -487,6 +516,77 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
           .where(and(eq(generatedArticles.siteId, siteId), eq(generatedArticles.id, record.id)))
         return { article, generated: await loadRecord(tx, siteId, record.id) }
       })
+    },
+
+    /** Data site untuk brief AI: kategori/penulis aktif, tag, judul terbaru, alasan penolakan. */
+    async briefContext(siteId: SiteId): Promise<BriefContext> {
+      const [site] = await db.select({ code: sites.code, name: sites.name }).from(sites).where(eq(sites.id, siteId)).limit(1)
+      if (!site) throw notFound('Site')
+      const parent = sql<string | null>`(SELECT p.slug FROM categories p WHERE p.id = ${categories.parentId})`
+      const [cats, auths, tagRows, recentArticles, recentGenerated, rejected] = await Promise.all([
+        db.select({ slug: categories.slug, name: categories.name, parentSlug: parent }).from(categories)
+          .where(and(eq(categories.siteId, siteId), eq(categories.status, 'ACTIVE'))).orderBy(categories.name),
+        db.select({ slug: authors.slug, name: authors.name }).from(authors)
+          .where(and(eq(authors.siteId, siteId), eq(authors.status, 'ACTIVE'))).orderBy(authors.name),
+        db.select({ name: tags.name }).from(tags).where(eq(tags.siteId, siteId)).orderBy(tags.name).limit(200),
+        db.select({ title: articles.title }).from(articles).where(eq(articles.siteId, siteId)).orderBy(desc(articles.createdAt)).limit(30),
+        db.select({ title: recordColumns.title }).from(generatedArticles).where(eq(generatedArticles.siteId, siteId)).orderBy(desc(generatedArticles.generatedAt)).limit(30),
+        db.select({ note: generatedArticles.reviewNote }).from(generatedArticles)
+          .where(and(eq(generatedArticles.siteId, siteId), eq(generatedArticles.status, 'ARCHIVED'))).orderBy(desc(generatedArticles.reviewedAt)).limit(20),
+      ])
+      return {
+        site,
+        categories: cats,
+        authors: auths,
+        tags: tagRows.map((t) => t.name),
+        recentTitles: [...new Set([...recentArticles, ...recentGenerated].flatMap((r) => (r.title ? [r.title] : [])))],
+        rejections: [...new Set(rejected.flatMap((r) => (r.note ? [r.note] : [])))],
+      }
+    },
+
+    /**
+     * Jawaban AI yang ditempel admin -> hasil AI di antrian (status READY_TO_PUBLISH,
+     * jadi tetap butuh approve). Jawaban yang tidak lolos skema atau pemeriksaan
+     * approval tidak disimpan; galatnya dikembalikan bersama prompt perbaikan.
+     * Menempel ulang jawaban dengan slug yang sama di hari yang sama memperbarui
+     * hasil yang masih menunggu, tidak membuat baris baru.
+     */
+    async importAnswer(siteId: SiteId, input: ImportAnswerInput, storage: ImageReader): Promise<ImportAnswerResult> {
+      if (input.source !== 'CHAT' && input.source !== 'CLAUDE_CODE') throw invalid([{ field: 'source', message: 'asal jawaban harus CHAT atau CLAUDE_CODE' }])
+      if (typeof input.text !== 'string') throw invalid([{ field: 'text', message: 'jawaban wajib diisi' }])
+      const brief = await api.briefContext(siteId)
+      const author = input.author?.trim() || null
+      if (author && !brief.authors.some((a) => a.slug === author)) throw invalid([{ field: 'author', message: `penulis "${author}" tidak aktif di site ini` }])
+
+      const failed = (issues: ReviewIssue[], title: string | null = null): ImportAnswerResult => ({
+        ok: false, issues, title, record: null, repairPrompt: buildRepairPrompt(issues.filter((i) => i.level === 'error')),
+      })
+      const parsed = parseAnswerText(input.text, { categorySlugs: brief.categories.map((c) => c.slug), author })
+      if (!parsed.ok) return failed(parsed.issues.map((i) => ({ level: 'error', field: i.path, message: i.message })))
+      const { payload } = parsed
+      const resolved = await resolvePlan(db, siteId, payload, storage)
+      if (resolved.issues.some((i) => i.level === 'error')) return failed(resolved.issues, payload.title)
+      if (input.dryRun) return { ok: true, issues: resolved.issues, title: payload.title, record: null, repairPrompt: null }
+
+      const label = input.source === 'CHAT' ? 'Claude Chat' : 'Claude Code'
+      const agentNote = [parsed.agentNote, `Dibuat lewat ${label} (salin-tempel dari dashboard), bukan Claude API.`].filter(Boolean).join('\n\n').slice(0, 5_000)
+      const slug = payload.slug ?? (slugify(payload.title) || 'tanpa-judul')
+      const now = ctx.now()
+      const day = now.toISOString().slice(0, 10).replaceAll('-', '')
+      const baseId = `${input.source === 'CHAT' ? 'chat' : 'claude-code'}-${day}-${slug}`.slice(0, 180)
+      const upsert = (externalId: string) => db.insert(generatedArticles)
+        .values({ siteId, externalId, payload, agentNote, source: input.source })
+        .onConflictDoUpdate({
+          target: [generatedArticles.siteId, generatedArticles.externalId],
+          set: { payload, agentNote, source: input.source, generatedAt: sql`now()` },
+          setWhere: eq(generatedArticles.status, 'READY_TO_PUBLISH'),
+        })
+        .returning({ id: generatedArticles.id })
+      // external_id itu sudah diputuskan (mis. ditolak): simpan sebagai hasil baru.
+      let [row] = await upsert(baseId)
+      if (!row) [row] = await upsert(`${baseId}-${now.getTime().toString(36)}`)
+      if (!row) throw new Error('hasil AI gagal disimpan')
+      return { ok: true, issues: resolved.issues, title: payload.title, record: await loadRecord(db, siteId, row.id), repairPrompt: null }
     },
 
     /** Tolak: alasan wajib, status ARCHIVED. Hasil yang sudah diputuskan = conflict. */

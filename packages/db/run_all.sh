@@ -146,6 +146,8 @@ agent_ok "agent menulis hasil AI lalu memperbaruinya lewat external_id (status o
      WHERE external_id = 'uji-agent') THEN RAISE EXCEPTION 'hasil upsert salah'; END IF; END \$\$"
 agent_denied "agent tidak bisa mengisi status saat INSERT" \
   "INSERT INTO generated_articles (site_id, external_id, payload, status) VALUES ('$SITE_B', 'x', '{}', 'APPROVED')" "permission denied"
+agent_denied "agent tidak bisa mengisi asal hasil (source)" \
+  "INSERT INTO generated_articles (site_id, external_id, payload, source) VALUES ('$SITE_B', 'x', '{}', 'CHAT')" "permission denied"
 agent_denied "agent tidak bisa mengubah status" \
   "UPDATE generated_articles SET status = 'APPROVED'" "permission denied"
 agent_denied "agent tidak bisa mengisi keputusan (review_note)" \

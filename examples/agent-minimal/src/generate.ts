@@ -3,6 +3,10 @@
 // submit_article. Skema tool di bawah mengikuti payload v1
 // (docs/kontrak-agent.md); pemeriksaan lengkap tetap terjadi saat approval.
 //
+// Aturan SYSTEM, brief() dan skema artikel juga ada di aplikasi
+// (packages/core/src/generated/brief.ts) untuk jalur cadangan tanpa API
+// (Claude Chat/Code, docs/usulan-agent-cadangan.md). Ubah keduanya bersamaan.
+//
 // Kredensial: ANTHROPIC_API_KEY (dibaca otomatis oleh SDK). Biaya dihitung
 // per token di akun API (Claude Console), terpisah dari langganan claude.ai.
 import Anthropic from '@anthropic-ai/sdk'
