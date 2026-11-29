@@ -95,6 +95,25 @@ describe('template base: view', () => {
     expect(html.indexOf('Intinya')).toBeLessThan(html.indexOf('Paragraf &lt;b&gt;polos'))
   })
 
+  it('bagikan: WhatsApp berisi judul + URL (ter-encode), Salin tautan berupa tombol; tanpa ikon; setelah Intinya, sebelum gambar', async () => {
+    const html = await render(await load(base.views.article), { vm: views.article })
+    const text = encodeURIComponent(`${views.article.title} https://tekno.test/gadget/artikel-1`)
+    expect(html).toContain(`href="https://wa.me/?text=${text.replace(/&/g, '&amp;')}"`)
+    expect(html).toMatch(/<button type="button" class="share__button share__button--copy">\s*Salin tautan\s*<\/button>/)
+    const share = html.indexOf('class="share"')
+    expect(share).toBeGreaterThan(html.indexOf('Intinya'))
+    expect(share).toBeLessThan(html.indexOf('article__image'))
+    expect(html.slice(share, html.indexOf('article__image'))).not.toMatch(/<svg|<img/)
+    expect(html).toContain('17 November 2026, 10.00 WIB')
+  })
+
+  it('tanpa lembar Intinya: bagikan langsung di bawah judul; id Intinya di tengah isi tetap unik', async () => {
+    const [facts, ...rest] = views.article.blocks
+    const html = await render(await load(base.views.article), { vm: { ...views.article, blocks: [...rest, facts!] } })
+    expect(html.indexOf('class="share"')).toBeLessThan(html.indexOf('Paragraf &lt;b&gt;polos'))
+    expect(html).toContain(`id="intinya-${rest.length}"`)
+  })
+
   it('panduan serupa: 2 saran setelah paragraf pembuka, sisanya "Baca juga"; judul di-escape', async () => {
     const html = await render(await load(base.views.article), { vm: views.article })
     const inline = html.indexOf('Mungkin ini yang Anda cari')

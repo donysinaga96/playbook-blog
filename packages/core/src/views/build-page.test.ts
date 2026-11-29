@@ -201,7 +201,9 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     expect(page.vm.blocks.map((b) => b.type)).toEqual(['paragraph', 'heading', 'list', 'image'])
     const img = page.vm.blocks.find((b) => b.type === 'image')
     expect(img).toMatchObject({ image: { src: expect.stringMatching(/^\/media\/kabar-tekno\//) } })
-    expect(page.vm.publishedAt.label).toBe('10 November 2026')
+    // Artikel memakai tanggal + jam di zona waktu site (kartu tetap tanggal saja).
+    expect(page.vm.publishedAt.label).toBe('10 November 2026, 08.00 WIB')
+    expect(page.vm.shareUrl).toBe('https://tekno.localhost/review/ponsel-lipat-makin-murah')
     expect(issues).toEqual([])
   })
 

@@ -110,6 +110,15 @@ describe('createDateFormatter', () => {
     expect(dates.date(new Date('2026-11-18T20:00:00Z'))).toEqual({ iso: '2026-11-18T20:00:00.000Z', label: '19 November 2026' })
   })
 
+  it('tanggal + jam dan jam saja: zona Indonesia memakai WIB/WITA/WIT, zona lain nama pendek Intl', () => {
+    const at = new Date('2026-11-18T23:10:00Z')
+    expect(dates.dateTime(at)).toEqual({ iso: '2026-11-18T23:10:00.000Z', label: '19 November 2026, 06.10 WIB' })
+    expect(dates.time(at).label).toBe('06.10 WIB')
+    expect(createDateFormatter('id-ID', 'Asia/Makassar').time(at).label).toBe('07.10 WITA')
+    expect(createDateFormatter('id-ID', 'Asia/Jayapura').time(at).label).toBe('08.10 WIT')
+    expect(createDateFormatter('id-ID', 'Europe/Berlin').time(at).label).toBe('00.10 GMT+1')
+  })
+
   it('hari ini: iso tanggal kalender site, label dengan nama hari', () => {
     expect(dates.today(new Date('2026-11-18T20:00:00Z'))).toEqual({ iso: '2026-11-19', label: 'Kamis, 19 November 2026' })
   })

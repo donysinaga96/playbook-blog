@@ -6,7 +6,7 @@
   di server; tautan berupa <a href> biasa, tanpa navigasi sisi klien.
 -->
 <script setup lang="ts">
-import type { BaseOptions } from '@framework/template-base'
+import { fontPreloads, type BaseOptions } from '@framework/template-base'
 import { templateRegistry } from '../templates'
 
 const theme = useSiteTheme()
@@ -44,7 +44,12 @@ const links = computed(() => {
     | { rel: 'canonical'; href: string }
     | { rel: 'alternate'; type: 'application/rss+xml'; title: string; href: string }
     | { rel: 'icon'; href: string }
+    | { rel: 'preload'; as: 'font'; type: 'font/woff2'; href: string; crossorigin: 'anonymous' }
   )[] = []
+  // Font judul dan isi tema aktif (subset latin): teks tampil dengan huruf
+  // yang benar sejak awal, tanpa berganti huruf saat font selesai diunduh.
+  const font = (theme.value?.tokens as { font?: { heading?: string; body?: string } } | undefined)?.font
+  for (const href of fontPreloads(font)) out.push({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous' })
   const meta = seo.value
   if (!meta) return out
   if (meta.canonical) out.push({ rel: 'canonical', href: meta.canonical })

@@ -4,8 +4,12 @@
 // admin, yang dibangkitkan dari skema ini (M4 4.4).
 import { z } from '@framework/template-kit'
 
-/** Font yang file-nya di-self-host (styles/fonts.css). Menambah font = tambah di sini dan di fonts.css. */
-export const FONTS = ['Inter', 'Merriweather', 'Source Sans 3'] as const
+/**
+ * Font yang file-nya di-self-host (styles/fonts.css). Menambah font = tambah
+ * di sini, di fonts.css, dan di peta preload (fonts.ts).
+ */
+export const FONTS = ['Inter', 'Lexend', 'Merriweather', 'Source Sans 3'] as const
+export type FontName = (typeof FONTS)[number]
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'warna hex 6 digit, mis. #0f62fe')
 

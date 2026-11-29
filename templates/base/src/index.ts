@@ -25,4 +25,5 @@ export default defineTemplate({
 })
 
 export * from './config'
+export { fontPreloads } from './fonts'
 export { sectionComponents } from './sections/components'

@@ -144,7 +144,7 @@ exports[`snapshot view model per jenis halaman > article (site kedua): dapur-nus
     },
     "publishedAt": {
       "iso": "2026-11-11T00:00:00.000Z",
-      "label": "11 November 2026",
+      "label": "11 November 2026, 07.00 WIB",
     },
     "references": [
       {
@@ -182,6 +182,7 @@ exports[`snapshot view model per jenis halaman > article (site kedua): dapur-nus
         "title": "Sambal matah 10 menit",
       },
     ],
+    "shareUrl": "https://kuliner.localhost/sumatera/rendang-padang-empuk",
     "tags": [
       {
         "href": "/tag/pedas",
@@ -336,10 +337,11 @@ exports[`snapshot view model per jenis halaman > article: kabar-tekno /review/po
     },
     "publishedAt": {
       "iso": "2026-11-10T01:00:00.000Z",
-      "label": "10 November 2026",
+      "label": "10 November 2026, 08.00 WIB",
     },
     "references": [],
     "related": [],
+    "shareUrl": "https://tekno.localhost/review/ponsel-lipat-makin-murah",
     "tags": [
       {
         "href": "/tag/android",

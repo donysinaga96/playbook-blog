@@ -17,7 +17,11 @@ import type { BlockView } from '@framework/template-kit'
 import ImageCredit from './ImageCredit.vue'
 import SmartImage from './SmartImage.vue'
 
-defineProps<{ blocks: BlockView[] }>()
+withDefaults(defineProps<{
+  blocks: BlockView[]
+  /** Posisi block pertama di body; menjaga id unik bila body dirender dalam beberapa bagian. */
+  offset?: number
+}>(), { offset: 0 })
 
 const PROVIDER_LABEL: Record<Extract<BlockView, { type: 'embed' }>['provider'], string> = {
   youtube: 'YouTube',
@@ -110,10 +114,10 @@ const PROVIDER_LABEL: Record<Extract<BlockView, { type: 'embed' }>['provider'], 
       <section
         v-else-if="block.type === 'facts'"
         class="facts"
-        :aria-labelledby="`intinya-${index}`"
+        :aria-labelledby="`intinya-${offset + index}`"
       >
         <h2
-          :id="`intinya-${index}`"
+          :id="`intinya-${offset + index}`"
           class="facts__title"
         >
           {{ block.title }}

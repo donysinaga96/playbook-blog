@@ -30,7 +30,7 @@ import type { SiteInfo } from '../repositories/site-repository'
 import type { MediaRef, Page } from '../repositories/types'
 import { calendarDay, createDateFormatter, type DateFormatter } from './format'
 import { canonicalPathname, matchRoute, parsePageParam } from './routes'
-import { buildSeo, seoMediaIds, type SeoInput, type SeoMeta } from './seo'
+import { absoluteUrl, buildSeo, seoMediaIds, type SeoInput, type SeoMeta } from './seo'
 import { createUrlBuilder, type UrlBuilder } from './urls'
 
 export interface PageRequest {
@@ -77,6 +77,8 @@ export interface PageBuilderOptions {
 
 /** Label breadcrumb pertama. Site saat ini berbahasa Indonesia; dipindah ke settings bila perlu. */
 const HOME_LABEL = 'Beranda'
+/** Ubahan sesaat setelah terbit (salah ketik) tidak ditandai "Diperbarui". */
+const UPDATED_MIN_MS = 30 * 60 * 1000
 /** Batas panjang kata kunci pencarian, sama dengan repository. */
 const MAX_QUERY = 200
 
@@ -392,9 +394,10 @@ export function createPageBuilder(
     const href = articleHref(ctx, found)
     // Path benar tetapi bukan URL kanonik (mis. kategori sudah dipindah).
     if (href !== pathname) return redirect(301, href)
-    const updated =
-      found.updatedAt > found.publishedAt
-      && calendarDay(found.updatedAt, ctx.site.timezone) !== calendarDay(found.publishedAt, ctx.site.timezone)
+    // "Diperbarui" hanya bila diubah minimal UPDATED_MIN_MS setelah terbit
+    // (bukan simpan ulang sesaat setelah terbit); di hari yang sama cukup jamnya.
+    const updated = found.updatedAt.getTime() - found.publishedAt.getTime() >= UPDATED_MIN_MS
+    const updatedSameDay = calendarDay(found.updatedAt, ctx.site.timezone) === calendarDay(found.publishedAt, ctx.site.timezone)
     const featured = found.featuredMedia ? image(found.featuredMedia, found.title) : null
     const [bodyBlocks, related] = await Promise.all([
       blocks(ctx, found.body.blocks, found.bodyIssues, `artikel ${found.slug}`),
@@ -407,8 +410,9 @@ export function createPageBuilder(
       excerpt: found.excerpt,
       category: { label: found.category.name, href: ctx.urls.category(found.category.slug) },
       author: found.author ? { label: found.author.name, href: ctx.urls.author(found.author.slug) } : null,
-      publishedAt: ctx.dates.date(found.publishedAt),
-      updatedAt: updated ? ctx.dates.date(found.updatedAt) : null,
+      publishedAt: ctx.dates.dateTime(found.publishedAt),
+      updatedAt: updated ? (updatedSameDay ? ctx.dates.time(found.updatedAt) : ctx.dates.dateTime(found.updatedAt)) : null,
+      shareUrl: absoluteUrl(ctx.origin, href),
       image: featured,
       tags: found.tags.map((t) => ({ label: t.name, href: ctx.urls.tag(t.slug) })),
       blocks: bodyBlocks,

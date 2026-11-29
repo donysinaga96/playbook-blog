@@ -168,9 +168,15 @@ export interface ArticleView {
   excerpt: string | null
   category: LinkView
   author: LinkView | null
+  /** Tanggal dan jam terbit di zona waktu site, mis. "29 November 2026, 06.10 WIB". */
   publishedAt: DateView
-  /** Null bila tidak pernah diubah setelah terbit. */
+  /**
+   * Null bila tidak diubah minimal 30 menit setelah terbit. Label berisi
+   * jam saja bila di hari yang sama, selain itu tanggal dan jam.
+   */
   updatedAt: DateView | null
+  /** URL absolut artikel di domain utama, untuk tombol bagikan. */
+  shareUrl: string
   image: ImageView | null
   tags: LinkView[]
   blocks: BlockView[]

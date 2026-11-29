@@ -441,6 +441,59 @@
   font-size: 0.875rem;
 }
 
+/* Tombol bagikan: teks tanpa ikon, tinggi ≥ 44 px, satu baris di HP. */
+.tpl .share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0 1.5rem;
+}
+
+.tpl .share__button {
+  display: inline-grid;
+  place-items: center;
+  flex: 1 1 8rem;
+  max-width: 14rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius-card);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tpl .share__button--whatsapp {
+  background: #166534;
+  color: #fff;
+  border: 2px solid #166534;
+}
+
+.tpl .share__button--copy {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid color-mix(in srgb, var(--color-text) 55%, var(--color-surface));
+}
+
+.tpl .share__status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.tpl .share__status:empty {
+  display: none;
+}
+
+.tpl .share__status input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding-inline: 0.5rem;
+  font: inherit;
+}
+
 /* Lembar Intinya (block facts): formulir dua kolom, teks di atas putih. */
 .tpl .facts {
   margin-block: 0 1.5rem;
@@ -712,7 +765,13 @@
 
 .tpl .breadcrumb {
   margin-bottom: 1rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+}
+
+/* Area ketuk tautan breadcrumb ≥ 24 px tanpa mengubah tinggi baris. */
+.tpl .breadcrumb a {
+  display: inline-block;
+  padding-block: 0.25rem;
 }
 
 .tpl .breadcrumb li + li::before {
@@ -771,4 +830,21 @@
 
 .tpl .site-footer .menu-tree--sub {
   display: none;
+}
+
+/* Kata panjang tanpa spasi (domain, singkatan) tidak membuat halaman bisa
+   digeser ke samping di HP (audit U1 #2). */
+.tpl .article-card__title,
+.tpl .article-card__excerpt,
+.tpl .article__title,
+.tpl .breadcrumb,
+.tpl .related__headline {
+  overflow-wrap: anywhere;
+}
+
+/* Di HP, breadcrumb artikel tidak mengulang judul tepat di atas judul (audit U1 #12). */
+@media (max-width: 37.5rem) {
+  .tpl .view--article .breadcrumb li:last-child {
+    display: none;
+  }
 }

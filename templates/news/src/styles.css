@@ -21,6 +21,59 @@
   letter-spacing: -0.01em;
 }
 
+/* Isi artikel: satu ukuran baca untuk paragraf, daftar, dan langkah
+   (18 px di HP, 19 px di layar lebar; MASTER.md), teks kecil minimal 15 px. */
+.tpl-news .view--article .prose {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.tpl-news .article-card__category,
+.tpl-news .article__category,
+.tpl-news .article__meta,
+.tpl-news .article__image figcaption,
+.tpl-news .prose__figure figcaption {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 62.5rem) {
+  .tpl-news .view--article .prose {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Daftar bernomor = langkah: nomor dalam kotak, satu langkah per baris
+   dengan garis pemisah (panduan "cara mengurus ..."; MASTER.md komponen 4). */
+.tpl-news .prose ol {
+  list-style: none;
+  counter-reset: langkah;
+  padding: 0;
+}
+
+.tpl-news .prose ol > li {
+  counter-increment: langkah;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.tpl-news .prose ol > li + li {
+  border-top: 1px solid var(--c-border);
+}
+
+.tpl-news .prose ol > li::before {
+  content: counter(langkah);
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  color: var(--color-primary);
+  font-family: var(--f-heading);
+  font-weight: 700;
+}
+
 /* ---------- Kepala halaman ------------------------------------------- */
 
 .tpl-news .site-header {
@@ -177,7 +230,7 @@
 }
 
 .tpl-news .article-card__meta {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 
 /* Kartu utama (hero, home tanpa section): gambar besar di kanan. */

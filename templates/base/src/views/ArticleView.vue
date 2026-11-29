@@ -6,6 +6,7 @@ import ArticleReferences from '../components/ArticleReferences.vue'
 import BreadcrumbNav from '../components/BreadcrumbNav.vue'
 import ImageCredit from '../components/ImageCredit.vue'
 import RelatedGuides from '../components/RelatedGuides.vue'
+import ShareButtons from '../components/ShareButtons.vue'
 import SmartImage from '../components/SmartImage.vue'
 
 const props = defineProps<{ vm: ArticleView }>()
@@ -14,18 +15,24 @@ const props = defineProps<{ vm: ArticleView }>()
 const INLINE_RELATED = 2
 
 /**
- * Body dipecah tepat setelah paragraf pertama agar 1-2 panduan serupa
- * terlihat di layar pertama/kedua HP. Bila paragraf pertama adalah block
- * terakhir (atau tidak ada paragraf), semua saran pindah ke "Baca juga".
+ * Urutan di HP (MASTER.md): lembar Intinya (bila block pertama) langsung di
+ * bawah judul, lalu tombol bagikan, gambar utama, dan isi. Isi dipecah tepat
+ * setelah paragraf pertama agar 1-2 panduan serupa terlihat di layar awal.
+ * Bila paragraf pertama adalah block terakhir (atau tidak ada paragraf),
+ * semua saran pindah ke "Baca juga".
  */
 const layout = computed(() => {
-  const { blocks, related } = props.vm
+  const { blocks: all, related } = props.vm
+  const lead = all[0]?.type === 'facts' ? all.slice(0, 1) : []
+  const blocks = all.slice(lead.length)
   const first = blocks.findIndex((b) => b.type === 'paragraph')
   const split = first >= 0 && first < blocks.length - 1 ? first + 1 : blocks.length
   const inline = split < blocks.length ? related.slice(0, INLINE_RELATED) : []
   return {
+    lead,
     before: blocks.slice(0, split),
     after: blocks.slice(split),
+    afterOffset: lead.length + split,
     inline,
     more: related.slice(inline.length),
   }
@@ -66,6 +73,14 @@ const layout = computed(() => {
         >Diperbarui <time :datetime="vm.updatedAt.iso">{{ vm.updatedAt.label }}</time></span>
       </p>
     </header>
+    <BlockRenderer
+      v-if="layout.lead.length > 0"
+      :blocks="layout.lead"
+    />
+    <ShareButtons
+      :url="vm.shareUrl"
+      :title="vm.title"
+    />
     <figure
       v-if="vm.image"
       class="article__image"
@@ -80,7 +95,10 @@ const layout = computed(() => {
         <ImageCredit :image="vm.image" />
       </figcaption>
     </figure>
-    <BlockRenderer :blocks="layout.before" />
+    <BlockRenderer
+      :blocks="layout.before"
+      :offset="layout.lead.length"
+    />
     <RelatedGuides
       v-if="layout.inline.length > 0"
       :items="layout.inline"
@@ -91,6 +109,7 @@ const layout = computed(() => {
     <BlockRenderer
       v-if="layout.after.length > 0"
       :blocks="layout.after"
+      :offset="layout.afterOffset"
     />
     <RelatedGuides
       v-if="layout.more.length > 0"
