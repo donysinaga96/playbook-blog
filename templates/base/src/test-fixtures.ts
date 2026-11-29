@@ -72,7 +72,21 @@ export const pagination: PaginationView = {
 const noPages: PaginationView = { page: 1, totalPages: 1, prevHref: null, nextHref: null, pages: [] }
 
 export const views: { [V in ViewName]: ViewModelOf<V> } = {
-  home: { view: 'home', sections: [], featured: [card(1, { isFeatured: true, image })], latest: [card(2), card(3)], pagination },
+  home: { view: 'home', sections: [], featured: [card(1, { isFeatured: true, image })], latest: [card(2), card(3)], archive: { label: 'Indeks berita', href: '/archive' } },
+  archive: {
+    view: 'archive',
+    title: 'Indeks berita',
+    days: [
+      { day: { iso: '2026-11-29', label: 'Minggu, 29 November 2026' }, entries: [
+        { article: card(10, { title: 'Judul <b>indeks</b>' }), time: { iso: '2026-11-29T01:10:00.000Z', label: '08.10 WIB' } },
+        { article: card(11), time: { iso: '2026-11-29T00:05:00.000Z', label: '07.05 WIB' } },
+      ] },
+      { day: { iso: '2026-11-28', label: 'Sabtu, 28 November 2026' }, entries: [
+        { article: card(12), time: { iso: '2026-11-28T14:00:00.000Z', label: '21.00 WIB' } },
+      ] },
+    ],
+    pagination,
+  },
   article: {
     view: 'article',
     breadcrumb: [{ label: 'Beranda', href: '/' }, { label: 'Gadget', href: '/kategori/gadget' }, { label: 'Artikel 1', href: '/gadget/artikel-1' }],
@@ -150,5 +164,5 @@ export const homeWithSections: ViewModelOf<'home'> = {
   ],
   featured: [],
   latest: [],
-  pagination,
+  archive: { label: 'Indeks berita', href: '/archive' },
 }

@@ -102,6 +102,7 @@ export function createFeedBuilder(repos: Pick<Repositories, 'content'>) {
       const entries = await content.listSitemapEntries(site.id)
       return renderSitemap([
         { loc: abs(urls.home()), ...(entries.articles[0] ? { lastmod: entries.articles[0].publishedAt } : {}) },
+        { loc: abs(urls.archive()), ...(entries.articles[0] ? { lastmod: entries.articles[0].publishedAt } : {}) },
         ...entries.articles.map((a) => ({
           loc: abs(urls.article({ slug: a.slug, categorySlug: a.categorySlug, publishedAt: a.publishedAt })),
           lastmod: a.updatedAt > a.publishedAt ? a.updatedAt : a.publishedAt,

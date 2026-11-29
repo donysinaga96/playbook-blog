@@ -55,6 +55,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('feed per site (database dev, role
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
     expect(locs).toEqual([
       'https://tekno.localhost/',
+      'https://tekno.localhost/archive',
       'https://tekno.localhost/kecerdasan-buatan/cara-kerja-model-bahasa',
       'https://tekno.localhost/review/ponsel-lipat-makin-murah',
       'https://tekno.localhost/p/tentang-kami',

@@ -7,6 +7,7 @@
 // lewat resolver media. Template tidak pernah melihat repository.
 import {
   SECTION_LIMITS,
+  type ArchiveView,
   type ArticleCardView,
   type ArticlesRequest,
   type BlockView,
@@ -73,10 +74,13 @@ export interface PageBuilderOptions {
   menuLocations?: readonly string[]
   /** Artikel per halaman listing. Default 10. */
   pageSize?: number
+  /** Artikel per halaman Indeks berita (judul saja). Default 30. */
+  archivePageSize?: number
 }
 
 /** Label breadcrumb pertama. Site saat ini berbahasa Indonesia; dipindah ke settings bila perlu. */
 const HOME_LABEL = 'Beranda'
+const ARCHIVE_TITLE = 'Indeks berita'
 /** Ubahan sesaat setelah terbit (salah ketik) tidak ditandai "Diperbarui". */
 const UPDATED_MIN_MS = 30 * 60 * 1000
 /** Batas panjang kata kunci pencarian, sama dengan repository. */
@@ -90,6 +94,7 @@ export function createPageBuilder(
   const now = options.now ?? (() => new Date())
   const menuLocations = options.menuLocations ?? ['header', 'footer']
   const pageSize = options.pageSize ?? 10
+  const archivePageSize = options.archivePageSize ?? 30
 
   return {
     async build(request: PageRequest): Promise<PageResult> {
@@ -115,6 +120,7 @@ export function createPageBuilder(
           case 'tag': return page === null ? null : tag(ctx, route.slug, page)
           case 'author': return page === null ? null : author(ctx, route.slug, page)
           case 'search': return page === null ? null : search(ctx, searchParams.get('q') ?? '', page)
+          case 'archive': return page === null ? null : archive(ctx, page)
           case 'page': return staticPage(ctx, route.slug)
           case 'article': return article(ctx, route.slug, pathname)
           case 'unknown': return null
@@ -158,62 +164,78 @@ export function createPageBuilder(
 
   // ---------- Jenis halaman ------------------------------------------------
 
-  async function home(ctx: BuildContext, page: number, plans: readonly ResolvedSection[]): Promise<Built | null> {
-    const seo: SeoInput = { title: null, description: null, type: 'website', image: null, canonicalPath: ctx.urls.withPage(ctx.urls.home(), page), page }
-    const home = ctx.urls.home()
+  /**
+   * Beranda tanpa pagination: artikel lama dijangkau lewat Indeks berita.
+   * ?page=N (N >= 2; tautan pagination beranda lama) dialihkan permanen ke
+   * indeks, agar tautan dan hasil pencarian lama tetap berguna.
+   */
+  async function home(ctx: BuildContext, page: number, plans: readonly ResolvedSection[]): Promise<Built | Redirect | null> {
+    if (page > 1) return redirect(301, ctx.urls.archive())
+    const seo: SeoInput = { title: null, description: null, type: 'website', image: null, canonicalPath: ctx.urls.home(), page: 1 }
+    const archive = { label: ARCHIVE_TITLE, href: ctx.urls.archive() }
 
     if (plans.length > 0) {
-      // Mode section (ADR-008). Halaman 1 = section. ?page=N (N >= 2) =
-      // arsip terbaru yang dimulai dari artikel paling baru (halaman arsip
-      // N-1), supaya tidak ada artikel yang tidak terjangkau dari pagination
-      // hanya karena section menampilkan lebih sedikit dari pageSize.
-      if (page === 1) {
-        const [sections, latest] = await Promise.all([
-          sectionViews(ctx, plans),
-          content.listPublishedArticles(ctx.site.id, { page: 1, pageSize }),
-        ])
-        return {
-          vm: {
-            view: 'home',
-            sections,
-            featured: [],
-            // Semua section dilewati (mis. kategori sudah dihapus): tetap tampilkan daftar terbaru.
-            latest: sections.length > 0 ? [] : latest.items.map((a) => card(ctx, a)),
-            pagination: pagination(ctx, { page: 1, totalPages: latest.totalPages + 1 }, home),
-          },
-          seo,
-        }
-      }
-      const archive = await content.listPublishedArticles(ctx.site.id, { page: page - 1, pageSize })
-      if (page - 1 > archive.totalPages) return null
+      // Mode section (ADR-008).
+      const [sections, latest] = await Promise.all([
+        sectionViews(ctx, plans),
+        content.listPublishedArticles(ctx.site.id, { page: 1, pageSize }),
+      ])
       return {
         vm: {
           view: 'home',
-          sections: [],
+          sections,
           featured: [],
-          latest: archive.items.map((a) => card(ctx, a)),
-          pagination: pagination(ctx, { page, totalPages: archive.totalPages + 1 }, home),
+          // Semua section dilewati (mis. kategori sudah dihapus): tetap tampilkan daftar terbaru.
+          latest: sections.length > 0 ? [] : latest.items.map((a) => card(ctx, a)),
+          archive,
         },
         seo,
       }
     }
 
     const [featured, latest] = await Promise.all([
-      page === 1 ? content.listPublishedArticles(ctx.site.id, { featuredOnly: true, pageSize: 1 }) : null,
-      content.listPublishedArticles(ctx.site.id, { page, pageSize }),
+      content.listPublishedArticles(ctx.site.id, { featuredOnly: true, pageSize: 1 }),
+      content.listPublishedArticles(ctx.site.id, { page: 1, pageSize }),
     ])
-    if (beyondLastPage(latest)) return null
-    const featuredItems = featured?.items ?? []
-    const shown = new Set(featuredItems.map((a) => a.id))
+    const shown = new Set(featured.items.map((a) => a.id))
     return {
       vm: {
         view: 'home',
         sections: [],
-        featured: featuredItems.map((a) => card(ctx, a)),
+        featured: featured.items.map((a) => card(ctx, a)),
         latest: latest.items.filter((a) => !shown.has(a.id)).map((a) => card(ctx, a)),
-        pagination: pagination(ctx, latest, home),
+        archive,
       },
       seo,
+    }
+  }
+
+  /**
+   * Indeks berita: semua artikel tampil publik, terbaru dulu, dikelompokkan
+   * per hari kalender di zona waktu site, dengan jam terbit. Halaman di luar
+   * jangkauan = 404; halaman 1 tetap tampil walau belum ada artikel.
+   */
+  async function archive(ctx: BuildContext, page: number): Promise<Built | null> {
+    const list = await content.listPublishedArticles(ctx.site.id, { page, pageSize: archivePageSize })
+    if (beyondLastPage(list)) return null
+    const days: ArchiveView['days'] = []
+    for (const a of list.items) {
+      const day = ctx.dates.day(a.publishedAt)
+      let group = days.at(-1)
+      if (!group || group.day.iso !== day.iso) days.push((group = { day, entries: [] }))
+      group.entries.push({ article: card(ctx, a), time: ctx.dates.time(a.publishedAt) })
+    }
+    const href = ctx.urls.archive()
+    return {
+      vm: { view: 'archive', title: ARCHIVE_TITLE, days, pagination: pagination(ctx, list, href) },
+      seo: {
+        title: ARCHIVE_TITLE,
+        description: `Semua berita dan panduan ${ctx.site.name}, terbaru dulu, dikelompokkan per hari.`,
+        type: 'website',
+        image: null,
+        canonicalPath: ctx.urls.withPage(href, page),
+        page,
+      },
     }
   }
 

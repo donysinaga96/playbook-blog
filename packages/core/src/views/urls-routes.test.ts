@@ -16,6 +16,8 @@ describe('createUrlBuilder (ADR-006)', () => {
     expect(urls.author('budi')).toBe('/author/budi')
     expect(urls.page('tentang-kami')).toBe('/p/tentang-kami')
     expect(urls.search()).toBe('/search')
+    expect(urls.archive()).toBe('/archive')
+    expect(urls.withPage(urls.archive(), 2)).toBe('/archive?page=2')
     expect(urls.search('  ponsel lipat & murah ')).toBe('/search?q=ponsel+lipat+%26+murah')
   })
 
@@ -37,7 +39,7 @@ describe('createUrlBuilder (ADR-006)', () => {
   })
 
   it('daftar segmen terlarang memuat semua prefix dan route sistem', () => {
-    expect(RESERVED_SEGMENTS).toEqual(['category', 'tag', 'author', 'p', 'search', 'api', 'media', '_nuxt', '__nuxt', 'admin'])
+    expect(RESERVED_SEGMENTS).toEqual(['category', 'tag', 'author', 'p', 'search', 'archive', 'api', 'media', '_nuxt', '__nuxt', 'admin'])
   })
 })
 
@@ -78,6 +80,14 @@ describe('matchRoute (ADR-006)', () => {
     expect(matchRoute('/2026/13/ponsel-lipat', '/:year/:month/:slug')).toEqual({ kind: 'unknown' })
     expect(matchRoute('/ponsel-lipat', '/:slug')).toEqual({ kind: 'article', slug: 'ponsel-lipat' })
     expect(matchRoute('/search', '/:slug')).toEqual({ kind: 'search' })
+    // Prefix tetap menang atas permalink satu segmen.
+    expect(matchRoute('/archive', '/:slug')).toEqual({ kind: 'archive' })
+  })
+
+  it('Indeks berita: /archive saja; segmen tambahan bukan indeks (slug "archive" dicadangkan, jadi 404)', () => {
+    expect(matchRoute('/archive')).toEqual({ kind: 'archive' })
+    expect(matchRoute('/archive/2026', '/:slug')).toEqual({ kind: 'unknown' })
+    expect(matchRoute('/archive/2026')).not.toEqual({ kind: 'archive' })
   })
 
   it('slash di ujung dinormalisasi', () => {

@@ -52,10 +52,22 @@ Prefix memakai bahasa Inggris (dipilih pemilik proyek) dan sama untuk semua site
 ## Konsekuensi
 
 - Slug kategori dan halaman tidak boleh memakai kata yang dipakai prefix atau route sistem bila
-  permalink membuatnya bentrok: `category`, `tag`, `author`, `p`, `search`, `api`, `media`,
-  `_nuxt`, `__nuxt`. Daftarnya ada di `RESERVED_SEGMENTS` (`packages/core`) dan wajib dicek saat
+  permalink membuatnya bentrok: `category`, `tag`, `author`, `p`, `search`, `archive`, `api`,
+  `media`, `_nuxt`, `__nuxt`, `admin`. Daftarnya ada di `RESERVED_SEGMENTS` (`packages/core`) dan wajib dicek saat
   admin menyimpan slug (M4).
 - Hanya `packages/core` yang tahu pola URL (`createUrlBuilder`). Template menerima `href` jadi
   dari view model.
 - Mengubah `settings.permalink` site yang sudah live mengubah URL semua artikelnya. Admin (M4)
   wajib membuat redirect untuk URL lama saat permalink diganti.
+
+## Perubahan 29 Nov 2026: Indeks berita menggantikan pagination beranda
+
+Atas permintaan pemilik proyek, beranda tidak lagi memakai pagination (`/?page=N`). Artikel lama
+dijangkau lewat **Indeks berita** di `/archive` (`?page=N` seperti listing lain): semua artikel
+tampil publik, terbaru dulu, dikelompokkan per hari di zona waktu site, dengan jam terbit.
+
+- Prefix `archive` berbahasa Inggris, sesuai keputusan prefix di atas; nama yang dilihat pembaca
+  tetap "Indeks berita". `archive` masuk `RESERVED_SEGMENTS`.
+- `/?page=N` (N ≥ 2) dialihkan 301 ke `/archive`, agar tautan dan hasil pencarian lama tetap
+  berguna. `?page` yang tidak valid tetap 404.
+- `/archive` masuk sitemap; halaman 2 dst. memakai canonical dengan `?page=N`.

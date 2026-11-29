@@ -12,6 +12,8 @@ export interface DateFormatter {
   time(value: Date): DateView
   /** Hari ini lengkap dengan nama hari, untuk header; iso berupa YYYY-MM-DD. */
   today(now: Date): DateView
+  /** Hari kalender sebuah waktu (sama dengan today), mis. judul kelompok di Indeks berita. */
+  day(value: Date): DateView
 }
 
 /** Singkatan zona waktu Indonesia yang dikenal pembaca; zona lain memakai nama pendek Intl. */
@@ -37,6 +39,7 @@ export function createDateFormatter(locale: string, timeZone: string): DateForma
     dateTime: (value) => ({ iso: value.toISOString(), label: `${long.format(value)}, ${time(value)}` }),
     time: (value) => ({ iso: value.toISOString(), label: time(value) }),
     today: (now) => ({ iso: isoDay.format(now), label: full.format(now) }),
+    day: (value) => ({ iso: isoDay.format(value), label: full.format(value) }),
   }
 }
 

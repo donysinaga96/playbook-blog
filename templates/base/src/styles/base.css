@@ -1206,3 +1206,81 @@
   display: inline-block;
   padding-block: 0.25rem;
 }
+
+/* ---------- Indeks berita -------------------------------------------- */
+.tpl .home__archive {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin-block: 2rem 1rem;
+  text-align: center;
+}
+
+.tpl .home__archive-link {
+  display: grid;
+  place-items: center;
+  width: min(100%, 22rem);
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tpl .home__archive-hint {
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+}
+
+.tpl .archive__day + .archive__day {
+  margin-top: 1.5rem;
+}
+
+.tpl .archive__date {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--color-primary);
+  font-size: 1.125rem;
+}
+
+.tpl .archive__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tpl .archive__item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.tpl .archive__time {
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.tpl .archive__title {
+  display: block;
+  font-family: var(--f-heading);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tpl .archive__title:hover {
+  text-decoration: underline;
+}
+
+.tpl .archive__category {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-size: 0.9375rem;
+}

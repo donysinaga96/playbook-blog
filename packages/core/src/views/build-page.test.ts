@@ -29,7 +29,7 @@ const NOW = new Date('2026-11-19T05:00:00Z')
 describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, role blog_app)', () => {
   const db = createDatabase({ connectionString: process.env['DATABASE_URL'] ?? '', max: 3, applicationName: 'vitest-views' })
   const repos = createRepositories(db, { now: () => NOW })
-  const builder = createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW, pageSize: 1 })
+  const builder = createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW, pageSize: 1, archivePageSize: 1 })
   afterAll(() => db.$client.end())
 
   const sites = new Map<string, SiteInfo>()
@@ -76,13 +76,14 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     expect(page.chrome.today).toEqual({ iso: '2026-11-19', label: 'Kamis, 19 November 2026' })
   })
 
-  it('home: artikel featured di atas, sisanya terbaru dengan pagination; terjadwal tidak muncul', async () => {
+  it('home: artikel featured di atas, sisanya terbaru, tautan Indeks berita (tanpa pagination); terjadwal tidak muncul', async () => {
     const { status, page } = await render('kabar-tekno', '/')
     expect(status).toBe(200)
     if (page.vm.view !== 'home') throw new Error('bukan home')
     expect(page.vm.featured.map((a) => a.href)).toEqual(['/review/ponsel-lipat-makin-murah'])
     expect(page.vm.latest.map((a) => a.href)).toEqual(['/kecerdasan-buatan/cara-kerja-model-bahasa'])
-    expect(page.vm.pagination).toMatchObject({ page: 1, totalPages: 2, prevHref: null, nextHref: '/?page=2' })
+    expect(page.vm.archive).toEqual({ label: 'Indeks berita', href: '/archive' })
+    expect(page.vm).not.toHaveProperty('pagination')
     const card = page.vm.featured[0]
     expect(card).toMatchObject({
       title: expect.any(String),
@@ -93,20 +94,35 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     })
   })
 
-  it('home halaman 2 tanpa featured; halaman di luar jangkauan atau tidak valid = 404', async () => {
-    const second = await render('kabar-tekno', '/?page=2')
-    if (second.page.vm.view !== 'home') throw new Error('bukan home')
-    expect(second.page.vm.featured).toEqual([])
-    expect(second.page.vm.latest.map((a) => a.href)).toEqual(['/review/ponsel-lipat-makin-murah'])
-    expect(second.page.vm.pagination).toMatchObject({ prevHref: '/', nextHref: null })
-    expect((await render('kabar-tekno', '/?page=3')).status).toBe(404)
+  it('home ?page=N (pagination lama) -> 301 ke Indeks berita; ?page tidak valid = 404', async () => {
+    expect(await build('kabar-tekno', '/?page=2')).toEqual({ kind: 'redirect', status: 301, location: '/archive' })
+    expect(await build('kabar-tekno', '/?page=99')).toEqual({ kind: 'redirect', status: 301, location: '/archive' })
     expect((await render('kabar-tekno', '/?page=abc')).status).toBe(404)
+  })
+
+  it('Indeks berita: per hari (zona waktu site) dengan jam, terbaru dulu, pagination; luar jangkauan = 404', async () => {
+    const first = await render('kabar-tekno', '/archive')
+    if (first.page.vm.view !== 'archive') throw new Error('bukan indeks')
+    expect(first.page.vm).toMatchObject({
+      title: 'Indeks berita',
+      days: [{ day: { iso: '2026-11-12', label: 'Kamis, 12 November 2026' }, entries: [{ article: { href: '/kecerdasan-buatan/cara-kerja-model-bahasa' }, time: { label: '10.00 WIB' } }] }],
+      pagination: { page: 1, totalPages: 2, nextHref: '/archive?page=2' },
+    })
+    const second = await render('kabar-tekno', '/archive?page=2')
+    if (second.page.vm.view !== 'archive') throw new Error('bukan indeks')
+    expect(second.page.vm.days.map((d) => d.day.label)).toEqual(['Selasa, 10 November 2026'])
+    expect((await render('kabar-tekno', '/archive?page=3')).status).toBe(404)
+    expect(first.page.seo).toMatchObject({ title: 'Indeks berita | Kabar Tekno', canonical: 'https://tekno.localhost/archive', robots: null })
+    // Artikel dari hari yang sama berada dalam satu kelompok.
+    const all = await createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW }).build({ site: (await repos.sites.findByCode('dapur-nusantara'))!, pathname: '/archive', searchParams: new URLSearchParams(), origin: 'https://kuliner.localhost' })
+    if (all.kind !== 'render' || all.page.vm.view !== 'archive') throw new Error('bukan indeks')
+    expect(all.page.vm.days.map((d) => [d.day.iso, d.entries.length])).toEqual([['2026-11-13', 1], ['2026-11-11', 1]])
   })
 
   // ---------- Section home (ADR-008) ----------
   const plan = (type: string, articles: ResolvedSection['articles'], props: Record<string, unknown> = {}): ResolvedSection => ({ type, props, articles })
 
-  it('home dengan section: data per section, tanpa artikel ganda, tautan kategori/tag; pagination tetap', async () => {
+  it('home dengan section: data per section, tanpa artikel ganda, tautan kategori/tag dan Indeks berita', async () => {
     const { page, issues } = await render('kabar-tekno', '/', [
       plan('hero', { source: 'featured', limit: 1 }, { source: 'featured', limit: 1 }),
       plan('latest-grid', { source: 'latest', limit: 6 }),
@@ -126,8 +142,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     expect(page.vm.sections[0]?.props).toEqual({ source: 'featured', limit: 1 })
     expect(page.vm.featured).toEqual([])
     expect(page.vm.latest).toEqual([])
-    // 2 artikel, pageSize 1: halaman 1 = section, halaman 2-3 = arsip.
-    expect(page.vm.pagination).toMatchObject({ page: 1, totalPages: 3, nextHref: '/?page=2' })
+    expect(page.vm.archive.href).toBe('/archive')
     expect(issues).toEqual([])
   })
 
@@ -143,17 +158,9 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     ])
   })
 
-  it('mode section: ?page=N adalah arsip dari artikel terbaru, jadi tidak ada artikel yang terlewat', async () => {
+  it('mode section: ?page=N juga dialihkan ke Indeks berita (artikel lama tetap terjangkau)', async () => {
     const layout = [plan('hero', { source: 'featured', limit: 1 })]
-    const pages = await Promise.all(['/?page=2', '/?page=3'].map((url) => render('kabar-tekno', url, layout)))
-    const vms = pages.map(({ page }) => {
-      if (page.vm.view !== 'home') throw new Error('bukan home')
-      return page.vm
-    })
-    expect(vms.map((vm) => vm.sections)).toEqual([[], []])
-    expect(vms.map((vm) => vm.latest.map((a) => a.href))).toEqual([['/kecerdasan-buatan/cara-kerja-model-bahasa'], ['/review/ponsel-lipat-makin-murah']])
-    expect(vms[0]?.pagination).toMatchObject({ page: 2, totalPages: 3, prevHref: '/', nextHref: '/?page=3' })
-    expect((await render('kabar-tekno', '/?page=4', layout)).status).toBe(404)
+    expect(await build('kabar-tekno', '/?page=2', layout)).toEqual({ kind: 'redirect', status: 301, location: '/archive' })
   })
 
   it('section berikutnya tetap terisi walau artikelnya sudah banyak dipakai section sebelumnya', async () => {
@@ -291,8 +298,8 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
   it('SEO home, listing, pencarian, 404', async () => {
     const home = (await render('kabar-tekno', '/')).page.seo
     expect(home).toMatchObject({ title: 'Kabar Tekno – Teknologi tanpa jargon', description: 'Berita dan ulasan teknologi.', canonical: 'https://tekno.localhost/', robots: null, og: { type: 'website', title: 'Kabar Tekno', image: null } })
-    const second = (await render('kabar-tekno', '/?page=2')).page.seo
-    expect(second).toMatchObject({ title: 'Kabar Tekno – Teknologi tanpa jargon – Halaman 2', canonical: 'https://tekno.localhost/?page=2' })
+    const second = (await render('kabar-tekno', '/archive?page=2')).page.seo
+    expect(second).toMatchObject({ title: 'Indeks berita – Halaman 2 | Kabar Tekno', canonical: 'https://tekno.localhost/archive?page=2' })
     expect((await render('kabar-tekno', '/category/gadget')).page.seo).toMatchObject({ title: 'Gadget | Kabar Tekno', canonical: 'https://tekno.localhost/category/gadget' })
     expect((await render('kabar-tekno', '/search?q=ponsel')).page.seo).toMatchObject({ title: 'Pencarian: ponsel | Kabar Tekno', robots: 'noindex, follow' })
     expect((await render('kabar-tekno', '/tidak/ada')).page.seo).toMatchObject({ title: 'Halaman tidak ditemukan | Kabar Tekno', canonical: null, robots: 'noindex, follow' })

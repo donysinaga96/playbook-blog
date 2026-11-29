@@ -14,6 +14,7 @@ export default defineTemplate({
   layout: () => import('./TemplateLayout.vue'),
   views: {
     home: () => import('./views/HomeView.vue'),
+    archive: () => import('./views/ArchiveView.vue'),
     article: () => import('./views/ArticleView.vue'),
     page: () => import('./views/PageView.vue'),
     category: () => import('./views/CategoryView.vue'),

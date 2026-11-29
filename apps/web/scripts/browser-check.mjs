@@ -28,7 +28,7 @@ const libDir = process.env.BROWSER_LIB_DIR
 /** [host, path, status yang diharapkan]. Satu contoh per jenis halaman, kedua site, dan login admin. */
 const PAGES = [
   ['tekno.localhost', '/', 200],
-  ['tekno.localhost', '/?page=2', 200],
+  ['tekno.localhost', '/archive', 200],
   ['tekno.localhost', '/review/ponsel-lipat-makin-murah', 200],
   ['tekno.localhost', '/category/gadget', 200],
   ['tekno.localhost', '/tag/android', 200],

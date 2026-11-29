@@ -176,13 +176,28 @@ export interface SectionView {
 export interface HomeView {
   view: 'home'
   /**
-   * Halaman 1 dengan layout section: diisi, dan featured + latest kosong.
-   * Halaman 2 dst. (dan site tanpa section): kosong, featured + latest diisi.
+   * Layout section diisi: featured + latest kosong. Site tanpa section (atau
+   * semua section dilewati): sections kosong, featured + latest diisi.
    */
   sections: SectionView[]
   featured: ArticleCardView[]
   latest: ArticleCardView[]
-  /** Selalu pagination daftar terbaru, juga di halaman 1 dengan section. */
+  /**
+   * Tautan ke Indeks berita. Beranda tidak memakai pagination: artikel lama
+   * dijangkau lewat indeks (semua artikel per hari).
+   */
+  archive: LinkView
+}
+
+/** Indeks berita: semua artikel terbit, terbaru dulu, dikelompokkan per hari (zona waktu site). */
+export interface ArchiveView {
+  view: 'archive'
+  title: string
+  days: {
+    /** iso = YYYY-MM-DD; label lengkap dengan nama hari, mis. "Minggu, 29 November 2026". */
+    day: DateView
+    entries: { article: ArticleCardView; time: DateView }[]
+  }[]
   pagination: PaginationView
 }
 
@@ -269,6 +284,7 @@ export interface NotFoundView {
 
 export type PageViewModel =
   | HomeView
+  | ArchiveView
   | ArticleView
   | PageView
   | CategoryView
@@ -281,6 +297,7 @@ export type ViewName = PageViewModel['view']
 
 export const VIEW_NAMES = [
   'home',
+  'archive',
   'article',
   'page',
   'category',

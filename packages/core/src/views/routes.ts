@@ -10,6 +10,7 @@ export type Route =
   | { kind: 'author'; slug: string }
   | { kind: 'page'; slug: string }
   | { kind: 'search' }
+  | { kind: 'archive' }
   | { kind: 'article'; slug: string }
   | { kind: 'unknown' }
 
@@ -30,6 +31,7 @@ export function matchRoute(pathname: string, permalink: string = DEFAULT_PERMALI
 
   const [first, second] = segments
   if (segments.length === 1 && first === PREFIX.search) return { kind: 'search' }
+  if (segments.length === 1 && first === PREFIX.archive) return { kind: 'archive' }
   if (segments.length === 2 && second !== undefined && SLUG.test(second)) {
     switch (first) {
       case PREFIX.category: return { kind: 'category', slug: second }

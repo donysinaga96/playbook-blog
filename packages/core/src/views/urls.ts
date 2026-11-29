@@ -4,6 +4,7 @@
 //   artikel   settings.permalink (default /:category/:slug)
 //   kategori  /category/{slug}      tag  /tag/{slug}      penulis  /author/{slug}
 //   halaman   /p/{slug}             pencarian  /search?q=...
+//   indeks berita /archive (semua artikel per hari; beranda tanpa pagination)
 //   pagination ?page=N (halaman 1 tanpa parameter)
 import { DEFAULT_PERMALINK } from '../site/settings'
 
@@ -13,6 +14,7 @@ export const PREFIX = {
   author: 'author',
   page: 'p',
   search: 'search',
+  archive: 'archive',
 } as const
 
 /**
@@ -39,6 +41,8 @@ export interface UrlBuilder {
   page(slug: string): string
   /** /search, atau /search?q=... bila query tidak kosong. */
   search(query?: string): string
+  /** Indeks berita: /archive. */
+  archive(): string
   /** Tambah ?page=N (atau &page=N) ke URL listing; halaman 1 dibiarkan tanpa parameter. */
   withPage(href: string, page: number): string
 }
@@ -64,6 +68,7 @@ export function createUrlBuilder(options: { permalink?: string; timeZone: string
     tag: (slug) => `/${PREFIX.tag}/${encodeURIComponent(slug)}`,
     author: (slug) => `/${PREFIX.author}/${encodeURIComponent(slug)}`,
     page: (slug) => `/${PREFIX.page}/${encodeURIComponent(slug)}`,
+    archive: () => `/${PREFIX.archive}`,
     search(query) {
       const q = query?.trim()
       return q ? `/${PREFIX.search}?${new URLSearchParams({ q })}` : `/${PREFIX.search}`

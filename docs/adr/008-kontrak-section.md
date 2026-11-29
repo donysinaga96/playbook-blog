@@ -62,6 +62,8 @@ Gate M3 mengizinkan perubahan core asalkan dicatat sebagai ADR perbaikan kontrak
    aman menurut ADR-005). Untuk site yang punya section (termasuk lewat `defaultLayouts`):
    - halaman 1: `sections` diisi, `featured` dan `latest` kosong. Bila semua section dilewati
      (mis. kategori sudah dihapus), `latest` berisi daftar terbaru agar halaman tidak kosong;
+   - (Diganti 29 Nov 2026: beranda tanpa pagination, `?page=N` dialihkan ke Indeks berita
+     `/archive`; lihat ADR-006. Teks berikut adalah keputusan awal.)
    - `?page=N` (N ≥ 2): arsip terbaru yang dimulai dari artikel paling baru (halaman arsip
      N-1), dengan `totalPages` = jumlah halaman arsip + 1. Ini mengubah arti `?page=N` dari
      ADR-006 untuk site dengan section. Tanpa perubahan ini, artikel di antara jumlah yang

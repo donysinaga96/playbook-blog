@@ -140,7 +140,7 @@ describe('defineTemplate', () => {
 
   it.each<[string, () => unknown, RegExp]>([
     ['tanpa layout', () => defineTemplate({ manifest: baseManifest, views: allViews }), /layout wajib/],
-    ['view kurang', () => defineTemplate({ manifest: baseManifest, layout: loader('L'), views: { home: loader('Home') } }), /view belum ada: article/],
+    ['view kurang', () => defineTemplate({ manifest: baseManifest, layout: loader('L'), views: { home: loader('Home') } }), /view belum ada: archive, article/],
     ['extends tidak sesuai induk manifest', () => defineTemplate({ manifest: magazineManifest }), /extends \(tidak ada\) harus sama dengan induk manifest \(base\)/],
     ['extends pada manifest tanpa induk', () => defineTemplate({ manifest: baseManifest, extends: base }), /extends \(base\) harus sama dengan induk manifest \(tidak ada\)/],
   ])('menolak: %s', (_label, make, message) => {

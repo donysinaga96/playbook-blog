@@ -3,7 +3,6 @@ import type { HomeView } from '@framework/template-kit'
 import AdSlot from '../components/AdSlot.vue'
 import ArticleCard from '../components/ArticleCard.vue'
 import ArticleList from '../components/ArticleList.vue'
-import PaginationNav from '../components/PaginationNav.vue'
 import { sectionComponents } from '../sections/components'
 
 defineProps<{ vm: HomeView }>()
@@ -36,7 +35,6 @@ function sectionComponent(type: string) {
           position="home-feed"
         />
       </template>
-      <PaginationNav :pagination="vm.pagination" />
     </template>
     <template v-else>
       <section
@@ -63,8 +61,18 @@ function sectionComponent(type: string) {
           Terbaru
         </h2>
         <ArticleList :articles="vm.latest" />
-        <PaginationNav :pagination="vm.pagination" />
       </section>
     </template>
+    <!-- Pengganti pagination: artikel lama dijangkau lewat Indeks berita. -->
+    <nav
+      class="home__archive"
+      aria-label="Indeks berita"
+    >
+      <a
+        class="home__archive-link"
+        :href="vm.archive.href"
+      >{{ vm.archive.label }}</a>
+      <span class="home__archive-hint">Semua berita, terbaru dulu, per hari</span>
+    </nav>
   </div>
 </template>

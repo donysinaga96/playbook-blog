@@ -710,26 +710,12 @@ exports[`snapshot view model per jenis halaman > home dengan section: dapur-nusa
   },
   "status": 200,
   "vm": {
+    "archive": {
+      "href": "/archive",
+      "label": "Indeks berita",
+    },
     "featured": [],
     "latest": [],
-    "pagination": {
-      "nextHref": "/?page=2",
-      "page": 1,
-      "pages": [
-        {
-          "current": true,
-          "href": "/",
-          "number": 1,
-        },
-        {
-          "current": false,
-          "href": "/?page=2",
-          "number": 2,
-        },
-      ],
-      "prevHref": null,
-      "totalPages": 2,
-    },
     "sections": [
       {
         "articles": [
@@ -837,26 +823,12 @@ exports[`snapshot view model per jenis halaman > home dengan section: kabar-tekn
   },
   "status": 200,
   "vm": {
+    "archive": {
+      "href": "/archive",
+      "label": "Indeks berita",
+    },
     "featured": [],
     "latest": [],
-    "pagination": {
-      "nextHref": "/?page=2",
-      "page": 1,
-      "pages": [
-        {
-          "current": true,
-          "href": "/",
-          "number": 1,
-        },
-        {
-          "current": false,
-          "href": "/?page=2",
-          "number": 2,
-        },
-      ],
-      "prevHref": null,
-      "totalPages": 2,
-    },
     "sections": [
       {
         "articles": [
@@ -984,6 +956,10 @@ exports[`snapshot view model per jenis halaman > home: kabar-tekno / 1`] = `
   },
   "status": 200,
   "vm": {
+    "archive": {
+      "href": "/archive",
+      "label": "Indeks berita",
+    },
     "featured": [
       {
         "author": {
@@ -1052,13 +1028,6 @@ exports[`snapshot view model per jenis halaman > home: kabar-tekno / 1`] = `
         "title": "Cara kerja model bahasa, tanpa matematika",
       },
     ],
-    "pagination": {
-      "nextHref": null,
-      "page": 1,
-      "pages": [],
-      "prevHref": null,
-      "totalPages": 1,
-    },
     "sections": [],
     "view": "home",
   },

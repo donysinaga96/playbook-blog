@@ -27,16 +27,30 @@ describe('template base: view', () => {
     expect(html).toContain(`view--${name}`)
   })
 
-  it('home: kartu utama, daftar terbaru, pagination dengan celah', async () => {
+  it('home: kartu utama, daftar terbaru, tautan Indeks berita (tanpa pagination)', async () => {
     const html = await render(await load(base.views.home), { vm: views.home })
     expect(html).toContain('article-card--lead')
     expect(html).toContain('Artikel 2')
-    expect(html).toContain('aria-current="page"')
-    expect(html).toContain('pagination__gap')
-    expect(html).toContain('rel="next"')
+    expect(html).toMatch(/<a class="home__archive-link" href="\/archive">Indeks berita<\/a>/)
+    expect(html).not.toContain('class="pagination')
   })
 
-  it('home dengan section: setiap tipe dirender dari base, urutan sesuai layout, pagination tetap', async () => {
+  it('Indeks berita: kelompok per hari dengan jam, judul di-escape, rubrik; pagination dengan celah; tanpa gambar', async () => {
+    const html = await render(await load(base.views.archive), { vm: views.archive })
+    expect(html).toMatch(/<h1 class="listing__title">\s*Indeks berita\s*<\/h1>/)
+    expect(html).toMatch(/<h2 id="hari-2026-11-29" class="archive__date"><time datetime="2026-11-29">Minggu, 29 November 2026<\/time><\/h2>/)
+    expect(html).toContain('<time class="archive__time" datetime="2026-11-29T01:10:00.000Z">08.10 WIB</time>')
+    expect(html).toContain('Judul &lt;b&gt;indeks&lt;/b&gt;')
+    expect(html.indexOf('Minggu, 29 November 2026')).toBeLessThan(html.indexOf('Sabtu, 28 November 2026'))
+    expect(html.indexOf('Artikel 11')).toBeLessThan(html.indexOf('Sabtu, 28 November 2026'))
+    expect(html).toContain('pagination__gap')
+    expect(html).toContain('rel="next"')
+    expect(html).not.toContain('<img')
+    const empty = await render(await load(base.views.archive), { vm: { ...views.archive, days: [] } })
+    expect(empty).toContain('Belum ada artikel.')
+  })
+
+  it('home dengan section: setiap tipe dirender dari base, urutan sesuai layout, tautan Indeks berita', async () => {
     const html = await render(await load(base.views.home), { vm: homeWithSections })
     const order = ['section--hero', 'section--latest-grid', 'section--headline-list', 'section--category-strip'].map((c) => html.indexOf(c))
     expect(order.every((i) => i >= 0)).toBe(true)
@@ -47,7 +61,7 @@ describe('template base: view', () => {
     expect(html).toContain('Lihat semua')
     expect(html).toContain('aria-labelledby="section-3-title"')
     expect(html).toContain('id="section-3-title"')
-    expect(html).toContain('rel="next"')
+    expect(html).toContain('href="/archive"')
     // Tipe tanpa komponen dan section kosong tidak merender apa-apa.
     expect(html).not.toContain('Artikel 6')
     expect(html).not.toContain('Kosong')

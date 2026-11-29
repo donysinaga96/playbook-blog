@@ -403,6 +403,7 @@ Tampilan blog masih kasar. Batasannya tetap: semua template memakai komponen `te
   - [x] Header `compact` 56 px (Cari + Menu teks, `<details>` tanpa JS, rubrik sebaris di desktop), section `search-box` + `guide-list` ("Urusan paling dicari" dari tag, label biaya dari Intinya via jsonpath, bukan lokasi menu), footer berkolom dari grup menu footer, prefetch dimatikan
   - [x] Block `facts` (lembar Intinya, body v3) + editor admin + brief AI/agent contoh + kontrak agent; langkah bernomor (news); tombol WhatsApp/Salin tautan; jam terbit WIB/WITA/WIT, "Diperbarui" ≥ 30 menit
   - [x] Lexend 600 + preload font tema (URL sama dengan @font-face), `overflow-wrap`, varian WebP 320–1600 px saat upload (sharp 0.35.5, migration 0006, `media:variants` untuk media lama) + `srcset`/`sizes`, slot AdSense berukuran tetap + `/ads.txt` + panel Iklan di admin, target sentuh ≥ 24 px
+  - [x] Indeks berita menggantikan pagination beranda (29 Nov 2026, permintaan pemilik proyek): `/archive` per hari dengan jam terbit, `/?page=N` 301 ke `/archive`, sitemap, ADR-006/008 diperbarui
   - [ ] Di produksi (pemilik proyek, lihat docs/desain/u3.md): token dan opsi tema Berita Konoha, layout beranda, tag `urusan-populer`, grup menu footer + halaman kebijakan, `bin/tools media:variants`, ID AdSense setelah disetujui
 - [ ] **U4.** `browser-check` + snapshot view model tetap hijau, deploy.
 
