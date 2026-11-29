@@ -22,6 +22,7 @@
     "gate:content": "node --env-file-if-exists=../../.env --import tsx scripts/gate-content.ts",
     "demo:saksang": "node --env-file-if-exists=../../.env --import tsx scripts/demo-saksang.ts",
     "demo:konoha": "node --env-file-if-exists=../../.env --import tsx scripts/demo-konoha.ts",
+    "konoha:kebijakan": "node --env-file-if-exists=../../.env --import tsx scripts/konoha-kebijakan.ts",
     "revenue:sync": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-sync.ts",
     "revenue:demo": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-demo.ts"
   },
