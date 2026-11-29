@@ -141,6 +141,24 @@ export const bodySchema = z
     }
   })
 
+/**
+ * Baris lembar Intinya pertama yang diberi highlight, mis. { Biaya, Rp30.000 }.
+ * Sama dengan jsonpath di content-repository (loadSummaries); dipakai bila
+ * body sudah ada di memori (pratinjau hasil AI).
+ */
+export function keyFactOf(blocks: readonly unknown[]): { label: string; value: string } | null {
+  for (const block of blocks) {
+    const b = block as { type?: unknown; items?: unknown }
+    if (b.type !== 'facts' || !Array.isArray(b.items)) continue
+    for (const item of b.items as { label?: unknown; value?: unknown; highlight?: unknown }[]) {
+      if (item.highlight === true && typeof item.label === 'string' && typeof item.value === 'string') {
+        return { label: item.label, value: item.value }
+      }
+    }
+  }
+  return null
+}
+
 export type Block = z.infer<typeof blockSchema>
 export type BlockType = Block['type']
 export type Body = z.infer<typeof bodySchema>

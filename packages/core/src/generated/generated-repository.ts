@@ -28,7 +28,7 @@ import {
   sql,
   tags,
 } from '@framework/db'
-import type { Block, Body } from '../content/blocks'
+import { keyFactOf, type Block, type Body } from '../content/blocks'
 import { embedSrc } from '../content/embed'
 import type { ArticleRecord, EditorRepository, Tx } from '../editor/editor-repository'
 import type { ArticleDetail } from '../repositories/content-repository'
@@ -397,6 +397,7 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
         isFeatured: false,
         publishedAt: now,
         updatedAt: now,
+        keyFact: keyFactOf(payload.body.blocks),
         category: { id: category.id, name: category.name, slug: category.slug },
         categoryParent: parent ?? null,
         author: author ?? null,

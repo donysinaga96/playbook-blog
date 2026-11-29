@@ -457,6 +457,7 @@ export function createPageBuilder(
         locale: site.defaultLocale,
         logo: site.logo ? image(site.logo, site.name) : null,
         homeHref: ctx.urls.home(),
+        searchHref: ctx.urls.search(),
       },
       menus: menuViews,
       today: ctx.dates.today(now()),
@@ -495,6 +496,7 @@ export function createPageBuilder(
       image: a.featuredMedia ? image(a.featuredMedia, a.title) : null,
       isFeatured: a.isFeatured,
       format: a.format,
+      keyFact: a.keyFact,
     }
   }
 

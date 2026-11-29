@@ -55,6 +55,26 @@ describe('template base: view', () => {
     expect(html).not.toContain('judul-terbaru')
   })
 
+  it('kotak cari: form GET ke halaman cari dengan label terlihat; keterangan di-escape', async () => {
+    const html = await render(await load(base.views.home), { vm: homeWithSections })
+    expect(html).toContain('Mau mengurus apa hari ini?')
+    expect(html).toMatch(/<form class="search-box__form" role="search" method="get" action="\/search">/)
+    expect(html).toMatch(/<label class="search-box__label" for="section-\d+-q">Cari panduan atau berita<\/label>/)
+    expect(html).toContain('name="q"')
+    expect(html).toContain('Biaya resmi &lt;selalu&gt; disebut.')
+  })
+
+  it('daftar panduan: judul, rubrik, dan label fakta kunci (stabilo) bila ada; tanpa gambar', async () => {
+    const html = await render(await load(base.views.home), { vm: homeWithSections })
+    const start = html.indexOf('section--guide-list')
+    expect(start).toBeGreaterThan(0)
+    const section = html.slice(start)
+    expect(section).toContain('Urusan paling dicari')
+    expect(section).toMatch(/Membuat SKCK online<\/span><span class="guide-list__category">Gadget<\/span><span class="guide-list__fact"><span class="visually-hidden">Biaya: <\/span>Rp30\.000<\/span>/)
+    expect(section).not.toMatch(/Artikel 8<\/span><span class="guide-list__category">Gadget<\/span><span class="guide-list__fact"/)
+    expect(section).not.toContain('<img')
+  })
+
   it('artikel: semua tipe block, teks di-escape', async () => {
     const html = await render(await load(base.views.article), { vm: views.article })
     expect(html).toContain('Ponsel &lt;script&gt;alert(1)&lt;/script&gt; lipat')
@@ -188,6 +208,33 @@ describe('template base: layout', () => {
     const html = await render(await load(base.layout), { chrome, options: { header: { style: 'centered', showDate: true } } })
     expect(html).toContain('site-header--centered')
     expect(html).toContain('<time datetime="2026-11-19">Kamis, 19 November 2026</time>')
+  })
+
+  it('header compact: satu baris, Cari (form GET) dan Menu sebagai <details> teks tanpa ikon', async () => {
+    const html = await render(await load(base.layout), { chrome, options: { header: { style: 'compact', showDate: true } } })
+    expect(html).toContain('site-header--compact')
+    expect(html).toMatch(/<details class="site-header__panel site-header__panel--search" name="site-header"><summary class="site-header__toggle">\s*Cari\s*<\/summary>/)
+    expect(html).toMatch(/<form class="site-header__drawer site-header__search" role="search" method="get" action="\/search">/)
+    expect(html).toMatch(/<summary class="site-header__toggle">\s*Menu\s*<\/summary>/)
+    expect(html).toContain('aria-label="Rubrik"')
+    // Tagline dan tanggal tidak tampil di header compact; tanpa ikon.
+    expect(html).not.toContain('site-header__tagline')
+    expect(html).not.toContain('Kamis, 19 November 2026')
+    expect(html.slice(0, html.indexOf('</header>'))).not.toMatch(/<svg|<img/)
+  })
+
+  it('footer: nama + tagline; menu bergrup menjadi kolom berjudul; tahun dari tanggal site', async () => {
+    const link = (label: string, href: string) => ({ label, href, external: false, openInNewTab: false, children: [] })
+    const grouped = { ...chrome, menus: { ...chrome.menus, footer: [
+      { ...link('Kebijakan', '/p/kebijakan'), children: [link('Kebijakan Privasi', '/p/privasi'), link('Disclaimer', '/p/disclaimer')] },
+      link('Kontak', '/p/kontak'),
+    ] } }
+    const html = await render(await load(base.layout), { chrome: grouped, options: baseOptionDefaults })
+    expect(html).toMatch(/<h2 class="site-footer__heading">\s*Kebijakan\s*<\/h2>/)
+    expect(html).toContain('href="/p/privasi"')
+    expect(html).toContain('href="/p/kontak"')
+    expect(html).toContain('Teknologi tanpa jargon')
+    expect(html).toContain('© 2026 Kabar Tekno')
   })
 
   it('logo dipakai bila ada, dengan nama site sebagai alt', async () => {

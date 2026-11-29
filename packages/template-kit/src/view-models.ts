@@ -63,6 +63,8 @@ export interface SiteView {
   locale: string
   logo: ImageView | null
   homeHref: string
+  /** Halaman cari (form GET dengan parameter q), untuk header dan kotak cari beranda. */
+  searchHref: string
 }
 
 /** Bagian halaman yang sama untuk semua view: identitas site, menu, tanggal. */
@@ -84,6 +86,11 @@ export interface ArticleCardView {
   isFeatured: boolean
   /** Format artikel (standard, review, ...); template boleh memberi gaya berbeda. */
   format: string
+  /**
+   * Baris lembar Intinya pertama yang diberi stabilo (mis. Biaya: Rp30.000),
+   * untuk label di daftar panduan; null bila artikel tanpa baris itu.
+   */
+  keyFact: { label: string; value: string } | null
 }
 
 export interface PaginationView {

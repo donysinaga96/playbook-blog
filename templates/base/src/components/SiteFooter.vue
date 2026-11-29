@@ -1,22 +1,73 @@
+<!--
+  Footer: nama dan tagline site, lalu menu footer. Item menu yang punya anak
+  menjadi kolom berjudul (mis. Rubrik, Redaksi, Kebijakan); item tanpa anak
+  dikumpulkan dalam satu kolom tanpa judul. Menu tanpa grup tampil sebaris
+  seperti sebelumnya.
+-->
 <script setup lang="ts">
-import type { ChromeView } from '@framework/template-kit'
+import type { ChromeView, MenuItemView } from '@framework/template-kit'
+import { computed } from 'vue'
 import MenuTree from './MenuTree.vue'
 
-defineProps<{ chrome: ChromeView }>()
+const props = defineProps<{ chrome: ChromeView }>()
+
+const footer = computed(() => props.chrome.menus['footer'] ?? [])
+const groups = computed(() => footer.value.filter((i) => i.children.length > 0))
+const loose = computed<MenuItemView[]>(() => footer.value.filter((i) => i.children.length === 0))
+const year = computed(() => props.chrome.today.iso.slice(0, 4))
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner container">
+      <div class="site-footer__about">
+        <p class="site-footer__name">
+          {{ chrome.site.name }}
+        </p>
+        <p
+          v-if="chrome.site.tagline"
+          class="site-footer__tagline"
+        >
+          {{ chrome.site.tagline }}
+        </p>
+      </div>
       <nav
-        v-if="(chrome.menus['footer'] ?? []).length > 0"
+        v-if="groups.length > 0"
+        class="site-footer__columns"
+        aria-label="Menu footer"
+      >
+        <div
+          v-for="(group, index) in groups"
+          :key="`${index}-${group.href}`"
+          class="site-footer__column"
+        >
+          <h2 class="site-footer__heading">
+            {{ group.label }}
+          </h2>
+          <MenuTree
+            :items="group.children"
+            :depth="1"
+          />
+        </div>
+        <div
+          v-if="loose.length > 0"
+          class="site-footer__column"
+        >
+          <MenuTree
+            :items="loose"
+            :depth="1"
+          />
+        </div>
+      </nav>
+      <nav
+        v-else-if="footer.length > 0"
         class="site-footer__nav"
         aria-label="Menu footer"
       >
-        <MenuTree :items="chrome.menus['footer'] ?? []" />
+        <MenuTree :items="footer" />
       </nav>
       <p class="site-footer__copy">
-        {{ chrome.site.name }}
+        © {{ year }} {{ chrome.site.name }}
       </p>
     </div>
   </footer>

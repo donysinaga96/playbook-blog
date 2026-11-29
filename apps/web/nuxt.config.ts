@@ -18,4 +18,12 @@ export default defineNuxtConfig({
   nitro: {
     externals: { inline: ['@framework/core', '@framework/db', '@framework/template-kit', /^@framework\/template-/] },
   },
+  hooks: {
+    // Tanpa <link rel="prefetch">: halaman publik dimuat penuh dari server
+    // (ADR-007), jadi prefetch chunk admin/konsol/galat hanya menghabiskan
+    // kuota HP pembaca (audit U1 #15). Admin tetap memuat chunk saat dibuka.
+    'build:manifest': (manifest) => {
+      for (const chunk of Object.values(manifest)) chunk.prefetch = false
+    },
+  },
 })

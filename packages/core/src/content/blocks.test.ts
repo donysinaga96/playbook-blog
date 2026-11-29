@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BLOCK_TYPES, bodySchema, emptyBody, parseBody, parseBodyLenient } from './blocks'
+import { BLOCK_TYPES, bodySchema, emptyBody, keyFactOf, parseBody, parseBodyLenient } from './blocks'
 
 const mediaId = '01930000-0000-7000-8000-000000000202'
 
@@ -129,5 +129,18 @@ describe('parseBodyLenient (untuk render)', () => {
     const { body, skipped } = parseBodyLenient({ version: 2, blocks: [{ type: 'paragraph', text: 'x' }] })
     expect(body.blocks).toHaveLength(1)
     expect(skipped).toEqual([])
+  })
+})
+
+describe('keyFactOf', () => {
+  it('baris facts pertama yang diberi highlight; tanpa highlight atau tanpa facts -> null', () => {
+    const facts = (items: object[]) => ({ type: 'facts', items })
+    expect(keyFactOf([
+      { type: 'paragraph', text: 'x' },
+      facts([{ label: 'Daftar', value: 'Online' }, { label: 'Biaya', value: 'Rp30.000', highlight: true }]),
+      facts([{ label: 'Lama', value: '1 hari', highlight: true }]),
+    ])).toEqual({ label: 'Biaya', value: 'Rp30.000' })
+    expect(keyFactOf([facts([{ label: 'Biaya', value: 'Gratis' }])])).toBeNull()
+    expect(keyFactOf([{ type: 'paragraph', text: 'x' }])).toBeNull()
   })
 })

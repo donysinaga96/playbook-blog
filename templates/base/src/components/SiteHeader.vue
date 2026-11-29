@@ -1,17 +1,100 @@
 <script setup lang="ts">
 import type { ChromeView } from '@framework/template-kit'
+import { computed } from 'vue'
 import type { BaseOptions } from '../config'
 import MenuTree from './MenuTree.vue'
 import SmartImage from './SmartImage.vue'
 
-defineProps<{
+const props = defineProps<{
   chrome: ChromeView
   options: BaseOptions
 }>()
+
+const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
 </script>
 
 <template>
+  <!--
+    compact (MASTER.md komponen 1): satu baris 56 px berisi nama site, Cari,
+    dan Menu (teks, tanpa ikon). Cari dan Menu memakai <details>, jadi bisa
+    dibuka tanpa JavaScript; name yang sama membuat hanya satu yang terbuka.
+    Di layar lebar rubrik tampil sebaris dan tombol Menu disembunyikan.
+  -->
   <header
+    v-if="options.header.style === 'compact'"
+    class="site-header site-header--compact"
+  >
+    <div class="site-header__bar container">
+      <a
+        class="site-header__brand"
+        :href="chrome.site.homeHref"
+        rel="home"
+      >
+        <SmartImage
+          v-if="chrome.site.logo"
+          class="site-header__logo"
+          :image="{ ...chrome.site.logo, alt: chrome.site.name }"
+          loading="eager"
+        />
+        <span
+          v-else
+          class="site-header__name"
+        >{{ chrome.site.name }}</span>
+      </a>
+      <nav
+        v-if="headerMenu.length > 0"
+        class="site-header__inline"
+        aria-label="Rubrik"
+      >
+        <MenuTree :items="headerMenu" />
+      </nav>
+      <details
+        class="site-header__panel site-header__panel--search"
+        name="site-header"
+      >
+        <summary class="site-header__toggle">
+          Cari
+        </summary>
+        <form
+          class="site-header__drawer site-header__search"
+          role="search"
+          method="get"
+          :action="chrome.site.searchHref"
+        >
+          <label for="cari-header">Cari panduan atau berita</label>
+          <div class="site-header__search-row">
+            <input
+              id="cari-header"
+              type="search"
+              name="q"
+              enterkeyhint="search"
+              autocomplete="off"
+            >
+            <button type="submit">
+              Cari
+            </button>
+          </div>
+        </form>
+      </details>
+      <details
+        v-if="headerMenu.length > 0"
+        class="site-header__panel site-header__panel--menu"
+        name="site-header"
+      >
+        <summary class="site-header__toggle">
+          Menu
+        </summary>
+        <nav
+          class="site-header__drawer"
+          aria-label="Menu utama"
+        >
+          <MenuTree :items="headerMenu" />
+        </nav>
+      </details>
+    </div>
+  </header>
+  <header
+    v-else
     class="site-header"
     :class="`site-header--${options.header.style}`"
   >

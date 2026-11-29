@@ -164,7 +164,10 @@
   font-weight: 900;
 }
 
-.tpl-news .headline-list__item:first-child .headline-list__title {
+/* Judul pertama dibuat besar hanya bila daftar judul MEMBUKA beranda
+   (tanpa hero sebelumnya); di bawah hero, daftar seragam agar tidak
+   bersaing dengan berita utama (audit U1 #5). */
+.tpl-news .view--home > .section--headline-list:first-child .headline-list__item:first-child .headline-list__title {
   font-size: clamp(1.75rem, 4.5vw, 2.75rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -177,13 +180,14 @@
     column-gap: 2rem;
   }
 
-  .tpl-news .headline-list__item:first-child {
+  .tpl-news .view--home > .section--headline-list:first-child .headline-list__item:first-child {
     grid-column: 1 / -1;
     padding-bottom: 1.5rem;
   }
 
   /* Kolom kanan dipisah garis vertikal. */
-  .tpl-news .headline-list__item:nth-child(odd):not(:first-child) {
+  .tpl-news .view--home > .section--headline-list:first-child .headline-list__item:nth-child(odd):not(:first-child),
+  .tpl-news .section--headline-list:not(:first-child) .headline-list__item:nth-child(even) {
     padding-left: 2rem;
     border-left: 1px solid var(--c-border);
   }

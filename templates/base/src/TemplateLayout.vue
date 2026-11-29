@@ -7,12 +7,16 @@
 import type { ChromeView } from '@framework/template-kit'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
+import { provide, toRef } from 'vue'
+import { CHROME_KEY } from './chrome'
 import type { BaseOptions } from './config'
 
-defineProps<{
+const props = defineProps<{
   chrome: ChromeView
   options: BaseOptions
 }>()
+
+provide(CHROME_KEY, toRef(props, 'chrome'))
 </script>
 
 <template>

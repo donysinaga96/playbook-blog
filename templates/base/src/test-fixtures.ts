@@ -26,7 +26,7 @@ export const image: ImageView = {
 const date = { iso: '2026-11-17T03:00:00.000Z', label: '17 November 2026' }
 
 export const chrome: ChromeView = {
-  site: { name: 'Kabar Tekno', tagline: 'Teknologi tanpa jargon', locale: 'id', logo: null, homeHref: '/' },
+  site: { name: 'Kabar Tekno', tagline: 'Teknologi tanpa jargon', locale: 'id', logo: null, homeHref: '/', searchHref: '/search' },
   menus: {
     header: [
       { label: 'Gadget', href: '/gadget', external: false, openInNewTab: false, children: [
@@ -49,6 +49,7 @@ export const card = (n: number, extra: Partial<ArticleCardView> = {}): ArticleCa
   image: null,
   isFeatured: false,
   format: 'standard',
+  keyFact: null,
   ...extra,
 })
 
@@ -137,6 +138,13 @@ export const homeWithSections: ViewModelOf<'home'> = {
     { type: 'category-strip', props: { categorySlug: 'gadget', limit: 4 }, articles: [card(5)], link: { label: 'Gadget', href: '/category/gadget' } },
     { type: 'carousel', props: {}, articles: [card(6)], link: null },
     { type: 'category-strip', props: { categorySlug: 'kosong', limit: 4 }, articles: [], link: { label: 'Kosong', href: '/category/kosong' } },
+    { type: 'search-box', props: { hint: 'Biaya resmi <selalu> disebut.' }, articles: [], link: null },
+    {
+      type: 'guide-list',
+      props: { tagSlug: 'urusan', limit: 5 },
+      articles: [card(7, { title: 'Membuat SKCK online', keyFact: { label: 'Biaya', value: 'Rp30.000' } }), card(8)],
+      link: { label: 'Urusan', href: '/tag/urusan' },
+    },
   ],
   featured: [],
   latest: [],

@@ -64,6 +64,8 @@ export interface ArticleSummary {
   tags: TagRef[]
   /** Titik ekstensi per topik (rating review, waktu masak, ...); skema Zod per jenis site. */
   attributes: Record<string, unknown>
+  /** Baris lembar Intinya (block facts) pertama yang diberi highlight; null bila tidak ada. */
+  keyFact: { label: string; value: string } | null
 }
 
 export interface ArticleDetail extends ArticleSummary {
@@ -138,6 +140,13 @@ export interface SitemapEntries {
 /** Batas excludeIds per query, agar daftar dari pemanggil tidak membuat query tanpa batas. */
 export const MAX_EXCLUDE_IDS = 200
 
+/** Baris facts dari jsonpath -> label/isi bila keduanya teks (body sudah divalidasi saat simpan). */
+function toKeyFact(raw: unknown): ArticleSummary['keyFact'] {
+  if (!raw || typeof raw !== 'object') return null
+  const { label, value } = raw as Record<string, unknown>
+  return typeof label === 'string' && typeof value === 'string' ? { label, value } : null
+}
+
 /** Batas saran "Panduan serupa" per artikel; sama dengan batas position di article_related. */
 export const MAX_RELATED_ARTICLES = 4
 
@@ -191,6 +200,8 @@ export function createContentRepository(ctx: RepositoryContext) {
           isFeatured: articles.isFeatured,
           publishedAt: articles.publishedAt,
           attributes: articles.attributes,
+          // Dicari di database (jsonpath) agar daftar tidak perlu memuat seluruh body.
+          keyFact: sql<unknown>`jsonb_path_query_first(${articles.body}, '$.blocks[*] ? (@.type == "facts").items[*] ? (@.highlight == true)')`,
           featuredMediaId: articles.featuredMediaId,
           categoryId: categories.id,
           categoryName: categories.name,
@@ -231,6 +242,7 @@ export function createContentRepository(ctx: RepositoryContext) {
           featuredMedia: (r.featuredMediaId && media.get(r.featuredMediaId)) || null,
           tags: tagRows.filter((t) => t.articleId === r.id).map(({ id, name, slug }) => ({ id, name, slug })),
           attributes: r.attributes as Record<string, unknown>,
+          keyFact: toKeyFact(r.keyFact),
         },
       ]),
     )

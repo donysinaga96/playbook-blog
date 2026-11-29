@@ -63,6 +63,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
       locale: 'id-ID',
       logo: expect.objectContaining({ src: '/media/kabar-tekno/logo.svg', alt: 'Logo Kabar Tekno' }),
       homeHref: '/',
+      searchHref: '/search',
     })
     expect(page.chrome.menus['header']).toEqual([
       { label: 'Beranda', href: '/', external: false, openInNewTab: false, children: [] },
@@ -328,7 +329,7 @@ describe('body rusak dan embed', () => {
     id: 'a1', title: 'Judul', slug: 'judul', excerpt: null, format: 'standard', isFeatured: false,
     publishedAt: new Date('2026-11-10T01:00:00Z'), updatedAt: new Date('2026-11-10T01:00:00Z'),
     category: { id: 'c1', name: 'Umum', slug: 'umum' }, categoryParent: null, author: null,
-    featuredMedia: null, tags: [], attributes: {}, seo: { title: 123 }, body, bodyIssues: skipped, references: [],
+    featuredMedia: null, tags: [], attributes: {}, keyFact: null, seo: { title: 123 }, body, bodyIssues: skipped, references: [],
   }
   const content = {
     getPublishedArticle: async (_siteId: string, slug: string) => (slug === 'judul' ? article : null),

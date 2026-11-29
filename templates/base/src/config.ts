@@ -33,7 +33,10 @@ export const baseTokenSchema = z.object({
 
 export const baseOptionsSchema = z.object({
   header: z.object({
-    style: z.enum(['left', 'centered']).meta({ title: 'Posisi nama site', description: 'left = rata kiri, centered = di tengah' }),
+    style: z.enum(['left', 'centered', 'compact']).meta({
+      title: 'Bentuk kepala halaman',
+      description: 'left = rata kiri, centered = di tengah, compact = satu baris ringkas dengan tombol Cari dan Menu (disarankan untuk pembaca HP)',
+    }),
     /** Tampilkan tanggal hari ini (zona waktu site) di header. */
     showDate: z.boolean().meta({ title: 'Tampilkan tanggal hari ini' }),
   }).meta({ title: 'Kepala halaman' }),

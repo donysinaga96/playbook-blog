@@ -482,6 +482,21 @@ describe.skipIf(!hasDb)('repository (database dev, role blog_app)', () => {
       expect(await content.listRelatedArticles(fx['site']!, fx['sumber']!, 99)).toHaveLength(MAX_RELATED_ARTICLES)
     })
 
+    it('keyFact: baris Intinya pertama yang diberi stabilo dibaca dari body di database', async () => {
+      const facts = {
+        version: 3,
+        blocks: [
+          { type: 'facts', items: [{ label: 'Daftar', value: 'Online' }, { label: 'Biaya', value: 'Rp30.000', highlight: true }] },
+          { type: 'paragraph', text: 'Isi.' },
+        ],
+      }
+      await db.update(articles).set({ body: facts }).where(eq(articles.id, fx['pilihan']!))
+      const feed = await content.listPublishedArticles(fx['site']!, { pageSize: 50 })
+      const bySlug = Object.fromEntries(feed.items.map((a) => [a.slug, a.keyFact]))
+      expect(bySlug['pilihan']).toEqual({ label: 'Biaya', value: 'Rp30.000' })
+      expect(bySlug['sumber']).toBeNull()
+    })
+
     it('artikel sumber yang belum tampil publik tetap mendapat saran (pratinjau admin)', async () => {
       // Keduanya memuat "SKCK" di judul; yang serubrik menang.
       expect(slugs(await content.listRelatedArticles(fx['site']!, fx['draf']!, 2))).toEqual(['sumber', 'judul-mirip'])

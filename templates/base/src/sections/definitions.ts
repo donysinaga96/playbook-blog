@@ -40,6 +40,32 @@ export const baseSections = {
     data: ({ source, limit }) => ({ source, limit }),
   }),
 
+  /**
+   * Kotak cari besar di beranda ("Mau mengurus apa hari ini?"); tanpa artikel.
+   * Untuk portal panduan: pembaca datang dengan satu urusan (MASTER.md).
+   */
+  'search-box': defineSection({
+    props: z.object({
+      title,
+      hint: z.string().trim().min(1).max(160).optional().meta({ title: 'Keterangan di bawah kotak', description: 'Kosong: tanpa keterangan' }),
+    }).meta({ title: 'Kotak cari' }),
+    data: () => null,
+  }),
+
+  /**
+   * Daftar panduan ("Urusan paling dicari") dari satu tag, atau pilihan
+   * redaksi bila tag kosong. Label di kanan diambil dari baris lembar Intinya
+   * yang diberi stabilo (mis. biaya), jadi tidak diisi dua kali.
+   */
+  'guide-list': defineSection({
+    props: z.object({
+      title,
+      tagSlug: slug.optional().meta({ title: 'Slug tag', description: 'Kosong: artikel pilihan redaksi' }),
+      limit: limit(5, 8),
+    }).meta({ title: 'Daftar panduan' }),
+    data: ({ tagSlug, limit }) => (tagSlug ? { source: 'tag', slug: tagSlug, limit } : { source: 'featured', limit }),
+  }),
+
   /** Deret kartu dari satu kategori (termasuk sub-kategorinya), dengan tautan ke kategori. */
   'category-strip': defineSection({
     props: z.object({ title, categorySlug: slug, limit: limit(4) }).meta({ title: 'Strip kategori' }),

@@ -175,6 +175,7 @@ exports[`snapshot view model per jenis halaman > article (site kedua): dapur-nus
         "href": "/resep/sambal-matah-10-menit",
         "image": null,
         "isFeatured": false,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-13T05:00:00.000Z",
           "label": "13 November 2026",
@@ -405,6 +406,7 @@ exports[`snapshot view model per jenis halaman > author: kabar-tekno /author/bud
           "width": 1600,
         },
         "isFeatured": true,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-10T01:00:00.000Z",
           "label": "10 November 2026",
@@ -477,6 +479,7 @@ exports[`snapshot view model per jenis halaman > category: kabar-tekno /category
           "width": 1600,
         },
         "isFeatured": true,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-10T01:00:00.000Z",
           "label": "10 November 2026",
@@ -577,6 +580,7 @@ exports[`snapshot view model per jenis halaman > chrome dapur-nusantara 1`] = `
           "width": 200,
         },
         "name": "Dapur Nusantara",
+        "searchHref": "/search",
         "tagline": "Resep rumahan dari seluruh Indonesia",
       },
       "today": {
@@ -659,6 +663,7 @@ exports[`snapshot view model per jenis halaman > chrome kabar-tekno 1`] = `
           "width": 240,
         },
         "name": "Kabar Tekno",
+        "searchHref": "/search",
         "tagline": "Teknologi tanpa jargon",
       },
       "today": {
@@ -733,6 +738,7 @@ exports[`snapshot view model per jenis halaman > home dengan section: dapur-nusa
             "href": "/resep/sambal-matah-10-menit",
             "image": null,
             "isFeatured": false,
+            "keyFact": null,
             "publishedAt": {
               "iso": "2026-11-13T05:00:00.000Z",
               "label": "13 November 2026",
@@ -763,6 +769,7 @@ exports[`snapshot view model per jenis halaman > home dengan section: dapur-nusa
               "width": 1600,
             },
             "isFeatured": true,
+            "keyFact": null,
             "publishedAt": {
               "iso": "2026-11-11T00:00:00.000Z",
               "label": "11 November 2026",
@@ -867,6 +874,7 @@ exports[`snapshot view model per jenis halaman > home dengan section: kabar-tekn
               "width": 1600,
             },
             "isFeatured": true,
+            "keyFact": null,
             "publishedAt": {
               "iso": "2026-11-10T01:00:00.000Z",
               "label": "10 November 2026",
@@ -907,6 +915,7 @@ exports[`snapshot view model per jenis halaman > home dengan section: kabar-tekn
               "width": 1600,
             },
             "isFeatured": false,
+            "keyFact": null,
             "publishedAt": {
               "iso": "2026-11-12T03:00:00.000Z",
               "label": "12 November 2026",
@@ -988,6 +997,7 @@ exports[`snapshot view model per jenis halaman > home: kabar-tekno / 1`] = `
           "width": 1600,
         },
         "isFeatured": true,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-10T01:00:00.000Z",
           "label": "10 November 2026",
@@ -1020,6 +1030,7 @@ exports[`snapshot view model per jenis halaman > home: kabar-tekno / 1`] = `
           "width": 1600,
         },
         "isFeatured": false,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-12T03:00:00.000Z",
           "label": "12 November 2026",
@@ -1163,6 +1174,7 @@ exports[`snapshot view model per jenis halaman > search: kabar-tekno /search?q=p
           "width": 1600,
         },
         "isFeatured": true,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-10T01:00:00.000Z",
           "label": "10 November 2026",
@@ -1233,6 +1245,7 @@ exports[`snapshot view model per jenis halaman > tag: dapur-nusantara /tag/pedas
           "width": 1600,
         },
         "isFeatured": true,
+        "keyFact": null,
         "publishedAt": {
           "iso": "2026-11-11T00:00:00.000Z",
           "label": "11 November 2026",
