@@ -16,10 +16,13 @@
 //  - v2 (M5, 22 Nov 2026): + link (tautan berlabel, juga mailto:). Bentuk
 //    block v1 tidak berubah, jadi body v1 tetap sah apa adanya (tanpa
 //    migrasi data); block link hanya boleh di body versi 2.
+//  - v3 (U3, 29 Nov 2026): + facts (lembar "Intinya" panduan: biaya, cara
+//    daftar, berkas, lama proses, sumber resmi). Block lama tidak berubah,
+//    jadi body v1/v2 tetap sah; facts hanya boleh di body versi 3.
 import { z } from 'zod'
 
-export const BODY_VERSION = 2
-export const BODY_VERSIONS = [1, 2] as const
+export const BODY_VERSION = 3
+export const BODY_VERSIONS = [1, 2, 3] as const
 
 const text = z.string().trim().min(1).max(20_000)
 const shortText = z.string().trim().min(1).max(1_000)
@@ -79,6 +82,34 @@ export const linkBlock = z.strictObject({
   description: shortText.max(500).optional(),
 })
 
+/** Tautan web saja (tanpa mailto), mis. situs resmi rujukan. */
+export const webUrl = linkUrl.refine((v) => /^https?:\/\//.test(v), 'tautan harus situs web (http:// atau https://)')
+
+/** Batas baris lembar Intinya; lebih dari ini sebaiknya ditulis sebagai paragraf. */
+export const MAX_FACTS = 12
+
+// v3: lembar "Intinya" di awal panduan. Setiap baris: label pendek (Biaya,
+// Daftar, Bawa, Lama) + isi; highlight = isi diberi stabilo (mis. biaya).
+export const factsBlock = z.strictObject({
+  type: z.literal('facts'),
+  /** Kosong = "Intinya". */
+  title: shortText.max(80).optional(),
+  items: z
+    .array(
+      z.strictObject({
+        label: shortText.max(40),
+        value: shortText.max(300),
+        /** Keterangan di bawah isi, mis. "dibayar di loket atau lewat bank". */
+        note: shortText.max(300).optional(),
+        highlight: z.boolean().optional(),
+      }),
+    )
+    .min(1)
+    .max(MAX_FACTS),
+  /** Situs resmi tempat pembaca bisa mengecek isi lembar ini. */
+  source: z.strictObject({ label: shortText.max(200), url: webUrl }).optional(),
+})
+
 export const blockSchema = z.discriminatedUnion('type', [
   paragraphBlock,
   headingBlock,
@@ -87,10 +118,11 @@ export const blockSchema = z.discriminatedUnion('type', [
   listBlock,
   embedBlock,
   linkBlock,
+  factsBlock,
 ])
 
 /** Tipe block yang baru ada di versi tertentu; versi lebih lama menolaknya. */
-const SINCE_VERSION: Partial<Record<string, number>> = { link: 2 }
+const SINCE_VERSION: Partial<Record<string, number>> = { link: 2, facts: 3 }
 
 /** Block yang tipenya lebih baru dari versi body (mis. link di body v1). */
 export function blocksTooNew(version: number, blocks: readonly { type: string }[]): number[] {
@@ -99,12 +131,13 @@ export function blocksTooNew(version: number, blocks: readonly { type: string }[
 
 export const bodySchema = z
   .strictObject({
-    version: z.union([z.literal(1), z.literal(2)]),
+    version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     blocks: z.array(blockSchema).max(2_000),
   })
   .superRefine((body, ctx) => {
     for (const i of blocksTooNew(body.version, body.blocks)) {
-      ctx.addIssue({ code: 'custom', path: ['blocks', i, 'type'], message: `tipe ${body.blocks[i]?.type} butuh body versi ${BODY_VERSION}` })
+      const type = body.blocks[i]?.type ?? ''
+      ctx.addIssue({ code: 'custom', path: ['blocks', i, 'type'], message: `tipe ${type} butuh body versi ${SINCE_VERSION[type] ?? BODY_VERSION}` })
     }
   })
 

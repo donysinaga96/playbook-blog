@@ -85,6 +85,16 @@ describe('template base: view', () => {
     expect(none).not.toContain('Sumber dan referensi')
   })
 
+  it('lembar Intinya: label/isi berpasangan, stabilo hanya untuk highlight, sumber resmi di tab baru, teks di-escape', async () => {
+    const html = await render(await load(base.views.article), { vm: views.article })
+    expect(html).toMatch(/<section class="facts" aria-labelledby="intinya-0"><h2 id="intinya-0" class="facts__title">\s*Intinya\s*<\/h2>/)
+    expect(html).toMatch(/<dt>Biaya<\/dt><dd><mark>Rp30\.000<\/mark>/)
+    expect(html).toContain('dibayar di &lt;b&gt;loket&lt;/b&gt;')
+    expect(html).not.toMatch(/<mark>\s*Satu hari/)
+    expect(html).toMatch(/Sumber resmi: <a href="https:\/\/skck\.polri\.go\.id" target="_blank" rel="noopener noreferrer">skck\.polri\.go\.id<\/a>/)
+    expect(html.indexOf('Intinya')).toBeLessThan(html.indexOf('Paragraf &lt;b&gt;polos'))
+  })
+
   it('panduan serupa: 2 saran setelah paragraf pembuka, sisanya "Baca juga"; judul di-escape', async () => {
     const html = await render(await load(base.views.article), { vm: views.article })
     const inline = html.indexOf('Mungkin ini yang Anda cari')

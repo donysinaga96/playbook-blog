@@ -9,6 +9,28 @@ describe('pembersih isi editor', () => {
     ])).toEqual([{ type: 'link', url: 'https://contoh.test', label: 'Contoh' }])
   })
 
+  it('lembar Intinya: baris tanpa isi dibuang, opsional kosong dihilangkan, lembar kosong dihapus', () => {
+    expect(cleanBlocks([
+      {
+        type: 'facts',
+        title: ' ',
+        items: [
+          { label: ' Biaya ', value: ' Rp30.000 ', note: ' ', highlight: true },
+          { label: 'Daftar', value: '' },
+          { label: 'Lama', value: 'Satu hari', note: ' sejak berkas lengkap ', highlight: false },
+        ],
+        source: { label: ' ', url: '' },
+      },
+      { type: 'facts', items: [{ label: 'Biaya', value: '' }] },
+    ])).toEqual([{
+      type: 'facts',
+      items: [
+        { label: 'Biaya', value: 'Rp30.000', highlight: true },
+        { label: 'Lama', value: 'Satu hari', note: 'sejak berkas lengkap' },
+      ],
+    }])
+  })
+
   it('butir daftar kosong dibuang, teks dipangkas, keterangan kosong dihilangkan', () => {
     expect(cleanBlocks([
       { type: 'paragraph', text: '  Halo  ' },

@@ -88,6 +88,15 @@ export const views: { [V in ViewName]: ViewModelOf<V> } = {
     ],
     related: [card(7, { title: 'Saran <i>pertama</i>' }), card(8), card(9)],
     blocks: [
+      {
+        type: 'facts',
+        title: 'Intinya',
+        items: [
+          { label: 'Biaya', value: 'Rp30.000', note: 'dibayar di <b>loket</b>', highlight: true },
+          { label: 'Lama', value: 'Satu hari', note: null, highlight: false },
+        ],
+        source: { label: 'skck.polri.go.id', url: 'https://skck.polri.go.id' },
+      },
       { type: 'paragraph', text: 'Paragraf <b>polos</b>.' },
       { type: 'heading', level: 3, text: 'Subjudul' },
       { type: 'image', image, caption: 'Keterangan gambar' },

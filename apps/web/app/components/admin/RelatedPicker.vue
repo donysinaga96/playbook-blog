@@ -256,7 +256,7 @@ defineExpose({ refreshPreview })
   justify-content: space-between;
   gap: 0.5rem;
   padding-block: 0.375rem;
-  border-bottom: 1px solid var(--adm-border, #e2e8f0);
+  border-bottom: 1px solid var(--line);
 }
 
 .adm-related__title {

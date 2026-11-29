@@ -16,6 +16,14 @@ describe('extractBodyText', () => {
     ] })).toBe('Portal SSCASN Pendaftaran resmi Email')
   })
 
+  it('lembar Intinya: isi dan keterangan ikut; label baris dan sumber tidak', () => {
+    expect(extractBodyText({ blocks: [{
+      type: 'facts',
+      items: [{ label: 'Biaya', value: 'Rp30.000', note: 'dibayar di bank', highlight: true }, { label: 'Lama', value: 'Satu hari' }],
+      source: { label: 'skck.polri.go.id', url: 'https://skck.polri.go.id' },
+    }] })).toBe('Rp30.000 dibayar di bank Satu hari')
+  })
+
   it('menggabung paragraph, heading, list, dan quote dengan satu spasi', () => {
     const body = parseBody({
       version: 1,

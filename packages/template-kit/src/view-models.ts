@@ -120,6 +120,15 @@ export type BlockView =
       /** email = mailto; web = situs lain (dibuka di tab baru). */
       kind: 'web' | 'email'
     }
+  | {
+      /** Lembar "Intinya" panduan (body v3). */
+      type: 'facts'
+      /** Sudah diisi core: kosong di body = "Intinya". */
+      title: string
+      items: { label: string; value: string; note: string | null; highlight: boolean }[]
+      /** Situs resmi rujukan (http(s), dibuka di tab baru); null = tidak ada. */
+      source: { label: string; url: string } | null
+    }
 
 export type BlockViewType = BlockView['type']
 

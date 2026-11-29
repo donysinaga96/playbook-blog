@@ -528,6 +528,14 @@ export function createPageBuilder(
         case 'link':
           out.push({ type: 'link', url: block.url, label: block.label, description: block.description ?? null, kind: block.url.startsWith('mailto:') ? 'email' : 'web' })
           return
+        case 'facts':
+          out.push({
+            type: 'facts',
+            title: block.title ?? 'Intinya',
+            items: block.items.map((i) => ({ label: i.label, value: i.value, note: i.note ?? null, highlight: i.highlight ?? false })),
+            source: block.source ?? null,
+          })
+          return
         default:
           out.push(block)
       }

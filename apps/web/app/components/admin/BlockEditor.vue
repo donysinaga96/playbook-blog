@@ -1,6 +1,6 @@
 <!--
-  Editor block v1 (usulan M4-C): paragraf, judul, gambar, kutipan, daftar,
-  sematan. Setiap block satu baris: parit kiri berisi jenis dan alat (naik,
+  Editor block (usulan M4-C): paragraf, judul, gambar, kutipan, daftar,
+  sematan, tautan (v2), dan lembar Intinya (v3). Setiap block satu baris: parit kiri berisi jenis dan alat (naik,
   turun, hapus), isian di kanan. Validasi akhir tetap di server; galat per
   block ditampilkan dari field 'body.blocks.<n>...'.
 -->
@@ -18,6 +18,7 @@ const TYPES: { type: Block['type']; label: string }[] = [
   { type: 'list', label: 'Daftar' },
   { type: 'embed', label: 'Sematan' },
   { type: 'link', label: 'Tautan' },
+  { type: 'facts', label: 'Intinya' },
 ]
 const labelOf = (type: string) => TYPES.find((t) => t.type === type)?.label ?? type
 
@@ -30,6 +31,7 @@ function emptyBlock(type: Block['type']): Block {
     case 'list': return { type, style: 'bullet', items: [''] }
     case 'embed': return { type, provider: 'youtube', url: '' }
     case 'link': return { type, url: '', label: '' }
+    case 'facts': return { type, items: FACT_LABELS.map((label) => ({ label, value: '' })) }
   }
 }
 
@@ -51,6 +53,37 @@ function remove(index: number) {
 
 function update(index: number, patch: Partial<Block>) {
   blocks.value = blocks.value.map((b, i) => (i === index ? ({ ...b, ...patch } as Block) : b))
+}
+
+/** Baris bawaan lembar Intinya untuk panduan; label boleh diubah atau dihapus. */
+const FACT_LABELS = ['Biaya', 'Daftar', 'Bawa', 'Lama']
+const MAX_FACTS = 12
+
+type FactsBlock = Extract<Block, { type: 'facts' }>
+type FactItem = FactsBlock['items'][number]
+
+function updateFact(index: number, row: number, patch: Partial<FactItem>) {
+  const b = blocks.value[index]
+  if (b?.type !== 'facts') return
+  update(index, { items: b.items.map((item, i) => (i === row ? { ...item, ...patch } : item)) })
+}
+
+function addFact(index: number) {
+  const b = blocks.value[index]
+  if (b?.type !== 'facts' || b.items.length >= MAX_FACTS) return
+  update(index, { items: [...b.items, { label: '', value: '' }] })
+}
+
+function removeFact(index: number, row: number) {
+  const b = blocks.value[index]
+  if (b?.type !== 'facts') return
+  update(index, { items: b.items.filter((_, i) => i !== row) })
+}
+
+function updateSource(index: number, patch: Partial<NonNullable<FactsBlock['source']>>) {
+  const b = blocks.value[index]
+  if (b?.type !== 'facts') return
+  update(index, { source: { label: '', url: '', ...b.source, ...patch } })
 }
 
 /** Daftar diedit sebagai teks, satu butir per baris. */
@@ -252,6 +285,83 @@ const EMBED_HINT: Record<string, string> = {
             aria-label="Keterangan tautan"
             placeholder="Keterangan singkat (opsional)"
             @input="update(index, { description: ($event.target as HTMLInputElement).value })"
+          >
+        </div>
+
+        <div
+          v-else-if="block.type === 'facts'"
+          class="adm-block__stack"
+        >
+          <input
+            type="text"
+            :value="block.title ?? ''"
+            aria-label="Judul lembar"
+            placeholder="Judul lembar (kosong: Intinya)"
+            @input="update(index, { title: ($event.target as HTMLInputElement).value })"
+          >
+          <div
+            v-for="(item, row) in block.items"
+            :key="row"
+            class="adm-fact"
+          >
+            <input
+              type="text"
+              :value="item.label"
+              :aria-label="`Label baris ${row + 1}`"
+              placeholder="Label, mis. Biaya"
+              @input="updateFact(index, row, { label: ($event.target as HTMLInputElement).value })"
+            >
+            <input
+              type="text"
+              :value="item.value"
+              :aria-label="`Isi baris ${row + 1}`"
+              placeholder="Isi, mis. Rp30.000"
+              @input="updateFact(index, row, { value: ($event.target as HTMLInputElement).value })"
+            >
+            <input
+              type="text"
+              :value="item.note ?? ''"
+              :aria-label="`Keterangan baris ${row + 1}`"
+              placeholder="Keterangan (opsional)"
+              @input="updateFact(index, row, { note: ($event.target as HTMLInputElement).value })"
+            >
+            <label class="check">
+              <input
+                type="checkbox"
+                :checked="item.highlight ?? false"
+                @change="updateFact(index, row, { highlight: ($event.target as HTMLInputElement).checked })"
+              >
+              Stabilo
+            </label>
+            <button
+              type="button"
+              class="btn btn--small btn--ghost"
+              @click="removeFact(index, row)"
+            >
+              Hapus baris
+            </button>
+          </div>
+          <button
+            type="button"
+            class="btn btn--small"
+            :disabled="block.items.length >= MAX_FACTS"
+            @click="addFact(index)"
+          >
+            Tambah baris
+          </button>
+          <input
+            type="text"
+            :value="block.source?.label ?? ''"
+            aria-label="Nama sumber resmi"
+            placeholder="Sumber resmi, mis. skck.polri.go.id (opsional)"
+            @input="updateSource(index, { label: ($event.target as HTMLInputElement).value })"
+          >
+          <input
+            type="text"
+            :value="block.source?.url ?? ''"
+            aria-label="Alamat sumber resmi"
+            placeholder="https://… (opsional)"
+            @input="updateSource(index, { url: ($event.target as HTMLInputElement).value })"
           >
         </div>
 

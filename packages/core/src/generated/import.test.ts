@@ -75,7 +75,7 @@ describe('mengurai jawaban', () => {
     expect(r.agentNote).toBe('Dua sumber resmi dicek.')
     expect(r.payload).toMatchObject({
       version: 1, title: answer.title, category: 'cpns', author: 'redaksi', images: [],
-      body: { version: 2 }, seo: { description: answer.seoDescription },
+      body: { version: 3 }, seo: { description: answer.seoDescription },
     })
     expect(r.payload.body.blocks).toHaveLength(4)
   })

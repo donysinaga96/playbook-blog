@@ -373,7 +373,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository hasil AI (database dev
       expect(saved.record).toMatchObject({ status: 'READY_TO_PUBLISH', source: 'CHAT' })
       expect(saved.record?.externalId).toMatch(/^chat-\d{8}-sambal-tempel-/)
       expect(saved.record?.agentNote).toContain('Claude Chat')
-      expect(saved.record?.payload).toMatchObject({ author: 'redaksi', body: { version: 2 } })
+      expect(saved.record?.payload).toMatchObject({ author: 'redaksi', body: { version: 3 } })
       const review = await generated.review(SITE, saved.record!.id, storage)
       expect(review.canApprove).toBe(true)
 

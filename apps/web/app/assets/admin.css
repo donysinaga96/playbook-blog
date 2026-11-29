@@ -603,6 +603,22 @@
   gap: 0.5rem;
 }
 
+/* Satu baris lembar Intinya: label | isi | keterangan | stabilo | hapus. */
+.adm-fact {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 2fr) minmax(8rem, 2fr) auto auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .adm-fact {
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
 .adm-block__inline {
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);

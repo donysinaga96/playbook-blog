@@ -71,6 +71,7 @@ describe('parseGeneratedPayload', () => {
     ['key tak dikenal (status)', ['status'], 'PUBLISHED', ''],
     ['HTML mentah di paragraph', ['body', 'blocks', 0, 'html'], '<b>x</b>', 'body.blocks.0'],
     ['block link di body v1', ['body', 'blocks', 0], { type: 'link', url: 'https://contoh.test', label: 'x' }, 'body.blocks.0.type'],
+    ['block facts di body v1', ['body', 'blocks', 0], { type: 'facts', items: [{ label: 'Biaya', value: 'Gratis' }] }, 'body.blocks.0.type'],
   ])('menolak: %s', (_name, path, value, issuePath) => {
     const payload = valid()
     set(payload, path, value)
@@ -83,6 +84,13 @@ describe('parseGeneratedPayload', () => {
   it('body v2 boleh memuat block link', () => {
     const p = valid()
     const result = parseGeneratedPayload({ ...p, body: { version: 2, blocks: [...p.body.blocks, { type: 'link', url: 'https://sscasn.bkn.go.id', label: 'Portal SSCASN' }] } })
+    expect(result.ok ? [] : result.issues).toEqual([])
+  })
+
+  it('body v3 boleh memuat lembar Intinya', () => {
+    const p = valid()
+    const facts = { type: 'facts', items: [{ label: 'Biaya', value: 'Gratis', highlight: true }], source: { label: 'Kemensos', url: 'https://kemensos.go.id' } }
+    const result = parseGeneratedPayload({ ...p, body: { version: 3, blocks: [facts, ...p.body.blocks] } })
     expect(result.ok ? [] : result.issues).toEqual([])
   })
 

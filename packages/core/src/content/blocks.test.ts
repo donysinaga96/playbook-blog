@@ -13,8 +13,29 @@ describe('block body v1 dan v2', () => {
     expect(parseBody({ version: 1, blocks: [{ type: 'paragraph', text: 'lama' }] }).version).toBe(1)
   })
 
-  it('mendukung 7 tipe block (v2 menambah link)', () => {
-    expect([...BLOCK_TYPES].sort()).toEqual(['embed', 'heading', 'image', 'link', 'list', 'paragraph', 'quote'])
+  it('mendukung 8 tipe block (v2 menambah link, v3 menambah facts)', () => {
+    expect([...BLOCK_TYPES].sort()).toEqual(['embed', 'facts', 'heading', 'image', 'link', 'list', 'paragraph', 'quote'])
+  })
+
+  it('v3 menerima lembar Intinya; teks dipangkas, opsional boleh kosong', () => {
+    const v3 = parseBody({ version: 3, blocks: [{
+      type: 'facts',
+      items: [
+        { label: ' Biaya ', value: 'Rp30.000', note: 'dibayar di loket atau lewat bank', highlight: true },
+        { label: 'Daftar', value: 'Online, lalu datang ke Polres' },
+      ],
+      source: { label: 'skck.polri.go.id', url: 'https://skck.polri.go.id' },
+    }] })
+    expect(v3.blocks[0]).toEqual({
+      type: 'facts',
+      items: [
+        { label: 'Biaya', value: 'Rp30.000', note: 'dibayar di loket atau lewat bank', highlight: true },
+        { label: 'Daftar', value: 'Online, lalu datang ke Polres' },
+      ],
+      source: { label: 'skck.polri.go.id', url: 'https://skck.polri.go.id' },
+    })
+    // Body v2 tetap sah dan tidak berubah versinya.
+    expect(parseBody({ version: 2, blocks: [{ type: 'link', url: 'https://a.test', label: 'a' }] }).version).toBe(2)
   })
 
   it('menerima body kosong yang sama dengan default database', () => {
@@ -39,7 +60,14 @@ describe('block body v1 dan v2', () => {
 
   it.each([
     ['array tanpa pembungkus versi (format lama)', [{ type: 'paragraph', text: 'x' }]],
-    ['versi tidak dikenal', { version: 3, blocks: [] }],
+    ['versi tidak dikenal', { version: 4, blocks: [] }],
+    ['facts di body v2', { version: 2, blocks: [{ type: 'facts', items: [{ label: 'Biaya', value: 'Gratis' }] }] }],
+    ['facts tanpa baris', { version: 3, blocks: [{ type: 'facts', items: [] }] }],
+    ['facts lebih dari 12 baris', { version: 3, blocks: [{ type: 'facts', items: Array.from({ length: 13 }, (_, i) => ({ label: `L${i}`, value: 'x' })) }] }],
+    ['facts label kosong', { version: 3, blocks: [{ type: 'facts', items: [{ label: ' ', value: 'x' }] }] }],
+    ['facts sumber mailto', { version: 3, blocks: [{ type: 'facts', items: [{ label: 'a', value: 'b' }], source: { label: 'x', url: 'mailto:a@b.id' } }] }],
+    ['facts sumber javascript:', { version: 3, blocks: [{ type: 'facts', items: [{ label: 'a', value: 'b' }], source: { label: 'x', url: 'javascript:alert(1)' } }] }],
+    ['facts key tambahan (html)', { version: 3, blocks: [{ type: 'facts', items: [{ label: 'a', value: 'b', html: '<b>' }] }] }],
     ['block link di body v1', { version: 1, blocks: [{ type: 'link', url: 'https://contoh.test', label: 'x' }] }],
     ['link javascript:', { version: 2, blocks: [{ type: 'link', url: 'javascript:alert(1)', label: 'x' }] }],
     ['link huruf besar', { version: 2, blocks: [{ type: 'link', url: 'HTTPS://contoh.test', label: 'x' }] }],

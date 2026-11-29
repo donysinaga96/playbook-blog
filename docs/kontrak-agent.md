@@ -82,7 +82,7 @@ Kalau baris dengan `external_id` itu sudah diputuskan, `UPDATE` tidak mengubah a
 | `format` | tidak | `STANDARD` (bawaan), `LISTICLE`, `GALLERY`, `VIDEO` |
 | `cover` | tidak | `key` gambar sampul dari `images` |
 | `images` | tidak | Daftar gambar (lihat di bawah), maks 100 |
-| `body` | ya | `{ "version": 2, "blocks": [...] }` (versi 1 tetap diterima, tanpa block tautan), minimal satu block |
+| `body` | ya | `{ "version": 3, "blocks": [...] }` (versi 1 dan 2 tetap diterima: v1 tanpa tautan, v2 tanpa lembar Intinya), minimal satu block |
 | `references` | tidak | Daftar sumber (lihat di bawah), maks 100. Kosong = peringatan di approval |
 | `seo` | tidak | `{ "title": maks 200, "description": maks 320 }` |
 
@@ -90,7 +90,7 @@ Field yang tidak dikenal ditolak, termasuk `status` dan `published_at`. Keduanya
 
 ### Block body
 
-Sama dengan block body artikel, kecuali gambar. Block tautan baru ada di versi 2:
+Sama dengan block body artikel, kecuali gambar. Block tautan baru ada di versi 2, lembar Intinya di versi 3:
 
 | Block | Bentuk |
 |---|---|
@@ -101,6 +101,7 @@ Sama dengan block body artikel, kecuali gambar. Block tautan baru ada di versi 2
 | Daftar | `{ "type": "list", "style": "bullet" atau "numbered", "items": ["..."] }` |
 | Video/embed | `{ "type": "embed", "provider": "youtube" atau "vimeo" atau "x", "url": "https://..." }` |
 | Tautan (v2) | `{ "type": "link", "url": "https://..." atau "mailto:...", "label": "...", "description": "..." }`. Untuk mengarahkan pembaca ke layanan resmi, mis. portal pendaftaran. `description` opsional |
+| Intinya (v3) | `{ "type": "facts", "title": "...", "items": [{ "label": "Biaya", "value": "Rp30.000", "note": "...", "highlight": true }], "source": { "label": "...", "url": "https://..." } }`. Lembar ringkas di awal panduan: 1–12 baris (label maks 40 karakter, isi maks 300). `title` (bawaan "Intinya"), `note`, `highlight` (stabilo, untuk biaya atau tenggat), dan `source` (situs resmi, http/https saja) opsional. Isi hanya fakta dari sumber; baris yang tidak ada di sumber dihilangkan, bukan ditebak |
 
 Video tidak disimpan. Block `embed` memutar video dari alamat aslinya dan menampilkan tautan ke sumbernya. Provider lain belum didukung, jadi tulis video seperti itu sebagai referensi saja.
 
@@ -150,8 +151,16 @@ Semua sumber yang dipakai AI untuk menulis isi dicantumkan di sini. Semuanya tam
     }
   ],
   "body": {
-    "version": 2,
+    "version": 3,
     "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          { "label": "Waktu masak", "value": "Sekitar 2 jam", "highlight": true },
+          { "label": "Bumbu khas", "value": "Andaliman", "note": "dijual di pasar tradisional Sumatera Utara" }
+        ],
+        "source": { "label": "Mengenal andaliman", "url": "https://contoh.test/andaliman" }
+      },
       { "type": "paragraph", "text": "Saksang biasa hadir di pesta adat Batak." },
       { "type": "heading", "level": 2, "text": "Bumbu utama" },
       { "type": "list", "style": "bullet", "items": ["Andaliman", "Bawang batak", "Lengkuas"] },

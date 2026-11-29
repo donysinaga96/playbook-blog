@@ -1,7 +1,7 @@
 // Membersihkan isi editor sebelum dikirim: block yang masih kosong dibuang
 // (mis. paragraf bawaan form baru, agar draf berisi judul saja bisa
 // disimpan), teks dipangkas, keterangan/sumber kosong dihilangkan. Validasi
-// akhir tetap di server (skema block v1).
+// akhir tetap di server (skema block, packages/core/src/content/blocks.ts).
 import type { Block } from '@framework/core'
 
 export function cleanBlocks(blocks: Block[]): Block[] {
@@ -22,6 +22,8 @@ function isEmptyBlock(b: Block): boolean {
       return b.url === ''
     case 'link':
       return b.url === '' && b.label === ''
+    case 'facts':
+      return b.items.length === 0
   }
 }
 
@@ -40,6 +42,21 @@ function cleanBlock(b: Block): Block {
       return { ...b, url: b.url.trim() }
     case 'link':
       return { type: 'link', url: b.url.trim(), label: b.label.trim(), ...(b.description?.trim() ? { description: b.description.trim() } : {}) }
+    case 'facts': {
+      // Baris tanpa isi dibuang: baris bawaan (Biaya, Daftar, ...) yang tidak dipakai.
+      const items = b.items
+        .map((i) => ({
+          label: i.label.trim(),
+          value: i.value.trim(),
+          ...(i.note?.trim() ? { note: i.note.trim() } : {}),
+          ...(i.highlight ? { highlight: true } : {}),
+        }))
+        .filter((i) => i.value !== '')
+      const source = b.source && (b.source.label.trim() || b.source.url.trim())
+        ? { source: { label: b.source.label.trim(), url: b.source.url.trim() } }
+        : {}
+      return { type: 'facts', ...(b.title?.trim() ? { title: b.title.trim() } : {}), items, ...source }
+    }
   }
 }
 

@@ -1,6 +1,9 @@
 <!--
-  Isi artikel/halaman (block body v1). Teks selalu polos dan dirender lewat
+  Isi artikel/halaman (block body v1-v3). Teks selalu polos dan dirender lewat
   interpolasi Vue (di-escape), tidak pernah v-html.
+
+  Lembar Intinya (facts, v3): tabel dua kolom bergaya formulir; isi yang
+  ditandai highlight diberi stabilo (<mark>), sumber resmi di baris akhir.
 
   Embed: iframe hanya dari `embedSrc` yang dibangun core (domain dikenal,
   bukan HTML penulis), dengan sandbox. Tanpa embedSrc (mis. X) tampil
@@ -104,6 +107,47 @@ const PROVIDER_LABEL: Record<Extract<BlockView, { type: 'embed' }>['provider'], 
           class="prose__link-description"
         >{{ block.description }}</span>
       </p>
+      <section
+        v-else-if="block.type === 'facts'"
+        class="facts"
+        :aria-labelledby="`intinya-${index}`"
+      >
+        <h2
+          :id="`intinya-${index}`"
+          class="facts__title"
+        >
+          {{ block.title }}
+        </h2>
+        <dl class="facts__list">
+          <template
+            v-for="(item, i) in block.items"
+            :key="i"
+          >
+            <dt>{{ item.label }}</dt>
+            <dd>
+              <mark v-if="item.highlight">{{ item.value }}</mark>
+              <template v-else>
+                {{ item.value }}
+              </template>
+              <span
+                v-if="item.note"
+                class="facts__note"
+              >{{ item.note }}</span>
+            </dd>
+          </template>
+        </dl>
+        <p
+          v-if="block.source"
+          class="facts__source"
+        >
+          Sumber resmi:
+          <a
+            :href="block.source.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ block.source.label }}</a>
+        </p>
+      </section>
       <p
         v-else-if="block.type === 'embed'"
         class="prose__embed"

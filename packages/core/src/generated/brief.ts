@@ -8,6 +8,7 @@
 // (keduanya butuh file di storage atau URL yang dikenali provider), heading
 // hanya level 2-3, referensi wajib. outputToPayload() mengubahnya ke payload v1.
 import { z } from 'zod'
+import { BODY_VERSION } from '../content/blocks'
 import { GENERATED_PAYLOAD_VERSION, REFERENCE_KINDS, type GeneratedPayload } from './payload'
 
 // Aturan yang sama dengan skema payload (regex URL sama dengan CHECK database).
@@ -27,6 +28,19 @@ const answerBlockSchema = z.discriminatedUnion('type', [
     label: text(200),
     description: text(500).optional(),
   }).describe('Tautan ke layanan resmi, mis. portal pendaftaran'),
+  z.strictObject({
+    type: z.literal('facts'),
+    items: z.array(z.strictObject({
+      label: text(40).describe('Label pendek: Biaya, Daftar, Bawa, Lama, Tenggat, Syarat usia, ...'),
+      value: text(300).describe('Isi singkat dari sumber, mis. "Rp30.000" atau "Gratis"'),
+      note: text(300).optional().describe('Keterangan tambahan, mis. "dibayar di loket atau lewat bank"'),
+      highlight: z.boolean().optional().describe('true untuk biaya atau tenggat'),
+    })).min(1).max(12),
+    source: z.strictObject({
+      label: text(200),
+      url: z.string().regex(HTTP_URL, 'URL harus diawali http:// atau https:// (huruf kecil) tanpa spasi').max(2_048),
+    }).optional().describe('Situs resmi tempat pembaca bisa mengecek isi lembar ini'),
+  }).describe('Lembar "Intinya" di awal panduan: ringkasan biaya, cara daftar, berkas, lama proses'),
 ])
 
 /** Skema jawaban AI; kategori dibatasi ke slug kategori aktif site. */
@@ -86,7 +100,8 @@ Cara kerja:
 2. Tulis hanya fakta yang ada di sumber. Jangan mengarang angka, tanggal, nama, kutipan, atau prosedur. Bila sumber berbeda pendapat atau informasinya mungkin sudah usang, katakan di artikel dan catat di agentNote.
 3. Struktur: paragraf pembuka yang langsung menjawab inti topik, lalu bagian-bagian dengan heading level 2 (level 3 untuk subbagian). Gunakan list untuk langkah atau syarat. Panjang wajar 600-1.200 kata. Judul artikel tidak diulang sebagai heading.
 4. Setiap sumber yang Anda pakai masuk ke references, sesuai urutan kemunculannya. Untuk layanan resmi yang perlu dibuka pembaca (mis. portal pendaftaran), tambahkan block link.
-5. Sebelum mengirim, tinjau draf Anda sendiri: apakah setiap klaim didukung sumber, apakah kategori tepat, apakah ada informasi yang bisa menyesatkan pembaca. Perbaiki dulu bila perlu.`
+5. Untuk panduan (cara mengurus atau mendaftar sesuatu), block PERTAMA adalah facts ("Intinya"): baris Biaya, Daftar (di mana/bagaimana), Bawa (berkas), Lama (lama proses), dan baris lain yang penting bagi pembaca, plus source ke situs resmi. Isi hanya yang tertulis di sumber; bila sumber tidak menyebut biaya atau lama proses, hilangkan barisnya (jangan menebak) dan catat di agentNote. Tandai biaya atau tenggat dengan highlight. Untuk berita biasa, facts tidak perlu.
+6. Sebelum mengirim, tinjau draf Anda sendiri: apakah setiap klaim didukung sumber, apakah kategori tepat, apakah ada informasi yang bisa menyesatkan pembaca. Perbaiki dulu bila perlu.`
 
 /** Kategori yang boleh dipakai untuk brief ini; kosong = galat di pemanggil. */
 export function briefCategories(ctx: BriefContext, options: Pick<BriefOptions, 'category'>): BriefContext['categories'] {
@@ -124,6 +139,15 @@ function exampleAnswer(category: string) {
     category,
     tags: ['Administrasi Kependudukan'],
     blocks: [
+      {
+        type: 'facts',
+        items: [
+          { label: 'Biaya', value: 'Gratis', highlight: true },
+          { label: 'Daftar', value: 'Kantor kelurahan sesuai alamat KTP' },
+          { label: 'Bawa', value: 'KTP asli dan Kartu Keluarga' },
+        ],
+        source: { label: 'Layanan online kelurahan', url: 'https://contoh.go.id/layanan' },
+      },
       { type: 'paragraph', text: 'Surat keterangan domisili ...' },
       { type: 'heading', level: 2, text: 'Syarat' },
       { type: 'list', style: 'bullet', items: ['KTP asli', 'Kartu Keluarga'] },
@@ -148,7 +172,7 @@ export function buildChatPrompt(ctx: BriefContext, options: BriefOptions): strin
     `# Tugas: tulis satu artikel untuk situs ${ctx.site.name}`,
     '',
     RULES,
-    '6. Jangan pernah mengarang URL. Cantumkan hanya halaman yang benar-benar Anda buka. Bila Anda tidak bisa mengakses web, berhenti dan katakan itu, jangan menulis dari ingatan.',
+    '7. Jangan pernah mengarang URL. Cantumkan hanya halaman yang benar-benar Anda buka. Bila Anda tidak bisa mengakses web, berhenti dan katakan itu, jangan menulis dari ingatan.',
     '',
     '## Data situs',
     '',
@@ -157,7 +181,7 @@ export function buildChatPrompt(ctx: BriefContext, options: BriefOptions): strin
     '## Format jawaban',
     '',
     'Balas HANYA dengan satu blok kode ```json berisi satu objek JSON sesuai skema di bawah. Tanpa teks lain di luar blok itu.',
-    '- `blocks`: isi artikel berurutan. Jenis block: paragraph, heading (level 2 atau 3), quote, list, link. Teks polos, bukan HTML atau Markdown.',
+    '- `blocks`: isi artikel berurutan. Jenis block: facts (Intinya, untuk panduan), paragraph, heading (level 2 atau 3), quote, list, link. Teks polos, bukan HTML atau Markdown.',
     '- `category`: salah satu slug kategori di atas.',
     '- `references`: semua sumber yang dipakai, `kind` salah satu ARTICLE, VIDEO, IMAGE, OTHER.',
     '- `agentNote`: catatan untuk redaksi (sumber yang dicek, klaim yang masih diragukan).',
@@ -189,7 +213,7 @@ export function answerToPayload(answer: BriefAnswer, author: string | null): Gen
     tags: answer.tags,
     format: 'STANDARD',
     images: [],
-    body: { version: 2, blocks: answer.blocks },
+    body: { version: BODY_VERSION, blocks: answer.blocks },
     references: answer.references,
     seo: { description: answer.seoDescription },
   }
