@@ -8,6 +8,7 @@
 #   backup                      packages/db/scripts/backup.sh
 #   restore <set> <database>    packages/db/scripts/restore.sh
 #   admin:create | site:create | site:domain | media:variants | revenue:sync  [argumen ...]
+#   demo:konoha [--user <email>] [--remove]   konten contoh Berita Konoha (docs/desain/u4.md)
 #   size                        ukuran database dan per tabel
 #   psql                        konsol psql sebagai pemilik schema
 #
@@ -36,10 +37,11 @@ case "$cmd" in
   site:domain) cd /repo/apps/web; exec node --import tsx scripts/site-domain.ts "$@" ;;
   media:variants) cd /repo/apps/web; exec node --import tsx scripts/media-variants.ts "$@" ;;
   revenue:sync) cd /repo/apps/web; exec node --import tsx scripts/revenue-sync.ts "$@" ;;
+  demo:konoha) cd /repo/apps/web; DEMO_CACHE_DIR=${DEMO_CACHE_DIR:-/tmp/demo-cache} exec node --import tsx scripts/demo-konoha.ts "$@" ;;
   size) exec psql -X -q -f "$DB_SCRIPTS/size.sql" ;;
   psql) exec psql -X "$@" ;;
   help|-h|--help)
-    sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '3,17p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
     echo "perintah tidak dikenal: $cmd (lihat: tools help)" >&2

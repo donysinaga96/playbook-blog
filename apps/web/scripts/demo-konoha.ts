@@ -1,10 +1,15 @@
 // Konten contoh Berita Konoha (U4): logo + favicon site, foto sampul untuk
 // enam artikel [Contoh] yang sudah terbit, dan satu panduan lengkap (paspor)
-// yang memakai semua fitur artikel. Hanya untuk database DEV; bukan bagian
-// seed.
+// yang memakai semua fitur artikel, plus empat artikel pendek. Bukan bagian
+// seed. Dipakai di dev, dan di produksi hanya atas keputusan pemilik proyek
+// (29 Nov 2026: dipasang di produksi, docs/desain/u4.md).
 //
-//   pnpm --filter @framework/web demo:konoha            pasang (ulang)
-//   pnpm --filter @framework/web demo:konoha --remove   hapus semuanya
+//   pnpm --filter @framework/web demo:konoha [--user <email>]   pasang (ulang)
+//   pnpm --filter @framework/web demo:konoha --remove           hapus semuanya
+//   produksi: /srv/blog/bin/tools demo:konoha [--user <email>] [--remove]
+//
+// --user: pembuat konten (created_by); bawaan superadmin pertama. Folder
+// cache unduhan bisa dipindah dengan DEMO_CACHE_DIR (bawaan .data/demo-cache).
 //
 // Foto diunduh dari Wikimedia Commons (lisensi bebas, kredit + tautan sumber
 // disimpan di media.credit / media.source_url) lalu disimpan di
@@ -40,14 +45,14 @@ import {
   sites,
   sql,
   tags,
+  users,
 } from '@framework/db'
 import sharp from 'sharp'
 import { writeImageVariants } from '../server/utils/image-variants'
 
 const SITE_CODE = 'beritakonoha'
-const ADMIN_USER = '01930000-0000-7000-8000-000000000001'
 const REPO = join(import.meta.dirname, '../../..')
-const CACHE = join(REPO, '.data/demo-cache')
+const CACHE = process.env['DEMO_CACHE_DIR']?.trim() || join(REPO, '.data/demo-cache')
 
 // Id tetap (awalan ...e0..) agar skrip bisa diulang dan dihapus bersih.
 const ID = {
@@ -284,7 +289,7 @@ const body = bodySchema.parse({
   ],
 })
 
-const { values } = parseArgs({ options: { remove: { type: 'boolean', default: false } } })
+const { values } = parseArgs({ options: { remove: { type: 'boolean', default: false }, user: { type: 'string' } } })
 const mediaDir = process.env['MEDIA_DIR']?.trim()
 if (!mediaDir) {
   console.error('[demo] MEDIA_DIR belum diatur (lihat .env)')
@@ -342,6 +347,11 @@ try {
   const [site] = await db.select({ id: sites.id }).from(sites).where(eq(sites.code, SITE_CODE)).limit(1)
   if (!site) throw new Error(`site ${SITE_CODE} tidak ada di database ini`)
   const SITE = site.id
+  const [creator] = values.user
+    ? await db.select({ id: users.id }).from(users).where(eq(users.email, values.user.trim().toLowerCase())).limit(1)
+    : await db.select({ id: users.id }).from(users).where(eq(users.isSuperadmin, true)).orderBy(users.createdAt).limit(1)
+  if (!creator) throw new Error(values.user ? `user ${values.user} tidak ada` : 'belum ada superadmin (pnpm admin:create --superadmin)')
+  const ADMIN_USER = creator.id
 
   // File ditulis di luar transaksi (sharp + unduhan); baris DB sesudahnya.
   const files = new Map<string, { width: number; height: number; size: number; variants: number[] }>()
