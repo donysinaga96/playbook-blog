@@ -14,6 +14,11 @@
 /** Gambar siap pakai untuk SmartImage. */
 export interface ImageView {
   src: string
+  /**
+   * Varian WebP + asli dengan lebar (w), mis. "/media/a.w320.webp 320w, ...";
+   * null = hanya `src`. Komponen menambahkan `sizes` sesuai lebar tampilnya.
+   */
+  srcset: string | null
   alt: string
   /** Ukuran asli; null bila tidak diketahui (mis. SVG tanpa dimensi). */
   width: number | null

@@ -317,6 +317,22 @@ SELECT pg_temp.expect_true('hapus artikel tujuan: saran ikut terhapus, saran lai
   AND EXISTS (SELECT 1 FROM article_related WHERE article_id = '01930000-0000-7000-8000-000000000601'
                 AND related_article_id = '01930000-0000-7000-8000-000000000602'));
 
+\echo '--- 7c. Varian gambar (0006) ---'
+INSERT INTO media (id, site_id, storage_key, mime_type, size_bytes, width, height)
+VALUES ('01930000-0000-7000-8000-000000009821', '01930000-0000-7000-8000-000000000101',
+        'kabar-tekno/2026/11/varian-uji.jpg', 'image/jpeg', 1000, 1200, 800);
+SELECT pg_temp.expect_true('varian bawaan kosong',
+  (SELECT variant_widths = '{}' FROM media WHERE id = '01930000-0000-7000-8000-000000009821'));
+SELECT pg_temp.expect_error('varian lebih lebar dari gambar asli', '23514', $q$
+  UPDATE media SET variant_widths = '{320,1600}' WHERE id = '01930000-0000-7000-8000-000000009821' $q$);
+SELECT pg_temp.expect_error('lebar varian nol', '23514', $q$
+  UPDATE media SET variant_widths = '{0}' WHERE id = '01930000-0000-7000-8000-000000009821' $q$);
+SELECT pg_temp.expect_error('lebar varian NULL', '23514', $q$
+  UPDATE media SET variant_widths = '{320,NULL}' WHERE id = '01930000-0000-7000-8000-000000009821' $q$);
+UPDATE media SET variant_widths = '{320,640,960}' WHERE id = '01930000-0000-7000-8000-000000009821';
+SELECT pg_temp.expect_true('varian lebih kecil dari asli diterima',
+  (SELECT variant_widths = '{320,640,960}' FROM media WHERE id = '01930000-0000-7000-8000-000000009821'));
+
 \echo '--- 8. Index dipakai pada 100.000 artikel ---'
 INSERT INTO articles (site_id, category_id, title, slug, body_text, status, published_at)
 SELECT '01930000-0000-7000-8000-000000000101',

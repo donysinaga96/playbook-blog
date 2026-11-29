@@ -263,4 +263,14 @@ describe('SmartImage', () => {
     const html = await render(SmartImage, { image, ratio: '16/9;color:red' })
     expect(html).not.toContain('aspect-ratio')
   })
+
+  it('varian: srcset + sizes (bawaan selebar layar); tanpa varian tidak ada srcset/sizes', async () => {
+    const html = await render(SmartImage, { image, sizes: '(min-width: 45rem) 44rem, 100vw' })
+    expect(html).toContain('srcset="/media/kabar-tekno/2026/11/hp.w320.webp 320w, /media/kabar-tekno/2026/11/hp.webp 1600w"')
+    expect(html).toContain('sizes="(min-width: 45rem) 44rem, 100vw"')
+    expect(await render(SmartImage, { image })).toContain('sizes="100vw"')
+    const plain = await render(SmartImage, { image: { ...image, srcset: null } })
+    expect(plain).not.toContain('srcset')
+    expect(plain).not.toContain('sizes')
+  })
 })

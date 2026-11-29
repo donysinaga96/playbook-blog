@@ -49,7 +49,10 @@ const PROVIDER_LABEL: Record<Extract<BlockView, { type: 'embed' }>['provider'], 
         v-else-if="block.type === 'image'"
         class="prose__figure"
       >
-        <SmartImage :image="block.image" />
+        <SmartImage
+          :image="block.image"
+          sizes="(min-width: 45rem) 44rem, 100vw"
+        />
         <figcaption v-if="block.caption || block.image.credit || block.image.sourceUrl">
           {{ block.caption }}
           <ImageCredit :image="block.image" />

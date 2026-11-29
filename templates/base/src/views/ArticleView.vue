@@ -89,6 +89,7 @@ const layout = computed(() => {
         :image="vm.image"
         ratio="16/9"
         loading="eager"
+        sizes="(min-width: 45rem) 44rem, 100vw"
       />
       <figcaption v-if="vm.image.caption || vm.image.credit || vm.image.sourceUrl">
         {{ vm.image.caption }}

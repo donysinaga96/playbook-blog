@@ -25,6 +25,7 @@ withDefaults(defineProps<{
         :image="article.image"
         ratio="16/9"
         :loading="lead ? 'eager' : 'lazy'"
+        :sizes="lead ? '(min-width: 62.5rem) 50vw, 100vw' : '(min-width: 62.5rem) 22rem, (min-width: 48rem) 45vw, 100vw'"
       />
     </a>
     <div class="article-card__body">

@@ -138,6 +138,7 @@ export interface MediaListItem {
   sourceUrl: string | null
   focalX: number
   focalY: number
+  variantWidths: number[]
   createdAt: Date
   updatedAt: Date
 }
@@ -149,6 +150,8 @@ export interface NewMediaFile {
   sizeBytes: number
   width: number
   height: number
+  /** Lebar varian WebP yang sudah ditulis ke storage (media/variants.ts). */
+  variantWidths?: number[]
 }
 
 export interface SiteSettingsRecord {
@@ -720,6 +723,15 @@ export function createEditorRepository(ctx: RepositoryContext) {
       )
     },
 
+    /**
+     * Catat lebar varian yang sudah ditulis ke storage (backfill
+     * `media:variants`). updated_at ikut berubah (trigger), jadi form media
+     * yang sedang terbuka di admin diminta memuat ulang saat menyimpan.
+     */
+    async setMediaVariants(siteId: SiteId, id: string, variantWidths: number[]): Promise<void> {
+      await db.update(media).set({ variantWidths }).where(and(eq(media.siteId, siteId), eq(media.id, asId(id, 'Media'))))
+    },
+
     /** Tempat media dipakai; kosong = boleh dihapus. */
     async mediaUsage(siteId: SiteId, id: string): Promise<string[]> {
       return mediaUsageIn(db, siteId, asId(id, 'Media'))
@@ -727,9 +739,10 @@ export function createEditorRepository(ctx: RepositoryContext) {
 
     /**
      * Hapus catatan media yang tidak dipakai di mana pun; mengembalikan
-     * storage_key agar file-nya dihapus pemanggil. Dipakai = invalid.
+     * storage_key dan lebar varian agar file-filenya dihapus pemanggil.
+     * Dipakai = invalid.
      */
-    async deleteMedia(siteId: SiteId, id: string, expectedUpdatedAt: string): Promise<{ storageKey: string }> {
+    async deleteMedia(siteId: SiteId, id: string, expectedUpdatedAt: string): Promise<{ storageKey: string; variantWidths: number[] }> {
       const mediaId = asId(id, 'Media')
       const token = parse(updatedAtSchema, expectedUpdatedAt)
       return db.transaction(async (tx) => {
@@ -740,7 +753,7 @@ export function createEditorRepository(ctx: RepositoryContext) {
         if (!locked) throw notFound('Media')
         const usage = await mediaUsageIn(tx, siteId, mediaId)
         if (usage.length) throw invalid([{ field: '', message: `media masih dipakai: ${usage.join(', ')}` }])
-        const [row] = await tx.delete(media).where(and(eq(media.siteId, siteId), eq(media.id, mediaId), sameMillis(media.updatedAt, token))).returning({ storageKey: media.storageKey })
+        const [row] = await tx.delete(media).where(and(eq(media.siteId, siteId), eq(media.id, mediaId), sameMillis(media.updatedAt, token))).returning({ storageKey: media.storageKey, variantWidths: media.variantWidths })
         if (!row) throw conflict('Media')
         return row
       })
@@ -1086,7 +1099,7 @@ async function withSlugConflict<T>(run: () => Promise<T>): Promise<T> {
 const mediaListColumns = {
   id: media.id, storageKey: media.storageKey, mimeType: media.mimeType, sizeBytes: media.sizeBytes, width: media.width, height: media.height,
   altText: media.altText, caption: media.caption, credit: media.credit, sourceUrl: media.sourceUrl, focalX: media.focalX, focalY: media.focalY,
-  createdAt: media.createdAt, updatedAt: media.updatedAt,
+  variantWidths: media.variantWidths, createdAt: media.createdAt, updatedAt: media.updatedAt,
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

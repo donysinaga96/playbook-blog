@@ -265,6 +265,17 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
   describe('media', () => {
     const file = (name: string) => ({ storageKey: `uji-${run}/2026/11/${name}.png`, mimeType: 'image/png', sizeBytes: 1234, width: 800, height: 600 })
 
+    it('varian: lebar dicatat saat dibuat, bisa diisi belakangan, ikut dikembalikan saat hapus', async () => {
+      const m = await editor.createMedia(SITE, { ...file('varian'), variantWidths: [320, 640] }, { altText: 'Varian' }, USER)
+      expect(m.variantWidths).toEqual([320, 640])
+      const plain = await editor.createMedia(SITE, file('tanpa-varian'), { altText: 'Asli' }, USER)
+      expect(plain.variantWidths).toEqual([])
+      await editor.setMediaVariants(SITE, plain.id, [320, 640])
+      const [after] = (await editor.listMedia(SITE, { ids: [plain.id] })).items
+      expect(after?.variantWidths).toEqual([320, 640])
+      expect(await editor.deleteMedia(SITE, m.id, m.updatedAt.toISOString())).toEqual({ storageKey: m.storageKey, variantWidths: [320, 640] })
+    })
+
     it('catat, ubah keterangan, pemakaian menghalangi hapus, lalu hapus', async () => {
       const m = await editor.createMedia(SITE, file('a'), { altText: ' Rendang di piring ', caption: '' }, USER)
       expect(m).toMatchObject({ altText: 'Rendang di piring', caption: null, focalX: 0.5, width: 800 })
@@ -285,7 +296,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
       await editor.archiveArticle(SITE, a.id, 1, USER) // arsip tetap memakai media
       await db.delete(articles).where(eq(articles.id, a.id))
       expect(await editor.mediaUsage(SITE, m.id)).toEqual([])
-      expect(await editor.deleteMedia(SITE, m.id, u.updatedAt.toISOString())).toEqual({ storageKey: file('a').storageKey })
+      expect(await editor.deleteMedia(SITE, m.id, u.updatedAt.toISOString())).toEqual({ storageKey: file('a').storageKey, variantWidths: [] })
       expect((await editor.listMedia(SITE, { ids: [m.id] })).items).toEqual([])
     })
 

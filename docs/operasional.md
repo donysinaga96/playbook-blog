@@ -46,9 +46,13 @@ otomatis setiap deploy) mengikuti bagian Restore.
 /srv/blog/bin/tools site:create --code <kode> --name "<nama>" --template news --domain <domain>
 /srv/blog/bin/tools site:domain --site <kode>                       # daftar domain
 /srv/blog/bin/tools site:domain --site <kode> --add <domain> --primary
+/srv/blog/bin/tools media:variants --dry-run                        # gambar yang belum punya varian srcset
+/srv/blog/bin/tools media:variants                                  # buat varian WebP 320-1600 px
 /srv/blog/bin/tools size                                            # ukuran database
 /srv/blog/bin/tools psql                                            # konsol (hati-hati)
 ```
+
+`media:variants` dijalankan sekali setelah deploy yang membawa migration 0006 (varian gambar), lalu sesekali untuk gambar hasil AI. Upload lewat admin sudah membuat varian sendiri. Aman diulang: media yang sudah punya varian dilewati.
 
 ## Domain baru untuk site
 

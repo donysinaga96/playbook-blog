@@ -30,6 +30,7 @@
     "admin:create": "pnpm --filter @framework/web admin:create",
     "site:create": "pnpm --filter @framework/web site:create",
     "site:domain": "pnpm --filter @framework/web site:domain",
+    "media:variants": "pnpm --filter @framework/web media:variants",
     "revenue:sync": "pnpm --filter @framework/web revenue:sync",
     "revenue:demo": "pnpm --filter @framework/web revenue:demo"
   },

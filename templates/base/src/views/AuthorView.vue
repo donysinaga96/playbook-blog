@@ -16,6 +16,7 @@ defineProps<{ vm: AuthorView }>()
         :image="vm.avatar"
         ratio="1/1"
         loading="eager"
+        sizes="6rem"
       />
       <div>
         <p class="listing__kicker">

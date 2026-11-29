@@ -6,6 +6,7 @@
 // pindah ke R2/CDN, cukup baseUrl yang diganti; data di database tetap.
 import type { ImageView } from '@framework/template-kit'
 import type { MediaRef } from '../repositories/types'
+import { buildSrcset } from './variants'
 
 export interface MediaUrlOptions {
   /**
@@ -39,6 +40,7 @@ export function createMediaUrlResolver(options: MediaUrlOptions = {}): MediaUrlR
 export function toImageView(media: MediaRef, mediaUrl: MediaUrlResolver, fallbackAlt = ''): ImageView {
   return {
     src: mediaUrl(media.storageKey),
+    srcset: buildSrcset(media, mediaUrl),
     alt: media.altText ?? fallbackAlt,
     width: media.width,
     height: media.height,

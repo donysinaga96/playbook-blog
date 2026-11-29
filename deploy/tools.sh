@@ -7,7 +7,7 @@
 #                               role aplikasi + agent (tanpa seed dev)
 #   backup                      packages/db/scripts/backup.sh
 #   restore <set> <database>    packages/db/scripts/restore.sh
-#   admin:create | site:create | site:domain | revenue:sync  [argumen ...]
+#   admin:create | site:create | site:domain | media:variants | revenue:sync  [argumen ...]
 #   size                        ukuran database dan per tabel
 #   psql                        konsol psql sebagai pemilik schema
 #
@@ -34,6 +34,7 @@ case "$cmd" in
   admin:create) cd /repo/apps/web; exec node --import tsx scripts/admin-create.ts "$@" ;;
   site:create) cd /repo/apps/web; exec node --import tsx scripts/site-create.ts "$@" ;;
   site:domain) cd /repo/apps/web; exec node --import tsx scripts/site-domain.ts "$@" ;;
+  media:variants) cd /repo/apps/web; exec node --import tsx scripts/media-variants.ts "$@" ;;
   revenue:sync) cd /repo/apps/web; exec node --import tsx scripts/revenue-sync.ts "$@" ;;
   size) exec psql -X -q -f "$DB_SCRIPTS/size.sql" ;;
   psql) exec psql -X "$@" ;;

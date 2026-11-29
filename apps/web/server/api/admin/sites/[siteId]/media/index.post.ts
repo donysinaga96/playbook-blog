@@ -4,9 +4,11 @@
 //  - Tipe dan dimensi dari isi file (magic bytes): hanya JPEG, PNG, WebP.
 //    Nama file dan Content-Type kiriman browser tidak dipakai.
 //  - storage_key dibuat server; file dihapus lagi bila pencatatan gagal.
+//  - Varian WebP 320-1600 px untuk srcset dibuat di sini (image-variants.ts).
 import { newStorageKey, sniffImage } from '@framework/core'
 import { createError } from 'nuxt/server'
 import { defineAdminSiteHandler } from '../../../../../utils/admin-api'
+import { deleteImageVariants, writeImageVariants } from '../../../../../utils/image-variants'
 import { MAX_UPLOAD_BYTES, useMediaStorage } from '../../../../../utils/media'
 
 /** Kelonggaran untuk pembatas dan field multipart selain file. */
@@ -35,6 +37,7 @@ export default defineAdminSiteHandler(async ({ event, editor, site, admin }) => 
 
   const storageKey = newStorageKey(site.code, info.extension)
   await storage.put(storageKey, bytes)
+  const variantWidths = await writeImageVariants(storage, storageKey, bytes, info.width)
   try {
     const text = (name: string) => {
       const value = form.get(name)
@@ -42,12 +45,13 @@ export default defineAdminSiteHandler(async ({ event, editor, site, admin }) => 
     }
     return await editor.createMedia(
       site.id,
-      { storageKey, mimeType: info.mimeType, sizeBytes: bytes.byteLength, width: info.width, height: info.height },
+      { storageKey, mimeType: info.mimeType, sizeBytes: bytes.byteLength, width: info.width, height: info.height, variantWidths },
       { altText: text('altText') ?? '', caption: text('caption'), credit: text('credit') },
       admin.user.id,
     )
   } catch (error) {
     await storage.delete(storageKey)
+    await deleteImageVariants(storage, storageKey, variantWidths)
     throw error
   }
 })

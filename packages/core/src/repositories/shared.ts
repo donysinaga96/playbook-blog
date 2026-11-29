@@ -24,6 +24,7 @@ export const mediaColumns = {
   sourceUrl: media.sourceUrl,
   focalX: media.focalX,
   focalY: media.focalY,
+  variantWidths: media.variantWidths,
 }
 
 /** Media milik site tertentu, per id. Media site lain tidak pernah ikut. */

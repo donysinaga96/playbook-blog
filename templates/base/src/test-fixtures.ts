@@ -13,6 +13,7 @@ import type {
 
 export const image: ImageView = {
   src: '/media/kabar-tekno/2026/11/hp.webp',
+  srcset: '/media/kabar-tekno/2026/11/hp.w320.webp 320w, /media/kabar-tekno/2026/11/hp.webp 1600w',
   alt: 'Ponsel lipat di atas meja',
   width: 1600,
   height: 900,

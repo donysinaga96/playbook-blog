@@ -67,4 +67,6 @@ export interface MediaRef {
   sourceUrl: string | null
   focalX: number
   focalY: number
+  /** Lebar varian WebP yang ada (media/variants.ts); kosong = hanya file asli. */
+  variantWidths: number[]
 }

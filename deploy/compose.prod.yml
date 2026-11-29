@@ -97,6 +97,8 @@ services:
       BACKUP_DIR: /backups
       BACKUP_KEEP: ${BACKUP_KEEP:-7}
       MEDIA_SRC: /media
+      # media:variants menulis varian gambar ke folder media yang sama dengan app.
+      MEDIA_DIR: /media
       REVENUE_TIMEZONE: Asia/Jakarta
     volumes:
       - ./backups:/backups

@@ -6,7 +6,7 @@
 // Schema ini hanya untuk query bertipe. Constraint ditegakkan database;
 // mis. ON DELETE SET NULL (kolom) tertulis di sini sebagai "set null" saja.
 // =====================================================================
-import { pgTable, uuid, text, date, timestamp, integer, smallint, numeric, boolean, bigint, jsonb, customType, index, uniqueIndex, foreignKey, primaryKey, unique, check, type PgTableExtraConfigValue } from "drizzle-orm/pg-core"
+import { pgTable, uuid, text, integer, date, timestamp, numeric, smallint, boolean, jsonb, bigint, customType, index, uniqueIndex, foreignKey, primaryKey, unique, check, type PgTableExtraConfigValue } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 
@@ -269,6 +269,7 @@ export const media = pgTable("media", {
 	createdAt: timestamp("created_at", { withTimezone: true }).default(sql`now()`).notNull(),
 	updatedAt: timestamp("updated_at", { withTimezone: true }).default(sql`now()`).notNull(),
 	sourceUrl: text("source_url"),
+	variantWidths: smallint("variant_widths").array().default([]).notNull(),
 }, (table): PgTableExtraConfigValue[] => [
 	foreignKey({
 		columns: [table.createdBy],
@@ -282,7 +283,7 @@ export const media = pgTable("media", {
 	}).onDelete("cascade"),
 	index("idx_media_site_created").using("btree", table.siteId.asc().nullsLast(), table.createdAt.desc().nullsFirst()),
 	uniqueIndex("uq_media_storage_key").using("btree", table.storageKey.asc().nullsLast()),
-	unique("media_site_id_id").on(table.siteId, table.id),check("media_dimensions", sql`(((width IS NULL) = (height IS NULL)) AND ((width IS NULL) OR ((width > 0) AND (height > 0))))`),check("media_focal_range", sql`(((focal_x >= (0)::numeric) AND (focal_x <= (1)::numeric)) AND ((focal_y >= (0)::numeric) AND (focal_y <= (1)::numeric)))`),check("media_size_positive", sql`(size_bytes > 0)`),check("media_source_url_format", sql`((source_url IS NULL) OR ((source_url ~ '^https?://[^[:space:]]+$'::text) AND (length(source_url) <= 2048)))`),]);
+	unique("media_site_id_id").on(table.siteId, table.id),check("media_dimensions", sql`(((width IS NULL) = (height IS NULL)) AND ((width IS NULL) OR ((width > 0) AND (height > 0))))`),check("media_focal_range", sql`(((focal_x >= (0)::numeric) AND (focal_x <= (1)::numeric)) AND ((focal_y >= (0)::numeric) AND (focal_y <= (1)::numeric)))`),check("media_size_positive", sql`(size_bytes > 0)`),check("media_source_url_format", sql`((source_url IS NULL) OR ((source_url ~ '^https?://[^[:space:]]+$'::text) AND (length(source_url) <= 2048)))`),check("media_variant_widths_valid", sql`((cardinality(variant_widths) <= 8) AND (array_position(variant_widths, NULL::smallint) IS NULL) AND (0 < ALL (variant_widths)) AND ((width IS NULL) OR (width >= ALL (variant_widths))))`),]);
 
 export const menuItems = pgTable("menu_items", {
 	id: uuid().default(sql`uuidv7()`).primaryKey(),
