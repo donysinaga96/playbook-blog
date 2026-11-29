@@ -1,0 +1,156 @@
+/* Arah A versi 2 — "Loket", disusun ulang dengan skill ui-ux-pro-max.
+   Token dan aturan: design-system/berita-konoha/MASTER.md. Mobile-first. */
+@import url(fonts/fonts.css);
+:root {
+  --c-bg: #ffffff;
+  --c-text: #0f172a;
+  --c-muted: #475569;
+  --c-primary: #123a6b;
+  --c-on-primary: #ffffff;
+  --c-band: #f1f5f9;
+  --c-mark: #fde68a;
+  --c-line: #cbd5e1;
+  --c-control: #64748b;
+  --c-share: #166534;
+  --font-head: "Lexend", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --gutter: 16px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--c-bg); color: var(--c-text); font: 400 18px/1.65 var(--font-body); }
+a { color: var(--c-primary); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+button, a { touch-action: manipulation; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; color: var(--c-text); margin: 0; overflow-wrap: anywhere; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 10; background: #fff; padding: 8px 12px; }
+
+/* Header ringkas: 56 px, tombol teks */
+.top { background: var(--c-primary); color: var(--c-on-primary); }
+.top .wrap { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.top a:focus-visible, .top button:focus-visible { outline-color: #fcd34d; }
+.brand { font-family: var(--font-head); font-weight: 600; font-size: 20px; color: inherit; text-decoration: none; margin-right: auto; padding-block: 10px; }
+.tbtn { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.6); border-radius: 6px; background: none; color: inherit; font: 600 16px var(--font-body); }
+.nav { display: none; }
+@media (min-width: 1000px) {
+  .top .wrap { min-height: 64px; }
+  .brand { font-size: 22px; }
+  .tbtn.menu { display: none; }
+  .nav { display: flex; gap: 4px; margin-right: 12px; }
+  .nav a { color: inherit; text-decoration: none; padding: 10px 12px; border-radius: 6px; font-weight: 600; font-size: 16px; }
+  .nav a[aria-current] { background: rgba(255,255,255,.16); }
+}
+
+/* Pita cari (UI pendek, boleh berlatar) */
+.ask { background: var(--c-band); padding-block: 20px; }
+.ask h1 { font-size: 22px; margin-bottom: 12px; }
+.ask label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.ask form { display: block; }
+.ask input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 2px solid var(--c-control); border-radius: 8px; font: inherit; background: #fff; color: var(--c-text); }
+.ask button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--c-primary); color: var(--c-on-primary); font: 700 17px var(--font-body); }
+
+/* Beranda */
+.home { display: grid; gap: 32px; padding-block: 24px 40px; }
+@media (min-width: 1000px) {
+  .ask h1 { font-size: 28px; }
+  .home { grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .home > aside { position: sticky; top: 16px; }
+}
+.block-title { font-size: 19px; padding-bottom: 8px; border-bottom: 3px solid var(--c-primary); }
+.tasks { list-style: none; margin: 0; padding: 0; }
+.tasks li { border-bottom: 1px solid var(--c-line); }
+.tasks a { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; align-items: center; min-height: 56px; padding-block: 10px; color: var(--c-text); text-decoration: none; }
+.tasks strong { font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.tasks span { grid-column: 1; font-size: 15px; color: var(--c-muted); }
+.tasks em { grid-row: 1 / 3; grid-column: 2; font-style: normal; font-size: 15px; font-weight: 700; background: var(--c-mark); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+
+.lead img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; display: block; }
+.lead h2 { font-size: 23px; line-height: 1.3; margin: 12px 0 6px; }
+.lead h2 a { color: var(--c-text); text-decoration: none; }
+.lead p { margin: 0 0 6px; }
+.meta { font-size: 15px; color: var(--c-muted); }
+.meta b { color: var(--c-primary); font-weight: 700; }
+.feed { list-style: none; margin: 16px 0 0; padding: 0; }
+.feed li { display: grid; grid-template-columns: minmax(0,1fr) 96px; gap: 12px; padding-block: 14px; border-top: 1px solid var(--c-line); }
+.feed h3 { font-size: 18px; line-height: 1.35; }
+.feed h3 a { color: var(--c-text); text-decoration: none; }
+.feed img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; }
+@media (min-width: 1000px) { .lead h2 { font-size: 30px; } .feed li { grid-template-columns: minmax(0,1fr) 160px; } .feed img { width: 160px; height: 100px; } }
+
+.rubrik { margin-top: 32px; }
+.rubrik header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 3px solid var(--c-primary); padding-bottom: 8px; }
+.rubrik header h2 { font-size: 19px; }
+.rubrik header a { font-size: 16px; font-weight: 700; padding-block: 10px; }
+.rubrik ul { list-style: none; margin: 0; padding: 0; }
+.rubrik li { border-bottom: 1px solid var(--c-line); }
+.rubrik li a { display: block; padding-block: 12px; color: var(--c-text); text-decoration: none; font-family: var(--font-head); font-weight: 600; font-size: 17px; line-height: 1.4; }
+
+/* Slot iklan berukuran tetap */
+.ad { display: grid; place-items: center; border: 1px dashed var(--c-control); color: var(--c-muted); font-size: 15px; border-radius: 6px; margin-inline: auto; }
+.ad-tall { width: 300px; height: 600px; }
+.ad-inline { width: 100%; max-width: 336px; height: 280px; margin-block: 28px; }
+.only-lg { display: none; }
+@media (min-width: 1000px) { .only-lg { display: block; } .only-sm { display: none; } }
+
+/* Artikel */
+.article { max-width: 680px; margin: 0 auto; padding-block: 16px 48px; }
+.crumb { font-size: 16px; margin-bottom: 8px; }
+.crumb a { font-weight: 700; display: inline-block; padding-block: 10px; }
+.article h1 { font-size: 28px; line-height: 1.25; }
+@media (min-width: 1000px) { .article h1 { font-size: 38px; } body { font-size: 19px; } }
+.article .meta { margin: 10px 0 18px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.article p { margin: 0 0 18px; }
+.article h2.sub { font-size: 22px; line-height: 1.3; margin: 32px 0 12px; }
+
+.sheet { border: 2px solid var(--c-primary); border-radius: 8px; margin: 0 0 20px; overflow: hidden; }
+.sheet h2 { background: var(--c-primary); color: var(--c-on-primary); font-size: 17px; padding: 10px 14px; }
+.sheet dl { margin: 0; display: grid; grid-template-columns: 92px minmax(0,1fr); }
+.sheet dt, .sheet dd { margin: 0; padding: 10px 14px; border-top: 1px solid var(--c-line); }
+.sheet dt { background: var(--c-band); font-size: 16px; font-weight: 700; color: var(--c-text); }
+.sheet dd { overflow-wrap: anywhere; }
+.sheet mark { background: var(--c-mark); color: var(--c-text); padding: 0 4px; border-radius: 3px; font-weight: 700; }
+.sheet .src { grid-column: 1 / -1; font-size: 16px; }
+.sheet .src a { font-weight: 700; }
+@media (min-width: 600px) { .sheet dl { grid-template-columns: 140px minmax(0,1fr); } }
+
+.share { display: flex; gap: 8px; margin: 0 0 24px; }
+.share a { flex: 1; max-width: 220px; min-height: 48px; display: grid; place-items: center; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 17px; }
+.share .wa { background: var(--c-share); color: #fff; }
+.share .copy { border: 2px solid var(--c-control); color: var(--c-text); }
+
+/* Panduan serupa: 1–2 tautan, tanpa ikon, satu baris penuh bisa diketuk */
+.related { border-left: 4px solid var(--c-primary); padding: 4px 0 4px 14px; margin: 4px 0 24px; }
+.related h2 { font-family: var(--font-body); font-weight: 700; font-size: 16px; color: var(--c-muted); margin-bottom: 2px; }
+.related ul { list-style: none; margin: 0; padding: 0; }
+.related li + li { border-top: 1px solid var(--c-line); }
+.related a { display: block; padding-block: 10px; font-family: var(--font-head); font-weight: 600; font-size: 17px; line-height: 1.4; color: var(--c-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.related span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 15px; color: var(--c-muted); text-decoration: none; }
+
+.article figure { margin: 0 0 20px; }
+.article figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.article figcaption { font-size: 15px; color: var(--c-muted); margin-top: 6px; }
+.steps { list-style: none; padding: 0; margin: 0 0 20px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding-block: 12px; }
+.steps li + li { border-top: 1px solid var(--c-line); }
+.steps li::before { content: counter(s); font-family: var(--font-head); font-weight: 600; font-size: 20px; color: var(--c-primary); line-height: 1.4; text-align: center; border: 2px solid var(--c-primary); border-radius: 6px; height: 36px; }
+
+.also { margin-top: 32px; }
+.also h2 { font-size: 19px; padding-bottom: 8px; border-bottom: 3px solid var(--c-primary); }
+.also ul { list-style: none; padding: 0; margin: 0; }
+.also li { border-bottom: 1px solid var(--c-line); }
+.also a { display: block; padding-block: 12px; color: var(--c-text); text-decoration: none; font-family: var(--font-head); font-weight: 600; font-size: 17px; line-height: 1.4; }
+.refs { font-size: 16px; margin-top: 28px; }
+.refs h2 { font-size: 17px; margin-bottom: 6px; }
+.refs li { margin-bottom: 6px; overflow-wrap: anywhere; }
+
+.foot { background: var(--c-text); color: #e2e8f0; margin-top: 24px; padding-block: 32px; font-size: 16px; }
+.foot .cols { display: grid; gap: 24px; }
+.foot h2 { color: #fff; font-size: 16px; margin-bottom: 4px; }
+.foot p { margin: 0; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot a { color: #e2e8f0; display: inline-block; padding-block: 10px; }
+.foot a:focus-visible { outline-color: #fcd34d; }
+.foot .legal { border-top: 1px solid #334155; margin-top: 24px; padding-top: 16px; font-size: 15px; }
+@media (min-width: 760px) { .foot .cols { grid-template-columns: 2fr 1fr 1fr 1fr; } }
