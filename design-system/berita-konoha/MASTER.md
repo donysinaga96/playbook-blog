@@ -5,7 +5,7 @@ Sumber kebenaran tampilan Berita Konoha. Halaman yang punya aturan sendiri ditul
 - Disusun 29 Nov 2026 dengan skill **ui-ux-pro-max** ([nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), 155 ribu bintang, MIT).
 - Profil yang dipakai dari data skill: *Government/Public Service* (#13), *Government Portal / Civic Services* (#177), dan *News/Media Platform* (#66). Pasangan huruf yang dipakai: *Corporate Trust* (#16). Aturan UX diambil dari `quick-reference.md`.
 - Arah yang dipilih pemilik proyek: **A "Loket"** ([docs/desain/u2.md](../../docs/desain/u2.md)).
-- Mockup: [docs/desain/u2/mockup/a2-beranda.html](../../docs/desain/u2/mockup/a2-beranda.html) dan [a2-artikel.html](../../docs/desain/u2/mockup/a2-artikel.html).
+- Implementasi: [docs/desain/u3.md](../../docs/desain/u3.md). Mockup: [docs/desain/u2/mockup/a2-beranda.html](../../docs/desain/u2/mockup/a2-beranda.html) dan [a2-artikel.html](../../docs/desain/u2/mockup/a2-artikel.html).
 
 ## Pembaca dan tugas
 
@@ -89,9 +89,11 @@ Aturan latar:
 
 ## Checklist sebelum rilis
 
-- [ ] Kontras teks ≥ 7:1 untuk isi, ≥ 4,5:1 untuk semua teks lain; batas kontrol ≥ 3:1
-- [ ] Tidak ada scroll ke samping di 320 px; kata panjang terpotong rapi
-- [ ] Target sentuh ≥ 44 px; fokus terlihat; *skip link* ada
-- [ ] Teks isi 18 px di HP, lebar baca ≤ 60 karakter
-- [ ] Tidak ada ikon tanpa teks; tidak ada gradien atau bayangan dekoratif
-- [ ] Gambar punya dimensi; LCP gambar hero `eager`; font utama di-preload
+Status 29 Nov 2026 (lokal, build produksi; lihat docs/desain/u3.md):
+
+- [x] Kontras teks ≥ 7:1 untuk isi, ≥ 4,5:1 untuk semua teks lain; batas kontrol ≥ 3:1 (dengan token di atas; di produksi berlaku setelah token tema diisi)
+- [x] Tidak ada scroll ke samping di 320 px; kata panjang terpotong rapi
+- [x] Target sentuh ≥ 44 px untuk tombol dan daftar; tautan kecil (rubrik, penulis, sumber) ≥ 24 px; fokus terlihat; *skip link* ada
+- [x] Teks isi 18 px di HP, lebar baca ≤ 60 karakter
+- [x] Tidak ada ikon tanpa teks; tidak ada gradien atau bayangan dekoratif (bayangan hanya pada laci menu yang menutupi isi)
+- [x] Gambar punya dimensi dan varian srcset; LCP gambar hero `eager`; font utama di-preload

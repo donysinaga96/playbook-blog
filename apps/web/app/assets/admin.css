@@ -603,20 +603,22 @@
   gap: 0.5rem;
 }
 
-/* Satu baris lembar Intinya: label | isi | keterangan | stabilo | hapus. */
+/* Satu baris lembar Intinya: label | isi, lalu keterangan selebar baris, lalu stabilo dan hapus. */
 .adm-fact {
   display: grid;
-  grid-template-columns: minmax(6rem, 1fr) minmax(8rem, 2fr) minmax(8rem, 2fr) auto auto;
+  grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr);
   gap: 0.5rem;
   align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 720px) {
-  .adm-fact {
-    grid-template-columns: 1fr 1fr;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--line);
-  }
+.adm-fact > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.adm-fact > button {
+  justify-self: end;
 }
 
 .adm-block__inline {

@@ -837,11 +837,12 @@
   flex: 2 1 16rem;
 }
 
+/* Warna mengikuti footer: template dengan footer gelap (magazine) tetap terbaca. */
 .tpl .site-footer__name {
   margin: 0 0 0.25rem;
   font-family: var(--f-heading);
   font-weight: 700;
-  color: var(--color-text);
+  color: inherit;
 }
 
 .tpl .site-footer__tagline {
@@ -859,7 +860,7 @@
   margin: 0 0 0.25rem;
   font-family: var(--f-body);
   font-size: 0.9375rem;
-  color: var(--color-text);
+  color: inherit;
 }
 
 .tpl .site-footer__column .menu-tree--sub {
@@ -1187,4 +1188,21 @@
 
 .tpl .ad-slot--in-article .ad-slot__unit {
   min-height: 280px;
+}
+
+/* Tautan kecil (rubrik, penulis, "Lihat semua") tetap ≥ 24 px tinggi area
+   ketuknya (WCAG 2.2 target minimum; audit U1 #11), tanpa memperbesar huruf. */
+.tpl .article-card__category,
+.tpl .article-card__meta a,
+.tpl .article__category,
+.tpl .article__meta a,
+.tpl .headline-list__category,
+.tpl .section__more,
+.tpl .section__title a,
+.tpl .facts__source a,
+.tpl .prose__credit a,
+.tpl .article__image figcaption a,
+.tpl .article__references a {
+  display: inline-block;
+  padding-block: 0.25rem;
 }
