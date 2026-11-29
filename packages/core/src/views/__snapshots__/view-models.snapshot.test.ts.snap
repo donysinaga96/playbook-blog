@@ -528,6 +528,7 @@ exports[`snapshot view model per jenis halaman > chrome dapur-nusantara 1`] = `
   "kind": "render",
   "page": {
     "chrome": {
+      "ads": null,
       "menus": {
         "footer": [
           {
@@ -605,6 +606,7 @@ exports[`snapshot view model per jenis halaman > chrome kabar-tekno 1`] = `
   "kind": "render",
   "page": {
     "chrome": {
+      "ads": null,
       "menus": {
         "footer": [
           {

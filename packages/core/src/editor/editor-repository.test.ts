@@ -404,6 +404,27 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
       await rejects(editor.updateSiteSettings(SITE, { name: 'x', seo: {} }, after.updatedAt.toISOString()), 'conflict')
     })
 
+    it('iklan AdSense: disimpan, slot kosong dibuang, tidak dikirim = dipertahankan, ID penerbit kosong = iklan mati', async () => {
+      const base = { name: 'Site Uji', seo: {} }
+      let current = await editor.getSiteSettings(SITE)
+      expect(current.ads).toEqual({ adsenseClient: null, slots: { 'in-article': null, 'home-feed': null, listing: null } })
+      current = await editor.updateSiteSettings(SITE, {
+        ...base, ads: { adsenseClient: 'ca-pub-1234567890123456', slots: { 'in-article': '1234567890', 'home-feed': null, listing: null } },
+      }, current.updatedAt.toISOString())
+      expect(current.ads).toEqual({ adsenseClient: 'ca-pub-1234567890123456', slots: { 'in-article': '1234567890', 'home-feed': null, listing: null } })
+      const [row] = await db.select({ settings: sites.settings }).from(sites).where(eq(sites.id, SITE))
+      expect((row?.settings as { ads: unknown }).ads).toEqual({ adsense: { client: 'ca-pub-1234567890123456', slots: { 'in-article': '1234567890' } } })
+
+      current = await editor.updateSiteSettings(SITE, { ...base, tagline: 'Tanpa ads di body' }, current.updatedAt.toISOString())
+      expect(current.ads.adsenseClient).toBe('ca-pub-1234567890123456')
+
+      await rejects(editor.updateSiteSettings(SITE, { ...base, ads: { adsenseClient: 'pub-1', slots: {} } }, current.updatedAt.toISOString()), 'invalid', 'ads.adsenseClient')
+      await rejects(editor.updateSiteSettings(SITE, { ...base, ads: { adsenseClient: 'ca-pub-1234567890123456', slots: { listing: 'abc' } } }, current.updatedAt.toISOString()), 'invalid', 'ads.slots.listing')
+
+      current = await editor.updateSiteSettings(SITE, { ...base, ads: { adsenseClient: null, slots: { 'in-article': '1234567890' } } }, current.updatedAt.toISOString())
+      expect(current.ads).toEqual({ adsenseClient: null, slots: { 'in-article': null, 'home-feed': null, listing: null } })
+    })
+
     it.each([
       ['logo milik site lain', { logoMediaId: OTHER_MEDIA }, 'logoMediaId'],
       ['favicon milik site lain', { faviconMediaId: OTHER_MEDIA }, 'faviconMediaId'],

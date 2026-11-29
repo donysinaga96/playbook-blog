@@ -21,6 +21,15 @@ function isValidSegment(segment: string): boolean {
 
 export const DEFAULT_PERMALINK = '/:category/:slug'
 
+/** Posisi slot iklan di template (base): di dalam artikel, di antara section beranda, di bawah daftar artikel. */
+export const AD_POSITIONS = ['in-article', 'home-feed', 'listing'] as const
+export type AdPosition = (typeof AD_POSITIONS)[number]
+
+/** ID penerbit AdSense, mis. ca-pub-1234567890123456. */
+export const ADSENSE_CLIENT = /^ca-pub-\d{16}$/
+/** ID unit iklan (data-ad-slot) AdSense: angka. */
+export const ADSENSE_SLOT = /^\d{6,20}$/
+
 export const siteSettingsSchema = z.object({
   tagline: z.string().trim().max(160).optional(),
   permalink: permalink.default(DEFAULT_PERMALINK),
@@ -45,6 +54,20 @@ export const siteSettingsSchema = z.object({
   analytics: z
     .object({
       googleAnalyticsId: z.string().regex(/^G-[A-Z0-9]{4,}$/).optional(),
+    })
+    .default({}),
+  /**
+   * Iklan (U3). Tanpa adsense = tidak ada slot dan skrip iklan sama sekali.
+   * Slot tanpa ID unit tidak dirender (tidak ada kotak kosong).
+   */
+  ads: z
+    .object({
+      adsense: z
+        .object({
+          client: z.string().regex(ADSENSE_CLIENT, 'format ca-pub- diikuti 16 angka'),
+          slots: z.partialRecord(z.enum(AD_POSITIONS), z.string().regex(ADSENSE_SLOT, 'ID unit iklan berupa angka')).default({}),
+        })
+        .optional(),
     })
     .default({}),
 })

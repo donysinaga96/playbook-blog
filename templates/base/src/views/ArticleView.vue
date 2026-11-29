@@ -3,6 +3,7 @@ import type { ArticleView } from '@framework/template-kit'
 import { computed } from 'vue'
 import BlockRenderer from '../components/BlockRenderer.vue'
 import ArticleReferences from '../components/ArticleReferences.vue'
+import AdSlot from '../components/AdSlot.vue'
 import BreadcrumbNav from '../components/BreadcrumbNav.vue'
 import ImageCredit from '../components/ImageCredit.vue'
 import RelatedGuides from '../components/RelatedGuides.vue'
@@ -13,6 +14,8 @@ const props = defineProps<{ vm: ArticleView }>()
 
 /** Saran yang ditaruh di tengah artikel; sisanya menjadi "Baca juga". */
 const INLINE_RELATED = 2
+/** Iklan di dalam artikel: setelah sekian block sesudah saran (mis. setelah langkah-langkah). */
+const AD_AFTER_BLOCKS = 3
 
 /**
  * Urutan di HP (MASTER.md): lembar Intinya (bila block pertama) langsung di
@@ -28,11 +31,14 @@ const layout = computed(() => {
   const first = blocks.findIndex((b) => b.type === 'paragraph')
   const split = first >= 0 && first < blocks.length - 1 ? first + 1 : blocks.length
   const inline = split < blocks.length ? related.slice(0, INLINE_RELATED) : []
+  const after = blocks.slice(split)
   return {
     lead,
     before: blocks.slice(0, split),
-    after: blocks.slice(split),
+    after: after.slice(0, AD_AFTER_BLOCKS),
     afterOffset: lead.length + split,
+    rest: after.slice(AD_AFTER_BLOCKS),
+    restOffset: lead.length + split + AD_AFTER_BLOCKS,
     inline,
     more: related.slice(inline.length),
   }
@@ -111,6 +117,12 @@ const layout = computed(() => {
       v-if="layout.after.length > 0"
       :blocks="layout.after"
       :offset="layout.afterOffset"
+    />
+    <AdSlot position="in-article" />
+    <BlockRenderer
+      v-if="layout.rest.length > 0"
+      :blocks="layout.rest"
+      :offset="layout.restOffset"
     />
     <RelatedGuides
       v-if="layout.more.length > 0"

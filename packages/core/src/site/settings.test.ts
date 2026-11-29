@@ -8,6 +8,7 @@ describe('sites.settings', () => {
       seo: {},
       social: {},
       analytics: {},
+      ads: {},
     })
   })
 
@@ -64,5 +65,16 @@ describe('sites.settings', () => {
     const parsed = parseSiteSettings({ tagline: 'x', fieldLama: 'abc', seo: { warisan: 1 } })
     expect(parsed).not.toHaveProperty('fieldLama')
     expect(parsed.seo).toEqual({})
+  })
+})
+
+describe('settings iklan (AdSense)', () => {
+  it('bawaan tanpa iklan; ID penerbit dan unit divalidasi; posisi tak dikenal ditolak', () => {
+    expect(parseSiteSettings({}).ads).toEqual({})
+    const ok = parseSiteSettings({ ads: { adsense: { client: 'ca-pub-1234567890123456', slots: { 'in-article': '1234567890' } } } })
+    expect(ok.ads.adsense).toEqual({ client: 'ca-pub-1234567890123456', slots: { 'in-article': '1234567890' } })
+    expect(() => parseSiteSettings({ ads: { adsense: { client: 'pub-123' } } })).toThrow()
+    expect(() => parseSiteSettings({ ads: { adsense: { client: 'ca-pub-1234567890123456', slots: { 'in-article': '<script>' } } } })).toThrow()
+    expect(() => parseSiteSettings({ ads: { adsense: { client: 'ca-pub-1234567890123456', slots: { popup: '1234567890' } } } })).toThrow()
   })
 })

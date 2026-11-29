@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TagView } from '@framework/template-kit'
+import AdSlot from '../components/AdSlot.vue'
 import ArticleList from '../components/ArticleList.vue'
 import PaginationNav from '../components/PaginationNav.vue'
 
@@ -20,6 +21,7 @@ defineProps<{ vm: TagView }>()
       :articles="vm.articles"
       empty-text="Belum ada artikel dengan tag ini."
     />
+    <AdSlot position="listing" />
     <PaginationNav :pagination="vm.pagination" />
   </div>
 </template>

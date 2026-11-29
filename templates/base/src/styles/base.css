@@ -1163,3 +1163,28 @@
     display: none;
   }
 }
+
+/* Slot iklan: berlabel "Iklan", tinggi dipesan agar isi tidak bergeser
+   saat iklan dimuat (CLS), terpisah jelas dari bacaan. */
+.tpl .ad-slot {
+  margin-block: 2rem;
+  padding-block: 0.5rem 0.75rem;
+  border-block: 1px solid var(--c-border);
+  text-align: center;
+}
+
+.tpl .ad-slot__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+}
+
+.tpl .ad-slot__unit {
+  display: block;
+  min-height: 250px;
+}
+
+.tpl .ad-slot--in-article .ad-slot__unit {
+  min-height: 280px;
+}

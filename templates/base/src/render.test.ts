@@ -274,3 +274,38 @@ describe('SmartImage', () => {
     expect(plain).not.toContain('sizes')
   })
 })
+
+describe('slot iklan (AdSense)', () => {
+  const ads = { provider: 'adsense' as const, client: 'ca-pub-1234567890123456', slots: { 'in-article': '1111111111', 'home-feed': '2222222222' } }
+  const inLayout = async (view: 'article' | 'home', withAds: boolean) => {
+    const View = await load(base.views[view])
+    const vm = view === 'article' ? views.article : homeWithSections
+    return render(await load(base.layout), { chrome: { ...chrome, ads: withAds ? ads : null }, options: baseOptionDefaults }, () => h(View, { vm }))
+  }
+
+  it('artikel: unit berlabel "Iklan" dengan ID penerbit dan unit, di tengah isi (setelah langkah), sebelum "Baca juga"', async () => {
+    const html = await inLayout('article', true)
+    expect(html).toMatch(/<aside class="ad-slot ad-slot--in-article" aria-label="Iklan"><span class="ad-slot__label">Iklan<\/span><ins class="adsbygoogle ad-slot__unit" data-ad-client="ca-pub-1234567890123456" data-ad-slot="1111111111"/)
+    const ad = html.indexOf('ad-slot--in-article')
+    expect(ad).toBeGreaterThan(html.indexOf('Mungkin ini yang Anda cari'))
+    expect(ad).toBeLessThan(html.indexOf('Baca juga'))
+  })
+
+  it('beranda: satu unit setelah section kedua; posisi tanpa ID unit (listing) tidak dirender', async () => {
+    const html = await inLayout('home', true)
+    expect(html.match(/ad-slot--home-feed/g)).toHaveLength(1)
+    expect(html.indexOf('ad-slot--home-feed')).toBeGreaterThan(html.indexOf('section--latest-grid'))
+    expect(html.indexOf('ad-slot--home-feed')).toBeLessThan(html.indexOf('section--headline-list'))
+    const Category = await load(base.views.category)
+    const category = await render(await load(base.layout), { chrome: { ...chrome, ads }, options: baseOptionDefaults }, () => h(Category, { vm: views.category }))
+    expect(category).toContain('Ulasan perangkat')
+    expect(category).not.toContain('ad-slot')
+    const listed = await render(await load(base.layout), { chrome: { ...chrome, ads: { ...ads, slots: { listing: '3333333333' } } }, options: baseOptionDefaults }, () => h(Category, { vm: views.category }))
+    expect(listed).toContain('data-ad-slot="3333333333"')
+  })
+
+  it('tanpa AdSense: tidak ada slot maupun kotak kosong', async () => {
+    expect(await inLayout('article', false)).not.toContain('ad-slot')
+    expect(await inLayout('home', false)).not.toContain('adsbygoogle')
+  })
+})

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SearchView } from '@framework/template-kit'
+import AdSlot from '../components/AdSlot.vue'
 import ArticleList from '../components/ArticleList.vue'
 import PaginationNav from '../components/PaginationNav.vue'
 
@@ -42,6 +43,7 @@ defineProps<{ vm: SearchView }>()
         :articles="vm.articles"
         empty-text="Tidak ada artikel yang cocok."
       />
+      <AdSlot position="listing" />
       <PaginationNav :pagination="vm.pagination" />
     </template>
   </div>

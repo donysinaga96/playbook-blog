@@ -137,3 +137,14 @@ export function createFeedBuilder(repos: Pick<Repositories, 'content'>) {
     },
   }
 }
+
+/**
+ * Isi /ads.txt (IAB) untuk AdSense: menyatakan Google sebagai penjual resmi
+ * slot iklan di domain ini. f08c47fec0942fa0 = ID TAG Google (tetap).
+ * Null bila site belum memakai AdSense (route menjawab 404).
+ */
+export function renderAdsTxt(adsenseClient: string | null | undefined): string | null {
+  if (!adsenseClient) return null
+  const publisher = adsenseClient.replace(/^ca-/, '')
+  return `google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`
+}

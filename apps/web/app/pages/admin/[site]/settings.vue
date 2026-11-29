@@ -1,5 +1,5 @@
 <!--
-  Pengaturan site: nama, tagline, logo, favicon, dan SEO bawaan. Permalink
+  Pengaturan site: nama, tagline, logo, favicon, SEO bawaan, dan iklan AdSense. Permalink
   hanya ditampilkan: mengubahnya mengganti URL semua artikel. Simpan membawa
   updatedAt yang dibaca saat halaman dibuka (409 bila diubah di tempat lain).
 -->
@@ -20,12 +20,15 @@ const { data, error, refresh } = await useAsyncData(
 const form = reactive({
   name: '', tagline: '', logoMediaId: null as string | null, faviconMediaId: null as string | null,
   titleTemplate: '', defaultDescription: '', defaultOgImageId: null as string | null,
+  adsenseClient: '', slotInArticle: '', slotHomeFeed: '', slotListing: '',
 })
 watch(data, (d) => {
   if (!d) return
   Object.assign(form, {
     name: d.name, tagline: d.tagline ?? '', logoMediaId: d.logoMediaId, faviconMediaId: d.faviconMediaId,
     titleTemplate: d.seo.titleTemplate ?? '', defaultDescription: d.seo.defaultDescription ?? '', defaultOgImageId: d.seo.defaultOgImageId,
+    adsenseClient: d.ads.adsenseClient ?? '', slotInArticle: d.ads.slots['in-article'] ?? '',
+    slotHomeFeed: d.ads.slots['home-feed'] ?? '', slotListing: d.ads.slots['listing'] ?? '',
   })
 }, { immediate: true })
 
@@ -46,6 +49,14 @@ async function save() {
         settings: {
           name: form.name, tagline: form.tagline || null, logoMediaId: form.logoMediaId, faviconMediaId: form.faviconMediaId,
           seo: { titleTemplate: form.titleTemplate || null, defaultDescription: form.defaultDescription || null, defaultOgImageId: form.defaultOgImageId },
+          ads: {
+            adsenseClient: form.adsenseClient.trim() || null,
+            slots: {
+              'in-article': form.slotInArticle.trim() || null,
+              'home-feed': form.slotHomeFeed.trim() || null,
+              'listing': form.slotListing.trim() || null,
+            },
+          },
         },
         updatedAt: data.value.updatedAt,
       },
@@ -169,6 +180,77 @@ async function save() {
               :invalid="!!err('seo.defaultOgImageId')"
             />
           </div>
+        </section>
+        <section class="adm-panel stack">
+          <h2>Iklan (Google AdSense)</h2>
+          <p class="field__hint">
+            Kosongkan ID penerbit untuk mematikan semua iklan. Slot hanya tampil bila ID unitnya diisi, berlabel "Iklan",
+            dengan tinggi tetap agar bacaan tidak bergeser. /ads.txt dibuat otomatis dari ID penerbit.
+            Matikan "Iklan otomatis" di dasbor AdSense agar iklan hanya muncul di slot ini.
+          </p>
+          <label class="field">
+            <span>ID penerbit</span>
+            <input
+              v-model="form.adsenseClient"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              placeholder="ca-pub-1234567890123456"
+              :aria-invalid="!!err('ads.adsenseClient') || undefined"
+            >
+            <span
+              v-if="err('ads.adsenseClient')"
+              class="field__error"
+            >{{ err('ads.adsenseClient') }}</span>
+          </label>
+          <label class="field">
+            <span>ID unit: di dalam artikel</span>
+            <input
+              v-model="form.slotInArticle"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Mis. 1234567890"
+              :aria-invalid="!!err('ads.slots.in-article') || undefined"
+            >
+            <span class="field__hint">Setelah beberapa paragraf/langkah, sebelum "Baca juga".</span>
+            <span
+              v-if="err('ads.slots.in-article')"
+              class="field__error"
+            >{{ err('ads.slots.in-article') }}</span>
+          </label>
+          <label class="field">
+            <span>ID unit: beranda</span>
+            <input
+              v-model="form.slotHomeFeed"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Mis. 1234567890"
+              :aria-invalid="!!err('ads.slots.home-feed') || undefined"
+            >
+            <span class="field__hint">Setelah section kedua beranda.</span>
+            <span
+              v-if="err('ads.slots.home-feed')"
+              class="field__error"
+            >{{ err('ads.slots.home-feed') }}</span>
+          </label>
+          <label class="field">
+            <span>ID unit: daftar artikel</span>
+            <input
+              v-model="form.slotListing"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Mis. 1234567890"
+              :aria-invalid="!!err('ads.slots.listing') || undefined"
+            >
+            <span class="field__hint">Di bawah daftar artikel rubrik, tag, penulis, dan pencarian.</span>
+            <span
+              v-if="err('ads.slots.listing')"
+              class="field__error"
+            >{{ err('ads.slots.listing') }}</span>
+          </label>
         </section>
       </div>
 

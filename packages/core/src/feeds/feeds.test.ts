@@ -1,7 +1,7 @@
 import { createDatabase } from '@framework/db'
 import { afterAll, describe, expect, it } from 'vitest'
 import { createRepositories } from '../repositories'
-import { createFeedBuilder, escapeXml, renderRobots, renderRss, renderSitemap } from './feeds'
+import { createFeedBuilder, escapeXml, renderAdsTxt, renderRobots, renderRss, renderSitemap } from './feeds'
 
 describe('XML feed (murni)', () => {
   it('escape karakter khusus dan buang karakter kontrol', () => {
@@ -80,5 +80,13 @@ describe.skipIf(!process.env['DATABASE_URL'])('feed per site (database dev, role
     expect(xml).toContain('<language>id-id</language>')
     expect(xml).toContain('<dc:creator>Redaksi Dapur</dc:creator>')
     expect(xml).toContain('<atom:link href="https://kuliner.localhost/rss.xml" rel="self" type="application/rss+xml"/>')
+  })
+})
+
+describe('ads.txt', () => {
+  it('baris Google dengan ID penerbit tanpa awalan ca-; tanpa AdSense -> null', () => {
+    expect(renderAdsTxt('ca-pub-1234567890123456')).toBe('google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n')
+    expect(renderAdsTxt(null)).toBeNull()
+    expect(renderAdsTxt(undefined)).toBeNull()
   })
 })

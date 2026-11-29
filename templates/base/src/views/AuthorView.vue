@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AuthorView } from '@framework/template-kit'
+import AdSlot from '../components/AdSlot.vue'
 import ArticleList from '../components/ArticleList.vue'
 import PaginationNav from '../components/PaginationNav.vue'
 import SmartImage from '../components/SmartImage.vue'
@@ -37,6 +38,7 @@ defineProps<{ vm: AuthorView }>()
       :articles="vm.articles"
       empty-text="Penulis ini belum punya artikel."
     />
+    <AdSlot position="listing" />
     <PaginationNav :pagination="vm.pagination" />
   </div>
 </template>

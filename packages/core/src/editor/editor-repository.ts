@@ -45,7 +45,7 @@ import type { z } from 'zod'
 import type { Body } from '../content/blocks'
 import { extractBodyText } from '../content/extract-body-text'
 import type { ContentSeo } from '../content/seo'
-import { parseSiteSettings, siteSettingsSchema } from '../site/settings'
+import { AD_POSITIONS, parseSiteSettings, siteSettingsSchema, type AdPosition } from '../site/settings'
 import { createUrlBuilder } from '../views/urls'
 import type { Page, RepositoryContext, SiteId, SiteScoped } from '../repositories/types'
 import { normalizePaging, toPage } from '../repositories/types'
@@ -162,6 +162,8 @@ export interface SiteSettingsRecord {
   seo: { titleTemplate: string | null; defaultDescription: string | null; defaultOgImageId: string | null }
   /** Hanya dibaca: diubah lewat CLI/ADR karena mengganti semua URL artikel. */
   permalink: string
+  /** AdSense; adsenseClient null = tanpa iklan. Slot tanpa ID tidak dirender. */
+  ads: { adsenseClient: string | null; slots: Record<AdPosition, string | null> }
   updatedAt: Date
 }
 
@@ -571,6 +573,10 @@ export function createEditorRepository(ctx: RepositoryContext) {
       faviconMediaId: row.faviconMediaId,
       seo: { titleTemplate: settings.seo.titleTemplate ?? null, defaultDescription: settings.seo.defaultDescription ?? null, defaultOgImageId: settings.seo.defaultOgImageId ?? null },
       permalink: settings.permalink,
+      ads: {
+        adsenseClient: settings.ads.adsense?.client ?? null,
+        slots: Object.fromEntries(AD_POSITIONS.map((p) => [p, settings.ads.adsense?.slots[p] ?? null])) as Record<AdPosition, string | null>,
+      },
       updatedAt: row.updatedAt,
     }
   }
@@ -641,6 +647,11 @@ export function createEditorRepository(ctx: RepositoryContext) {
           tagline: input.tagline,
           seo: drop({ ...currentSeo, titleTemplate: input.seo.titleTemplate, defaultDescription: input.seo.defaultDescription, defaultOgImageId: input.seo.defaultOgImageId }),
         })
+        if (input.ads) {
+          const { adsenseClient, slots } = input.ads
+          const filled = Object.fromEntries(Object.entries(slots).filter(([, v]) => v))
+          next['ads'] = adsenseClient ? { adsense: { client: adsenseClient, slots: filled } } : {}
+        }
         // Pastikan hasil gabungan tetap lolos skema settings yang dibaca halaman publik.
         const check = siteSettingsSchema.safeParse(next, { error: editorErrorMap })
         if (!check.success) throw invalid(check.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message })))

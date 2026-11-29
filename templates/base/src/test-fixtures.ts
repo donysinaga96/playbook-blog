@@ -38,6 +38,7 @@ export const chrome: ChromeView = {
     footer: [{ label: 'Tentang', href: '/p/tentang', external: false, openInNewTab: false, children: [] }],
   },
   today: { iso: '2026-11-19', label: 'Kamis, 19 November 2026' },
+  ads: null,
 }
 
 export const card = (n: number, extra: Partial<ArticleCardView> = {}): ArticleCardView => ({

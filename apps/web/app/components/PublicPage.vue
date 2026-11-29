@@ -68,6 +68,12 @@ const preview = useThemePreview()
 // JSON-LD artikel dari core (judul, penulis, citation dari referensi). '<' di-escape
 // agar teks konten (mis. judul referensi berisi tag penutup script) tidak bisa menutup tag.
 const jsonLd = computed(() => (seo.value?.jsonLd ? JSON.stringify(seo.value.jsonLd).replace(/</g, '\\u003c') : null))
+// Skrip AdSense sekali per halaman, hanya bila minimal satu slot diisi dan
+// bukan pratinjau tema (iklan di iframe admin melanggar kebijakan AdSense).
+const adsenseClient = computed(() => {
+  const ads = page.value?.chrome.ads
+  return ads && Object.values(ads.slots).some(Boolean) && !preview.value ? ads.client : null
+})
 useHead(() => ({
   htmlAttrs: { lang: page.value?.chrome.site.locale ?? 'id' },
   link: links.value,
@@ -76,6 +82,16 @@ useHead(() => ({
     ...(theme.value ? [{ key: 'theme-tokens', textContent: theme.value.css }] : []),
     ...(preview.value ? [{ key: 'theme-preview', textContent: '.tpl a,.tpl form{pointer-events:none;cursor:default}' }] : []),
   ],
+}))
+useHead(() => ({
+  script: adsenseClient.value
+    ? [{
+        key: 'adsense',
+        async: true,
+        crossorigin: 'anonymous',
+        src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient.value)}`,
+      }]
+    : [],
 }))
 </script>
 

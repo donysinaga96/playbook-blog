@@ -2,6 +2,7 @@
 // meneruskan body request. Referensi ke data lain (kategori, penulis, media,
 // tag, induk) dicek terpisah: harus milik site yang sama.
 import { z } from 'zod'
+import { AD_POSITIONS, ADSENSE_CLIENT, ADSENSE_SLOT, type AdPosition } from '../site/settings'
 import { bodySchema } from '../content/blocks'
 import { contentSeoSchema } from '../content/seo'
 import { referenceSchema } from '../generated/payload'
@@ -146,6 +147,14 @@ export const siteSettingsInputSchema = z.strictObject({
     defaultDescription: optionalText(320),
     defaultOgImageId: id.nullish().transform((v) => v ?? null),
   }),
+  /**
+   * Iklan AdSense. Tidak dikirim = pengaturan iklan tersimpan dipertahankan;
+   * adsenseClient null = iklan dimatikan (slot dan skrip hilang).
+   */
+  ads: z.strictObject({
+    adsenseClient: z.string().trim().regex(ADSENSE_CLIENT, 'format ca-pub- diikuti 16 angka').nullable(),
+    slots: z.strictObject(Object.fromEntries(AD_POSITIONS.map((p) => [p, z.string().trim().regex(ADSENSE_SLOT, 'ID unit iklan berupa angka').nullable().optional()])) as Record<AdPosition, z.ZodOptional<z.ZodNullable<z.ZodString>>>),
+  }).optional(),
 })
 export type SiteSettingsInput = z.output<typeof siteSettingsInputSchema>
 

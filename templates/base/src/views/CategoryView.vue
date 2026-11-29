@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CategoryView } from '@framework/template-kit'
+import AdSlot from '../components/AdSlot.vue'
 import ArticleList from '../components/ArticleList.vue'
 import BreadcrumbNav from '../components/BreadcrumbNav.vue'
 import PaginationNav from '../components/PaginationNav.vue'
@@ -37,6 +38,7 @@ defineProps<{ vm: CategoryView }>()
       :articles="vm.articles"
       empty-text="Belum ada artikel di kategori ini."
     />
+    <AdSlot position="listing" />
     <PaginationNav :pagination="vm.pagination" />
   </div>
 </template>

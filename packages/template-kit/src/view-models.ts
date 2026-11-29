@@ -78,6 +78,19 @@ export interface ChromeView {
   /** Menu per lokasi (header, footer, ...). Lokasi tanpa menu = array kosong. */
   menus: Record<string, MenuItemView[]>
   today: DateView
+  /** Iklan site; null = tanpa iklan (tidak ada slot maupun skrip iklan). */
+  ads: AdsView | null
+}
+
+/** Posisi slot iklan yang dikenal template base. */
+export type AdPositionView = 'in-article' | 'home-feed' | 'listing'
+
+export interface AdsView {
+  provider: 'adsense'
+  /** ID penerbit, mis. ca-pub-1234567890123456. */
+  client: string
+  /** ID unit iklan per posisi; posisi tanpa ID tidak dirender. */
+  slots: Partial<Record<AdPositionView, string>>
 }
 
 export interface ArticleCardView {

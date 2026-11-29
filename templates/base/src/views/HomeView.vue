@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import type { HomeView } from '@framework/template-kit'
+import AdSlot from '../components/AdSlot.vue'
 import ArticleCard from '../components/ArticleCard.vue'
 import ArticleList from '../components/ArticleList.vue'
 import PaginationNav from '../components/PaginationNav.vue'
 import { sectionComponents } from '../sections/components'
 
 defineProps<{ vm: HomeView }>()
+
+/** Iklan beranda setelah section kedua (mis. setelah kotak cari dan daftar panduan). */
+const HOME_AD_AFTER = 1
 
 // Tipe section yang tidak punya komponen tidak dirender (core sudah
 // memvalidasi layout terhadap manifest, ini hanya jaring pengaman).
@@ -27,6 +31,10 @@ function sectionComponent(type: string) {
           :section="section"
           :index="index"
         />
+        <AdSlot
+          v-if="index === HOME_AD_AFTER"
+          position="home-feed"
+        />
       </template>
       <PaginationNav :pagination="vm.pagination" />
     </template>
@@ -43,6 +51,7 @@ function sectionComponent(type: string) {
           :lead="index === 0"
         />
       </section>
+      <AdSlot position="home-feed" />
       <section
         class="home__latest"
         aria-labelledby="judul-terbaru"

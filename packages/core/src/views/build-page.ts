@@ -461,6 +461,9 @@ export function createPageBuilder(
       },
       menus: menuViews,
       today: ctx.dates.today(now()),
+      ads: site.settings.ads.adsense
+        ? { provider: 'adsense', client: site.settings.ads.adsense.client, slots: { ...site.settings.ads.adsense.slots } }
+        : null,
     }
   }
 
