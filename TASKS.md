@@ -17,7 +17,7 @@ Diambil dari dokumen pada 19 Nov 2026. Sejak itu file ini menjadi daftar task ke
 
 **Posisi 29 Nov 2026:** deploy pertama sukses (pipeline #20, ea996b5) dan K5 selesai: Berita Konoha tayang di https://beritakonoha.139-190-109-46.sslip.io, admin di https://admin.139-190-109-46.sslip.io. A7 selesai (superadmin `if413047@gmail.com`). K6 selesai kecuali backup R2 + uji restore dari R2, yang menunggu A3/A5 (kredensial R2). Perbaikan `backup-offsite.sh` dan `restore.sh` perlu deploy.
 
-**Task berikutnya:** deploy pertama ke VPS, lalu UI blog dan dashboard: [Rencana 25 Nov 2026](#rencana-25-nov-2026-deploy-pertama-lalu-ui-blog-dan-dashboard). M0–M4 dan M5a selesai; task lokal M5 selesai (pipeline hijau 9d18074). Task lainnya: [Antrian task berikutnya](#antrian-task-berikutnya). Kontrak untuk AI agent: [docs/kontrak-agent.md](docs/kontrak-agent.md). Skill Claude Code per task: lihat [Skill Claude Code](#skill-claude-code).
+**Task berikutnya:** U1 selesai ([docs/audit/u1.md](docs/audit/u1.md)); berikutnya U2 (arah desain, perlu pilihan pemilik proyek) sambil menunggu A3/A5 + deploy ulang. Rencana: [Rencana 25 Nov 2026](#rencana-25-nov-2026-deploy-pertama-lalu-ui-blog-dan-dashboard). M0–M4 dan M5a selesai; task lokal M5 selesai (pipeline hijau 9d18074). Task lainnya: [Antrian task berikutnya](#antrian-task-berikutnya). Kontrak untuk AI agent: [docs/kontrak-agent.md](docs/kontrak-agent.md). Skill Claude Code per task: lihat [Skill Claude Code](#skill-claude-code).
 
 Aturan roadmap: setiap fase hanya dimulai setelah gate fase sebelumnya lulus. Urutan M4 dan M5 boleh ditukar pada evaluasi M3. Setelah M3 dan M5 roadmap ditinjau ulang.
 
@@ -396,7 +396,7 @@ Urutan: A1–A4 dan K1–K4 bisa berjalan bersamaan. K5 menunggu A2. A6 menunggu
 
 Tampilan blog masih kasar. Batasannya tetap: semua template memakai komponen `templates/base`; perbedaan lewat token, CSS, dan layout section (keputusan 17 Nov 2026).
 
-- [ ] **U1. Audit tampilan** Berita Konoha di 3 lebar layar (360, 768, 1280 px): beranda, rubrik, artikel, halaman, pencarian, 404. Hasil: daftar masalah + tangkapan layar. › Skill: `playwright`
+- [x] **U1. Audit tampilan** Berita Konoha di 3 lebar layar (360, 768, 1280 px): beranda, rubrik, artikel, halaman, pencarian, 404. Hasil: daftar masalah + tangkapan layar. › Skill: `playwright` — 29 Nov 2026: [docs/audit/u1.md](docs/audit/u1.md), 17 temuan + tangkapan layar 6 halaman × 3 lebar. Diaudit pada build produksi lokal dengan data Berita Konoha yang dibuat ulang (situs sslip.io tidak terjangkau dari container Claude Code). Prioritas tinggi: header HP 292 px, halaman bisa digeser ke samping di 360 px (kata panjang di judul kartu), gambar tanpa `srcset`, tidak ada pencarian di header.
 - [ ] **U2. Arah desain** untuk portal berita: tipografi (huruf judul dan isi, ukuran baca ±18 px di HP), grid kartu, header + menu HP, halaman artikel (lebar baca, referensi, sumber gambar, artikel terkait), footer, tempat slot iklan yang tidak merusak bacaan. 2–3 arah disajikan dengan tangkapan layar, pemilik proyek memilih. › Skill: `frontend-design`
 - [ ] **U3. Implementasi** di `templates/base` + token `news`/Berita Konoha; magazine dan base ikut dicek supaya tidak rusak. Core Web Vitals dijaga: gambar responsif dengan ukuran tetap, font di-preload. › Skill: `frontend-design`, `playwright`, `/run`, lalu `/simplify` dan `/code-review` (high)
 - [ ] **U4.** `browser-check` + snapshot view model tetap hijau, deploy.
