@@ -62,6 +62,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
       tagline: 'Teknologi tanpa jargon',
       locale: 'id-ID',
       logo: expect.objectContaining({ src: '/media/kabar-tekno/logo.svg', alt: 'Logo Kabar Tekno' }),
+      icon: null,
       homeHref: '/',
       searchHref: '/search',
     })

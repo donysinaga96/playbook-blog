@@ -159,7 +159,21 @@ export function createPageBuilder(
       },
       built.seo,
     )
-    return { kind: 'render', status, page: { chrome: chromeView, vm: built.vm, seo }, issues: ctx.issues }
+    return { kind: 'render', status, page: { chrome: { ...chromeView, activeHrefs: activeHrefs(ctx, built) }, vm: built.vm, seo }, issues: ctx.issues }
+  }
+
+  /** Halaman ini lalu induknya (breadcrumb tanpa Beranda), untuk menu aktif. */
+  function activeHrefs(ctx: BuildContext, built: Built): string[] {
+    const out: string[] = []
+    const add = (href: string | null | undefined) => {
+      if (href && !out.includes(href)) out.push(href)
+    }
+    add(built.seo.canonicalPath)
+    if ('breadcrumb' in built.vm) {
+      const home = ctx.urls.home()
+      for (const crumb of [...built.vm.breadcrumb].reverse()) if (crumb.href !== home) add(crumb.href)
+    }
+    return out
   }
 
   // ---------- Jenis halaman ------------------------------------------------
@@ -478,11 +492,13 @@ export function createPageBuilder(
         tagline: site.settings.tagline ?? null,
         locale: site.defaultLocale,
         logo: site.logo ? image(site.logo, site.name) : null,
+        icon: site.favicon ? image(site.favicon, site.name) : null,
         homeHref: ctx.urls.home(),
         searchHref: ctx.urls.search(),
       },
       menus: menuViews,
       today: ctx.dates.today(now()),
+      activeHrefs: [],
       ads: site.settings.ads.adsense
         ? { provider: 'adsense', client: site.settings.ads.adsense.client, slots: { ...site.settings.ads.adsense.slots } }
         : null,

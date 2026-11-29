@@ -67,6 +67,8 @@ export interface SiteView {
   /** Bahasa dokumen, mis. "id". */
   locale: string
   logo: ImageView | null
+  /** Ikon persegi site (favicon), mis. untuk footer; null = belum diatur. */
+  icon: ImageView | null
   homeHref: string
   /** Halaman cari (form GET dengan parameter q), untuk header dan kotak cari beranda. */
   searchHref: string
@@ -78,6 +80,11 @@ export interface ChromeView {
   /** Menu per lokasi (header, footer, ...). Lokasi tanpa menu = array kosong. */
   menus: Record<string, MenuItemView[]>
   today: DateView
+  /**
+   * Tautan halaman yang sedang dibuka: path halaman ini dulu, lalu induknya
+   * dari breadcrumb (rubrik dan induk rubrik). Untuk menandai menu aktif.
+   */
+  activeHrefs: string[]
   /** Iklan site; null = tanpa iklan (tidak ada slot maupun skrip iklan). */
   ads: AdsView | null
 }

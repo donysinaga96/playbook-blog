@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TitleText from '../components/TitleText.vue'
 import type { SectionView } from '@framework/template-kit'
 import { computed } from 'vue'
 import SectionHeading from './SectionHeading.vue'
@@ -31,7 +32,7 @@ const title = computed(() => textProp(props.section, 'title') ?? 'Urusan paling 
           class="guide-list__link"
           :href="article.href"
         >
-          <span class="guide-list__title">{{ article.title }}</span>
+          <span class="guide-list__title"><TitleText :text="article.title" /></span>
           <span class="guide-list__category">{{ article.category.label }}</span>
           <span
             v-if="article.keyFact"

@@ -8,6 +8,7 @@
 import type { ChromeView, MenuItemView } from '@framework/template-kit'
 import { computed } from 'vue'
 import MenuTree from './MenuTree.vue'
+import SmartImage from './SmartImage.vue'
 
 const props = defineProps<{ chrome: ChromeView }>()
 
@@ -22,6 +23,12 @@ const year = computed(() => props.chrome.today.iso.slice(0, 4))
     <div class="site-footer__inner container">
       <div class="site-footer__about">
         <p class="site-footer__name">
+          <SmartImage
+            v-if="chrome.site.icon"
+            class="site-footer__icon"
+            :image="{ ...chrome.site.icon, alt: '' }"
+            sizes="2.5rem"
+          />
           {{ chrome.site.name }}
         </p>
         <p

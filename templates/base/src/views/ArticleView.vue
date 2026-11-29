@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TitleText from '../components/TitleText.vue'
 import type { ArticleView } from '@framework/template-kit'
 import { computed } from 'vue'
 import BlockRenderer from '../components/BlockRenderer.vue'
@@ -57,7 +58,7 @@ const layout = computed(() => {
         :href="vm.category.href"
       >{{ vm.category.label }}</a>
       <h1 class="article__title">
-        {{ vm.title }}
+        <TitleText :text="vm.title" />
       </h1>
       <p
         v-if="vm.excerpt"

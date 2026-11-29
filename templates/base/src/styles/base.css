@@ -59,6 +59,11 @@
   padding-inline: var(--space);
 }
 
+/* Kata bertanda hubung yang pendek di judul (TitleText). */
+.tpl .nowrap {
+  white-space: nowrap;
+}
+
 .tpl .visually-hidden,
 .tpl .skip-link:not(:focus) {
   position: absolute;
@@ -841,7 +846,17 @@
 }
 
 /* Warna mengikuti footer: template dengan footer gelap (magazine) tetap terbaca. */
+/* Ikon site (favicon) di depan nama site; dekoratif, nama tetap teks. */
+.tpl .site-footer__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+}
+
 .tpl .site-footer__name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0 0 0.25rem;
   font-family: var(--f-heading);
   font-weight: 700;

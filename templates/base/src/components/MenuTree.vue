@@ -5,10 +5,18 @@
 <script setup lang="ts">
 import type { MenuItemView } from '@framework/template-kit'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   items: MenuItemView[]
   depth?: number
-}>(), { depth: 0 })
+  /** chrome.activeHrefs: halaman ini dulu, lalu induknya. */
+  active?: string[]
+}>(), { depth: 0, active: () => [] })
+
+/** page = halaman yang dibuka; true = induknya (mis. rubrik dari artikel). */
+function current(href: string): 'page' | 'true' | undefined {
+  const i = props.active.indexOf(href)
+  return i < 0 ? undefined : i === 0 ? 'page' : 'true'
+}
 </script>
 
 <template>
@@ -26,6 +34,7 @@ withDefaults(defineProps<{
       <a
         class="menu-tree__link"
         :href="item.href"
+        :aria-current="current(item.href)"
         :target="item.openInNewTab ? '_blank' : undefined"
         :rel="item.external || item.openInNewTab ? 'noopener noreferrer' : undefined"
       >{{ item.label }}</a>
@@ -33,6 +42,7 @@ withDefaults(defineProps<{
         v-if="item.children.length > 0"
         :items="item.children"
         :depth="depth + 1"
+        :active="active"
       />
     </li>
   </ul>

@@ -632,10 +632,6 @@
   color: var(--color-primary);
 }
 
-.tpl-news .prose > p:first-of-type {
-  font-size: 1.1875rem;
-}
-
 .tpl-news .prose blockquote {
   margin-block: 2rem;
   padding: 0 0 0 1.125rem;
@@ -876,4 +872,20 @@
   .tpl-news .article-card--lead .article-card__title {
     font-size: 2.25rem;
   }
+}
+
+/* Rubrik yang sedang dibuka (chrome.activeHrefs -> aria-current): garis
+   sorotan di baris rubrik, penanda kiri di laci Menu. */
+.tpl-news .site-header__inline .menu-tree__link[aria-current] {
+  color: var(--color-surface);
+  box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+.tpl-news .site-header__drawer .menu-tree__link[aria-current] {
+  box-shadow: inset 4px 0 0 var(--color-accent);
+  padding-left: 0.75rem;
+}
+
+.tpl-news .site-header__nav .menu-tree__link[aria-current] {
+  box-shadow: inset 0 -3px 0 var(--color-primary);
 }

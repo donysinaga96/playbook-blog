@@ -528,6 +528,9 @@ exports[`snapshot view model per jenis halaman > chrome dapur-nusantara 1`] = `
   "kind": "render",
   "page": {
     "chrome": {
+      "activeHrefs": [
+        "/",
+      ],
       "ads": null,
       "menus": {
         "footer": [
@@ -573,6 +576,7 @@ exports[`snapshot view model per jenis halaman > chrome dapur-nusantara 1`] = `
       },
       "site": {
         "homeHref": "/",
+        "icon": null,
         "locale": "id-ID",
         "logo": {
           "alt": "Logo Dapur Nusantara",
@@ -606,6 +610,9 @@ exports[`snapshot view model per jenis halaman > chrome kabar-tekno 1`] = `
   "kind": "render",
   "page": {
     "chrome": {
+      "activeHrefs": [
+        "/",
+      ],
       "ads": null,
       "menus": {
         "footer": [
@@ -658,6 +665,7 @@ exports[`snapshot view model per jenis halaman > chrome kabar-tekno 1`] = `
       },
       "site": {
         "homeHref": "/",
+        "icon": null,
         "locale": "id-ID",
         "logo": {
           "alt": "Logo Kabar Tekno",

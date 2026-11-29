@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TitleText from '../components/TitleText.vue'
 import type { SectionView } from '@framework/template-kit'
 import { computed } from 'vue'
 import SectionHeading from './SectionHeading.vue'
@@ -33,7 +34,7 @@ const title = computed(() => textProp(props.section, 'title') ?? (textProp(props
         <a
           class="headline-list__title"
           :href="article.href"
-        >{{ article.title }}</a>
+        ><TitleText :text="article.title" /></a>
         <time
           class="headline-list__date"
           :datetime="article.publishedAt.iso"

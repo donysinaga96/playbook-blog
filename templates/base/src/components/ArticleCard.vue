@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TitleText from './TitleText.vue'
 import type { ArticleCardView } from '@framework/template-kit'
 import { computed, inject } from 'vue'
 import { OPTIONS_KEY } from '../chrome'
@@ -48,7 +49,7 @@ const sizes = computed(() => {
         :href="article.category.href"
       >{{ article.category.label }}</a>
       <h3 class="article-card__title">
-        <a :href="article.href">{{ article.title }}</a>
+        <a :href="article.href"><TitleText :text="article.title" /></a>
       </h3>
       <p
         v-if="article.excerpt"

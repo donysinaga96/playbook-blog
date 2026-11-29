@@ -6,6 +6,7 @@
   variant="list": sisa saran di akhir artikel ("Baca juga").
 -->
 <script setup lang="ts">
+import TitleText from './TitleText.vue'
 import type { ArticleCardView } from '@framework/template-kit'
 
 defineProps<{
@@ -38,7 +39,7 @@ defineProps<{
           class="related__link"
           :href="item.href"
         >
-          <span class="related__headline">{{ item.title }}</span>
+          <span class="related__headline"><TitleText :text="item.title" /></span>
           <span class="related__category">{{ item.category.label }}</span>
         </a>
       </li>

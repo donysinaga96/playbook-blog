@@ -46,7 +46,10 @@ const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
         class="site-header__inline"
         aria-label="Rubrik"
       >
-        <MenuTree :items="headerMenu" />
+        <MenuTree
+          :items="headerMenu"
+          :active="chrome.activeHrefs"
+        />
       </nav>
       <details
         class="site-header__panel site-header__panel--search"
@@ -88,7 +91,10 @@ const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
           class="site-header__drawer"
           aria-label="Menu utama"
         >
-          <MenuTree :items="headerMenu" />
+          <MenuTree
+            :items="headerMenu"
+            :active="chrome.activeHrefs"
+          />
         </nav>
       </details>
     </div>
@@ -134,7 +140,10 @@ const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
       aria-label="Menu utama"
     >
       <div class="container">
-        <MenuTree :items="chrome.menus['header'] ?? []" />
+        <MenuTree
+          :items="chrome.menus['header'] ?? []"
+          :active="chrome.activeHrefs"
+        />
       </div>
     </nav>
   </header>
