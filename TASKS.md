@@ -13,11 +13,11 @@ Diambil dari dokumen pada 19 Nov 2026. Sejak itu file ini menjadi daftar task ke
 | M3 — Template kedua (titik evaluasi) | 25 / 25 | ✅ Lulus 21 Nov 2026 — pipeline hijau (commit a0b1a23) |
 | M4 — Admin minimal | 27 / 27 | ✅ Lulus 22 Nov 2026 — pipeline hijau (commit bbc42fb) |
 | M5a — Alur konten AI dan approval | 22 / 22 | ✅ Lulus 22 Nov 2026 — pipeline hijau (commit e7a7cdb) |
-| M5 — Produksi pertama (titik evaluasi) | 6 / 28 | — task lokal selesai, pipeline hijau 9d18074; task deploy ditahan sejak 22 Nov 2026 |
+| M5 — Produksi pertama (titik evaluasi) | 19 / 28 | — live di sslip.io sejak 29 Nov 2026; gate menunggu backup + uji restore dari R2 |
 
-**Posisi 29 Nov 2026:** deploy pertama sukses (pipeline #20, ea996b5) dan K5 selesai: Berita Konoha tayang di https://beritakonoha.139-190-109-46.sslip.io, admin di https://admin.139-190-109-46.sslip.io. A7 selesai (superadmin `if413047@gmail.com`). K6 selesai kecuali backup R2 + uji restore dari R2, yang menunggu A3/A5 (kredensial R2). Perbaikan `backup-offsite.sh` dan `restore.sh` perlu deploy.
+**Posisi 30 Nov 2026:** Berita Konoha live di https://beritakonoha.139-190-109-46.sslip.io (admin https://admin.139-190-109-46.sslip.io) dengan desain U4 "karcis antrean": logo, tema, 11 artikel terbit bergambar (commit terakhir yang dideploy: 1e4c153). Rencana 25 Nov: A2, A4, A6–A8, K1–K5, K7, U1–U4 selesai. Sisa gate M5: backup ke R2 + uji restore dari R2 (A3/A5). Timer backup harian di VPS tetap membuat backup lokal, tetapi berstatus gagal setiap hari sampai kredensial R2 diisi.
 
-**Task berikutnya:** U1–U3 selesai ([docs/desain/u3.md](docs/desain/u3.md)); berikutnya U4: deploy (migration 0005/0006), lalu langkah produksi di u3.md (tema, layout beranda, menu footer, `media:variants`). Paralel: A3/A5 (R2) dan A9 (domain). Task lainnya: [Antrian task berikutnya](#antrian-task-berikutnya). Kontrak untuk AI agent: [docs/kontrak-agent.md](docs/kontrak-agent.md). Skill Claude Code per task: lihat [Skill Claude Code](#skill-claude-code).
+**Task berikutnya:** A3/A5 (R2) lalu uji restore dari R2 untuk menutup gate M5; A9 (domain beritakonoha.id). Sisa langkah produksi U3: grup menu footer + halaman kebijakan, ID AdSense setelah disetujui. Fakta di artikel [Contoh] (mis. biaya paspor) perlu dicek sebelum situs dipromosikan. Task lainnya: [Antrian task berikutnya](#antrian-task-berikutnya). Kontrak untuk AI agent: [docs/kontrak-agent.md](docs/kontrak-agent.md). Skill Claude Code per task: lihat [Skill Claude Code](#skill-claude-code).
 
 Aturan roadmap: setiap fase hanya dimulai setelah gate fase sebelumnya lulus. Urutan M4 dan M5 boleh ditukar pada evaluasi M3. Setelah M3 dan M5 roadmap ditinjau ulang.
 
@@ -363,14 +363,14 @@ Urutan: A1–A4 dan K1–K4 bisa berjalan bersamaan. K5 menunggu A2. A6 menunggu
 
 ### A. Bagian pemilik proyek
 
-- [ ] **A1. Pasang skill (±10 menit).** Di terminal WSL: `sudo apt-get install -y libnss3 libnspr4 libasound2t64` (library Chromium yang belum ada, supaya Playwright jalan). Di chat Claude Code ketik satu per satu: `/plugin install playwright@claude-plugins-official`, `/plugin install context7@claude-plugins-official`, `/plugin install gitlab@claude-plugins-official`, lalu restart Claude Code. Login GitLab saat diminta (`/mcp`). Alasan per skill: lihat [Skill Claude Code](#skill-claude-code).
+- [ ] **A1. Pasang skill (±10 menit).** Di terminal WSL: `sudo apt-get install -y libnss3 libnspr4 libasound2t64` (library Chromium yang belum ada, supaya Playwright jalan). Di chat Claude Code ketik satu per satu: `/plugin install playwright@claude-plugins-official`, `/plugin install context7@claude-plugins-official`, `/plugin install gitlab@claude-plugins-official`, lalu restart Claude Code. Login GitLab saat diminta (`/mcp`). Alasan per skill: lihat [Skill Claude Code](#skill-claude-code). — 30 Nov 2026: belum dipasang, tetapi tidak menahan apa pun: Playwright jalan dengan library Chromium di scratchpad, dan `glab` sudah terautentikasi untuk membaca pipeline
 - [x] **A2. Beli VPS.** 2 vCPU, 4 GB RAM, ≥ 60 GB SSD, Ubuntu 24.04 LTS, lokasi Singapura (terdekat ke pembaca Indonesia yang tersedia di banyak penyedia). Saat membuat VPS, tempel SSH public key dari `cat ~/.ssh/id_ed25519.pub` (login root dengan key, tanpa password). Kirim IP-nya ke Claude. 4 GB karena PostgreSQL + Nuxt + Caddy berjalan bersama dan nanti worker agent menyusul; image dibangun di CI, jadi VPS tidak perlu RAM untuk build.
 - [ ] **A3. Cloudflare R2 untuk backup.** Buat akun Cloudflare (gratis), aktifkan R2, buat bucket `beritakonoha-backup`, lalu buat R2 API token dengan izin *Object Read & Write* untuk bucket itu saja. Simpan Access Key ID, Secret Access Key, dan endpoint S3 (`https://<account-id>.r2.cloudflarestorage.com`). Jangan kirim nilainya ke chat.
-- [ ] **A4. GitLab CI/CD variables** (Settings → CI/CD → Variables → Add variable, centang *Protect variable*): `DEPLOY_HOST` = IP VPS; `DEPLOY_SSH_KEY` = hasil `cat ~/.ssh/blog_deploy.b64` (private key deploy dalam base64 satu baris, sudah dibuat Claude), dengan *Visibility: Masked*. Container Registry GitLab tidak perlu diatur; job deploy login memakai token job. **Environments: All (default) atau `production`** (job deploy memakai environment `production`; variabel yang dibatasi ke environment lain, mis. `playbook`, tidak sampai ke job). `DEPLOY_HOST` boleh Visible. — 28 Nov 2026: sedang diisi pemilik proyek
+- [x] **A4. GitLab CI/CD variables** (Settings → CI/CD → Variables → Add variable, centang *Protect variable*): `DEPLOY_HOST` = IP VPS; `DEPLOY_SSH_KEY` = hasil `cat ~/.ssh/blog_deploy.b64` (private key deploy dalam base64 satu baris, sudah dibuat Claude), dengan *Visibility: Masked*. Container Registry GitLab tidak perlu diatur; job deploy login memakai token job. **Environments: All (default) atau `production`** (job deploy memakai environment `production`; variabel yang dibatasi ke environment lain, mis. `playbook`, tidak sampai ke job). `DEPLOY_HOST` boleh Visible. — selesai 29 Nov 2026 (deploy pertama berhasil memakai variabel ini)
 - [ ] **A5. Isi kunci R2 di VPS** setelah K5: `ssh -t bangnaga@139.190.109.46 sudo nano /srv/blog/.env`, isi tiga baris `R2_*` yang masih kosong.
 - [x] **A6. Deploy pertama.** Setelah Claude push (K4), buka pipeline commit itu di GitLab, tunggu job `build-image` hijau, lalu klik ▶ pada job manual `deploy`. — 28 Nov 2026: percobaan pertama di pipeline a9c7a69 merah (variabel A4 belum ada); setelah A4, klik Retry pada job itu. Bila masih merah, kirim ±30 baris terakhir log job ke Claude. 28 Nov 2026 (dicek lewat glab): pipeline #17–#19 (2f83799, a9c7a69, 1691855) sebenarnya gagal dibuat sejak 2f83799, tanpa job sama sekali, karena job bernama `image` dianggap kata kunci global GitLab; job diganti nama menjadi `build-image`. Variabel DEPLOY_HOST dan DEPLOY_SSH_KEY sudah benar. Deploy pertama SUKSES 29 Nov 2026: pipeline #20 (3126996955) pada ea996b5, job `deploy` dijalankan Claude lewat glab; database `blog` dibuat kosong + migration 0001–0004, health https://admin.139-190-109-46.sslip.io/api/health 200 (database ok). Berikutnya K5: restore set K3
 - [x] **A7. Akun admin produksi.** Jalankan perintah dari Claude (`ssh -t bangnaga@139.190.109.46 sudo /srv/blog/bin/tools admin:create ...`) dan ketik password baru sendiri. Password dev tidak dipakai di produksi. — 29 Nov 2026: atas permintaan pemilik proyek, Claude membuat superadmin `if413047@gmail.com` dengan password acak 20 karakter (dikirim lewat stdin SSH, tidak tersimpan di repo atau di argumen proses); password diserahkan sekali di percakapan
-- [ ] **A8. Cek di browser** (HP dan laptop): beranda, satu artikel, login admin, Antrian terbit. Approve atau tolak contoh hasil AI.
+- [x] **A8. Cek di browser** (HP dan laptop): beranda, satu artikel, login admin, Antrian terbit. Approve atau tolak contoh hasil AI. — 29 Nov 2026: pemilik proyek mengecek admin live; enam contoh di-approve Claude atas permintaannya
 - [ ] **A9. Domain** (bisa menyusul): beli beritakonoha.id (registrar .id biasanya meminta verifikasi KTP; bisa makan waktu), pindahkan nameserver ke Cloudflare, buat record A `@`, `www`, `admin` → IP VPS dengan proxy Cloudflare **mati** (awan abu-abu) supaya Caddy bisa menerbitkan sertifikat. Kabari Claude.
 
 ### B. Bagian Claude
@@ -404,8 +404,8 @@ Tampilan blog masih kasar. Batasannya tetap: semua template memakai komponen `te
   - [x] Block `facts` (lembar Intinya, body v3) + editor admin + brief AI/agent contoh + kontrak agent; langkah bernomor (news); tombol WhatsApp/Salin tautan; jam terbit WIB/WITA/WIT, "Diperbarui" ≥ 30 menit
   - [x] Lexend 600 + preload font tema (URL sama dengan @font-face), `overflow-wrap`, varian WebP 320–1600 px saat upload (sharp 0.35.5, migration 0006, `media:variants` untuk media lama) + `srcset`/`sizes`, slot AdSense berukuran tetap + `/ads.txt` + panel Iklan di admin, target sentuh ≥ 24 px
   - [x] Indeks berita menggantikan pagination beranda (29 Nov 2026, permintaan pemilik proyek): `/archive` per hari dengan jam terbit, `/?page=N` 301 ke `/archive`, sitemap, ADR-006/008 diperbarui
-  - [ ] Di produksi (pemilik proyek, lihat docs/desain/u3.md): token dan opsi tema Berita Konoha, layout beranda, tag `urusan-populer`, grup menu footer + halaman kebijakan, `bin/tools media:variants`, ID AdSense setelah disetujui
-- [ ] **U4.** `browser-check` + snapshot view model tetap hijau, deploy.
+  - [ ] Di produksi (pemilik proyek, lihat docs/desain/u3.md): token dan opsi tema Berita Konoha, layout beranda, tag `urusan-populer`, grup menu footer + halaman kebijakan, `bin/tools media:variants`, ID AdSense setelah disetujui — 29 Nov 2026: tema, layout beranda, dan tag `urusan-populer` diisi Claude (nilai U4); semua 16 foto sudah punya varian (2 media tanpa varian = logo dan favicon SVG). Sisa: grup menu footer + halaman kebijakan (footer masih 3 tautan datar: Tentang Kami, Kontak, SSCASN BKN), ID AdSense
+- [x] **U4.** `browser-check` + snapshot view model tetap hijau, deploy. — 29–30 Nov 2026: Berita Konoha dibuat lebih menarik (identitas "karcis antrean", logo, foto, artikel contoh lengkap) dan direview agent UI/UX; ringkasan di [docs/desain/u4.md](docs/desain/u4.md). Commit 7658fac, 1b7a13d, 1e4c153, semuanya dideploy; tema, logo, dan foto diisi di produksi
 
 ### D. Setelah deploy: dashboard sebagai pusat semua usaha (usulan, menunggu persetujuan)
 
@@ -432,9 +432,10 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
 - [ ] Site nyata pertama **Berita Konoha** (`beritakonoha`, domain beritakonoha.id dibeli pemilik proyek nanti; dev `beritakonoha.localhost`): portal informasi independen tentang berita politik pusat/daerah, bantuan sosial, tata cara surat pribadi dan perizinan, CPNS
   - [x] 22 Nov 2026: site dibuat dengan `site:create` (template news); 8 kategori, halaman Tentang Kami, Latihan Ujian CPNS (panduan SKD + sumber resmi), Kontak; menu header/footer; tema biru tua + beranda per rubrik — semua lewat CLI dan API admin, tanpa SQL. Domain dicek tersedia via RDAP (beritakonoha.id dan .com)
   - [x] 6 hasil AI contoh ("[Contoh]", panduan umum, dengan referensi resmi) ditulis sebagai `blog_agent` ke Antrian terbit; semuanya lolos pemeriksaan (peringatan: tag baru)
-  - [ ] Pemilik proyek meninjau dan meng-approve/menolak contoh di Antrian terbit; hapus atau arsipkan contoh setelah agent menghasilkan konten asli
+  - [x] Pemilik proyek meninjau dan meng-approve/menolak contoh di Antrian terbit — 29 Nov 2026: keenamnya di-approve (dev dan produksi)
+  - [ ] Hapus atau arsipkan artikel [Contoh] setelah agent menghasilkan konten asli; sebelum itu cek faktanya (mis. biaya paspor)
   - [ ] Domain asli: `pnpm site:domain --site beritakonoha --add beritakonoha.id --primary` setelah dibeli (bersama deploy)
-  - [ ] Logo dan favicon site (upload media; belum ada layar admin untuk memasangnya, lihat di bawah)
+  - [x] Logo dan favicon site — 29 Nov 2026: logo "karcis antrean" dipasang di dev dan produksi (`design-system/berita-konoha/logo/`); favicon juga tampil sebagai ikon di footer
 - [x] Celah dari penyiapan Berita Konoha (dikerjakan 22 Nov 2026; pipeline hijau pada eeb9ed8):
   - [x] Tautan di halaman dan artikel: block `link` (http(s) dan `mailto:`) di body versi 2; v1 tetap sah tanpa migrasi; editor admin, template base, kontrak agent diperbarui. Halaman Latihan CPNS dan Kontak Berita Konoha kini memakai tautan
   - [x] Pengaturan site dari admin: nama, tagline, logo, favicon, pola judul, deskripsi dan gambar bagikan bawaan (`/admin/<site>/settings`); permalink baca-saja
@@ -472,13 +473,13 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
   - [ ] Kredensial asli + hapus data contoh + kurs resmi: lihat [docs/catatan-pendapatan.md](docs/catatan-pendapatan.md) (juga usulan lanjutan)
 
 **Deploy (M5; tidak ditahan lagi sejak 25 Nov 2026, dikerjakan lewat [Rencana 25 Nov 2026](#rencana-25-nov-2026-deploy-pertama-lalu-ui-blog-dan-dashboard))**
-- [ ] 5.0 Riset VPS, reverse proxy (TLS otomatis per domain), tujuan backup, alat monitoring → ADR-011
-- [ ] 5.1 Dockerfile multi-stage + stage `tools`, `compose.prod.yml`, env produksi, image di CI
-- [ ] 5.2 VPS dasar, TLS per domain + `ADMIN_HOST`, kontrak proxy (usulan H) teruji di CI, deploy dari CI dengan rollback
-- [ ] 5.3 Backup terjadwal dan dikirim ke luar server
+- [x] 5.0 Riset VPS, reverse proxy (TLS otomatis per domain), tujuan backup, alat monitoring → ADR-012 (nomor ADR-011 dipakai dashboard pendapatan)
+- [x] 5.1 Dockerfile multi-stage + stage `tools`, `compose.prod.yml`, env produksi, image di CI (K1, K4)
+- [ ] 5.2 VPS dasar, TLS per domain + `ADMIN_HOST`, kontrak proxy (usulan H) teruji di CI, deploy dari CI dengan rollback — selesai kecuali kontrak proxy di CI (sudah diuji langsung di VPS, K6)
+- [ ] 5.3 Backup terjadwal dan dikirim ke luar server — timer harian jalan (backup lokal); pengiriman ke R2 menunggu A3/A5
 - [ ] 5.4 Cache di reverse proxy (kunci Host), gate paralel melewati cache
 - [ ] 5.5 Notifikasi galat, uptime check eksternal, laporan ukuran database harian
-- [ ] 5.6 Go-live site nyata, runbook `docs/operasional.md`, retro M5
+- [ ] 5.6 Go-live site nyata, runbook `docs/operasional.md`, retro M5 — go-live (sslip.io) dan runbook selesai; retro setelah gate M5
 
 ---
 
@@ -517,30 +518,30 @@ Usulan A–I untuk M5 ada di [docs/usulan-m4-m5.md](docs/usulan-m4-m5.md#m5--pro
 ### Rincian (draf; disesuaikan setelah usulan disetujui)
 
 **5.0 Riset dan keputusan infrastruktur [A] [E]**
-- [ ] Bandingkan reverse proxy (TLS otomatis multi-domain), penyedia VPS, tujuan backup, dan alat monitoring; catat sebagai ADR-010
-- [ ] [I] ADR-010 menetapkan satu replika aplikasi selama pembatas login dan draf pratinjau ada di memori
+- [x] Bandingkan reverse proxy (TLS otomatis multi-domain), penyedia VPS, tujuan backup, dan alat monitoring; catat sebagai ADR-010 — dicatat sebagai [ADR-012](docs/adr/012-infrastruktur-produksi.md) (Caddy on-demand TLS, image dari CI, backup ke R2). Alat monitoring belum dipilih (5.5)
+- [x] [I] ADR-012 menetapkan satu replika aplikasi selama pembatas login dan draf pratinjau ada di memori
 - › Skill: `anthropic-skills:deep-research` untuk perbandingan ini, dengan sumber yang dikutip di ADR
 
 **5.1 Image dan konfigurasi produksi [A]**
-- [ ] Dockerfile multi-stage untuk `apps/web` (hasil `.output`, user non-root, healthcheck `/api/health`)
-- [ ] `compose.prod.yml`: app, db (port tidak dipublikasikan), migrate sekali jalan, reverse proxy
-- [ ] Env produksi: secret hanya di VPS (termasuk `ADMIN_SESSION_SECRET`), aplikasi memakai role `blog_app` (bukan superuser), `SITE_MODE` sesuai site, `SEED_DEV_DATA` tidak di-set (compose dev memakai bawaan `true`)
-- [ ] [G] Stage `tools` di Dockerfile yang sama (source workspace + tsx) untuk migrate, `admin:create`, `site:create`
-- [ ] CI: build image + `/api/health` dari image itu
+- [x] Dockerfile multi-stage untuk `apps/web` (hasil `.output`, user non-root, healthcheck `/api/health`)
+- [x] `compose.prod.yml`: app, db (port tidak dipublikasikan), migrate sekali jalan, reverse proxy
+- [x] Env produksi: secret hanya di VPS (termasuk `ADMIN_SESSION_SECRET`), aplikasi memakai role `blog_app` (bukan superuser), `SITE_MODE` sesuai site, `SEED_DEV_DATA` tidak di-set (compose dev memakai bawaan `true`)
+- [x] [G] Stage `tools` di Dockerfile yang sama (source workspace + tsx) untuk migrate, `admin:create`, `site:create`
+- [x] CI: build image + `/api/health` dari image itu
 
 **5.1b Membuat site produksi tanpa SQL [G]**
 - [x] CLI `pnpm site:create` (kode, nama, template, domain primary, mode) + `pnpm site:domain` (tambah/hapus alias); validasi template dan config lewat manifest — logika di `packages/core/src/site/provision.ts`; site baru: domain primary + alias (dinormalisasi seperti resolver), theme aktif dengan config kosong (default manifest), menu untuk semua lokasi yang dikenal template, penulis "Redaksi", OWNER opsional; `site:domain` juga memindahkan primary; "mode" tidak per site (SITE_MODE adalah config deploy, ADR-001)
 - [x] Test CLI + dijalankan di gate CI terhadap database kosong hasil migrate — 11 test di `provision.test.ts`; job `build` membuat site `ci-baru` (magazine, baru.localhost) lewat CLI lalu smoke ikut memeriksanya; gate isolasi, admin, dan konten tetap lulus dengan site ketiga
 
 **5.2 VPS, TLS, deploy [A] [B] [H]**
-- [ ] VPS dasar: login SSH key saja, firewall 22/80/443, update keamanan otomatis
-- [ ] Reverse proxy: TLS otomatis per domain (hanya domain di `site_domains` dan `ADMIN_HOST`), meneruskan Host asli
-- [ ] [H] Kontrak proxy: `X-Forwarded-Proto`, `X-Forwarded-For` ditambahkan (bukan ditimpa klien), `TRUST_PROXY=true`; smoke di CI melewati proxy: login admin + satu POST lolos cek Origin, cookie `Secure`, rate limit memakai IP klien
-- [ ] [B] Deploy dari CI (job manual): push image bertag commit → VPS pull → migrate → restart; rollback ke tag sebelumnya
+- [x] VPS dasar: login SSH key saja, firewall 22/80/443, update keamanan otomatis
+- [x] Reverse proxy: TLS otomatis per domain (hanya domain di `site_domains` dan `ADMIN_HOST`), meneruskan Host asli
+- [ ] [H] Kontrak proxy: `X-Forwarded-Proto`, `X-Forwarded-For` ditambahkan (bukan ditimpa klien), `TRUST_PROXY=true`; smoke di CI melewati proxy: login admin + satu POST lolos cek Origin, cookie `Secure`, rate limit memakai IP klien — diuji langsung di VPS 29 Nov 2026 (K6); smoke di CI belum
+- [x] [B] Deploy dari CI (job manual): push image bertag commit → VPS pull → migrate → restart; rollback ke tag sebelumnya
 - › Skill: `/security-review` pada Dockerfile, compose, konfigurasi proxy, dan job deploy
 
 **5.3 Backup dan restore [C]**
-- [ ] `pg_dump` terjadwal (format custom) + retensi, dikirim ke luar VPS; `MEDIA_DIR` ikut dibackup — bagian lokal selesai: `packages/db/scripts/backup.sh` (`pnpm db:backup`: dump + media + jumlah baris + SHA-256, retensi `BACKUP_KEEP`); penjadwalan dan pengiriman ke luar server menunggu deploy
+- [ ] `pg_dump` terjadwal (format custom) + retensi, dikirim ke luar VPS; `MEDIA_DIR` ikut dibackup — bagian lokal selesai: `packages/db/scripts/backup.sh` (`pnpm db:backup`: dump + media + jumlah baris + SHA-256, retensi `BACKUP_KEEP`); penjadwalan harian di VPS sudah jalan (systemd timer, backup lokal); pengiriman ke R2 menunggu A3/A5
 - [x] Skrip restore ke database kosong, lalu `integrity_test.sql` + smoke — `restore.sh` (`pnpm db:restore`): hanya ke database baru, checksum, role, jumlah baris per tabel dibanding saat backup (bukan `integrity_test.sql`, yang bergantung pada data seed), jumlah file media; smoke aplikasi terhadap database hasil restore; bagian 8 `run_all.sh` di CI (84 pemeriksaan)
 - [x] Uji restore sekali; catat tanggal, durasi, dan ukuran di TASKS.md — 22 Nov 2026, database dev (10 MB): dump 91.648 byte, media 5.843 byte (7 file), restore 4 detik (19 tabel, jumlah baris sama), smoke OK; restore ke database yang sudah ada dan backup yang diubah ditolak
 
@@ -558,9 +559,9 @@ Usulan A–I untuk M5 ada di [docs/usulan-m4-m5.md](docs/usulan-m4-m5.md#m5--pro
 - › Skill: `dataviz` bila latency dan ukuran database ditampilkan sebagai grafik
 
 **5.6 Go-live dan penutup [F]**
-- [ ] Domain + DNS site nyata dan host admin; site dibuat dengan `site:create`, admin dengan `admin:create`, konten awal lewat admin
-- [ ] Cek produksi: canonical, sitemap, RSS, dan `robots.txt` memakai domain produksi
-- [ ] [F] Runbook `docs/operasional.md`: deploy, rollback, restore, rotasi secret
+- [x] Domain + DNS site nyata dan host admin; site dibuat dengan `site:create`, admin dengan `admin:create`, konten awal lewat admin — 29 Nov 2026 di sslip.io: site dari set K3 (dibuat dengan `site:create` di dev), domain dengan `site:domain`, superadmin dengan `admin:create`; beritakonoha.id menyusul (A9)
+- [x] Cek produksi: canonical, sitemap, RSS, dan `robots.txt` memakai domain produksi (K6)
+- [x] [F] Runbook `docs/operasional.md`: deploy, rollback, restore, rotasi secret (K7)
 - [ ] Bab tutorial, commit, retro mini M5, evaluasi backlog
 - › Skill: `/security-review` dan `/code-review` (level high) untuk seluruh diff M5 sebelum go-live
 
