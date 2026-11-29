@@ -53,8 +53,9 @@ const PROVIDER_LABEL: Record<Extract<BlockView, { type: 'embed' }>['provider'], 
           :image="block.image"
           sizes="(min-width: 45rem) 44rem, 100vw"
         />
-        <figcaption v-if="block.caption || block.image.credit || block.image.sourceUrl">
-          {{ block.caption }}
+        <!-- Keterangan block menimpa keterangan bawaan media (pustaka media). -->
+        <figcaption v-if="block.caption || block.image.caption || block.image.credit || block.image.sourceUrl">
+          {{ block.caption || block.image.caption }}
           <ImageCredit :image="block.image" />
         </figcaption>
       </figure>

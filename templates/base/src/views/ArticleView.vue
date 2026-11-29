@@ -124,6 +124,12 @@ const layout = computed(() => {
       :blocks="layout.rest"
       :offset="layout.restOffset"
     />
+    <!-- Bagikan lagi di akhir: pembaca dari WhatsApp biasanya membagikan setelah selesai membaca. -->
+    <ShareButtons
+      class="share--end"
+      :url="vm.shareUrl"
+      :title="vm.title"
+    />
     <RelatedGuides
       v-if="layout.more.length > 0"
       :items="layout.more"

@@ -13,15 +13,17 @@ import inter700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url'
 import lexend600 from '@fontsource/lexend/files/lexend-latin-600-normal.woff2?url'
 import merriweather400 from '@fontsource/merriweather/files/merriweather-latin-400-normal.woff2?url'
 import merriweather700 from '@fontsource/merriweather/files/merriweather-latin-700-normal.woff2?url'
+import jakarta800 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2?url'
 import sourceSans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2?url'
 import sourceSans700 from '@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2?url'
 import type { FontName } from './config'
 
-/** Bobot isi (400) dan judul (700; Lexend hanya punya 600) per font. */
+/** Bobot isi (400) dan judul (700; Lexend hanya 600, Plus Jakarta Sans hanya 800) per font. */
 const FILES: Record<FontName, { body: string; heading: string }> = {
   'Inter': { body: inter400, heading: inter700 },
   'Lexend': { body: lexend600, heading: lexend600 },
   'Merriweather': { body: merriweather400, heading: merriweather700 },
+  'Plus Jakarta Sans': { body: jakarta800, heading: jakarta800 },
   'Source Sans 3': { body: sourceSans400, heading: sourceSans700 },
 }
 

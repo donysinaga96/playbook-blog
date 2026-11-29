@@ -1,82 +1,84 @@
 /*
- * News: tampilan harian yang padat informasi. Kepala halaman rata kiri
- * dengan garis tebal warna primer di bawah menu; halaman depan dibuka
- * dengan judul utama besar ber-serif, judul lain dalam dua kolom
- * bergaris; kartu berupa media horizontal (gambar kiri, teks kanan)
- * tanpa bayangan. Semua di bawah .tpl-news agar tidak bocor ke site lain
- * di server yang sama (ADR-005).
+ * News: portal berita dan panduan, dirancang dari layar HP ke atas
+ * (design-system/berita-konoha/MASTER.md). Semua di bawah .tpl-news agar
+ * tidak bocor ke site lain di server yang sama (ADR-005); warna hanya dari
+ * token tema (primary, surface, text, accent), jadi site lain yang memakai
+ * news (mis. Dapur Nusantara) mendapat bentuk yang sama dengan warnanya
+ * sendiri.
+ *
+ * Satu ciri khas: karcis antrean. Bentuk karcis (persegi dengan takik
+ * setengah lingkaran di kiri dan kanan, warna sorotan) hanya dipakai untuk
+ * angka yang memang urutan: nomor langkah dan peringkat "Urusan paling
+ * dicari". Sisanya tenang: latar putih untuk bacaan, garis tipis, tanpa
+ * bayangan dekoratif.
  */
 
 .tpl-news {
   --container: 70rem;
-  --rule: 3px solid var(--color-text);
+  /* Takik karcis: dua lingkaran transparan di sisi kiri dan kanan. */
+  /* Teks redup ≥ 7:1 di putih dan ≈ 7:1 di latar pucat (base: 62% = 5:1). */
+  --c-muted: color-mix(in srgb, var(--color-text) 75%, var(--color-surface));
+  --ticket-mask:
+    radial-gradient(circle at 0 50%, transparent 0.3rem, #000 calc(0.3rem + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.3rem, #000 calc(0.3rem + 0.5px)) right / 51% 100% no-repeat;
 
   font-size: 1.0625rem;
 }
 
 .tpl-news h1,
 .tpl-news h2,
-.tpl-news h3 {
-  font-weight: 900;
+.tpl-news h3,
+.tpl-news h4 {
+  font-weight: 800;
   letter-spacing: -0.01em;
+  /* Spasi bawaan Plus Jakarta Sans sempit pada bobot 800; judul jadi lebih mudah dipindai. */
+  word-spacing: 0.06em;
+  text-wrap: balance;
 }
 
-/* Isi artikel: satu ukuran baca untuk paragraf, daftar, dan langkah
-   (18 px di HP, 19 px di layar lebar; MASTER.md), teks kecil minimal 15 px. */
-.tpl-news .view--article .prose {
-  font-size: 1.125rem;
-  line-height: 1.65;
+/* Judul kartu dan judul artikel: pretty (hindari satu kata yatim) tanpa
+   memendekkan baris seperti balance, agar kartu tidak bertambah tinggi. */
+.tpl-news .article-card__title,
+.tpl-news .article__title {
+  text-wrap: pretty;
 }
 
-.tpl-news .article-card__category,
-.tpl-news .article__category,
-.tpl-news .article__meta,
-.tpl-news .article__image figcaption,
-.tpl-news .prose__figure figcaption {
-  font-size: 0.9375rem;
+/* Gambar selebar layar di HP: keluar dari gutter 16 px kiri dan kanan. */
+.tpl-news .article__image,
+.tpl-news .prose__figure,
+.tpl-news .prose__embed--frame,
+.tpl-news .article-card--lead .article-card__media {
+  display: block;
+  margin-inline: calc(-1 * var(--space));
 }
 
-@media (min-width: 62.5rem) {
-  .tpl-news .view--article .prose {
-    font-size: 1.1875rem;
+@media (max-width: 37.5rem) {
+  .tpl-news .article__image img,
+  .tpl-news .prose__figure img,
+  .tpl-news .prose__embed--frame iframe,
+  .tpl-news .article-card--lead .article-card__media img {
+    border-radius: 0;
+  }
+
+  .tpl-news .article__image figcaption,
+  .tpl-news .prose__figure figcaption,
+  .tpl-news .prose__embed--frame figcaption {
+    padding-inline: var(--space);
   }
 }
 
-/* Daftar bernomor = langkah: nomor dalam kotak, satu langkah per baris
-   dengan garis pemisah (panduan "cara mengurus ..."; MASTER.md komponen 4). */
-.tpl-news .prose ol {
-  list-style: none;
-  counter-reset: langkah;
-  padding: 0;
+@media (min-width: 37.5rem) {
+  .tpl-news .article__image,
+  .tpl-news .prose__figure,
+  .tpl-news .prose__embed--frame,
+  .tpl-news .article-card--lead .article-card__media {
+    margin-inline: 0;
+  }
 }
 
-.tpl-news .prose ol > li {
-  counter-increment: langkah;
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.75rem;
-  padding-block: 0.75rem;
-}
+/* ---------- Kepala halaman (bentuk left/centered) --------------------- */
 
-.tpl-news .prose ol > li + li {
-  border-top: 1px solid var(--c-border);
-}
-
-.tpl-news .prose ol > li::before {
-  content: counter(langkah);
-  display: grid;
-  place-items: center;
-  height: 2.25rem;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-card);
-  color: var(--color-primary);
-  font-family: var(--f-heading);
-  font-weight: 700;
-}
-
-/* ---------- Kepala halaman ------------------------------------------- */
-
-.tpl-news .site-header {
+.tpl-news .site-header:not(.site-header--compact) {
   border-bottom: 0;
 }
 
@@ -91,14 +93,12 @@
 
 .tpl-news .site-header__name {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 900;
   letter-spacing: -0.02em;
 }
 
 .tpl-news .site-header__tagline {
   align-self: flex-end;
   padding-bottom: 0.25rem;
-  font-style: italic;
 }
 
 .tpl-news .site-header__date {
@@ -125,52 +125,214 @@
   border-top: 3px solid var(--color-primary);
 }
 
-/* ---------- Judul section dan listing -------------------------------- */
+/* ---------- Kepala halaman compact ----------------------------------- */
 
-.tpl-news .section__head {
-  padding-top: 0.5rem;
-  border-top: var(--rule);
+.tpl-news .site-header--compact .site-header__name {
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+}
+
+.tpl-news .site-header--compact .site-header__logo {
+  height: 1.875rem;
+}
+
+@media (min-width: 62.5rem) {
+  .tpl-news .site-header--compact .site-header__logo {
+    height: 2.25rem;
+  }
+}
+
+.tpl-news .site-header--compact .site-header__toggle {
+  border-color: color-mix(in srgb, var(--color-surface) 35%, transparent);
+}
+
+/* HP: rubrik sebaris di bawah logo, bisa digeser ke samping. Pembaca dari
+   Google atau WhatsApp langsung melihat rubrik lain tanpa membuka Menu. */
+@media (max-width: 62.4375rem) {
+  .tpl-news .site-header--compact .site-header__bar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .tpl-news .site-header--compact .site-header__inline {
+    display: block;
+    order: 3;
+    flex-basis: calc(100% + 2 * var(--space));
+    margin-inline: calc(-1 * var(--space));
+    padding-inline: calc(var(--space) - 0.625rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid color-mix(in srgb, var(--color-surface) 15%, transparent);
+  }
+
+  .tpl-news .site-header--compact .site-header__inline::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tpl-news .site-header__inline .menu-tree--root {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .tpl-news .site-header__inline .menu-tree__link {
+    display: block;
+    padding: 0.75rem 0.625rem;
+    color: var(--color-surface);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .tpl-news .site-header__inline .menu-tree--sub {
+    display: none;
+  }
+}
+
+/* ---------- Kotak cari: pita warna primer menyambung header ----------- */
+
+/* Di puncak beranda pita menempel ke header (padding atas layout__main 2rem). */
+.tpl-news .view--home > .search-box:first-child {
+  margin-top: -2rem;
+}
+
+/* Selebar layar di semua ukuran: bayangan selebar viewport dipotong
+   clip-path ke tinggi pita, tanpa elemen pembungkus tambahan. */
+.tpl-news .search-box {
+  padding-block: 1.25rem 1.5rem;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 100vmax var(--color-primary);
+  clip-path: inset(0 -100vmax);
+  color: var(--color-surface);
+}
+
+.tpl-news .search-box__title {
+  margin-bottom: 0.875rem;
+  color: inherit;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.tpl-news .search-box__label {
+  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  font-weight: 600;
+}
+
+.tpl-news .search-box__row input {
+  border-color: var(--color-surface);
+}
+
+.tpl-news .search-box__row button {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.tpl-news .search-box__hint {
+  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+}
+
+.tpl-news .search-box :focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Judul section -------------------------------------------- */
+
+.tpl-news .section + .section {
+  margin-top: 2.25rem;
+}
+
+.tpl-news .section--hero + .section {
+  margin-top: 1.25rem;
+}
+
+.tpl-news .search-box + .section--hero {
+  margin-top: 1.25rem;
+}
+
+.tpl-news .section__head,
+.tpl-news .home__latest > .section-title,
+.tpl-news .listing__title {
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  border: 0;
 }
 
 .tpl-news .section-title {
-  font-size: 1.125rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
 }
 
 .tpl-news .section-title a:hover {
   color: var(--color-primary);
 }
 
-.tpl-news .home__latest > .section-title {
-  padding-top: 0.5rem;
-  border-top: var(--rule);
-}
-
 .tpl-news .section__more {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.9375rem;
 }
 
-/* ---------- Daftar judul: judul utama + dua kolom -------------------- */
+/* ---------- Urusan paling dicari: peringkat bernomor karcis ---------- */
 
-.tpl-news .section--headline-list .section__head {
-  border-top-color: var(--color-primary);
+.tpl-news .guide-list {
+  counter-reset: peringkat;
 }
+
+.tpl-news .guide-list__item {
+  counter-increment: peringkat;
+}
+
+.tpl-news .guide-list__link {
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.125rem 0.875rem;
+  padding-block: 0.875rem;
+}
+
+.tpl-news .guide-list__link::before {
+  content: counter(peringkat);
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-family: var(--f-heading);
+  font-weight: 800;
+  border-radius: 4px;
+  -webkit-mask: var(--ticket-mask);
+  mask: var(--ticket-mask);
+}
+
+.tpl-news .guide-list__title,
+.tpl-news .guide-list__category {
+  grid-column: 2;
+}
+
+.tpl-news .guide-list__fact {
+  grid-column: 3;
+}
+
+.tpl-news .guide-list__link:hover .guide-list__title {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ---------- Daftar judul --------------------------------------------- */
 
 .tpl-news .headline-list__item {
   padding-block: 1rem;
 }
 
 .tpl-news .headline-list__title {
-  font-size: 1.25rem;
-  font-weight: 900;
+  font-size: 1.1875rem;
 }
 
-/* Judul pertama dibuat besar hanya bila daftar judul MEMBUKA beranda
-   (tanpa hero sebelumnya); di bawah hero, daftar seragam agar tidak
-   bersaing dengan berita utama (audit U1 #5). */
 .tpl-news .view--home > .section--headline-list:first-child .headline-list__item:first-child .headline-list__title {
   font-size: clamp(1.75rem, 4.5vw, 2.75rem);
   line-height: 1.15;
-  letter-spacing: -0.02em;
   max-width: 24ch;
 }
 
@@ -184,27 +346,22 @@
     grid-column: 1 / -1;
     padding-bottom: 1.5rem;
   }
-
-  /* Kolom kanan dipisah garis vertikal. */
-  .tpl-news .view--home > .section--headline-list:first-child .headline-list__item:nth-child(odd):not(:first-child),
-  .tpl-news .section--headline-list:not(:first-child) .headline-list__item:nth-child(even) {
-    padding-left: 2rem;
-    border-left: 1px solid var(--c-border);
-  }
 }
 
-/* ---------- Kartu: media horizontal ---------------------------------- */
+/* ---------- Kartu ---------------------------------------------------- */
 
+/* HP: baris ringkas, judul di kiri dan gambar persegi kecil di kanan, agar
+   satu layar memuat 4-5 judul. Ringkasan dan penulis hanya di kartu utama. */
 .tpl-news .article-list {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 0 2rem;
 }
 
 .tpl-news .article-card {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
+  grid-template-columns: minmax(0, 1fr) 6rem;
   align-items: start;
-  gap: 1rem;
+  gap: 0.875rem;
   padding-block: 1rem;
   border-bottom: 1px solid var(--c-border);
 }
@@ -213,68 +370,266 @@
   grid-template-columns: 1fr;
 }
 
+.tpl-news .article-card__media {
+  order: 2;
+}
+
+.tpl-news .article-card__media img {
+  width: 100%;
+  aspect-ratio: 1 / 1 !important; /* menimpa rasio 16/9 dari komponen untuk thumbnail */
+  border-radius: var(--radius-card);
+}
+
 .tpl-news .article-card__body {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
+.tpl-news .article-card__category {
+  font-size: 0.9375rem;
+}
+
 .tpl-news .article-card__title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.3;
 }
 
-.tpl-news .article-card__excerpt {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 0.9375rem;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.tpl-news .article-card__excerpt,
+.tpl-news .article-card__meta .article-card__author {
+  display: none;
 }
 
 .tpl-news .article-card__meta {
+  margin: 0;
   font-size: 0.9375rem;
 }
 
-/* Kartu utama (hero, home tanpa section): gambar besar di kanan. */
+/* Kartu utama (hero): gambar lebar di atas, judul besar, ringkasan tampil.
+   Di HP hanya hero yang selebar layar; kartu pertama deret (Terbaru, strip
+   rubrik) baru dibesarkan mulai 48rem agar tidak terbaca sebagai hero kedua. */
 .tpl-news .article-card--lead {
   grid-template-columns: 1fr;
+  gap: 0.75rem;
   padding-top: 0;
 }
 
-@media (min-width: 48rem) {
-  .tpl-news .article-card--lead {
-    grid-template-columns: 2fr 3fr;
-    gap: 2rem;
-  }
+.tpl-news .article-card--lead .article-card__media {
+  order: 0;
+}
 
-  .tpl-news .article-card--lead .article-card__media {
-    order: 2;
-  }
+.tpl-news .article-card--lead .article-card__media img {
+  aspect-ratio: 16 / 9 !important;
 }
 
 .tpl-news .article-card--lead .article-card__title {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1.625rem, 6.5vw, 2.25rem);
   line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.tpl-news .article-card--lead .article-card__excerpt {
+  display: block;
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.tpl-news .section--hero .article-card--lead {
+  border-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .tpl-news .category-strip__list > .article-card:first-child,
+  .tpl-news .section--latest-grid .article-card:first-child {
+    grid-template-columns: 1fr;
+    grid-row: span 3;
+    gap: 0.75rem;
+    padding-top: 0;
+  }
+
+  .tpl-news .category-strip__list > .article-card:first-child .article-card__media,
+  .tpl-news .section--latest-grid .article-card:first-child .article-card__media {
+    order: 0;
+  }
+
+  .tpl-news .category-strip__list > .article-card:first-child .article-card__media img,
+  .tpl-news .section--latest-grid .article-card:first-child .article-card__media img {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .tpl-news .category-strip__list > .article-card:first-child .article-card__title,
+  .tpl-news .section--latest-grid .article-card:first-child .article-card__title {
+    font-size: 1.3125rem;
+    line-height: 1.25;
+  }
+
+  .tpl-news .category-strip__list > .article-card:first-child .article-card__excerpt,
+  .tpl-news .section--latest-grid .article-card:first-child .article-card__excerpt {
+    display: block;
+    margin: 0;
+    color: var(--c-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Strip berisi satu artikel: tanpa kolom kanan kosong. */
+  .tpl-news .category-strip__list:has(> :only-child) {
+    grid-template-columns: minmax(0, 36rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .tpl-news .article-card {
+    grid-template-columns: minmax(0, 1fr) 8rem;
+  }
+
+  .tpl-news .article-card--lead {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
 }
 
 /* ---------- Artikel ------------------------------------------------- */
 
 .tpl-news .article__header {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--c-border);
+  margin-bottom: 1.25rem;
+}
+
+.tpl-news .article__category {
+  font-size: 0.9375rem;
 }
 
 .tpl-news .article__title {
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
+  margin-block: 0.25rem 0.75rem;
+  font-size: clamp(1.75rem, 7vw, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .tpl-news .article__excerpt {
-  font-family: var(--f-heading);
-  font-size: 1.1875rem;
+  margin-block: 0 1rem;
+  color: color-mix(in srgb, var(--color-text) 80%, var(--color-surface));
+  font-size: 1.125rem;
   line-height: 1.5;
+}
+
+.tpl-news .article__meta {
+  font-size: 0.9375rem;
+}
+
+.tpl-news .article__image {
+  margin-block: 0 1.5rem;
+}
+
+.tpl-news figcaption {
+  margin-top: 0.5rem;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* Kredit foto di baris sendiri, tegak dan kecil: terbaca tapi tidak
+   bersaing dengan keterangan. */
+.tpl-news .prose__credit {
+  display: block;
+  margin: 0.125rem 0 0;
+  font-size: 0.9375rem;
+  font-style: normal;
+}
+
+.tpl-news .prose__credit a {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* Isi artikel: 18 px di HP, 19 px di layar lebar (MASTER.md). */
+.tpl-news .view--article .prose {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 62.5rem) {
+  .tpl-news .view--article .prose {
+    font-size: 1.1875rem;
+  }
+}
+
+.tpl-news .prose h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.tpl-news .prose h3 {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.tpl-news .prose__figure {
+  margin-block: 0.5rem 1.5rem;
+}
+
+/* Foto potret tidak memenuhi satu layar penuh: dibatasi tinggi, sisa
+   ruang diberi latar pucat. */
+.tpl-news .prose__figure img {
+  width: 100%;
+  max-height: min(55svh, 26rem);
+  object-fit: contain;
+  background: var(--c-tint);
+}
+
+.tpl-news .prose__embed--frame iframe {
+  background: color-mix(in srgb, var(--color-text) 90%, var(--color-surface));
+}
+
+/* Daftar bernomor = langkah: nomor di karcis sorotan. */
+.tpl-news .prose ol {
+  list-style: none;
+  counter-reset: langkah;
+  padding: 0;
+}
+
+.tpl-news .prose ol > li {
+  counter-increment: langkah;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding-block: 0.75rem;
+}
+
+.tpl-news .prose ol > li + li {
+  border-top: 1px solid var(--c-border);
+}
+
+.tpl-news .prose ol > li::before {
+  content: counter(langkah);
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  margin-top: 0.125rem;
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-family: var(--f-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  -webkit-mask: var(--ticket-mask);
+  mask: var(--ticket-mask);
+}
+
+.tpl-news .prose ul {
+  padding-left: 1.25rem;
+}
+
+.tpl-news .prose ul > li + li {
+  margin-top: 0.375rem;
+}
+
+.tpl-news .prose ul > li::marker {
+  color: var(--color-primary);
 }
 
 .tpl-news .prose > p:first-of-type {
@@ -282,29 +637,243 @@
 }
 
 .tpl-news .prose blockquote {
-  padding-left: 1rem;
-  border-left: 4px solid var(--color-primary);
+  margin-block: 2rem;
+  padding: 0 0 0 1.125rem;
+  border-left: 5px solid var(--color-accent);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tpl-news .prose blockquote p {
+  margin: 0 0 0.5rem;
+}
+
+.tpl-news .prose blockquote footer {
+  font-family: var(--f-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Lembar Intinya: kepala warna primer, garis sobek bertakik di bawahnya
+   (karcis), label di kolom kiri. */
+.tpl-news .facts {
+  position: relative;
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-surface));
+  overflow: visible;
+}
+
+.tpl-news .prose .facts__title {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+}
+
+.tpl-news .facts__title {
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  font-size: 1.125rem;
+}
+
+.tpl-news .facts__list {
+  grid-template-columns: minmax(4.5rem, 26%) minmax(0, 1fr);
+}
+
+.tpl-news .facts__list > dt:first-of-type,
+.tpl-news .facts__list > dt:first-of-type + dd {
+  border-top: 0;
+}
+
+.tpl-news .facts__list dt {
+  background: none;
+  color: var(--c-muted);
+}
+
+.tpl-news .facts__list dd {
+  font-weight: 600;
+}
+
+.tpl-news .facts__note {
+  margin-top: 0.125rem;
+  font-weight: 400;
+}
+
+.tpl-news .facts mark {
+  padding: 0.0625rem 0.375rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.tpl-news .facts__source {
+  border-top: 1px dashed color-mix(in srgb, var(--color-primary) 45%, var(--color-surface));
+  background: var(--c-tint);
+  border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
+}
+
+.tpl-news .share {
+  margin-bottom: 1.5rem;
+}
+
+.tpl-news .prose__link {
+  position: relative;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--c-border);
+  background: var(--c-tint);
+}
+
+/* Seluruh kotak bisa diketuk (target besar di HP). */
+.tpl-news .prose__link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.tpl-news .prose__link a {
   font-family: var(--f-heading);
-  font-size: 1.25rem;
+  font-weight: 800;
 }
 
-.tpl-news .listing__title {
-  padding-top: 0.5rem;
-  border-top: var(--rule);
+/* Panduan serupa di tengah artikel: kotak pucat, bukan garis tepi. */
+.tpl-news .related--inline {
+  padding: 0.75rem 1rem 0.25rem;
+  border-left: 0;
+  border-radius: var(--radius-card);
+  background: var(--c-tint);
 }
 
-/* Tag mengikuti sudut kartu, bukan pil bulat seperti base. */
+.tpl-news .related--inline .related__headline {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.tpl-news .related--list .related__title {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 1.375rem;
+}
+
+.tpl-news .article__references {
+  border-top: 1px solid var(--c-border);
+}
+
 .tpl-news .article__tags a {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-card);
+  background: var(--c-tint);
+  border-color: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* ---------- Indeks berita -------------------------------------------- */
+
+.tpl-news .home__archive-link {
   border-radius: var(--radius-card);
 }
 
-/* ---------- Kaki halaman -------------------------------------------- */
+/* ---------- Kaki halaman: blok warna primer ------------------------- */
 
 .tpl-news .site-footer {
-  border-top: 4px solid var(--color-primary);
+  margin-top: 1.5rem;
+  border-top: 0;
+  background: var(--color-primary);
+  /* Baris pertama = cadangan untuk WebView lama tanpa color-mix(). */
+  color: var(--color-surface);
+  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.tpl-news .site-footer a {
+  color: inherit;
+}
+
+.tpl-news .site-footer a:hover {
+  color: var(--color-surface);
+}
+
+.tpl-news .site-footer a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .tpl-news .site-footer__name,
 .tpl-news .site-footer__heading {
-  color: var(--color-text);
+  color: var(--color-surface);
+}
+
+.tpl-news .site-footer__name {
+  font-family: var(--f-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.tpl-news .site-footer__copy {
+  border-top-color: color-mix(in srgb, var(--color-surface) 20%, transparent);
+  color: var(--color-surface);
+  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+}
+
+/* ---------- Tambahan review UI/UX (U4) ------------------------------- */
+
+/* Intinya di HP: label di atas isi, agar isi memakai lebar penuh. */
+@media (max-width: 37.5rem) {
+  .tpl-news .facts__list {
+    grid-template-columns: 1fr;
+  }
+
+  .tpl-news .facts__list dt {
+    padding-bottom: 0;
+  }
+
+  .tpl-news .facts__list dd {
+    border-top: 0;
+    padding-top: 0.125rem;
+  }
+
+  .tpl-news .facts__list > dt:first-of-type {
+    padding-top: 0.75rem;
+  }
+}
+
+/* Tombol bagikan di akhir artikel: dipisah garis dari isi. */
+.tpl-news .share--end {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-border);
+}
+
+/* Baris rubrik HP: tepi kanan memudar sebagai tanda bisa digeser. */
+@media (max-width: 62.4375rem) {
+  .tpl-news .site-header--compact .site-header__inline {
+    -webkit-mask: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 62.5rem) {
+  /* Desktop: breadcrumb tanpa judul artikel (sudah ada tepat di bawahnya). */
+  .tpl-news .view--article .breadcrumb li:last-child {
+    display: none;
+  }
+
+  /* Urusan paling dicari: tiga kolom, bukan baris selebar 1088 px. */
+  .tpl-news .guide-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .tpl-news .guide-list__item + .guide-list__item {
+    border-top: 0;
+  }
+
+  .tpl-news .guide-list__item {
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .tpl-news .article-card--lead .article-card__title {
+    font-size: 2.25rem;
+  }
 }

@@ -40,7 +40,7 @@ const inputId = computed(() => `section-${props.index}-q`)
           name="q"
           enterkeyhint="search"
           autocomplete="off"
-          placeholder="Contoh: perpanjang SIM"
+          placeholder="Contoh: paspor, SKCK, cek bansos"
         >
         <button type="submit">
           Cari

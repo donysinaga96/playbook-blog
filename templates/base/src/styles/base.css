@@ -533,7 +533,7 @@
 }
 
 .tpl .facts mark {
-  background: #fde68a;
+  background: var(--color-accent);
   color: #0f172a;
   padding: 0 0.25rem;
   border-radius: 3px;
@@ -734,8 +734,11 @@
 
 .tpl .search-form input {
   flex: 1;
+  min-width: 0;
+  min-height: 3rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--c-border);
+  /* Batas kontrol ≥ 3:1 terhadap latar (WCAG 1.4.11), sama dengan kotak cari beranda. */
+  border: 2px solid color-mix(in srgb, var(--color-text) 55%, var(--color-surface));
   border-radius: var(--radius-card);
   font: inherit;
   color: inherit;
@@ -1141,7 +1144,7 @@
   grid-column: 2;
   padding: 0.125rem 0.5rem;
   border-radius: 4px;
-  background: #fde68a;
+  background: var(--color-accent);
   color: #0f172a;
   font-size: 0.9375rem;
   font-weight: 700;

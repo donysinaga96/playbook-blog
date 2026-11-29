@@ -14,13 +14,13 @@ export default defineManifest({
   extends: baseManifest,
   tokens: {
     defaults: {
-      color: { primary: '#b3261e', surface: '#fffbf5', text: '#1d1b16' },
+      color: { primary: '#b3261e', surface: '#fffbf5', text: '#1d1b16', accent: '#ffc93c' },
       font: { heading: 'Merriweather', body: 'Source Sans 3' },
       radius: { card: '2px' },
     },
   },
   options: {
-    defaults: { header: { style: 'left', showDate: true } },
+    defaults: { header: { style: 'left', showDate: true }, cards: { image: 'thumb' } },
   },
   defaultLayouts: {
     home: [

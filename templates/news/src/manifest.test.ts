@@ -15,11 +15,11 @@ describe('template news', () => {
 
   it('token, opsi, dan layout home bawaan sendiri di atas base', () => {
     expect(news.tokens.defaults).toEqual({
-      color: { primary: '#b3261e', surface: '#fffbf5', text: '#1d1b16' },
+      color: { primary: '#b3261e', surface: '#fffbf5', text: '#1d1b16', accent: '#ffc93c' },
       font: { heading: 'Merriweather', body: 'Source Sans 3' },
       radius: { card: '2px' },
     })
-    expect(news.options.defaults).toEqual({ header: { style: 'left', showDate: true } })
+    expect(news.options.defaults).toEqual({ header: { style: 'left', showDate: true }, cards: { image: 'thumb' } })
     expect(news.defaultLayouts.home.map((s) => s.type)).toEqual(['headline-list', 'latest-grid'])
     expect(news.defaultLayouts.home).not.toEqual(base.defaultLayouts.home)
   })
@@ -34,7 +34,7 @@ describe('template news', () => {
       layouts: { home: [{ type: 'headline-list', props: { source: 'latest', limit: 5 } }, { type: 'category-strip', props: { categorySlug: 'resep', limit: 8 } }] },
     })
     expect(theme.rootClass).toBe('tpl-news')
-    expect(theme.css).toBe('.tpl-news{--color-primary:#b3261e;--color-surface:#fffbf5;--color-text:#1d1b16;--font-heading:"Merriweather";--font-body:"Source Sans 3";--radius-card:2px}')
+    expect(theme.css).toBe('.tpl-news{--color-primary:#b3261e;--color-surface:#fffbf5;--color-text:#1d1b16;--color-accent:#ffc93c;--font-heading:"Merriweather";--font-body:"Source Sans 3";--radius-card:2px}')
     expect(theme.layouts.home.map((s) => s.type)).toEqual(['headline-list', 'category-strip'])
     expect(theme.issues).toEqual([])
   })

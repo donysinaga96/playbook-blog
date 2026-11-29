@@ -1,12 +1,26 @@
 <script setup lang="ts">
 import type { ArticleCardView } from '@framework/template-kit'
+import { computed, inject } from 'vue'
+import { OPTIONS_KEY } from '../chrome'
 import SmartImage from './SmartImage.vue'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   article: ArticleCardView
   /** Kartu utama (lebih besar, gambar dimuat segera). */
   lead?: boolean
 }>(), { lead: false })
+
+const options = inject(OPTIONS_KEY, null)
+/**
+ * Lebar tampil gambar untuk memilih varian srcset. Opsi cards.image = thumb:
+ * kartu daftar tampil kecil di samping judul (±6rem di HP), jadi HP cukup
+ * mengunduh varian terkecil; kartu pertama deret di layar lebar bisa ±22rem.
+ */
+const sizes = computed(() => {
+  if (props.lead) return '(min-width: 62.5rem) 50vw, 100vw'
+  if (options?.value.cards.image === 'thumb') return '(min-width: 48rem) 22rem, 6rem'
+  return '(min-width: 62.5rem) 22rem, (min-width: 48rem) 45vw, 100vw'
+})
 </script>
 
 <template>
@@ -25,7 +39,7 @@ withDefaults(defineProps<{
         :image="article.image"
         ratio="16/9"
         :loading="lead ? 'eager' : 'lazy'"
-        :sizes="lead ? '(min-width: 62.5rem) 50vw, 100vw' : '(min-width: 62.5rem) 22rem, (min-width: 48rem) 45vw, 100vw'"
+        :sizes="sizes"
       />
     </a>
     <div class="article-card__body">
