@@ -9,6 +9,7 @@
 // diuji dengan site sementara yang dihapus setelah test; test lain tidak terpengaruh.
 import { randomBytes, randomUUID } from 'node:crypto'
 import {
+  articleRelated,
   articleTags,
   articles,
   authors,
@@ -23,7 +24,7 @@ import {
   tags,
 } from '@framework/db'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createRepositories, type MenuNode } from './index'
+import { createRepositories, MAX_RELATED_ARTICLES, type MenuNode } from './index'
 
 const hasDb = Boolean(process.env['DATABASE_URL'])
 const A = '01930000-0000-7000-8000-000000000101' // kabar-tekno
@@ -286,6 +287,7 @@ describe.skipIf(!hasDb)('repository (database dev, role blog_app)', () => {
       getAuthor: ['redaksi'],
       findRedirect: ['/gadget/ponsel-lipat-murah'],
       getMediaByIds: [['01930000-0000-7000-8000-000000000202', '01930000-0000-7000-8000-000000000212']],
+      listRelatedArticles: ['01930000-0000-7000-8000-000000000611'],
       listSitemapEntries: [],
       getMenuTree: ['header'],
     }
@@ -348,6 +350,10 @@ describe.skipIf(!hasDb)('repository (database dev, role blog_app)', () => {
       for (const slug of ['ponsel-lipat-makin-murah', 'cara-kerja-model-bahasa', 'rendang-padang-empuk', 'sambal-matah-10-menit']) {
         results.push(await content.getPublishedArticle(siteId, slug))
       }
+      // Artikel kedua site: saran hanya dihitung untuk artikel milik pembaca.
+      for (const id of ['01930000-0000-7000-8000-000000000601', '01930000-0000-7000-8000-000000000611']) {
+        results.push(await content.listRelatedArticles(siteId, id))
+      }
       for (const slug of ['tentang-kami', 'kontak']) results.push(await content.getPublishedPage(siteId, slug))
       results.push(await content.getCategoryTree(siteId))
       for (const slug of ['gadget', 'review', 'kecerdasan-buatan', 'resep', 'kuliner-daerah', 'sumatera']) results.push(await content.getCategory(siteId, slug))
@@ -400,6 +406,85 @@ describe.skipIf(!hasDb)('repository (database dev, role blog_app)', () => {
       const b = await content.listPublishedArticles(B)
       for (const m of a.items.map((i) => i.featuredMedia).filter(Boolean)) expect(m?.storageKey.startsWith('kabar-tekno/')).toBe(true)
       for (const m of b.items.map((i) => i.featuredMedia).filter(Boolean)) expect(m?.storageKey.startsWith('dapur-nusantara/')).toBe(true)
+    })
+  })
+
+  describe('panduan serupa (seed)', () => {
+    it('pilihan redaksi tampil lebih dulu (rendang -> sambal matah)', async () => {
+      expect(slugs(await content.listRelatedArticles(B, '01930000-0000-7000-8000-000000000611'))).toEqual(['sambal-matah-10-menit'])
+    })
+
+    it('artikel tanpa kecocokan apa pun tidak mendapat saran; id artikel site lain -> kosong', async () => {
+      expect(await content.listRelatedArticles(A, '01930000-0000-7000-8000-000000000602')).toEqual([])
+      expect(await content.listRelatedArticles(A, '01930000-0000-7000-8000-000000000611')).toEqual([])
+      expect(await content.listRelatedArticles(A, randomUUID())).toEqual([])
+    })
+  })
+
+  describe('panduan serupa: urutan dan aturan tampil (site sementara)', () => {
+    const code = `rel-${randomBytes(4).toString('hex')}`
+    const fx: Record<string, string> = {}
+    const past = (h: number) => new Date(Date.UTC(2026, 10, 10, h))
+
+    beforeAll(async () => {
+      const [site] = await db.insert(sites).values({ code, name: 'Fixture saran' }).returning({ id: sites.id })
+      const siteId = (fx['site'] = site?.id ?? '')
+      const [dok, izin] = await db
+        .insert(categories)
+        .values([{ siteId, name: 'Dokumen', slug: 'dokumen' }, { siteId, name: 'Perizinan', slug: 'perizinan' }])
+        .returning({ id: categories.id })
+      const [tag] = await db.insert(tags).values({ siteId, name: 'Polri', slug: 'polri' }).returning({ id: tags.id })
+      const rows = await db
+        .insert(articles)
+        .values([
+          // Sumber: kata kunci judul = "skck".
+          { siteId, categoryId: dok!.id, title: 'Syarat dan cara membuat SKCK online', slug: 'sumber', status: 'PUBLISHED', publishedAt: past(1) },
+          // Hanya rubrik sama (skor 2).
+          { siteId, categoryId: dok!.id, title: 'Mengurus akta kelahiran', slug: 'rubrik-sama', status: 'PUBLISHED', publishedAt: past(2) },
+          // Hanya tag sama (skor 3).
+          { siteId, categoryId: izin!.id, title: 'Perpanjang SIM di Satpas', slug: 'tag-sama', status: 'PUBLISHED', publishedAt: past(3) },
+          // Judul memuat "SKCK" (skor ±12): paling relevan walau rubrik lain dan paling lama.
+          { siteId, categoryId: izin!.id, title: 'Perpanjang SKCK yang sudah habis', slug: 'judul-mirip', status: 'PUBLISHED', publishedAt: past(0) },
+          // Tidak cocok sama sekali.
+          { siteId, categoryId: izin!.id, title: 'Izin usaha mikro lewat OSS', slug: 'tidak-cocok', status: 'PUBLISHED', publishedAt: past(4) },
+          // Cocok tetapi tidak tampil publik.
+          { siteId, categoryId: dok!.id, title: 'Draf SKCK', slug: 'draf', status: 'DRAFT' },
+          { siteId, categoryId: dok!.id, title: 'SKCK terjadwal', slug: 'terjadwal', status: 'PUBLISHED', publishedAt: FUTURE },
+          // Pilihan redaksi.
+          { siteId, categoryId: izin!.id, title: 'Membuat paspor baru', slug: 'pilihan', status: 'PUBLISHED', publishedAt: past(5) },
+        ])
+        .returning({ id: articles.id, slug: articles.slug })
+      for (const r of rows) fx[r.slug] = r.id
+      await db.insert(articleTags).values([
+        { siteId, articleId: fx['sumber']!, tagId: tag!.id },
+        { siteId, articleId: fx['tag-sama']!, tagId: tag!.id },
+      ])
+      // Pilihan redaksi: satu tampil publik, satu draf (dilewati).
+      await db.insert(articleRelated).values([
+        { siteId, articleId: fx['sumber']!, relatedArticleId: fx['draf']!, position: 1 },
+        { siteId, articleId: fx['sumber']!, relatedArticleId: fx['pilihan']!, position: 2 },
+      ])
+    })
+
+    afterAll(async () => {
+      if (fx['site']) await db.delete(sites).where(eq(sites.id, fx['site']))
+    })
+
+    it('pilihan redaksi dulu, lalu otomatis: judul mirip > tag sama > rubrik sama; tanpa draf/terjadwal/diri sendiri', async () => {
+      const related = await content.listRelatedArticles(fx['site']!, fx['sumber']!)
+      expect(slugs(related)).toEqual(['pilihan', 'judul-mirip', 'tag-sama', 'rubrik-sama'])
+      expect(related).toHaveLength(MAX_RELATED_ARTICLES)
+    })
+
+    it('limit memotong hasil; nilai limit tidak valid dibatasi 1..4', async () => {
+      expect(slugs(await content.listRelatedArticles(fx['site']!, fx['sumber']!, 2))).toEqual(['pilihan', 'judul-mirip'])
+      expect(await content.listRelatedArticles(fx['site']!, fx['sumber']!, 0)).toHaveLength(1)
+      expect(await content.listRelatedArticles(fx['site']!, fx['sumber']!, 99)).toHaveLength(MAX_RELATED_ARTICLES)
+    })
+
+    it('artikel sumber yang belum tampil publik tetap mendapat saran (pratinjau admin)', async () => {
+      // Keduanya memuat "SKCK" di judul; yang serubrik menang.
+      expect(slugs(await content.listRelatedArticles(fx['site']!, fx['draf']!, 2))).toEqual(['sumber', 'judul-mirip'])
     })
   })
 

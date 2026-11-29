@@ -85,6 +85,33 @@ describe('template base: view', () => {
     expect(none).not.toContain('Sumber dan referensi')
   })
 
+  it('panduan serupa: 2 saran setelah paragraf pembuka, sisanya "Baca juga"; judul di-escape', async () => {
+    const html = await render(await load(base.views.article), { vm: views.article })
+    const inline = html.indexOf('Mungkin ini yang Anda cari')
+    expect(inline).toBeGreaterThan(html.indexOf('Paragraf &lt;b&gt;polos'))
+    expect(inline).toBeLessThan(html.indexOf('Subjudul'))
+    expect(html).toContain('Saran &lt;i&gt;pertama&lt;/i&gt;')
+    expect(html.indexOf('Artikel 8')).toBeLessThan(html.indexOf('Subjudul'))
+    expect(html.indexOf('Baca juga')).toBeGreaterThan(html.indexOf('Lihat di X'))
+    expect(html.indexOf('Artikel 9')).toBeGreaterThan(html.indexOf('Baca juga'))
+    expect(html).toMatch(/<aside class="related related--inline" aria-labelledby="panduan-serupa">/)
+    expect(html).toContain('href="/gadget/artikel-7"')
+    // Tanpa ikon: hanya teks judul dan rubrik.
+    expect(html.slice(inline, html.indexOf('Subjudul'))).not.toMatch(/<svg|<img/)
+  })
+
+  it('panduan serupa: tanpa paragraf yang diikuti block lain -> semua saran di "Baca juga"; tanpa saran -> tidak tampil', async () => {
+    const onlyParagraph = { ...views.article, blocks: [{ type: 'paragraph' as const, text: 'Satu-satunya paragraf' }] }
+    const html = await render(await load(base.views.article), { vm: onlyParagraph })
+    expect(html).not.toContain('Mungkin ini yang Anda cari')
+    expect(html).toContain('Baca juga')
+    expect(html.indexOf('Artikel 8')).toBeGreaterThan(html.indexOf('Satu-satunya paragraf'))
+
+    const none = await render(await load(base.views.article), { vm: { ...views.article, related: [] } })
+    expect(none).not.toContain('Mungkin ini yang Anda cari')
+    expect(none).not.toContain('Baca juga')
+  })
+
   it('block link: web dibuka di tab baru, mailto tidak; keterangan tampil', async () => {
     const vm = { ...views.article, blocks: [
       { type: 'link' as const, url: 'https://sscasn.bkn.go.id', label: 'Portal SSCASN', description: 'Pendaftaran resmi', kind: 'web' as const },

@@ -331,6 +331,7 @@ describe('body rusak dan embed', () => {
   const content = {
     getPublishedArticle: async (_siteId: string, slug: string) => (slug === 'judul' ? article : null),
     getMediaByIds: async () => [],
+    listRelatedArticles: async () => [],
     findRedirect: async () => null,
   }
   const menus = { getMenuTree: async () => null }

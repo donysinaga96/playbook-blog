@@ -18,6 +18,7 @@ import {
   articleReferences,
   articleRevisions,
   articles,
+  articleRelated,
   articleTags,
   asc,
   authors,
@@ -109,6 +110,10 @@ export interface ArticleRecord {
   isFeatured: boolean
   publishedAt: Date | null
   tagIds: string[]
+  /** "Panduan serupa" pilihan redaksi, urut tampil. */
+  relatedIds: string[]
+  /** Pilihan yang sama dengan judul dan status, untuk ditampilkan di form admin. */
+  related: { id: string; title: string; status: string }[]
   seo: ContentSeo
   attributes: Record<string, unknown>
   /** Referensi sesuai urutan tampil. */
@@ -332,18 +337,37 @@ export function createEditorRepository(ctx: RepositoryContext) {
     await ensureOwned(tx, media, siteId, [input.featuredMediaId], 'featuredMediaId', 'media')
     await ensureOwned(tx, media, siteId, [input.seo.og_image_id ?? null], 'seo.og_image_id', 'media')
     await ensureOwned(tx, tags, siteId, input.tagIds, 'tagIds', 'tag')
+    await ensureOwned(tx, articles, siteId, input.relatedIds ?? [], 'relatedIds', 'artikel')
     const imageIds = input.body.blocks.flatMap((b) => (b.type === 'image' ? [b.mediaId] : []))
     await ensureOwned(tx, media, siteId, imageIds, 'body', 'media gambar')
   }
 
-  function snapshotOf(input: ArticleInput & { slug: string }) {
+  function snapshotOf(input: ArticleInput & { slug: string; relatedIds: string[] }) {
     return {
       title: input.title, slug: input.slug, excerpt: input.excerpt, body: input.body,
       category_id: input.categoryId, author_id: input.authorId, featured_media_id: input.featuredMediaId,
       format: input.format, status: input.status, is_featured: input.isFeatured,
       published_at: input.publishedAt?.toISOString() ?? null, seo: input.seo, attributes: input.attributes, tag_ids: input.tagIds,
-      references: input.references,
+      related_ids: input.relatedIds, references: input.references,
     }
+  }
+
+  /** Pilihan redaksi "Panduan serupa": ganti seluruhnya, position = urutan array. */
+  async function writeRelated(tx: Db, siteId: SiteId, articleId: string, relatedIds: string[]) {
+    if (relatedIds.includes(articleId)) throw invalid([{ field: 'relatedIds', message: 'artikel tidak bisa menyarankan dirinya sendiri' }])
+    await tx.delete(articleRelated).where(and(eq(articleRelated.siteId, siteId), eq(articleRelated.articleId, articleId)))
+    if (relatedIds.length) {
+      await tx.insert(articleRelated).values(relatedIds.map((relatedArticleId, i) => ({ siteId, articleId, relatedArticleId, position: i + 1 })))
+    }
+  }
+
+  async function relatedOf(tx: Db, siteId: SiteId, articleId: string): Promise<ArticleRecord['related']> {
+    return tx
+      .select({ id: articles.id, title: articles.title, status: articles.status })
+      .from(articleRelated)
+      .innerJoin(articles, and(eq(articles.siteId, articleRelated.siteId), eq(articles.id, articleRelated.relatedArticleId)))
+      .where(and(eq(articleRelated.siteId, siteId), eq(articleRelated.articleId, articleId)))
+      .orderBy(asc(articleRelated.position))
   }
 
   async function writeReferences(tx: Db, siteId: SiteId, articleId: string, refs: GeneratedReference[]) {
@@ -384,9 +408,11 @@ export function createEditorRepository(ctx: RepositoryContext) {
       })
       .returning({ id: articles.id }))
     if (!row) throw new Error('insert artikel tidak mengembalikan baris')
+    const relatedIds = input.relatedIds ?? []
     await writeTags(tx, siteId, row.id, input.tagIds)
+    await writeRelated(tx, siteId, row.id, relatedIds)
     await writeReferences(tx, siteId, row.id, input.references)
-    await tx.insert(articleRevisions).values({ siteId, articleId: row.id, revisionNo: 1, snapshot: snapshotOf({ ...input, slug, publishedAt }), changeNote, createdBy: userId })
+    await tx.insert(articleRevisions).values({ siteId, articleId: row.id, revisionNo: 1, snapshot: snapshotOf({ ...input, slug, publishedAt, relatedIds }), changeNote, createdBy: userId })
     return loadArticle(tx, siteId, row.id)
   }
 
@@ -416,11 +442,12 @@ export function createEditorRepository(ctx: RepositoryContext) {
     const [row] = await tx.select().from(articles).where(and(eq(articles.siteId, siteId), eq(articles.id, id))).limit(1)
     if (!row) throw notFound('Artikel')
     const tagRows = await tx.select({ tagId: articleTags.tagId }).from(articleTags).where(and(eq(articleTags.siteId, siteId), eq(articleTags.articleId, id))).orderBy(asc(articleTags.sortOrder))
+    const related = await relatedOf(tx, siteId, id)
     const record = {
       id: row.id, title: row.title, slug: row.slug, excerpt: row.excerpt, body: row.body as Body,
       categoryId: row.categoryId, authorId: row.authorId, featuredMediaId: row.featuredMediaId, format: row.format,
       status: row.status, isFeatured: row.isFeatured, publishedAt: row.publishedAt, tagIds: tagRows.map((t) => t.tagId),
-      seo: row.seo as ContentSeo, attributes: row.attributes as Record<string, unknown>,
+      relatedIds: related.map((r) => r.id), related, seo: row.seo as ContentSeo, attributes: row.attributes as Record<string, unknown>,
       references: await referencesOf(tx, siteId, id), version: row.version,
       createdAt: row.createdAt, updatedAt: row.updatedAt,
     }
@@ -789,10 +816,12 @@ export function createEditorRepository(ctx: RepositoryContext) {
           .where(and(eq(articles.siteId, siteId), eq(articles.id, articleId), eq(articles.version, version)))
           .returning({ id: articles.id }))
         if (!row) throw conflict('Artikel')
+        const relatedIds = input.relatedIds ?? before.relatedIds
         await writeTags(tx, siteId, articleId, input.tagIds)
+        await writeRelated(tx, siteId, articleId, relatedIds)
         await writeReferences(tx, siteId, articleId, input.references)
         await tx.insert(articleRevisions).values({
-          siteId, articleId, revisionNo: version + 1, snapshot: snapshotOf({ ...input, slug, publishedAt }),
+          siteId, articleId, revisionNo: version + 1, snapshot: snapshotOf({ ...input, slug, publishedAt, relatedIds }),
           changeNote: changeNote?.trim().slice(0, 500) || null, createdBy: userId,
         })
         const after = await loadArticle(tx, siteId, articleId)
@@ -825,7 +854,7 @@ export function createEditorRepository(ctx: RepositoryContext) {
           title: a.title, slug: a.slug, excerpt: a.excerpt, body: a.body, category_id: a.categoryId, author_id: a.authorId,
           featured_media_id: a.featuredMediaId, format: a.format, status: 'ARCHIVED', is_featured: a.isFeatured,
           published_at: a.publishedAt?.toISOString() ?? null, seo: a.seo, attributes: a.attributes, tag_ids: a.tagIds,
-          references: a.references,
+          related_ids: a.relatedIds, references: a.references,
         }
         await tx.insert(articleRevisions).values({ siteId, articleId, revisionNo: version + 1, snapshot, changeNote: 'Diarsipkan', createdBy: userId })
         return loadArticle(tx, siteId, articleId)

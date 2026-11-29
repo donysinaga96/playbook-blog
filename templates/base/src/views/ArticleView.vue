@@ -1,12 +1,35 @@
 <script setup lang="ts">
 import type { ArticleView } from '@framework/template-kit'
+import { computed } from 'vue'
 import BlockRenderer from '../components/BlockRenderer.vue'
 import ArticleReferences from '../components/ArticleReferences.vue'
 import BreadcrumbNav from '../components/BreadcrumbNav.vue'
 import ImageCredit from '../components/ImageCredit.vue'
+import RelatedGuides from '../components/RelatedGuides.vue'
 import SmartImage from '../components/SmartImage.vue'
 
-defineProps<{ vm: ArticleView }>()
+const props = defineProps<{ vm: ArticleView }>()
+
+/** Saran yang ditaruh di tengah artikel; sisanya menjadi "Baca juga". */
+const INLINE_RELATED = 2
+
+/**
+ * Body dipecah tepat setelah paragraf pertama agar 1-2 panduan serupa
+ * terlihat di layar pertama/kedua HP. Bila paragraf pertama adalah block
+ * terakhir (atau tidak ada paragraf), semua saran pindah ke "Baca juga".
+ */
+const layout = computed(() => {
+  const { blocks, related } = props.vm
+  const first = blocks.findIndex((b) => b.type === 'paragraph')
+  const split = first >= 0 && first < blocks.length - 1 ? first + 1 : blocks.length
+  const inline = split < blocks.length ? related.slice(0, INLINE_RELATED) : []
+  return {
+    before: blocks.slice(0, split),
+    after: blocks.slice(split),
+    inline,
+    more: related.slice(inline.length),
+  }
+})
 </script>
 
 <template>
@@ -57,7 +80,25 @@ defineProps<{ vm: ArticleView }>()
         <ImageCredit :image="vm.image" />
       </figcaption>
     </figure>
-    <BlockRenderer :blocks="vm.blocks" />
+    <BlockRenderer :blocks="layout.before" />
+    <RelatedGuides
+      v-if="layout.inline.length > 0"
+      :items="layout.inline"
+      title="Mungkin ini yang Anda cari"
+      heading-id="panduan-serupa"
+      variant="inline"
+    />
+    <BlockRenderer
+      v-if="layout.after.length > 0"
+      :blocks="layout.after"
+    />
+    <RelatedGuides
+      v-if="layout.more.length > 0"
+      :items="layout.more"
+      title="Baca juga"
+      heading-id="baca-juga"
+      variant="list"
+    />
     <ArticleReferences
       v-if="vm.references.length > 0"
       :items="vm.references"

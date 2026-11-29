@@ -285,6 +285,38 @@ SELECT pg_temp.expect_true('hapus artikel: referensi ikut terhapus, hasil AI tet
   AND (SELECT status = 'APPROVED' AND article_id IS NULL FROM generated_articles
         WHERE id = '01930000-0000-7000-8000-000000009901'));
 
+\echo '--- 7b. Panduan serupa: pilihan redaksi (0005) ---'
+SELECT pg_temp.expect_error('saran artikel dari site lain', '23503', $q$
+  INSERT INTO article_related (site_id, article_id, related_article_id, position)
+  VALUES ('01930000-0000-7000-8000-000000000101', '01930000-0000-7000-8000-000000000601',
+          '01930000-0000-7000-8000-000000000611', 1) $q$);
+SELECT pg_temp.expect_error('artikel menyarankan dirinya sendiri', '23514', $q$
+  INSERT INTO article_related (site_id, article_id, related_article_id, position)
+  VALUES ('01930000-0000-7000-8000-000000000101', '01930000-0000-7000-8000-000000000601',
+          '01930000-0000-7000-8000-000000000601', 1) $q$);
+SELECT pg_temp.expect_error('posisi saran di luar 1..4', '23514', $q$
+  INSERT INTO article_related (site_id, article_id, related_article_id, position)
+  VALUES ('01930000-0000-7000-8000-000000000101', '01930000-0000-7000-8000-000000000601',
+          '01930000-0000-7000-8000-000000000602', 5) $q$);
+INSERT INTO articles (id, site_id, category_id, title, slug)
+VALUES ('01930000-0000-7000-8000-000000009811', '01930000-0000-7000-8000-000000000101',
+        '01930000-0000-7000-8000-000000000401', 'Saran uji', 'saran-uji');
+INSERT INTO article_related (site_id, article_id, related_article_id, position)
+VALUES ('01930000-0000-7000-8000-000000000101', '01930000-0000-7000-8000-000000000601',
+        '01930000-0000-7000-8000-000000000602', 1);
+SELECT pg_temp.expect_error('dua saran di posisi yang sama', '23505', $q$
+  INSERT INTO article_related (site_id, article_id, related_article_id, position)
+  VALUES ('01930000-0000-7000-8000-000000000101', '01930000-0000-7000-8000-000000000601',
+          '01930000-0000-7000-8000-000000009811', 1) $q$);
+INSERT INTO article_related (site_id, article_id, related_article_id, position)
+VALUES ('01930000-0000-7000-8000-000000000101', '01930000-0000-7000-8000-000000000601',
+        '01930000-0000-7000-8000-000000009811', 2);
+DELETE FROM articles WHERE id = '01930000-0000-7000-8000-000000009811';
+SELECT pg_temp.expect_true('hapus artikel tujuan: saran ikut terhapus, saran lain tetap',
+  NOT EXISTS (SELECT 1 FROM article_related WHERE related_article_id = '01930000-0000-7000-8000-000000009811')
+  AND EXISTS (SELECT 1 FROM article_related WHERE article_id = '01930000-0000-7000-8000-000000000601'
+                AND related_article_id = '01930000-0000-7000-8000-000000000602'));
+
 \echo '--- 8. Index dipakai pada 100.000 artikel ---'
 INSERT INTO articles (site_id, category_id, title, slug, body_text, status, published_at)
 SELECT '01930000-0000-7000-8000-000000000101',

@@ -242,6 +242,13 @@ ON CONFLICT DO NOTHING;
 UPDATE media SET source_url = 'https://contoh.test/galeri/rendang', credit = coalesce(credit, 'Foto: Arsip Contoh')
  WHERE id = '01930000-0000-7000-8000-000000000212' AND source_url IS NULL;
 
+-- ---------- panduan serupa: pilihan redaksi (0005) --------------------
+-- Rendang menyarankan sambal matah; saran lain diisi otomatis aplikasi.
+INSERT INTO article_related (site_id, article_id, related_article_id, position) VALUES
+  ('01930000-0000-7000-8000-000000000102', '01930000-0000-7000-8000-000000000611',
+   '01930000-0000-7000-8000-000000000612', 1)
+ON CONFLICT DO NOTHING;
+
 -- ---------- hasil AI menunggu approval (ADR-010) ----------------------
 -- Satu valid (tag baru = peringatan), satu dengan galat (kategori tidak
 -- ada, heading level 1, gambar yang file-nya tidak ada, tanpa referensi).

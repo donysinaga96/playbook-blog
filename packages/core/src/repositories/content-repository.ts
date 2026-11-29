@@ -1,6 +1,7 @@
 import {
   and,
   articleReferences,
+  articleRelated,
   articleTags,
   articles,
   asc,
@@ -18,6 +19,7 @@ import {
   type SQL,
 } from '@framework/db'
 import { parseBodyLenient, type Body, type LenientBody } from '../content/blocks'
+import { relatedTsQuery } from '../content/related-terms'
 import { loadMedia, publiclyVisible } from './shared'
 import {
   emptyPage,
@@ -135,6 +137,18 @@ export interface SitemapEntries {
 
 /** Batas excludeIds per query, agar daftar dari pemanggil tidak membuat query tanpa batas. */
 export const MAX_EXCLUDE_IDS = 200
+
+/** Batas saran "Panduan serupa" per artikel; sama dengan batas position di article_related. */
+export const MAX_RELATED_ARTICLES = 4
+
+/**
+ * Bobot skor saran otomatis. ts_rank bernilai kecil, jadi dikali 20:
+ * satu kata kunci cocok di judul (bobot A) = 0,61 -> skor 12; cocok di
+ * antara 3 kata kunci = 0,20 -> 4; cocok hanya di isi (bobot C) = 0,12 -> 2,4.
+ * Jadi kecocokan judul mengalahkan tag yang sama (3) dan rubrik yang sama (2),
+ * sesuai portal panduan: "SKCK" di judul lebih dekat daripada satu rubrik.
+ */
+export const RELATED_WEIGHTS = { sharedTag: 3, sameCategory: 2, textRank: 20 } as const
 
 /** Batas URL per file sitemap (protokol sitemaps.org). */
 export const SITEMAP_MAX_ARTICLES = 50_000
@@ -362,6 +376,67 @@ export function createContentRepository(ctx: RepositoryContext) {
         categoryParent,
         references: references.map((r) => ({ ...r, kind: r.kind as ReferenceRef['kind'] })),
       }
+    },
+
+    /**
+     * Saran "Panduan serupa" untuk satu artikel, paling relevan dulu:
+     *  1. Pilihan redaksi (article_related) sesuai urutan position.
+     *  2. Sisanya otomatis: skor = 3 x tag yang sama + 2 bila rubrik sama +
+     *     20 x ts_rank kata kunci judul (related-terms.ts). Kandidat wajib
+     *     punya minimal satu kecocokan; seri diurutkan dari yang terbaru.
+     * Hanya artikel yang tampil publik, tanpa artikel itu sendiri, maksimal
+     * MAX_RELATED_ARTICLES. Artikel sumber tidak harus tampil publik
+     * (pratinjau admin memakai fungsi yang sama).
+     */
+    async listRelatedArticles(siteId: SiteId, articleId: string, limit: number = MAX_RELATED_ARTICLES): Promise<ArticleSummary[]> {
+      const size = Math.min(Math.max(Math.trunc(limit) || 1, 1), MAX_RELATED_ARTICLES)
+      const [source] = await db
+        .select({ id: articles.id, title: articles.title, categoryId: articles.categoryId })
+        .from(articles)
+        .where(and(eq(articles.siteId, siteId), eq(articles.id, articleId)))
+        .limit(1)
+      if (!source) return []
+      const visible = publiclyVisible(articles, ctx.now())
+
+      const picked = await db
+        .select({ id: articles.id })
+        .from(articleRelated)
+        .innerJoin(articles, and(eq(articles.siteId, articleRelated.siteId), eq(articles.id, articleRelated.relatedArticleId)))
+        .where(and(eq(articleRelated.siteId, siteId), eq(articleRelated.articleId, source.id), visible))
+        .orderBy(asc(articleRelated.position))
+        .limit(size)
+      const ids = picked.map((r) => r.id)
+
+      if (ids.length < size) {
+        const q = relatedTsQuery(source.title)
+        const tsquery = q ? sql`to_tsquery('simple', ${q})` : null
+        // Jumlah tag yang sama dengan artikel sumber (keduanya di site ini).
+        const sharedTags = sql`(
+          SELECT count(*) FROM ${articleTags} t1
+            JOIN ${articleTags} t2 ON t2.site_id = t1.site_id AND t2.tag_id = t1.tag_id
+           WHERE t1.site_id = ${siteId} AND t1.article_id = ${source.id} AND t2.article_id = ${articles.id})`
+        const sameCategory = sql`(${articles.categoryId} = ${source.categoryId})`
+        const textMatch = tsquery ? sql`(${articles.searchVector} @@ ${tsquery})` : sql`false`
+        // Bobot adalah konstanta kode (bukan input), jadi ditulis langsung ke SQL.
+        const w = (n: number) => sql.raw(String(n))
+        const score = sql`(
+          ${w(RELATED_WEIGHTS.sharedTag)} * ${sharedTags}
+          + CASE WHEN ${sameCategory} THEN ${w(RELATED_WEIGHTS.sameCategory)} ELSE 0 END
+          + ${tsquery ? sql`${w(RELATED_WEIGHTS.textRank)} * ts_rank(${articles.searchVector}, ${tsquery})` : sql`0`})`
+        const auto = await db
+          .select({ id: articles.id })
+          .from(articles)
+          .where(and(
+            eq(articles.siteId, siteId),
+            visible,
+            notInArray(articles.id, [source.id, ...ids]),
+            sql`(${sameCategory} OR ${textMatch} OR ${sharedTags} > 0)`,
+          ))
+          .orderBy(desc(score), desc(articles.publishedAt), desc(articles.id))
+          .limit(size - ids.length)
+        ids.push(...auto.map((r) => r.id))
+      }
+      return loadSummaries(siteId, ids)
     },
 
     async getPublishedPage(siteId: SiteId, slug: string): Promise<PageDetail | null> {

@@ -78,6 +78,7 @@ count_rows() {
       SELECT 'menu_items', count(*) FROM menu_items UNION ALL
       SELECT 'redirects', count(*) FROM redirects UNION ALL
       SELECT 'article_references', count(*) FROM article_references UNION ALL
+      SELECT 'article_related', count(*) FROM article_related UNION ALL
       SELECT 'generated_articles', count(*) FROM generated_articles) x"
 }
 

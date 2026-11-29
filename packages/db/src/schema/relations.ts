@@ -18,6 +18,12 @@ export const relations = defineRelations(schema, (r) => ({
 	},
 	articles: {
 		articleReferences: r.many.articleReferences(),
+		articleRelatedsSiteIdArticleId: r.many.articleRelated({
+			alias: "articleRelated_siteId_articleId_articles_siteId_id"
+		}),
+		articleRelatedsSiteIdRelatedArticleId: r.many.articleRelated({
+			alias: "articleRelated_siteId_relatedArticleId_articles_siteId_id"
+		}),
 		users: r.many.users({
 			alias: "users_id_articles_siteId_id_via_articleRevisions"
 		}),
@@ -55,6 +61,18 @@ export const relations = defineRelations(schema, (r) => ({
 		}),
 		generatedArticles: r.many.generatedArticles(),
 		menuItems: r.many.menuItems(),
+	},
+	articleRelated: {
+		articleSiteIdArticleId: r.one.articles({
+			from: [r.articleRelated.siteId, r.articleRelated.articleId],
+			to: [r.articles.siteId, r.articles.id],
+			alias: "articleRelated_siteId_articleId_articles_siteId_id"
+		}),
+		articleSiteIdRelatedArticleId: r.one.articles({
+			from: [r.articleRelated.siteId, r.articleRelated.relatedArticleId],
+			to: [r.articles.siteId, r.articles.id],
+			alias: "articleRelated_siteId_relatedArticleId_articles_siteId_id"
+		}),
 	},
 	users: {
 		articlesViaArticleRevisions: r.many.articles({

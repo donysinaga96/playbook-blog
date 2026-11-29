@@ -6,7 +6,7 @@
 // Schema ini hanya untuk query bertipe. Constraint ditegakkan database;
 // mis. ON DELETE SET NULL (kolom) tertulis di sini sebagai "set null" saja.
 // =====================================================================
-import { pgTable, uuid, text, integer, timestamp, date, smallint, boolean, numeric, bigint, jsonb, customType, index, uniqueIndex, foreignKey, primaryKey, unique, check, type PgTableExtraConfigValue } from "drizzle-orm/pg-core"
+import { pgTable, uuid, text, date, timestamp, integer, smallint, numeric, boolean, bigint, jsonb, customType, index, uniqueIndex, foreignKey, primaryKey, unique, check, type PgTableExtraConfigValue } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 
@@ -31,6 +31,26 @@ export const articleReferences = pgTable("article_references", {
 	uniqueIndex("uq_article_references_position").using("btree", table.articleId.asc().nullsLast(), table.position.asc().nullsLast()),
 	uniqueIndex("uq_article_references_url").using("btree", table.articleId.asc().nullsLast(), table.url.asc().nullsLast()),
 check("article_references_kind_valid", sql`(kind = ANY (ARRAY['ARTICLE'::text, 'VIDEO'::text, 'IMAGE'::text, 'OTHER'::text]))`),check("article_references_position_positive", sql`("position" > 0)`),check("article_references_publisher_length", sql`((publisher IS NULL) OR ((length(btrim(publisher)) >= 1) AND (length(btrim(publisher)) <= 200)))`),check("article_references_title_length", sql`((length(btrim(title)) >= 1) AND (length(btrim(title)) <= 300))`),check("article_references_url_format", sql`((url ~ '^https?://[^[:space:]]+$'::text) AND (length(url) <= 2048))`),]);
+
+export const articleRelated = pgTable("article_related", {
+	siteId: uuid("site_id").notNull(),
+	articleId: uuid("article_id").notNull(),
+	relatedArticleId: uuid("related_article_id").notNull(),
+	position: smallint().notNull(),
+}, (table) => [
+	primaryKey({ columns: [table.articleId, table.relatedArticleId], name: "article_related_pkey"}),
+	foreignKey({
+		columns: [table.siteId, table.articleId],
+		foreignColumns: [articles.siteId, articles.id],
+		name: "fk_article_related_article_same_site"
+	}).onDelete("cascade"),
+	foreignKey({
+		columns: [table.siteId, table.relatedArticleId],
+		foreignColumns: [articles.siteId, articles.id],
+		name: "fk_article_related_target_same_site"
+	}).onDelete("cascade"),
+	index("idx_article_related_target").using("btree", table.siteId.asc().nullsLast(), table.relatedArticleId.asc().nullsLast()),
+	unique("uq_article_related_position").on(table.articleId, table.position),check("article_related_not_self", sql`(article_id <> related_article_id)`),check("article_related_position_range", sql`(("position" >= 1) AND ("position" <= 4))`),]);
 
 export const articleRevisions = pgTable("article_revisions", {
 	id: uuid().default(sql`uuidv7()`).primaryKey(),

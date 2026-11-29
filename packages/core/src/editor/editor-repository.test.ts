@@ -123,6 +123,39 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
       expect((await editor.listRevisions(SITE, a.id)).map((r) => [r.revisionNo, r.changeNote])).toEqual([[2, 'Ganti judul'], [1, 'Dibuat']])
     })
 
+    it('panduan serupa pilihan redaksi: urutan disimpan, tidak dikirim = dipertahankan, [] = dikosongkan, masuk revisi', async () => {
+      const t1 = await editor.createArticle(SITE, article({ slug: `saran-1-${run}` }), USER)
+      const t2 = await editor.createArticle(SITE, article({ slug: `saran-2-${run}` }), USER)
+      const a = await editor.createArticle(SITE, article({ slug: `bersaran-${run}`, relatedIds: [t2.id, t1.id] }), USER)
+      expect(a.relatedIds).toEqual([t2.id, t1.id])
+
+      const kept = await editor.updateArticle(SITE, a.id, article({ slug: a.slug, title: 'Tanpa relatedIds' }), 1, USER)
+      expect(kept.relatedIds).toEqual([t2.id, t1.id])
+      const reordered = await editor.updateArticle(SITE, a.id, article({ slug: a.slug, relatedIds: [t1.id] }), 2, USER)
+      expect(reordered.relatedIds).toEqual([t1.id])
+      const cleared = await editor.updateArticle(SITE, a.id, article({ slug: a.slug, relatedIds: [] }), 3, USER)
+      expect(cleared.relatedIds).toEqual([])
+
+      const snapshots = await db.query.articleRevisions.findMany({ where: { articleId: a.id }, orderBy: { revisionNo: 'asc' } })
+      expect(snapshots.map((r) => (r.snapshot as { related_ids: string[] }).related_ids)).toEqual([[t2.id, t1.id], [t2.id, t1.id], [t1.id], []])
+
+      // Artikel yang dihapus hilang dari pilihan (ON DELETE CASCADE).
+      await editor.updateArticle(SITE, a.id, article({ slug: a.slug, relatedIds: [t1.id, t2.id] }), 4, USER)
+      await db.delete(articles).where(eq(articles.id, t1.id))
+      expect((await editor.getArticle(SITE, a.id)).relatedIds).toEqual([t2.id])
+    })
+
+    it('panduan serupa: artikel site lain, diri sendiri, dobel, atau lebih dari 4 ditolak', async () => {
+      const a = await editor.createArticle(SITE, article({ slug: `tolak-saran-${run}` }), USER)
+      const others = await Promise.all([1, 2, 3, 4].map((n) => editor.createArticle(SITE, article({ slug: `lain-${n}-${run}` }), USER)))
+      await rejects(editor.createArticle(SITE, article({ relatedIds: ['01930000-0000-7000-8000-000000000611'] }), USER), 'invalid', 'relatedIds')
+      await rejects(editor.updateArticle(SITE, a.id, article({ slug: a.slug, relatedIds: [a.id] }), 1, USER), 'invalid', 'relatedIds')
+      await rejects(editor.updateArticle(SITE, a.id, article({ slug: a.slug, relatedIds: [others[0]!.id, others[0]!.id] }), 1, USER), 'invalid', 'relatedIds')
+      await rejects(editor.updateArticle(SITE, a.id, article({ slug: a.slug, relatedIds: [...others.map((o) => o.id), randomUUIDish()] }), 1, USER), 'invalid', 'relatedIds')
+      // Gagal = tidak ada yang tersimpan; versi tetap 1.
+      expect(await editor.getArticle(SITE, a.id)).toMatchObject({ version: 1, relatedIds: [] })
+    })
+
     it('terbit, lalu slug berubah: redirect 301 dari URL lama, rantai diratakan, path yang terisi lagi dibebaskan', async () => {
       const s1 = `terbit-${run}`
       const s2 = `terbit-baru-${run}`

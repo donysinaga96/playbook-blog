@@ -16,7 +16,7 @@ scripts/restore.sh          restore ke database BARU, cek checksum, role, jumlah
 scripts/size.sql            ukuran database dan tabel terbesar (pnpm db:size)
 scripts/setup.sh            migrate -> app_role -> agent_role -> seed (entry point service db-migrate)
 scripts/pull-schema.mjs     drizzle-kit pull -> src/schema/ (buang migration hasil drizzle-kit)
-run_all.sh                  uji lengkap: 85 pemeriksaan pada database baru
+run_all.sh                  uji lengkap: 90 pemeriksaan pada database baru
 src/client.ts               createDatabase(): pool pg + Drizzle; databaseUrlFromEnv()
 src/schema/                 schema.ts + relations.ts HASIL GENERATE (jangan diedit tangan)
 drizzle.config.ts           konfigurasi drizzle-kit, hanya untuk pull

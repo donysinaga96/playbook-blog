@@ -7,6 +7,7 @@
 -->
 <script setup lang="ts">
 import type { ReferenceRow } from '~/components/admin/ReferencesEditor.vue'
+import type { RelatedRow } from '~/components/admin/RelatedPicker.vue'
 import type { ArticleRecord, Block, CategoryRecord, RevisionItem, TagRecord } from '@framework/core'
 
 definePageMeta({ layout: 'admin' })
@@ -29,6 +30,7 @@ interface Form {
   isFeatured: boolean
   publishedLocal: string
   tagIds: string[]
+  related: RelatedRow[]
   references: ReferenceRow[]
   seo: { title: string; description: string; og_image_id: string | null; canonical: string; robots: string }
   changeNote: string
@@ -36,7 +38,7 @@ interface Form {
 
 const emptyForm = (): Form => ({
   title: '', slug: '', excerpt: '', blocks: [{ type: 'paragraph', text: '' }], categoryId: '', authorId: '',
-  featuredMediaId: null, format: 'STANDARD', status: 'DRAFT', isFeatured: false, publishedLocal: '', tagIds: [], references: [],
+  featuredMediaId: null, format: 'STANDARD', status: 'DRAFT', isFeatured: false, publishedLocal: '', tagIds: [], related: [], references: [],
   seo: { title: '', description: '', og_image_id: null, canonical: '', robots: '' }, changeNote: '',
 })
 
@@ -47,6 +49,7 @@ const message = ref<{ kind: 'ok' | 'error'; text: string } | null>(null)
 const conflict = ref(false)
 const busy = ref(false)
 const saved = ref('')
+const relatedPicker = ref<{ refreshPreview: () => Promise<void> } | null>(null)
 /** Tanggal terbit seperti saat dimuat; tidak diubah = tidak dikirim. */
 const loadedPublished = ref('')
 
@@ -85,6 +88,7 @@ function fill(a: Json<ArticleRecord>) {
     title: a.title, slug: a.slug, excerpt: a.excerpt ?? '', blocks: structuredClone(a.body.blocks), categoryId: a.categoryId,
     authorId: a.authorId ?? '', featuredMediaId: a.featuredMediaId, format: a.format, status: a.status, isFeatured: a.isFeatured,
     publishedLocal: isoToZonedInput(a.publishedAt, tz), tagIds: [...a.tagIds],
+    related: a.related.map((r) => ({ id: r.id, title: r.title, status: r.status })),
     references: a.references.map((r) => ({ title: r.title, url: r.url, publisher: r.publisher ?? '', kind: r.kind })),
     seo: { title: a.seo.title ?? '', description: a.seo.description ?? '', og_image_id: a.seo.og_image_id ?? null, canonical: a.seo.canonical ?? '', robots: a.seo.robots ?? '' },
     changeNote: '',
@@ -139,6 +143,7 @@ function payload() {
       ? undefined
       : form.publishedLocal ? zonedInputToIso(form.publishedLocal, tz) : null,
     tagIds: form.tagIds,
+    relatedIds: form.related.map((r) => r.id),
     seo: mergeSeo(article.value?.seo ?? {}, form.seo),
     attributes: article.value?.attributes ?? {},
     references: form.references.map((r) => ({ title: r.title, url: r.url.trim(), kind: r.kind, ...(r.publisher.trim() ? { publisher: r.publisher } : {}) })),
@@ -164,6 +169,7 @@ async function save() {
       fill(updated)
       message.value = { kind: 'ok', text: savedText(updated) }
       void refreshRevisions()
+      void relatedPicker.value?.refreshPreview()
     }
   } catch (e) {
     if (apiStatus(e) === 409) conflict.value = true
@@ -501,6 +507,18 @@ onBeforeRouteLeave(() => {
             v-if="err('featuredMediaId')"
             class="field__error"
           >{{ err('featuredMediaId') }}</span>
+        </section>
+
+        <section class="adm-panel">
+          <h2>Panduan serupa</h2>
+          <AdminRelatedPicker
+            ref="relatedPicker"
+            v-model="form.related"
+            :site-id="site.id"
+            :article-id="article?.id ?? null"
+            :invalid="!!err('relatedIds')"
+            :error="err('relatedIds') ?? ''"
+          />
         </section>
 
         <section class="adm-panel">

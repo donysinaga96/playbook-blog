@@ -160,6 +160,28 @@ exports[`snapshot view model per jenis halaman > article (site kedua): dapur-nus
         "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       },
     ],
+    "related": [
+      {
+        "author": {
+          "href": "/author/redaksi",
+          "label": "Redaksi Dapur",
+        },
+        "category": {
+          "href": "/category/resep",
+          "label": "Resep",
+        },
+        "excerpt": "Sambal segar khas Bali.",
+        "format": "STANDARD",
+        "href": "/resep/sambal-matah-10-menit",
+        "image": null,
+        "isFeatured": false,
+        "publishedAt": {
+          "iso": "2026-11-13T05:00:00.000Z",
+          "label": "13 November 2026",
+        },
+        "title": "Sambal matah 10 menit",
+      },
+    ],
     "tags": [
       {
         "href": "/tag/pedas",
@@ -317,6 +339,7 @@ exports[`snapshot view model per jenis halaman > article: kabar-tekno /review/po
       "label": "10 November 2026",
     },
     "references": [],
+    "related": [],
     "tags": [
       {
         "href": "/tag/android",

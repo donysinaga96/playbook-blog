@@ -46,6 +46,16 @@ export const articleInputSchema = z.strictObject({
    */
   publishedAt: isoDate.nullable().optional(),
   tagIds: z.array(id).max(50).default([]),
+  /**
+   * "Panduan serupa" pilihan redaksi, urut tampil (maks. 4; sisanya diisi
+   * otomatis saat tampil). Tidak dikirim = pilihan tersimpan dipertahankan;
+   * [] = dikosongkan.
+   */
+  relatedIds: z
+    .array(id)
+    .max(4)
+    .refine((ids) => new Set(ids).size === ids.length, 'artikel yang sama dipilih dua kali')
+    .optional(),
   seo: contentSeoSchema.default({}),
   attributes: z.record(z.string(), z.unknown()).default({}),
   /** Sumber yang dipakai artikel, tampil di halaman sesuai urutan (ADR-010). */

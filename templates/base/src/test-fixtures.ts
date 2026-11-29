@@ -86,6 +86,7 @@ export const views: { [V in ViewName]: ViewModelOf<V> } = {
       { title: 'Sumber uji', url: 'https://contoh.test/sumber', publisher: 'Contoh', kind: 'ARTICLE' },
       { title: 'Video uji', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', publisher: null, kind: 'VIDEO' },
     ],
+    related: [card(7, { title: 'Saran <i>pertama</i>' }), card(8), card(9)],
     blocks: [
       { type: 'paragraph', text: 'Paragraf <b>polos</b>.' },
       { type: 'heading', level: 3, text: 'Subjudul' },

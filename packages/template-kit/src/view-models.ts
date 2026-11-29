@@ -168,6 +168,13 @@ export interface ArticleView {
   format: string
   /** Sumber dan referensi; kosong = bagian itu tidak ditampilkan. */
   references: ReferenceView[]
+  /**
+   * "Panduan serupa", paling relevan dulu (maks. 4): pilihan redaksi, lalu
+   * otomatis dari tag, rubrik, dan kemiripan judul. Template memilih
+   * tempatnya; base menaruh 2 pertama setelah paragraf pembuka dan sisanya
+   * sebagai "Baca juga". Kosong = tidak ditampilkan.
+   */
+  related: ArticleCardView[]
 }
 
 export interface PageView {

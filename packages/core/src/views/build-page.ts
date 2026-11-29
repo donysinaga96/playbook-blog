@@ -396,6 +396,10 @@ export function createPageBuilder(
       found.updatedAt > found.publishedAt
       && calendarDay(found.updatedAt, ctx.site.timezone) !== calendarDay(found.publishedAt, ctx.site.timezone)
     const featured = found.featuredMedia ? image(found.featuredMedia, found.title) : null
+    const [bodyBlocks, related] = await Promise.all([
+      blocks(ctx, found.body.blocks, found.bodyIssues, `artikel ${found.slug}`),
+      content.listRelatedArticles(ctx.site.id, found.id),
+    ])
     const vm: PageViewModel = {
       view: 'article',
       breadcrumb: [homeCrumb(ctx), ...categoryCrumbs(ctx, found.categoryParent, found.category), { label: found.title, href }],
@@ -407,9 +411,10 @@ export function createPageBuilder(
       updatedAt: updated ? ctx.dates.date(found.updatedAt) : null,
       image: featured,
       tags: found.tags.map((t) => ({ label: t.name, href: ctx.urls.tag(t.slug) })),
-      blocks: await blocks(ctx, found.body.blocks, found.bodyIssues, `artikel ${found.slug}`),
+      blocks: bodyBlocks,
       format: found.format,
       references: found.references.map((r) => ({ title: r.title, url: r.url, publisher: r.publisher, kind: r.kind })),
+      related: related.map((a) => card(ctx, a)),
     }
     return {
       vm,
