@@ -2,19 +2,22 @@
   Footer: nama dan tagline site, lalu menu footer. Item menu yang punya anak
   menjadi kolom berjudul (mis. Rubrik, Redaksi, Kebijakan); item tanpa anak
   dikumpulkan dalam satu kolom tanpa judul. Menu tanpa grup tampil sebaris
-  seperti sebelumnya.
+  seperti sebelumnya. Di atas hak cipta ada catatan sumber informasi,
+  bertautan ke Disclaimer (atau Pedoman Media Siber) bila ada di menu footer.
 -->
 <script setup lang="ts">
 import type { ChromeView, MenuItemView } from '@framework/template-kit'
 import { computed } from 'vue'
 import MenuTree from './MenuTree.vue'
 import SmartImage from './SmartImage.vue'
+import { findPolicyLink } from '../chrome'
 
 const props = defineProps<{ chrome: ChromeView }>()
 
 const footer = computed(() => props.chrome.menus['footer'] ?? [])
 const groups = computed(() => footer.value.filter((i) => i.children.length > 0))
 const loose = computed<MenuItemView[]>(() => footer.value.filter((i) => i.children.length === 0))
+const policy = computed(() => findPolicyLink(props.chrome, ['disclaimer', 'pedoman-media-siber']))
 const year = computed(() => props.chrome.today.iso.slice(0, 4))
 </script>
 
@@ -73,6 +76,12 @@ const year = computed(() => props.chrome.today.iso.slice(0, 4))
       >
         <MenuTree :items="footer" />
       </nav>
+      <p class="site-footer__note">
+        Informasi di situs ini dihimpun dari sumber resmi dan terpercaya, lalu diperiksa redaksi sebelum terbit.
+        <template v-if="policy">
+          Baca <a :href="policy.href">{{ policy.label }}</a>.
+        </template>
+      </p>
       <p class="site-footer__copy">
         © {{ year }} {{ chrome.site.name }}
       </p>

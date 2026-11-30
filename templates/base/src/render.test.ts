@@ -5,11 +5,12 @@
 //  - SmartImage memakai titik fokus, menu bersarang, pagination dengan celah.
 import { VIEW_NAMES, type ComponentLoader } from '@framework/template-kit'
 import { describe, expect, it } from 'vitest'
-import { createSSRApp, h, type Component } from 'vue'
+import { createSSRApp, h, ref, type Component } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import base from './index'
 import { baseOptionDefaults } from './config'
 import SmartImage from './components/SmartImage.vue'
+import { CHROME_KEY, findPolicyLink } from './chrome'
 import { chrome, homeWithSections, image, views } from './test-fixtures'
 
 async function load(loader: ComponentLoader): Promise<Component> {
@@ -117,6 +118,22 @@ describe('template base: view', () => {
 
     const none = await render(await load(base.views.article), { vm: { ...views.article, references: [] } })
     expect(none).not.toContain('Sumber dan referensi')
+  })
+
+  it('artikel: catatan sumber di bawah referensi, bertautan ke pedoman bila ada di menu footer', async () => {
+    const plain = await render(await load(base.views.article), { vm: views.article })
+    expect(plain).toMatch(/<p class="article__references-note">\s*Informasi dalam tulisan ini dihimpun dari sumber di atas dan diperiksa redaksi sebelum terbit\.\s*(<!--[^>]*-->)?\s*<\/p>/)
+
+    const policyChrome = { ...chrome, menus: { ...chrome.menus, footer: [
+      { label: 'Kebijakan', href: '/p/disclaimer', external: false, openInNewTab: false, children: [
+        { label: 'Pedoman Media Siber', href: '/p/pedoman-media-siber', external: false, openInNewTab: false, children: [] },
+      ] },
+    ] } }
+    const view = await load(base.views.article)
+    const app = createSSRApp({ render: () => h(view, { vm: views.article }) })
+    app.provide(CHROME_KEY, ref(policyChrome))
+    const html = await renderToString(app)
+    expect(html).toMatch(/Selengkapnya: <a href="\/p\/pedoman-media-siber">Pedoman Media Siber<\/a>\./)
   })
 
   it('lembar Intinya: label/isi berpasangan, stabilo hanya untuk highlight, sumber resmi di tab baru, teks di-escape', async () => {
@@ -249,6 +266,26 @@ describe('template base: layout', () => {
     expect(html).toContain('href="/p/kontak"')
     expect(html).toContain('Teknologi tanpa jargon')
     expect(html).toContain('© 2026 Kabar Tekno')
+    expect(html).toMatch(/<p class="site-footer__note">\s*Informasi di situs ini dihimpun dari sumber resmi dan terpercaya, lalu diperiksa redaksi sebelum terbit\.\s*(<!--\[-->)?\s*Baca <a href="\/p\/disclaimer">Disclaimer<\/a>\./)
+    expect(html.indexOf('site-footer__note')).toBeLessThan(html.indexOf('site-footer__copy'))
+  })
+
+  it('footer: catatan sumber tetap tampil tanpa tautan bila halaman kebijakan tidak ada', async () => {
+    const html = await render(await load(base.layout), { chrome, options: baseOptionDefaults })
+    expect(html).toContain('Informasi di situs ini dihimpun dari sumber resmi dan terpercaya')
+    expect(html).not.toMatch(/site-footer__note">[^<]*<a/)
+  })
+
+  it('findPolicyLink: urutan slug menentukan prioritas, abaikan tautan eksternal dan garis miring akhir', () => {
+    const item = (label: string, href: string, external = false) => ({ label, href, external, openInNewTab: false, children: [] })
+    const c = { ...chrome, menus: { footer: [
+      item('Luar', 'https://lain.test/p/disclaimer', true),
+      { ...item('Kebijakan', '/p/kebijakan'), children: [item('Disclaimer', '/p/disclaimer/'), item('Pedoman', '/p/pedoman-media-siber?x=1')] },
+    ] } }
+    expect(findPolicyLink(c, ['pedoman-media-siber', 'disclaimer'])).toEqual({ label: 'Pedoman', href: '/p/pedoman-media-siber?x=1' })
+    expect(findPolicyLink(c, ['disclaimer'])).toEqual({ label: 'Disclaimer', href: '/p/disclaimer/' })
+    expect(findPolicyLink(c, ['tidak-ada'])).toBeNull()
+    expect(findPolicyLink(null, ['disclaimer'])).toBeNull()
   })
 
   it('logo dipakai bila ada, dengan nama site sebagai alt', async () => {
