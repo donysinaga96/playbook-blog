@@ -14,6 +14,7 @@ import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod'
 import { z } from 'zod'
 import type { GenerateOptions, GeneratedArticle } from './article.ts'
 import type { SiteContext } from './db.ts'
+import { formatRunUsage, newRunUsage, recordMessage } from './usage.ts'
 
 const MODEL = process.env['AGENT_MODEL']?.trim() || 'claude-opus-5-5'
 
@@ -125,7 +126,19 @@ export async function generateArticle(ctx: SiteContext, options: GenerateOptions
     max_iterations: 8,
   })
 
-  const final = await runner.runUntilDone()
+  // Iterasi satu per satu supaya token setiap panggilan API tercatat, juga
+  // bila run gagal di tengah jalan (token yang sudah terpakai tetap ditagih).
+  const usage = newRunUsage()
+  let final: Anthropic.Beta.BetaMessage | undefined
+  try {
+    for await (const message of runner) {
+      recordMessage(usage, message)
+      final = message
+    }
+  } finally {
+    console.log(formatRunUsage(usage))
+  }
+  if (!final) throw new Error('tool runner selesai tanpa respons')
   if (final.stop_reason === 'refusal') {
     throw new Error(`model menolak menulis topik ini (${final.stop_details?.category ?? 'tanpa kategori'})`)
   }
@@ -147,7 +160,7 @@ export async function generateArticle(ctx: SiteContext, options: GenerateOptions
   return {
     slug: article.slug,
     payload,
-    agentNote: `${article.agentNote}\n\nModel: ${final.model}.`,
+    agentNote: `${article.agentNote}\n\nModel: ${final.model}.\n${formatRunUsage(usage)}`,
     images: [],
   }
 }

@@ -9,6 +9,7 @@ Contoh AI agent konten yang mengikuti [docs/kontrak-agent.md](../../docs/kontrak
 | `src/storage.ts` | Simpan gambar ke folder (= `MEDIA_DIR` aplikasi). Ganti di sini saat pindah ke object storage |
 | `src/generate.ts` | Claude API: web search + web fetch, tool `submit_article` (skema Zod = payload v1), fallback bila model menolak |
 | `src/sample.ts` | Artikel contoh tanpa LLM (`--sample`), lengkap dengan gambar sampul |
+| `src/usage.ts` | Token per model, jumlah web search/fetch, dan perkiraan biaya per run (tabel harga `PRICES`) |
 | `src/article.ts` | Tipe hasil yang dikembalikan kedua pembuat konten |
 | `src/placeholder-png.ts` | PNG polos untuk sampul bila tidak ada gambar |
 
@@ -45,6 +46,7 @@ Menjalankan ulang dengan `AGENT_RUN_ID` dan slug yang sama memperbarui baris yan
 ## Biaya Claude API
 
 - Agent memakai **Claude API**, yang ditagih per token di akun [Claude Console](https://platform.claude.com) (isi saldo atau tagihan bulanan). Langganan claude.ai Pro/Max **tidak** mencakup pemakaian API, dan API key tidak bisa dibuat dari langganan itu.
+- Setiap run mencetak pemakaian di akhir output (juga bila run gagal): token input/output/cache per model, jumlah web search dan web fetch, serta perkiraan biaya dalam USD. Ringkasan yang sama ditambahkan ke `agent_note`, jadi terlihat di Antrian terbit. Angkanya memakai harga daftar di `src/usage.ts`; cocokkan dengan halaman Usage/Cost di Console setelah beberapa run, dan perbarui `PRICES` bila harga berubah.
 - Biaya per run tergantung panjang riset: token yang dibaca dari halaman web ikut dihitung sebagai input, dan web search punya biaya per pencarian. Cek angka sebenarnya di halaman Usage di Console setelah beberapa run, lalu pasang batas pengeluaran (spend limit) di sana.
 - Penghematan yang bisa diatur dari env: `AGENT_MODEL` (model lebih murah, mis. `claude-sonnet-5-5`), dan `max_uses` web search/fetch serta `effort` di `src/generate.ts`. Ukur mutu artikelnya dulu sebelum menurunkan.
 
