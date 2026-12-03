@@ -1,4 +1,5 @@
 // Bentuk hasil yang dikembalikan pembuat konten (Claude atau contoh) ke agent.ts.
+import type { SiteSpec } from './spec.ts'
 
 export interface GeneratedImage {
   storageKey: string
@@ -20,5 +21,7 @@ export interface GenerateOptions {
   /** Topik atau arahan redaksi; kosong = model memilih topik sendiri. */
   topic?: string
   coverImage?: string
+  /** Arahan redaksi site (AGENT_SPEC_FILE); tidak ada = hanya aturan umum. */
+  spec?: SiteSpec | null
   now: Date
 }

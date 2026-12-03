@@ -8,6 +8,7 @@ import pg from 'pg'
 import { loadContext, upsertGenerated } from './db.ts'
 import { generateArticle } from './generate.ts'
 import { generateSample } from './sample.ts'
+import { loadSpec } from './spec.ts'
 import { assertStorageKey, localDirStorage } from './storage.ts'
 
 function env(name: string, required = true): string | undefined {
@@ -32,10 +33,16 @@ async function main() {
     console.log(`site ${ctx.site.code} (${ctx.site.name}): ${ctx.categories.length} kategori aktif, ${ctx.authors.length} penulis, ${ctx.tags.length} tag`)
     for (const r of ctx.rejections) console.log(`  ditolak ${r.externalId}: ${r.reviewNote}`)
 
+    // Arahan redaksi site: spec yang sama dengan prompt jalur cadangan di admin.
+    const specFile = env('AGENT_SPEC_FILE', false)
+    const spec = specFile ? loadSpec(specFile, ctx) : null
+    console.log(spec ? `arahan redaksi: ${specFile} (versi ${spec.version})` : 'arahan redaksi: tidak ada (AGENT_SPEC_FILE kosong), hanya aturan umum')
+
     const options = {
       category: env('AGENT_CATEGORY', false),
       topic: env('AGENT_TOPIC', false),
       coverImage: env('AGENT_COVER_IMAGE', false),
+      spec,
       now,
     }
     if (!sample) console.log('menulis dengan Claude (riset + tulis + tinjau), biasanya beberapa menit...')

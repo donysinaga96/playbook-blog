@@ -1,6 +1,8 @@
 // Satu aplikasi Nuxt untuk public site, /admin, dan server API (ADR-002).
 // Logika domain ada di @framework/core; aplikasi ini hanya merangkai
 // request -> core -> template.
+import { fileURLToPath } from 'node:url'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-19',
   devtools: { enabled: false },
@@ -17,6 +19,9 @@ export default defineNuxtConfig({
   // Server juga memakai entry ./manifest template (ADR-008).
   nitro: {
     externals: { inline: ['@framework/core', '@framework/db', '@framework/template-kit', /^@framework\/template-/] },
+    // Spec agent per site (scripts/sites/<kode>/agent-spec.json) ikut di-bundle
+    // untuk prompt jalur cadangan; dibaca lewat useStorage('assets:sites').
+    serverAssets: [{ baseName: 'sites', dir: fileURLToPath(new URL('./scripts/sites', import.meta.url)), pattern: '*/agent-spec.json' }],
   },
   hooks: {
     // Tanpa <link rel="prefetch">: halaman publik dimuat penuh dari server

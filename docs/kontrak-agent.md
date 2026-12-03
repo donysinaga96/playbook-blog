@@ -186,6 +186,8 @@ Semua sumber yang dipakai AI untuk menulis isi dicantumkan di sini. Semuanya tam
 
 Bila kredit Claude API habis, admin bisa membuat konten lewat **Antrian terbit → Buat dengan Claude (tanpa API)**. Dashboard menyusun prompt dari data site (aturan redaksi, kategori, judul terbaru, alasan penolakan, JSON Schema jawaban). Admin menjalankannya di Claude Chat atau Claude Code, lalu menempel jawabannya. Aplikasi memeriksa jawaban itu dan menyimpannya ke `generated_articles` dengan `source` `CHAT` atau `CLAUDE_CODE`. Status, pemeriksaan, dan approval sama dengan hasil agent. Aturan dan skema jawabannya ada di `packages/core/src/generated/brief.ts`; latar belakangnya di [usulan-agent-cadangan.md](usulan-agent-cadangan.md).
 
+**Arahan redaksi per site.** Prompt pembuat konten terdiri dari dua lapis. Lapis pertama adalah aturan umum semua site (`GENERAL_RULES` di `brief.ts`), yang netral terhadap jenis site. Lapis kedua adalah arahan redaksi site dari spec agent site `apps/web/scripts/sites/<kode>/agent-spec.json`: bagian yang terdaftar di `llmSections` dikirim ke LLM. File itu satu sumber untuk agent luar dan prompt jalur cadangan di admin. Bila `validPostingCategorySlugs` di spec tidak sama dengan kategori ACTIVE, keduanya berhenti dan spec perlu diperbarui. Site tanpa spec hanya mendapat aturan umum. Agent contoh membaca spec lewat `AGENT_SPEC_FILE`.
+
 ## Pemeriksaan saat approval
 
 Galat memblokir approve. Peringatan hanya ditampilkan, dan pemilik proyek yang memutuskan.

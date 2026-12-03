@@ -98,7 +98,7 @@ Site dengan aksen gelap atau header terang akan mendapat kontras buruk. Hijau to
 | C2 | Bobot isi untuk setiap font, atau batasi pilihan huruf isi | template | Setuju |
 | C3 | `--color-on-primary` / `--color-on-accent` dari kontras token | template-kit + CSS | Setuju |
 | C4 | Spesifikasi komponen bersama ke `design-system/komponen.md` | dokumen + komentar | Setuju, prioritas rendah |
-| D1 | Aturan umum vs arahan redaksi per site, satu sumber | core, agent, admin | Setuju, bersama pembahasan mutu artikel |
+| D1 | Aturan umum vs arahan redaksi per site, satu sumber | core, agent, admin | Setuju; dikerjakan 3 Des 2026 dengan spec per site, lihat Pelaksanaan |
 | E1 | `site:policies` umum + folder `sites/<kode>/` | skrip, tools | Setuju |
 | F1 | Pemeriksaan nama site nyata di CI | skrip + CI | Setuju |
 | F2 | Aturan multi-site tertulis | dokumen | Setuju |
@@ -115,5 +115,11 @@ Pertanyaan sebelum B dikerjakan: apakah semua site akan berbahasa Indonesia? Bil
 - **C4** [design-system/komponen.md](../../design-system/komponen.md): spesifikasi komponen bersama; `MASTER.md` Berita Konoha tinggal identitas site; rujukan di kode dipindah.
 - **E1** `site:policies --site <kode>` (teks bersama + `scripts/sites/<kode>/kebijakan.json`), `demo --site <kode>` (skrip di `scripts/sites/<kode>/demo.ts`); `konoha:kebijakan`, `demo:konoha`, `demo:saksang` dihapus; `deploy/tools.sh` ikut. Folder per site berada di `apps/web/scripts/sites/`, bukan `sites/` di root, karena skrip butuh paket workspace yang hanya terpasang di `apps/web` (pnpm).
 - **F1** `tests/multisite-names.test.ts`: nama site nyata (`REAL_SITES`) di luar folder yang diizinkan, dan contoh portal panduan (paspor, SKCK, bansos, CPNS) di `templates/` atau admin, membuat `pnpm test` gagal. **F2** bagian "Aturan multi-site" di README.
-- Tetap terbuka: **D1** (prompt AI per site), dikerjakan bersama pembahasan mutu artikel.
+- **D1** (3 Des 2026, struktur saja). Usulan awal (`sites.settings`, lalu tabel `agents`) diganti karena Menu Agent AI dibatalkan dan arahan Berita Konoha sudah lengkap di spec agent v2. Menyimpannya juga di settings berarti dua sumber. Pelaksanaannya:
+  - Spec pindah ke `apps/web/scripts/sites/<kode>/agent-spec.json` dan mendapat field `llmSections` (v2.1.0), yaitu bagian yang dikirim ke LLM.
+  - `GENERAL_RULES` di `brief.ts` netral: tanpa "berita/panduan", `.go.id`, atau baris Intinya khas panduan; contoh jawaban bertopik netral.
+  - `site-spec.ts` (core) membaca spec. Aplikasi membundelnya lewat `nitro.serverAssets` (pola `*/agent-spec.json`) dan endpoint brief memuatnya menurut kode site. Kategori spec ≠ kategori ACTIVE = brief ditolak (stopRule spec).
+  - Agent contoh: `AGENT_SPEC_FILE`, `src/spec.ts`, prompt sistem di-cache. Salinan `GENERAL_RULES` dijaga `brief.test.ts`.
+  - Batas jalur cadangan: jawaban tanpa gambar, embed, dan `format`, sehingga bentuk artikel video/galeri dan `LISTICLE` dari spec tidak bisa dipenuhi (prompt menyuruh memilih bentuk lain; format tetap STANDARD). Aturan ketat spec (mis. tag 1-6, highlight hanya Biaya/Tenggat) belum dicek saat jawaban ditempel; hanya skema dan pemeriksaan approval yang berlaku.
+  - Isi aturan menulis belum diubah: ikut pembahasan mutu artikel yang ditahan.
 

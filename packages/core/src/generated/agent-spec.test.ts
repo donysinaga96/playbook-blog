@@ -1,5 +1,6 @@
-// Aturan agent Berita Konoha (docs/beritakonoha-agent-spec.json) tidak boleh
+// Aturan agent Berita Konoha (apps/web/scripts/sites/beritakonoha/agent-spec.json) tidak boleh
 // basi diam-diam, sama seperti contoh di docs/kontrak-agent.md (payload.test.ts):
+//  - spec terbaca oleh parseSiteAgentSpec (dipakai prompt jalur cadangan);
 //  - setiap contoh payload di spec lolos skema payload v1;
 //  - setiap contoh juga mematuhi aturan ketat spec itu sendiri (outputContract),
 //    jadi contoh tidak mengajarkan hal yang dilarang spec;
@@ -17,8 +18,9 @@ import { SLUG_MAX } from '../editor/slug'
 import { MAX_IMAGE_BYTES } from '../media/image-info'
 import { MAX_RELATED_ARTICLES, RELATED_WEIGHTS } from '../repositories/content-repository'
 import { REFERENCE_KINDS, generatedPayloadSchema, parseGeneratedPayload, type GeneratedPayload } from './payload'
+import { parseSiteAgentSpec, specCategoryMismatch } from './site-spec'
 
-const SPEC_PATH = '../../../../docs/beritakonoha-agent-spec.json'
+const SPEC_PATH = '../../../../apps/web/scripts/sites/beritakonoha/agent-spec.json'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- dokumen JSON bebas bentuk; bagian yang dipakai dicek di test
 const spec: any = JSON.parse(readFileSync(fileURLToPath(new URL(SPEC_PATH, import.meta.url)), 'utf8'))
 
@@ -85,8 +87,17 @@ function contractIssues(p: GeneratedPayload): string[] {
   return issues
 }
 
-describe('docs/beritakonoha-agent-spec.json', () => {
+describe('spec agent beritakonoha', () => {
   const examples = examplePayloads(spec)
+
+  it('terbaca sebagai spec agent site; bagian untuk LLM tidak memuat bagian khusus orkestrator', () => {
+    const parsed = parseSiteAgentSpec(spec, 'beritakonoha')
+    expect(Object.keys(parsed.guidance)).toEqual(spec.llmSections)
+    for (const internal of ['verification', 'agentPipeline', 'preInsertValidation', 'approvalChecks', 'payloadSchemaReference', 'agentConfig']) {
+      expect(spec.llmSections).not.toContain(internal)
+    }
+    expect(specCategoryMismatch(parsed, spec.validPostingCategorySlugs)).toBeNull()
+  })
 
   it('punya contoh payload', () => {
     expect(examples.length).toBeGreaterThan(0)

@@ -3,9 +3,12 @@
 // submit_article. Skema tool di bawah mengikuti payload v1
 // (docs/kontrak-agent.md); pemeriksaan lengkap tetap terjadi saat approval.
 //
-// Aturan SYSTEM, brief() dan skema artikel juga ada di aplikasi
-// (packages/core/src/generated/brief.ts) untuk jalur cadangan tanpa API
-// (Claude Chat/Code, docs/usulan-agent-cadangan.md). Ubah keduanya bersamaan.
+// Prompt sistem = aturan umum semua site (GENERAL_RULES, salinan persis dari
+// packages/core/src/generated/brief.ts; test brief.test.ts di repo menjaganya)
+// + arahan redaksi site dari spec agent site (AGENT_SPEC_FILE, mis.
+// apps/web/scripts/sites/<kode>/agent-spec.json), sumber yang sama dengan
+// prompt jalur cadangan di admin. brief() dan skema artikel juga ada di
+// brief.ts; ubah keduanya bersamaan.
 //
 // Kredensial: ANTHROPIC_API_KEY (dibaca otomatis oleh SDK). Biaya dihitung
 // per token di akun API (Claude Console), terpisah dari langganan claude.ai.
@@ -14,6 +17,7 @@ import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod'
 import { z } from 'zod'
 import type { GenerateOptions, GeneratedArticle } from './article.ts'
 import type { SiteContext } from './db.ts'
+import { guidanceText } from './spec.ts'
 import { formatRunUsage, newRunUsage, recordMessage } from './usage.ts'
 
 const MODEL = process.env['AGENT_MODEL']?.trim() || 'claude-opus-5-5'
@@ -34,20 +38,20 @@ const blockSchema = z.discriminatedUnion('type', [
     url: z.string().regex(LINK_URL, 'http(s) atau mailto, huruf kecil, tanpa spasi').max(2_048),
     label: text(200),
     description: text(500).optional(),
-  }).describe('Tautan ke layanan resmi, mis. portal pendaftaran'),
+  }).describe('Tautan yang perlu dibuka pembaca, mis. halaman resmi atau formulir'),
   z.strictObject({
     type: z.literal('facts'),
     items: z.array(z.strictObject({
-      label: text(40).describe('Label pendek: Biaya, Daftar, Bawa, Lama, Tenggat, Syarat usia, ...'),
+      label: text(40).describe('Label pendek, mis. Biaya, Jadwal, Syarat, Waktu'),
       value: text(300).describe('Isi singkat dari sumber, mis. "Rp30.000" atau "Gratis"'),
-      note: text(300).optional().describe('Keterangan tambahan, mis. "dibayar di loket atau lewat bank"'),
-      highlight: z.boolean().optional().describe('true untuk biaya atau tenggat'),
+      note: text(300).optional().describe('Keterangan tambahan'),
+      highlight: z.boolean().optional().describe('true untuk baris terpenting, mis. biaya atau tenggat'),
     })).min(1).max(12),
     source: z.strictObject({
       label: text(200),
       url: z.string().regex(HTTP_URL, 'URL harus diawali http:// atau https:// (huruf kecil) tanpa spasi').max(2_048),
-    }).optional().describe('Situs resmi tempat pembaca bisa mengecek isi lembar ini'),
-  }).describe('Lembar "Intinya" di awal panduan: ringkasan biaya, cara daftar, berkas, lama proses'),
+    }).optional().describe('Halaman tempat pembaca bisa mengecek isi lembar ini'),
+  }).describe('Lembar ringkas fakta kunci di awal artikel (judul bawaan "Intinya")'),
 ])
 
 function articleSchema(categorySlugs: [string, ...string[]]) {
@@ -71,18 +75,18 @@ function articleSchema(categorySlugs: [string, ...string[]]) {
 
 type Article = z.infer<ReturnType<typeof articleSchema>>
 
-const SYSTEM = `Anda penulis dan editor untuk sebuah situs berita/panduan berbahasa Indonesia.
-Pembaca Anda masyarakat umum: tulis dalam bahasa Indonesia baku yang jelas dan mudah diikuti.
+// Salinan persis GENERAL_RULES di packages/core/src/generated/brief.ts.
+const GENERAL_RULES = `Anda penulis dan editor artikel berbahasa Indonesia. Jenis situs, pembaca, dan gaya ditentukan oleh arahan redaksi situs bila ada. Tanpa arahan, tulis untuk masyarakat umum dalam bahasa Indonesia baku yang jelas dan mudah diikuti.
 
 Cara kerja:
-1. Riset dengan web_search dan web_fetch. Utamakan sumber resmi (situs pemerintah .go.id, lembaga terkait) dan media yang kredibel. Baca halamannya, jangan hanya cuplikan hasil pencarian.
+1. Riset dengan pencarian web dan buka halamannya. Utamakan sumber primer (situs resmi lembaga, instansi, atau pihak yang dibahas) dan media yang kredibel. Baca halamannya, jangan hanya cuplikan hasil pencarian.
 2. Tulis hanya fakta yang ada di sumber. Jangan mengarang angka, tanggal, nama, kutipan, atau prosedur. Bila sumber berbeda pendapat atau informasinya mungkin sudah usang, katakan di artikel dan catat di agentNote.
-3. Struktur: paragraf pembuka yang langsung menjawab inti topik, lalu bagian-bagian dengan heading level 2 (level 3 untuk subbagian). Gunakan list untuk langkah atau syarat. Panjang wajar 600-1.200 kata. Judul artikel tidak diulang sebagai heading.
-4. Setiap sumber yang Anda pakai masuk ke references, sesuai urutan kemunculannya. Untuk layanan resmi yang perlu dibuka pembaca (mis. portal pendaftaran), tambahkan block link.
-5. Untuk panduan (cara mengurus atau mendaftar sesuatu), block PERTAMA adalah facts ("Intinya"): baris Biaya, Daftar (di mana/bagaimana), Bawa (berkas), Lama (lama proses), dan baris lain yang penting bagi pembaca, plus source ke situs resmi. Isi hanya yang tertulis di sumber; bila sumber tidak menyebut biaya atau lama proses, hilangkan barisnya (jangan menebak) dan catat di agentNote. Tandai biaya atau tenggat dengan highlight. Untuk berita biasa, facts tidak perlu.
-6. Sebelum mengirim, tinjau draf Anda sendiri: apakah setiap klaim didukung sumber, apakah kategori tepat, apakah ada informasi yang bisa menyesatkan pembaca. Perbaiki dulu bila perlu.
-7. Kirim hasil akhir dengan memanggil submit_article tepat sekali. Bila tool menolak input, perbaiki sesuai pesan dan kirim lagi.`
+3. Struktur: paragraf pembuka yang langsung menjawab inti topik, lalu bagian-bagian dengan heading level 2 (level 3 untuk subbagian). Gunakan list untuk langkah atau daftar. Panjang wajar 600-1.200 kata. Judul artikel tidak diulang sebagai heading.
+4. Setiap sumber yang Anda pakai masuk ke references, sesuai urutan kemunculannya. Untuk halaman yang perlu dibuka pembaca (mis. layanan resmi atau formulir), tambahkan block link.
+5. Block facts adalah lembar ringkas fakta kunci (judul bawaan "Intinya") dan hanya boleh menjadi block pertama. Pakai bila pembaca perlu melihat fakta kunci sekilas (mis. biaya, jadwal, syarat); arahan redaksi situs menentukan kapan facts wajib atau tidak dipakai. Isi hanya yang tertulis di sumber: baris yang tidak disebut sumber dihilangkan (jangan menebak) dan dicatat di agentNote. Tandai baris terpenting (mis. biaya atau tenggat) dengan highlight.
+6. Sebelum mengirim, tinjau draf Anda sendiri: apakah setiap klaim didukung sumber, apakah kategori tepat, apakah ada informasi yang bisa menyesatkan pembaca, apakah arahan redaksi situs dipatuhi. Perbaiki dulu bila perlu.`
 
+const SUBMIT_RULE = '7. Kirim hasil akhir dengan memanggil submit_article tepat sekali. Bila tool menolak input, perbaiki sesuai pesan dan kirim lagi.'
 export async function generateArticle(ctx: SiteContext, options: GenerateOptions): Promise<GeneratedArticle> {
   const categories = options.category
     ? ctx.categories.filter((c) => c.slug === options.category)
@@ -116,7 +120,9 @@ export async function generateArticle(ctx: SiteContext, options: GenerateOptions
     // cadangan dalam panggilan yang sama.
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    system: SYSTEM,
+    // Prompt sistem tetap selama satu run (tanggal ada di pesan user), jadi
+    // di-cache: setiap iterasi tool membaca arahan site dari cache.
+    system: [{ type: 'text', text: systemPrompt(options), cache_control: { type: 'ephemeral' } }],
     tools: [
       { type: 'web_search_20260209', name: 'web_search', max_uses: 8, user_location: { type: 'approximate', country: 'ID', timezone: 'Asia/Jakarta' } },
       { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 10 },
@@ -163,6 +169,13 @@ export async function generateArticle(ctx: SiteContext, options: GenerateOptions
     agentNote: `${article.agentNote}\n\nModel: ${final.model}.\n${formatRunUsage(usage)}`,
     images: [],
   }
+}
+
+/** Aturan umum + aturan tool + arahan redaksi site (bila ada spec). */
+function systemPrompt(options: GenerateOptions): string {
+  const parts = [GENERAL_RULES, SUBMIT_RULE]
+  if (options.spec) parts.push('', '# Arahan redaksi situs', '', guidanceText(options.spec))
+  return parts.join('\n')
 }
 
 function brief(ctx: SiteContext, categories: SiteContext['categories'], options: GenerateOptions): string {

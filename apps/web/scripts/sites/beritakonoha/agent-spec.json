@@ -1,5 +1,5 @@
 {
-  "specVersion": "2.0.0",
+  "specVersion": "2.1.0",
   "updatedAt": "2026-12-03",
   "title": "Aturan pasti agent AI pembuat artikel Berita Konoha",
   "purpose": "Acuan tunggal untuk agent AI (berjalan di luar repo ini, ADR-010) yang menulis artikel ke Antrian terbit Berita Konoha: alur run, kategori dan cara memilihnya, jenis dan bentuk artikel, aturan menulis, cara template menampilkan block, artikel seri, kontrak payload, dan pemeriksaan sebelum menulis ke database.",
@@ -21,11 +21,23 @@
       "Jalankan semua langkah `preInsertValidation` di kode sebelum INSERT. LLM tidak pernah dipercaya untuk memvalidasi dirinya sendiri."
     ],
     "llmPrompt": [
-      "Kirim ke LLM sebagai prompt sistem: `ruleLanguage`, `writingRules`, `categories`, `categoryRoutingRules`, `articleTypeRules`, `articleShapes`, `renderingRules`, `seriesAndInternalLinks`, `outputContract`, dan `menusAndClickableMap` (untuk menu Latihan CPNS).",
+      "Kirim ke LLM sebagai prompt sistem: bagian yang terdaftar di `llmSections` (dibaca kode, juga oleh prompt jalur cadangan di admin), di belakang aturan umum semua site (packages/core/src/generated/brief.ts, `GENERAL_RULES`). `menusAndClickableMap` ikut untuk menu Latihan CPNS.",
       "Kirim sebagai pesan pengguna setiap run: tanggal hari ini, topik dari redaksi (bila ada), kategori ACTIVE, tag yang sudah ada, judul terbaru, slug artikel yang sudah disetujui, dan alasan penolakan terbaru (hasil `agentPipeline.contextQueries`).",
       "Bagian yang tidak perlu dikirim ke LLM: `verification`, `agentPipeline.contextQueries`, `agentPipeline.upsertSql`, `preInsertValidation`, `approvalChecks`, `payloadSchemaReference`."
     ]
   },
+  "llmSections": [
+    "ruleLanguage",
+    "writingRules",
+    "categories",
+    "categoryRoutingRules",
+    "articleTypeRules",
+    "articleShapes",
+    "renderingRules",
+    "seriesAndInternalLinks",
+    "outputContract",
+    "menusAndClickableMap"
+  ],
   "verification": {
     "verifiedOn": "2026-12-03",
     "verifiedAgainstCode": [
@@ -55,7 +67,7 @@
     ],
     "verifiedAgainstData": "Database dev lokal, 3 Des 2026: 8 kategori ACTIVE (sesuai `categories`), penulis ACTIVE `redaksi` dan `tim-layanan-publik`, menu header/footer dan 6 halaman (sesuai `menusAndClickableMap`), tata letak beranda (sesuai `site.homeLayout`).",
     "examplesChecked": "Keempat contoh payload di file ini lolos skema `generatedPayloadSchema` dan pemeriksaan approval lengkap (`review()`) pada site beritakonoha di database dev lokal, 3 Des 2026. Hasil pemeriksaan hanya peringatan 'tag baru akan dibuat'.",
-    "guardedByTest": "packages/core/src/generated/agent-spec.test.ts (ikut `pnpm test` di CI): setiap contoh payload lolos skema dan outputContract; nilai yang disalin dari kode (versi body, enum, batas, perilaku embed x, bobot artikel terkait) sama dengan kodenya; kategori, routing, dan bentuk artikel saling konsisten. Data database (kategori, menu) tidak dicek test ini; cek ulang sesuai reverifyWhen.",
+    "guardedByTest": "packages/core/src/generated/agent-spec.test.ts (ikut `pnpm test` di CI): file terbaca oleh parseSiteAgentSpec (packages/core/src/generated/site-spec.ts); setiap contoh payload lolos skema dan outputContract; nilai yang disalin dari kode (versi body, enum, batas, perilaku embed x, bobot artikel terkait) sama dengan kodenya; kategori, routing, dan bentuk artikel saling konsisten. Data database (kategori, menu) tidak dicek test ini; cek ulang sesuai reverifyWhen.",
     "reverifyWhen": [
       "payload.ts, blocks.ts, embed.ts, atau generated-repository.ts berubah",
       "kategori, penulis, menu, atau halaman Berita Konoha diubah di admin",

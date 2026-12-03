@@ -7,7 +7,8 @@ Contoh AI agent konten yang mengikuti [docs/kontrak-agent.md](../../docs/kontrak
 | `src/agent.ts` | Alur utama: koneksi → konteks site → buat artikel → simpan gambar → INSERT |
 | `src/db.ts` | Query sebagai `blog_agent`: site, kategori/penulis aktif, tag, alasan penolakan; upsert `generated_articles` |
 | `src/storage.ts` | Simpan gambar ke folder (= `MEDIA_DIR` aplikasi). Ganti di sini saat pindah ke object storage |
-| `src/generate.ts` | Claude API: web search + web fetch, tool `submit_article` (skema Zod = payload v1), fallback bila model menolak |
+| `src/generate.ts` | Claude API: web search + web fetch, tool `submit_article` (skema Zod = payload v1), fallback bila model menolak. Prompt sistem = aturan umum (salinan `GENERAL_RULES` di `packages/core/src/generated/brief.ts`) + arahan redaksi site, di-cache per run |
+| `src/spec.ts` | Baca spec agent site (`AGENT_SPEC_FILE`, mis. `apps/web/scripts/sites/<kode>/agent-spec.json`): bagian `llmSections` jadi arahan redaksi; kategori spec ≠ kategori ACTIVE = berhenti |
 | `src/sample.ts` | Artikel contoh tanpa LLM (`--sample`), lengkap dengan gambar sampul |
 | `src/usage.ts` | Token per model, jumlah web search/fetch, dan perkiraan biaya per run (tabel harga `PRICES`) |
 | `src/article.ts` | Tipe hasil yang dikembalikan kedua pembuat konten |
