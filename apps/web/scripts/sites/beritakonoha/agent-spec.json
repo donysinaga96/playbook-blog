@@ -1,5 +1,5 @@
 {
-  "specVersion": "2.1.0",
+  "specVersion": "2.1.1",
   "updatedAt": "2026-12-03",
   "title": "Aturan pasti agent AI pembuat artikel Berita Konoha",
   "purpose": "Acuan tunggal untuk agent AI (berjalan di luar repo ini, ADR-010) yang menulis artikel ke Antrian terbit Berita Konoha: alur run, kategori dan cara memilihnya, jenis dan bentuk artikel, aturan menulis, cara template menampilkan block, artikel seri, kontrak payload, dan pemeriksaan sebelum menulis ke database.",
@@ -72,7 +72,7 @@
       "payload.ts, blocks.ts, embed.ts, atau generated-repository.ts berubah",
       "kategori, penulis, menu, atau halaman Berita Konoha diubah di admin",
       "template news atau komponen base (ArticleView, BlockRenderer, RelatedGuides) berubah",
-      "domain primary Berita Konoha berubah (task A9)"
+      "domain primary Berita Konoha berubah"
     ]
   },
   "site": {
@@ -83,8 +83,7 @@
     "permalinkPattern": "/:category/:slug",
     "permalinkNote": ":category adalah slug kategori artikel itu sendiri (boleh subkategori, mis. /surat-pribadi/<slug>), bukan slug induknya.",
     "domains": {
-      "productionPrimaryNow": "beritakonoha.<ip-vps>.sslip.io (alamat sementara sampai domain asli aktif)",
-      "productionTarget": "beritakonoha.id (belum aktif; task A9 di TASKS.md)",
+      "productionPrimaryNow": "beritakonoha.id (primary sejak 3 Des 2026; www.beritakonoha.id dan beritakonoha.<ip-vps>.sslip.io adalah alias)",
       "dev": "beritakonoha.localhost",
       "aliasBehavior": "Domain alias dialihkan 301 ke domain primary dengan path dan query yang sama. Tautan yang ditulis dengan host sslip.io tetap berfungsi setelah beritakonoha.id menjadi primary, selama host sslip.io tetap terdaftar sebagai domain site."
     },
@@ -113,8 +112,7 @@
     "SITE_BASE_URL": {
       "required": true,
       "rule": "WAJIB diisi di konfigurasi agent dengan URL domain primary yang sedang aktif, https, tanpa garis miring di akhir. Dipakai untuk tautan internal (seriesAndInternalLinks) dan cek duplikasi lewat /search.",
-      "valueNow": "https://beritakonoha.<ip-vps>.sslip.io",
-      "valueAfterA9": "https://beritakonoha.id"
+      "valueNow": "https://beritakonoha.id"
     },
     "AUTHOR_SLUG": {
       "default": "redaksi",
