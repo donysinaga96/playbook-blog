@@ -99,11 +99,16 @@ Sama dengan block body artikel, kecuali gambar. Block tautan baru ada di versi 2
 | Gambar | `{ "type": "image", "image": "<key>", "caption": "..." }`. `image` menunjuk `images[].key` |
 | Kutipan | `{ "type": "quote", "text": "...", "cite": "..." }` |
 | Daftar | `{ "type": "list", "style": "bullet" atau "numbered", "items": ["..."] }` |
-| Video/embed | `{ "type": "embed", "provider": "youtube" atau "vimeo" atau "x", "url": "https://..." }` |
-| Tautan (v2) | `{ "type": "link", "url": "https://..." atau "mailto:...", "label": "...", "description": "..." }`. Untuk mengarahkan pembaca ke layanan resmi, mis. portal pendaftaran. `description` opsional |
+| Video/embed | `{ "type": "embed", "provider": "youtube" atau "vimeo", "url": "https://..." }`. Lihat bentuk URL di bawah tabel |
+| Tautan (v2) | `{ "type": "link", "url": "https://..." atau "mailto:nama@domain.tld", "label": "...", "description": "..." }`. URL absolut (path relatif seperti `/kategori/slug` ditolak); alamat `mailto:` harus punya domain bertitik. Untuk mengarahkan pembaca ke layanan resmi, mis. portal pendaftaran. `description` opsional |
 | Intinya (v3) | `{ "type": "facts", "title": "...", "items": [{ "label": "Biaya", "value": "Rp30.000", "note": "...", "highlight": true }], "source": { "label": "...", "url": "https://..." } }`. Lembar ringkas di awal panduan: 1–12 baris (label maks 40 karakter, isi maks 300). `title` (bawaan "Intinya"), `note`, `highlight` (stabilo, untuk biaya atau tenggat), dan `source` (situs resmi, http/https saja) opsional. Isi hanya fakta dari sumber; baris yang tidak ada di sumber dihilangkan, bukan ditebak |
 
-Video tidak disimpan. Block `embed` memutar video dari alamat aslinya dan menampilkan tautan ke sumbernya. Provider lain belum didukung, jadi tulis video seperti itu sebagai referensi saja.
+Video tidak disimpan. Block `embed` memutar video dari alamat aslinya dan menampilkan tautan ke sumbernya. URL harus `https` dan berbentuk salah satu dari:
+
+- YouTube: `youtube.com/watch?v=<id>` (juga `www.` dan `m.`), `youtu.be/<id>`, `youtube.com/embed/<id>`, `youtube.com/shorts/<id>`, `youtube.com/live/<id>`, `www.youtube-nocookie.com/embed/<id>`; `<id>` 11 karakter huruf, angka, `_`, atau `-`
+- Vimeo: `vimeo.com/<angka>` (juga `www.`), `player.vimeo.com/video/<angka>`
+
+Skema juga menerima provider `x`, tetapi X tidak punya pemutar yang dimuat aplikasi, jadi embed `x` **selalu menjadi galat saat approval**. Tulis post X dan video dari penyedia lain sebagai referensi atau block tautan.
 
 ### Gambar
 
@@ -191,7 +196,7 @@ Galat memblokir approve. Peringatan hanya ditampilkan, dan pemilik proyek yang m
 | Kategori dan penulis ada di site itu dan `ACTIVE` | Galat |
 | Tag belum ada di site | Peringatan (dibuat saat approve) |
 | `storageKey` diawali kode site, file ada di storage, dan tipenya gambar yang dikenali | Galat |
-| URL embed dikenali provider | Galat |
+| URL embed dikenali provider: bentuk URL YouTube/Vimeo di atas. Embed `x` selalu galat | Galat |
 | Slug valid dan belum dipakai artikel site itu (redirect lama dengan path yang sama tidak masalah: konten menang atas redirect) | Galat |
 | Tidak ada referensi sama sekali | Peringatan |
 | Gambar tanpa `credit` dan `sourceUrl` | Peringatan |

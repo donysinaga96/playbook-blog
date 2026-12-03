@@ -1,0 +1,1084 @@
+{
+  "specVersion": "2.0.0",
+  "updatedAt": "2026-12-03",
+  "title": "Aturan pasti agent AI pembuat artikel Berita Konoha",
+  "purpose": "Acuan tunggal untuk agent AI (berjalan di luar repo ini, ADR-010) yang menulis artikel ke Antrian terbit Berita Konoha: alur run, kategori dan cara memilihnya, jenis dan bentuk artikel, aturan menulis, cara template menampilkan block, artikel seri, kontrak payload, dan pemeriksaan sebelum menulis ke database.",
+  "ruleLanguage": {
+    "WAJIB": "Harus dipenuhi. Hasil yang melanggar tidak boleh ditulis ke database.",
+    "DILARANG": "Tidak boleh dilakukan. Hasil yang melanggar tidak boleh ditulis ke database.",
+    "BOLEH": "Pilihan; agent memutuskan sesuai isi sumber.",
+    "precedence": [
+      "1. Kode aplikasi: packages/core/src/generated/payload.ts, packages/core/src/content/blocks.ts, packages/core/src/content/embed.ts, packages/core/src/generated/generated-repository.ts. Bila file ini bertentangan dengan kode, kode yang berlaku dan file ini wajib diperbaiki.",
+      "2. docs/kontrak-agent.md (kontrak umum semua site).",
+      "3. File ini (aturan khusus Berita Konoha, lebih ketat dari kontrak umum)."
+    ],
+    "stopRule": "Bila data dari database (kategori ACTIVE, penulis ACTIVE) tidak sama dengan file ini, agent WAJIB berhenti tanpa menulis apa pun dan melaporkan bahwa file ini perlu diperbarui. Agent DILARANG menebak."
+  },
+  "howToUse": {
+    "orchestratorCode": [
+      "Baca `agentConfig`, `agentPipeline`, `validPostingCategorySlugs`, `outputContract`, dan `preInsertValidation` di kode orkestrator.",
+      "Bangun skema tool/structured output untuk LLM dari `outputContract` (kategori sebagai enum dari `validPostingCategorySlugs`).",
+      "Jalankan semua langkah `preInsertValidation` di kode sebelum INSERT. LLM tidak pernah dipercaya untuk memvalidasi dirinya sendiri."
+    ],
+    "llmPrompt": [
+      "Kirim ke LLM sebagai prompt sistem: `ruleLanguage`, `writingRules`, `categories`, `categoryRoutingRules`, `articleTypeRules`, `articleShapes`, `renderingRules`, `seriesAndInternalLinks`, `outputContract`, dan `menusAndClickableMap` (untuk menu Latihan CPNS).",
+      "Kirim sebagai pesan pengguna setiap run: tanggal hari ini, topik dari redaksi (bila ada), kategori ACTIVE, tag yang sudah ada, judul terbaru, slug artikel yang sudah disetujui, dan alasan penolakan terbaru (hasil `agentPipeline.contextQueries`).",
+      "Bagian yang tidak perlu dikirim ke LLM: `verification`, `agentPipeline.contextQueries`, `agentPipeline.upsertSql`, `preInsertValidation`, `approvalChecks`, `payloadSchemaReference`."
+    ]
+  },
+  "verification": {
+    "verifiedOn": "2026-12-03",
+    "verifiedAgainstCode": [
+      "packages/core/src/generated/payload.ts",
+      "packages/core/src/generated/brief.ts",
+      "packages/core/src/generated/generated-repository.ts",
+      "packages/core/src/content/blocks.ts",
+      "packages/core/src/content/embed.ts",
+      "packages/core/src/content/seo.ts",
+      "packages/core/src/content/extract-body-text.ts",
+      "packages/core/src/editor/slug.ts",
+      "packages/core/src/media/storage.ts",
+      "packages/core/src/media/image-info.ts",
+      "packages/core/src/repositories/content-repository.ts",
+      "packages/core/src/views/build-page.ts",
+      "packages/core/src/views/urls.ts",
+      "packages/db/scripts/agent_role.sql",
+      "packages/db/migrations/0002_konten_ai.sql",
+      "templates/base/src/views/ArticleView.vue",
+      "templates/base/src/components/BlockRenderer.vue",
+      "templates/base/src/components/RelatedGuides.vue",
+      "templates/news/src/styles.css",
+      "apps/web/server/middleware/site.ts",
+      "design-system/berita-konoha/MASTER.md",
+      "examples/agent-minimal/src/db.ts",
+      "docs/kontrak-agent.md"
+    ],
+    "verifiedAgainstData": "Database dev lokal, 3 Des 2026: 8 kategori ACTIVE (sesuai `categories`), penulis ACTIVE `redaksi` dan `tim-layanan-publik`, menu header/footer dan 6 halaman (sesuai `menusAndClickableMap`), tata letak beranda (sesuai `site.homeLayout`).",
+    "examplesChecked": "Keempat contoh payload di file ini lolos skema `generatedPayloadSchema` dan pemeriksaan approval lengkap (`review()`) pada site beritakonoha di database dev lokal, 3 Des 2026. Hasil pemeriksaan hanya peringatan 'tag baru akan dibuat'.",
+    "guardedByTest": "packages/core/src/generated/agent-spec.test.ts (ikut `pnpm test` di CI): setiap contoh payload lolos skema dan outputContract; nilai yang disalin dari kode (versi body, enum, batas, perilaku embed x, bobot artikel terkait) sama dengan kodenya; kategori, routing, dan bentuk artikel saling konsisten. Data database (kategori, menu) tidak dicek test ini; cek ulang sesuai reverifyWhen.",
+    "reverifyWhen": [
+      "payload.ts, blocks.ts, embed.ts, atau generated-repository.ts berubah",
+      "kategori, penulis, menu, atau halaman Berita Konoha diubah di admin",
+      "template news atau komponen base (ArticleView, BlockRenderer, RelatedGuides) berubah",
+      "domain primary Berita Konoha berubah (task A9)"
+    ]
+  },
+  "site": {
+    "code": "beritakonoha",
+    "name": "Berita Konoha",
+    "language": "id-ID",
+    "timezone": "Asia/Jakarta",
+    "permalinkPattern": "/:category/:slug",
+    "permalinkNote": ":category adalah slug kategori artikel itu sendiri (boleh subkategori, mis. /surat-pribadi/<slug>), bukan slug induknya.",
+    "domains": {
+      "productionPrimaryNow": "beritakonoha.<ip-vps>.sslip.io (alamat sementara sampai domain asli aktif)",
+      "productionTarget": "beritakonoha.id (belum aktif; task A9 di TASKS.md)",
+      "dev": "beritakonoha.localhost",
+      "aliasBehavior": "Domain alias dialihkan 301 ke domain primary dengan path dan query yang sama. Tautan yang ditulis dengan host sslip.io tetap berfungsi setelah beritakonoha.id menjadi primary, selama host sslip.io tetap terdaftar sebagai domain site."
+    },
+    "template": {
+      "key": "news",
+      "ornament": "ticket",
+      "readerProfile": "Lebih dari 80% pembaca membuka situs dari HP, kebanyakan Android kelas menengah ke bawah dengan kuota terbatas (design-system/berita-konoha/MASTER.md)."
+    },
+    "homeLayout": [
+      { "section": "search-box", "title": "Mau mengurus apa hari ini?", "rendersArticles": false },
+      { "section": "hero", "source": "artikel PUBLISHED dengan is_featured = true", "limit": 1, "agentCanInfluence": false, "note": "is_featured diatur admin, tidak bisa diisi agent." },
+      { "section": "guide-list", "title": "Urusan paling dicari", "source": "tag urusan-populer", "limit": 5, "agentCanInfluence": false, "note": "Label kanan tiap baris (keyFact) diambil dari baris facts PERTAMA yang ber-highlight. Tag urusan-populer dikurasi admin (lihat outputContract.tags)." },
+      { "section": "latest-grid", "title": "Terbaru", "limit": 6 },
+      { "section": "category-strip", "title": "Politik", "categorySlug": "berita", "limit": 4, "note": "Termasuk artikel subkategori politik-nasional dan politik-daerah." },
+      { "section": "category-strip", "title": "Tata cara mengurus", "categorySlug": "tata-cara", "limit": 4, "note": "Termasuk artikel subkategori surat-pribadi dan perizinan." },
+      { "section": "category-strip", "title": "Bantuan sosial", "categorySlug": "bantuan-sosial", "limit": 4 },
+      { "section": "category-strip", "title": "Seputar CPNS", "categorySlug": "cpns", "limit": 4 },
+      { "component": "home__archive", "label": "Indeks berita", "href": "/archive" }
+    ],
+    "homeLayoutNote": "Artikel yang sudah tampil di section sebelumnya tidak diulang di section berikutnya (excludeIds di build-page.ts)."
+  },
+  "agentConfig": {
+    "SITE_CODE": {
+      "value": "beritakonoha"
+    },
+    "SITE_BASE_URL": {
+      "required": true,
+      "rule": "WAJIB diisi di konfigurasi agent dengan URL domain primary yang sedang aktif, https, tanpa garis miring di akhir. Dipakai untuk tautan internal (seriesAndInternalLinks) dan cek duplikasi lewat /search.",
+      "valueNow": "https://beritakonoha.<ip-vps>.sslip.io",
+      "valueAfterA9": "https://beritakonoha.id"
+    },
+    "AUTHOR_SLUG": {
+      "default": "redaksi",
+      "rule": "Slug penulis ACTIVE di site ini. Nilai lain harus ada di hasil query penulis."
+    },
+    "RUN_ID": {
+      "rule": "ID run buatan agent, mis. run-2026-12-03-subuh. Dipakai sebagai awalan external_id."
+    }
+  },
+  "agentPipeline": {
+    "writeTargetTable": "generated_articles",
+    "databaseRole": "blog_agent",
+    "permissions": {
+      "sites": "SELECT hanya kolom id, code, name, status. SELECT * ditolak database.",
+      "categories": "SELECT hanya kolom id, site_id, parent_id, name, slug, status.",
+      "authors": "SELECT hanya kolom id, site_id, name, slug, status.",
+      "tags": "SELECT hanya kolom id, site_id, name, slug.",
+      "generated_articles": "SELECT semua kolom; INSERT hanya site_id, external_id, payload, agent_note, generated_at; UPDATE hanya payload, agent_note, generated_at; tanpa DELETE.",
+      "otherTables": "Tidak ada akses sama sekali, termasuk articles, pages, media, menus, menu_items, article_related, article_references, users. Akibatnya agent tidak bisa membaca artikel yang ditulis manual di admin; cek duplikasi dan tautan internal memakai situs publik (lihat runSteps)."
+    },
+    "runSteps": [
+      "1. Muat konteks dengan `contextQueries`. Site tidak ditemukan = berhenti. Kategori ACTIVE atau penulis yang dipakai tidak sama dengan file ini = berhenti (ruleLanguage.stopRule).",
+      "2. Tentukan topik: topik dari redaksi bila ada; bila kosong, pilih sendiri satu topik dalam cakupan `categories`.",
+      "3. Cek duplikasi: topik DILARANG sama dengan judul di `recentTitles`, dan agent WAJIB membuka `${SITE_BASE_URL}/search?q=<2-4 kata kunci>`; bila sudah ada artikel dengan topik dan sudut yang sama, pilih topik atau sudut lain.",
+      "4. Tentukan kategori dengan `categoryRoutingRules` (aturan pertama yang cocok). Tidak ada yang cocok = DILARANG menulis topik itu.",
+      "5. Tentukan jenis artikel dengan `articleTypeRules`; jenis menentukan bentuk (`articleShapes`) dan `format`.",
+      "6. Riset sesuai `writingRules.research`.",
+      "7. Tulis payload sesuai bentuk, `writingRules`, `renderingRules`, dan `outputContract`.",
+      "8. Tinjau sendiri dengan `writingRules.selfReview` dan perbaiki.",
+      "9. Jalankan semua `preInsertValidation` di kode. Gagal = perbaiki lalu ulangi validasi; bila tetap gagal, DILARANG INSERT, laporkan galatnya.",
+      "10. Tulis dengan `upsertSql`. Untuk seri, tulis semua artikel seri dalam run yang sama."
+    ],
+    "contextQueries": {
+      "site": "SELECT id, code, name, status FROM sites WHERE code = 'beritakonoha'",
+      "categories": "SELECT c.slug, c.name, p.slug AS parent_slug FROM categories c LEFT JOIN categories p ON p.id = c.parent_id WHERE c.site_id = $1 AND c.status = 'ACTIVE' ORDER BY c.name",
+      "authors": "SELECT slug, name FROM authors WHERE site_id = $1 AND status = 'ACTIVE' ORDER BY name",
+      "tags": "SELECT name, slug FROM tags WHERE site_id = $1 ORDER BY name",
+      "recentTitles": "SELECT payload->>'title' AS title FROM generated_articles WHERE site_id = $1 ORDER BY generated_at DESC LIMIT 30",
+      "rejections": "SELECT external_id, review_note FROM generated_articles WHERE site_id = $1 AND status = 'ARCHIVED' ORDER BY reviewed_at DESC LIMIT 10",
+      "approvedSlugs": "SELECT payload->>'title' AS title, payload->>'category' AS category, payload->>'slug' AS slug FROM generated_articles WHERE site_id = $1 AND status = 'APPROVED' AND payload ? 'slug' ORDER BY reviewed_at DESC LIMIT 100"
+    },
+    "upsertSql": "INSERT INTO generated_articles (site_id, external_id, payload, agent_note) VALUES ($1, $2, $3::jsonb, $4) ON CONFLICT (site_id, external_id) DO UPDATE SET payload = EXCLUDED.payload, agent_note = EXCLUDED.agent_note, generated_at = now() WHERE generated_articles.status = 'READY_TO_PUBLISH'",
+    "externalIdRule": {
+      "format": "<RUN_ID>/<slug>",
+      "length": "1-200 karakter",
+      "rules": [
+        "Satu artikel = satu external_id baru.",
+        "Menulis ulang dengan external_id yang sama hanya memperbarui baris yang masih READY_TO_PUBLISH.",
+        "Baris yang sudah APPROVED atau ARCHIVED tidak bisa diubah (UPDATE 0 baris). Perbaikan setelah ditolak WAJIB memakai external_id baru."
+      ]
+    },
+    "statusLifecycle": [
+      "Agent menulis ke generated_articles: status otomatis READY_TO_PUBLISH, source otomatis AGENT. Hasil di tabel ini tidak pernah tampil di web.",
+      "Admin meninjau di Antrian terbit (/admin/beritakonoha/queue): pratinjau dengan template site, hasil pemeriksaan (approvalChecks), dan agent_note.",
+      "Approve (Terbitkan sekarang, Jadwalkan, atau Pindahkan sebagai draft): payload dipindah ke articles, media, tags, article_references dalam satu transaksi; status menjadi APPROVED dan baris terkunci (trigger generated_articles_guard).",
+      "Tolak: status menjadi ARCHIVED dengan alasan di review_note. Agent WAJIB membaca alasan penolakan terbaru (contextQueries.rejections) setiap run dan tidak mengulang kesalahan yang sama."
+    ],
+    "fieldsAgentCannotSet": {
+      "list": [
+        "status dan tanggal terbit (keputusan admin saat approve)",
+        "is_featured (Pilihan redaksi / hero beranda)",
+        "artikel terkait pilihan redaksi (article_related)",
+        "attributes",
+        "seo.canonical, seo.robots, seo.og_image_id"
+      ],
+      "rule": "Field yang tidak dikenal di payload ditolak skema (strictObject) saat approval. Saran untuk hal-hal di atas ditulis di agent_note."
+    }
+  },
+  "menusAndClickableMap": {
+    "summary": "Peta menu header, submenu, footer, halaman statis, dan route publik Berita Konoha, untuk menentukan mana yang bisa menjadi tujuan artikel agent.",
+    "headerMenu": [
+      {
+        "menuLabel": "Beranda",
+        "itemType": "ROUTE",
+        "href": "/",
+        "hasSubmenu": false,
+        "canAgentPostHereDirectly": false,
+        "notes": "Artikel PUBLISHED tampil otomatis lewat section beranda (site.homeLayout)."
+      },
+      {
+        "menuLabel": "Berita",
+        "itemType": "CATEGORY",
+        "categorySlug": "berita",
+        "href": "/category/berita",
+        "hasSubmenu": true,
+        "submenus": [
+          { "menuLabel": "Politik Nasional", "itemType": "CATEGORY", "categorySlug": "politik-nasional", "parentCategorySlug": "berita", "href": "/category/politik-nasional", "canAgentPostHereDirectly": true, "articleUrlPattern": "/politik-nasional/<slug>" },
+          { "menuLabel": "Politik Daerah", "itemType": "CATEGORY", "categorySlug": "politik-daerah", "parentCategorySlug": "berita", "href": "/category/politik-daerah", "canAgentPostHereDirectly": true, "articleUrlPattern": "/politik-daerah/<slug>" }
+        ],
+        "canAgentPostHereDirectly": true,
+        "articleUrlPattern": "/berita/<slug>",
+        "notes": "Halaman /category/berita menampilkan artikel kategori berita beserta subkategorinya, 10 per halaman (?page=N)."
+      },
+      {
+        "menuLabel": "Bantuan Sosial",
+        "itemType": "CATEGORY",
+        "categorySlug": "bantuan-sosial",
+        "href": "/category/bantuan-sosial",
+        "hasSubmenu": false,
+        "canAgentPostHereDirectly": true,
+        "articleUrlPattern": "/bantuan-sosial/<slug>"
+      },
+      {
+        "menuLabel": "Tata Cara",
+        "itemType": "CATEGORY",
+        "categorySlug": "tata-cara",
+        "href": "/category/tata-cara",
+        "hasSubmenu": true,
+        "submenus": [
+          { "menuLabel": "Surat Pribadi", "itemType": "CATEGORY", "categorySlug": "surat-pribadi", "parentCategorySlug": "tata-cara", "href": "/category/surat-pribadi", "canAgentPostHereDirectly": true, "articleUrlPattern": "/surat-pribadi/<slug>" },
+          { "menuLabel": "Perizinan", "itemType": "CATEGORY", "categorySlug": "perizinan", "parentCategorySlug": "tata-cara", "href": "/category/perizinan", "canAgentPostHereDirectly": true, "articleUrlPattern": "/perizinan/<slug>" }
+        ],
+        "canAgentPostHereDirectly": true,
+        "articleUrlPattern": "/tata-cara/<slug>",
+        "notes": "Halaman /category/tata-cara menampilkan artikel kategori tata-cara beserta subkategorinya."
+      },
+      {
+        "menuLabel": "CPNS",
+        "itemType": "CATEGORY",
+        "categorySlug": "cpns",
+        "href": "/category/cpns",
+        "hasSubmenu": false,
+        "canAgentPostHereDirectly": true,
+        "articleUrlPattern": "/cpns/<slug>"
+      },
+      {
+        "menuLabel": "Latihan CPNS",
+        "itemType": "PAGE",
+        "pageSlug": "latihan-cpns",
+        "pageTitle": "Latihan Ujian CPNS",
+        "href": "/p/latihan-cpns",
+        "hasSubmenu": false,
+        "canAgentPostHereDirectly": false,
+        "whyNotDirectPostingTarget": "Item ini menunjuk halaman statis (tabel pages), bukan kategori. blog_agent tidak punya akses ke pages, dan category 'latihan-cpns' ditolak saat approval (kategori tidak ada).",
+        "linksInsidePage": ["https://sscasn.bkn.go.id", "https://www.bkn.go.id", "https://www.menpan.go.id"],
+        "agentRoutingAction": "Permintaan untuk menu Latihan CPNS (latihan soal TWK/TIU/TKP, simulasi CAT, kisi-kisi SKD) WAJIB ditulis sebagai artikel dengan category 'cpns' dan tag 'Latihan CPNS'. Bila halaman /p/latihan-cpns perlu menautkan artikel itu, tulis permintaannya beserta URL artikel di agent_note; hanya admin yang bisa mengubah halaman."
+      }
+    ],
+    "footerMenu": [
+      { "groupLabel": "Redaksi", "items": [
+        { "label": "Tentang Kami", "itemType": "PAGE", "href": "/p/tentang-kami" },
+        { "label": "Kontak", "itemType": "PAGE", "href": "/p/kontak" }
+      ] },
+      { "groupLabel": "Kebijakan", "items": [
+        { "label": "Pedoman Media Siber", "itemType": "PAGE", "href": "/p/pedoman-media-siber" },
+        { "label": "Kebijakan Privasi", "itemType": "PAGE", "href": "/p/kebijakan-privasi" },
+        { "label": "Disclaimer", "itemType": "PAGE", "href": "/p/disclaimer" }
+      ] },
+      { "groupLabel": "Sumber resmi", "items": [
+        { "label": "SSCASN BKN (resmi)", "itemType": "URL", "href": "https://sscasn.bkn.go.id" }
+      ] }
+    ],
+    "footerNote": "Semua item footer bukan tujuan artikel agent.",
+    "otherRoutes": [
+      { "route": "/archive", "name": "Indeks berita", "pageSize": 30, "note": "Semua artikel PUBLISHED, otomatis." },
+      { "route": "/tag/<slug>", "name": "Halaman tag", "pageSize": 10, "note": "Tag tampil di kaki artikel dan bisa diklik." },
+      { "route": "/author/<slug>", "name": "Halaman penulis", "pageSize": 10, "note": "Dari byline artikel." },
+      { "route": "/search?q=<kata kunci>", "name": "Pencarian", "pageSize": 10, "note": "Mengindeks judul (bobot A), excerpt (B), dan isi (C: paragraph, heading, list, quote, label dan description link, value dan note facts). Caption gambar, cite kutipan, dan embed tidak ikut." },
+      { "route": "/category/<slug>", "name": "Halaman kategori", "pageSize": 10, "note": "Kategori induk ikut menampilkan artikel subkategorinya." }
+    ]
+  },
+  "validPostingCategorySlugs": [
+    "politik-nasional",
+    "politik-daerah",
+    "berita",
+    "bantuan-sosial",
+    "surat-pribadi",
+    "perizinan",
+    "tata-cara",
+    "cpns"
+  ],
+  "categories": {
+    "politik-nasional": {
+      "slug": "politik-nasional",
+      "name": "Politik Nasional",
+      "parentSlug": "berita",
+      "categoryUrl": "/category/politik-nasional",
+      "articleUrlPattern": "/politik-nasional/<slug>",
+      "dbDescription": "Kebijakan dan politik pemerintah pusat.",
+      "topicScope": [
+        "Keputusan Presiden, Wakil Presiden, kementerian, dan lembaga pusat (MK, MA, KPK, KPU RI, Bawaslu RI)",
+        "UU, Perppu, PP, Perpres, Permen, dan proses legislasi DPR RI, DPD, MPR",
+        "APBN, kebijakan subsidi nasional, pemilu nasional"
+      ],
+      "recommendedTags": ["Politik Nasional", "Kebijakan Publik", "DPR"],
+      "sourceHints": ["dpr.go.id", "setkab.go.id", "setneg.go.id", "mkri.id", "kpu.go.id", "peraturan.go.id"]
+    },
+    "politik-daerah": {
+      "slug": "politik-daerah",
+      "name": "Politik Daerah",
+      "parentSlug": "berita",
+      "categoryUrl": "/category/politik-daerah",
+      "articleUrlPattern": "/politik-daerah/<slug>",
+      "dbDescription": "Kebijakan dan politik pemerintah daerah.",
+      "topicScope": [
+        "Keputusan gubernur, bupati, wali kota, pemprov, pemkab, pemkot",
+        "DPRD provinsi/kabupaten/kota: Perda, APBD, reses, rapat dengar pendapat",
+        "Pilkada dan KPU/Bawaslu provinsi, kabupaten, kota"
+      ],
+      "recommendedTags": ["Politik Daerah", "DPRD", "Pemerintah Daerah"],
+      "sourceHints": ["situs resmi pemda (*.go.id)", "situs resmi DPRD (*.go.id)", "kemendagri.go.id"]
+    },
+    "berita": {
+      "slug": "berita",
+      "name": "Berita",
+      "parentSlug": null,
+      "childrenSlugs": ["politik-nasional", "politik-daerah"],
+      "categoryUrl": "/category/berita",
+      "articleUrlPattern": "/berita/<slug>",
+      "dbDescription": "Berita pemerintahan dan politik, pusat maupun daerah.",
+      "topicScope": [
+        "Berita pemerintahan yang pelaku utamanya pusat dan daerah secara setara (mis. koordinasi pusat-daerah)",
+        "Berita pemerintahan yang tidak cocok dengan aturan routing lain"
+      ],
+      "recommendedTags": ["Pemerintahan", "Kebijakan Publik"],
+      "sourceHints": ["indonesia.go.id", "*.go.id"]
+    },
+    "bantuan-sosial": {
+      "slug": "bantuan-sosial",
+      "name": "Bantuan Sosial",
+      "parentSlug": null,
+      "categoryUrl": "/category/bantuan-sosial",
+      "articleUrlPattern": "/bantuan-sosial/<slug>",
+      "dbDescription": "Kabar bantuan sosial dan cara mengurusnya.",
+      "topicScope": [
+        "PKH, BPNT/Program Sembako, BLT, bansos beras/pangan, PIP, KIP Kuliah, PBI-JK (iuran BPJS Kesehatan dibayar pemerintah)",
+        "Cara cek penerima bansos, cara usul/daftar DTKS atau DTSEN",
+        "Jadwal penyaluran, syarat penerima, besaran bantuan, verifikasi data"
+      ],
+      "recommendedTags": ["Bansos", "Kemensos", "PKH", "BPNT"],
+      "sourceHints": ["kemensos.go.id", "cekbansos.kemensos.go.id", "indonesia.go.id"]
+    },
+    "surat-pribadi": {
+      "slug": "surat-pribadi",
+      "name": "Surat Pribadi",
+      "parentSlug": "tata-cara",
+      "categoryUrl": "/category/surat-pribadi",
+      "articleUrlPattern": "/surat-pribadi/<slug>",
+      "dbDescription": "Dokumen kependudukan dan surat keterangan.",
+      "topicScope": [
+        "KTP-el, Kartu Keluarga, KIA, akta kelahiran/kematian/perkawinan/perceraian, surat pindah",
+        "Paspor, SKCK, surat keterangan domisili, SKTM",
+        "NPWP pribadi, kepesertaan BPJS Kesehatan/Ketenagakerjaan mandiri, SIM, STNK/BPKB perorangan"
+      ],
+      "recommendedTags": ["Administrasi Kependudukan", "Layanan Publik"],
+      "sourceHints": ["dukcapil.kemendagri.go.id", "imigrasi.go.id", "polri.go.id", "pajak.go.id", "bpjs-kesehatan.go.id"]
+    },
+    "perizinan": {
+      "slug": "perizinan",
+      "name": "Perizinan",
+      "parentSlug": "tata-cara",
+      "categoryUrl": "/category/perizinan",
+      "articleUrlPattern": "/perizinan/<slug>",
+      "dbDescription": "Izin usaha, bangunan, dan izin lainnya.",
+      "topicScope": [
+        "NIB dan perizinan berusaha berbasis risiko lewat OSS",
+        "PBG (pengganti IMB) dan SLF lewat SIMBG",
+        "PIRT/SPP-IRT, izin edar BPOM, sertifikat halal, izin operasional usaha atau yayasan, izin keramaian"
+      ],
+      "recommendedTags": ["Perizinan", "OSS", "UMKM"],
+      "sourceHints": ["oss.go.id", "simbg.pu.go.id", "halal.go.id", "pom.go.id"]
+    },
+    "tata-cara": {
+      "slug": "tata-cara",
+      "name": "Tata Cara",
+      "parentSlug": null,
+      "childrenSlugs": ["surat-pribadi", "perizinan"],
+      "categoryUrl": "/category/tata-cara",
+      "articleUrlPattern": "/tata-cara/<slug>",
+      "dbDescription": "Panduan mengurus surat dan perizinan.",
+      "topicScope": [
+        "Panduan layanan publik yang bukan dokumen pribadi, bukan perizinan, bukan bansos, bukan CPNS: SP4N-LAPOR, permohonan informasi publik (PPID), pengaduan layanan publik, cara menyampaikan aspirasi ke DPRD"
+      ],
+      "recommendedTags": ["Panduan", "Layanan Publik"],
+      "sourceHints": ["lapor.go.id", "indonesia.go.id", "*.go.id"]
+    },
+    "cpns": {
+      "slug": "cpns",
+      "name": "CPNS",
+      "parentSlug": null,
+      "categoryUrl": "/category/cpns",
+      "articleUrlPattern": "/cpns/<slug>",
+      "dbDescription": "Kabar seleksi CPNS dan persiapannya.",
+      "topicScope": [
+        "Jadwal seleksi CPNS/PPPK, formasi, syarat dan dokumen pendaftaran di SSCASN",
+        "Nilai ambang batas, sistem CAT BKN, kisi-kisi SKD (TWK, TIU, TKP) dan SKB",
+        "Latihan soal dan pembahasan, strategi mengerjakan CAT (menu Latihan CPNS)",
+        "Cara membuat akun SSCASN dan mengunggah dokumen"
+      ],
+      "recommendedTags": ["CPNS", "SSCASN", "SKD", "Latihan CPNS"],
+      "sourceHints": ["sscasn.bkn.go.id", "bkn.go.id", "menpan.go.id"]
+    },
+    "sourceHintsRule": "sourceHints hanya petunjuk awal riset, bukan daftar tertutup dan bukan bukti. URL yang dicantumkan di artikel WAJIB halaman yang benar-benar dibuka dan berhasil dimuat saat riset."
+  },
+  "categoryRoutingRules": {
+    "description": "Dievaluasi berurutan; aturan pertama yang cocok menentukan category. 'Subjek' = hal utama yang dibahas judul dan paragraf pembuka.",
+    "rules": [
+      {
+        "priority": 0,
+        "condition": "Subjek di luar cakupan semua kategori, mis. kriminal, olahraga, hiburan, gaya hidup, ekonomi atau pasar modal umum, teknologi umum, opini.",
+        "action": "DILARANG menulis topik ini. Pilih topik lain (bila topik dipilih sendiri) atau laporkan bahwa topik dari redaksi di luar cakupan."
+      },
+      {
+        "priority": 1,
+        "condition": "Subjek seleksi ASN: CPNS, PPPK, CASN, SSCASN, BKN, formasi, CAT, SKD, SKB, TWK, TIU, TKP, nilai ambang batas, atau permintaan untuk menu 'Latihan CPNS'. Berlaku untuk panduan, berita, maupun latihan soal.",
+        "targetCategorySlug": "cpns",
+        "note": "DILARANG mengisi 'latihan-cpns' sebagai category; itu halaman statis."
+      },
+      {
+        "priority": 2,
+        "condition": "Subjek bantuan sosial pemerintah: PKH, BPNT/Sembako, BLT, bansos beras/pangan, PIP, KIP Kuliah, PBI-JK, DTKS/DTSEN, Cek Bansos. Berlaku untuk panduan maupun berita.",
+        "targetCategorySlug": "bantuan-sosial"
+      },
+      {
+        "priority": 3,
+        "condition": "Fokus artikel adalah layanan dokumen pribadi/keluarga yang diurus warga (cara, syarat, biaya, tips, berkas): KTP-el, KK, KIA, akta, surat pindah, paspor, SKCK, domisili, SKTM, NPWP pribadi, kepesertaan BPJS mandiri, SIM, STNK/BPKB perorangan.",
+        "targetCategorySlug": "surat-pribadi"
+      },
+      {
+        "priority": 4,
+        "condition": "Fokus artikel adalah layanan perizinan yang diurus warga atau pelaku usaha: NIB, OSS, PBG/IMB, SLF, PIRT/SPP-IRT, izin edar BPOM, sertifikat halal, izin operasional, izin keramaian.",
+        "targetCategorySlug": "perizinan"
+      },
+      {
+        "priority": 5,
+        "condition": "Artikel berjenis panduan (articleTypeRules: panduan-layanan) tentang layanan publik yang tidak cocok dengan aturan 1-4.",
+        "targetCategorySlug": "tata-cara"
+      },
+      {
+        "priority": 6,
+        "condition": "Berita kebijakan/politik yang pengambil keputusan atau pelaku utamanya pemerintah daerah: gubernur, bupati, wali kota, pemprov/pemkab/pemkot, DPRD, KPU/Bawaslu daerah; Perda, Pergub, Perbup, Perwali, APBD, Pilkada.",
+        "targetCategorySlug": "politik-daerah"
+      },
+      {
+        "priority": 7,
+        "condition": "Berita kebijakan/politik yang pengambil keputusan atau pelaku utamanya pemerintah pusat: Presiden, Wapres, kementerian/lembaga pusat, DPR RI, DPD, MPR, MK, MA, KPK, KPU RI, Bawaslu RI; UU, Perppu, PP, Perpres, Permen, APBN. Termasuk keputusan pusat tentang daerah (mis. Kemendagri menunjuk penjabat kepala daerah).",
+        "targetCategorySlug": "politik-nasional"
+      },
+      {
+        "priority": 8,
+        "condition": "Berita pemerintahan yang pelaku utamanya pusat dan daerah secara setara, atau berita pemerintahan lain yang tidak cocok dengan aturan 1-7.",
+        "targetCategorySlug": "berita"
+      }
+    ]
+  },
+  "articleTypeRules": {
+    "description": "Dievaluasi berurutan; aturan pertama yang cocok menentukan bentuk (articleShapes) dan format.",
+    "rules": [
+      {
+        "priority": 1,
+        "condition": "Artikel menjawab cara, syarat, biaya, atau langkah mengurus, mendaftar, mengecek, atau mengajukan sesuatu.",
+        "shape": "panduan-layanan",
+        "format": "STANDARD"
+      },
+      {
+        "priority": 2,
+        "condition": "Isi utama berupa daftar materi, kisi-kisi, contoh soal latihan dengan pembahasan, atau daftar poin berurutan/berperingkat.",
+        "shape": "daftar-materi-atau-latihan",
+        "format": "LISTICLE"
+      },
+      {
+        "priority": 3,
+        "condition": "Artikel ada karena video resmi (YouTube/Vimeo) atau kumpulan foto, dan media itu sudah tersedia (video: URL yang lolos embedRules; foto: file sudah ada di storage).",
+        "shape": "media-visual",
+        "format": "VIDEO bila isi utamanya video; GALLERY bila isi utamanya kumpulan foto"
+      },
+      {
+        "priority": 4,
+        "condition": "Selain di atas: keputusan, pengumuman, peristiwa, atau jadwal.",
+        "shape": "berita-kebijakan",
+        "format": "STANDARD"
+      }
+    ],
+    "seriesRule": "Dalam seri, artikel hub WAJIB memakai bentuk hub-seri (format STANDARD) tanpa melewati aturan di atas; tiap sub-artikel memakai jenisnya sendiri menurut aturan di atas (lihat seriesAndInternalLinks)."
+  },
+  "writingRules": {
+    "research": [
+      "WAJIB riset dengan pencarian web dan membuka halamannya; DILARANG hanya membaca cuplikan hasil pencarian.",
+      "WAJIB mengutamakan sumber resmi (situs pemerintah .go.id, lembaga terkait); untuk berita boleh ditambah media yang kredibel.",
+      "DILARANG menulis dari ingatan. Bila agent tidak bisa mengakses web, WAJIB berhenti tanpa menulis ke database.",
+      "WAJIB hanya menulis fakta yang ada di sumber. DILARANG mengarang angka, tanggal, nama, kutipan, prosedur, biaya, kuota, nilai ambang batas, nomor pasal, atau URL.",
+      "Bila sumber berbeda pendapat atau mungkin sudah usang, WAJIB menyebutnya di artikel dan di agent_note.",
+      "Setiap URL di references, block link, facts.source, dan embed WAJIB halaman yang benar-benar dibuka dan berhasil dimuat saat riset."
+    ],
+    "language": [
+      "WAJIB bahasa Indonesia baku yang ramah dan mudah diikuti masyarakat umum.",
+      "WAJIB langsung ke inti: paragraf pembuka menjawab inti topik dalam 2-4 kalimat.",
+      "WAJIB paragraf pendek: 2-4 kalimat per paragraph.",
+      "Panjang artikel WAJIB 600-1.200 kata. Pengecualian: berita singkat (satu keputusan atau pengumuman), artikel hub seri, dan sub-artikel seri WAJIB 350-700 kata. Kata dihitung dari teks paragraph, heading, list, quote, dan facts.",
+      "DILARANG mengulang judul artikel sebagai heading.",
+      "Kutipan (quote) WAJIB kata per kata dari sumber dan WAJIB mengisi cite (siapa yang dikutip)."
+    ],
+    "warnings": [
+      "Untuk kategori surat-pribadi, perizinan, tata-cara, bantuan-sosial, dan cpns: paragraph terakhir WAJIB mengingatkan bahwa ketentuan, jadwal, atau biaya bisa berubah dan pembaca perlu mengecek sumber resmi.",
+      "Untuk layanan yang memungut atau tidak memungut biaya: WAJIB menyebut bahwa pembayaran hanya sesuai ketentuan resmi (mis. lewat kode billing atau kanal resmi) dan pembaca tidak perlu membayar pihak lain."
+    ],
+    "practiceQuestions": [
+      "Soal latihan BOLEH disusun sendiri, tetapi WAJIB mengikuti kisi-kisi atau materi dari sumber resmi yang dicantumkan di references.",
+      "WAJIB menyatakan di paragraf pembuka bahwa soal adalah latihan buatan redaksi, bukan soal resmi ujian.",
+      "Kunci dan pembahasan WAJIB bisa dicek dari sumber (mis. pasal UUD 1945 yang dirujuk). DILARANG menyebut soal sebagai bocoran atau soal asli."
+    ],
+    "selfReview": [
+      "Setiap klaim didukung sumber di references?",
+      "Kategori sesuai categoryRoutingRules dan bentuk sesuai articleTypeRules?",
+      "Ada informasi yang bisa menyesatkan pembaca?",
+      "Semua aturan outputContract dan renderingRules terpenuhi?",
+      "Tidak ada Markdown atau HTML di teks?"
+    ]
+  },
+  "renderingRules": [
+    {
+      "rule": "facts-only-at-index-0",
+      "source": "templates/base/src/views/ArticleView.vue",
+      "behavior": "Lembar Intinya (block facts) hanya tampil sebagai kartu pembuka di bawah judul bila berada di body.blocks[0]. Di posisi lain ia tampil di tengah isi.",
+      "agentRule": "Bila memakai facts: WAJIB tepat satu block facts dan WAJIB di indeks 0."
+    },
+    {
+      "rule": "keyfact-first-highlight",
+      "source": "packages/core/src/repositories/content-repository.ts (jsonb_path_query_first)",
+      "behavior": "Baris facts PERTAMA yang highlight: true menjadi keyFact, ditampilkan sebagai label kuning di daftar 'Urusan paling dicari' beranda.",
+      "agentRule": "highlight: true HANYA untuk baris Biaya dan Tenggat. Bila ada baris Biaya, WAJIB menjadi baris pertama."
+    },
+    {
+      "rule": "split-after-first-paragraph",
+      "source": "templates/base/src/views/ArticleView.vue",
+      "behavior": "Setelah block paragraph pertama (bila bukan block terakhir) template menyisipkan kotak 'Mungkin ini yang Anda cari' (maks 2 artikel terkait), lalu 3 block berikutnya, lalu slot iklan in-article, lalu sisa block.",
+      "agentRule": "Block pertama setelah facts (atau block pertama bila tanpa facts) WAJIB paragraph. Artikel WAJIB punya lebih dari satu block setelah paragraph pertama."
+    },
+    {
+      "rule": "numbered-list-is-queue-ticket",
+      "source": "templates/news/src/styles.css, design-system/berita-konoha/MASTER.md",
+      "behavior": "list numbered tampil sebagai langkah dengan nomor berbentuk karcis antrean kuning. Design system membatasi karcis untuk angka yang memang urutan.",
+      "agentRule": "style numbered HANYA untuk langkah berurutan, nomor soal, atau peringkat. Daftar syarat, berkas, dan poin tanpa urutan WAJIB bullet."
+    },
+    {
+      "rule": "plain-text-only",
+      "source": "templates/base/src/components/BlockRenderer.vue",
+      "behavior": "Semua teks dirender sebagai teks polos yang di-escape (bukan HTML, bukan Markdown).",
+      "agentRule": "DILARANG **tebal**, *miring*, # judul, [teks](url), atau tag HTML. Tautan yang bisa diklik WAJIB memakai block link."
+    },
+    {
+      "rule": "headings-level-2-3",
+      "source": "packages/core/src/content/blocks.ts, packages/core/src/generated/brief.ts",
+      "behavior": "Judul artikel sudah menjadi h1. Skema menerima level 2-4; aturan AI repo ini memakai 2-3.",
+      "agentRule": "heading WAJIB level 2 (bagian) atau 3 (subbagian). DILARANG level 1 dan 4."
+    },
+    {
+      "rule": "excerpt-under-title",
+      "source": "templates/base/src/views/ArticleView.vue",
+      "behavior": "excerpt tampil tepat di bawah judul, di atas lembar Intinya dan paragraf pembuka.",
+      "agentRule": "excerpt WAJIB 1-2 kalimat dan DILARANG sama dengan paragraf pembuka."
+    },
+    {
+      "rule": "link-block",
+      "source": "templates/base/src/components/BlockRenderer.vue, packages/core/src/views/build-page.ts",
+      "behavior": "Block link tampil sebagai kotak tautan selebar kolom. URL http(s) dibuka di tab baru; mailto tidak.",
+      "agentRule": "URL WAJIB absolut (http://, https://, atau mailto:). Path relatif seperti /cpns/... ditolak skema."
+    },
+    {
+      "rule": "embed",
+      "source": "packages/core/src/content/embed.ts, packages/core/src/generated/generated-repository.ts",
+      "behavior": "YouTube dan Vimeo tampil sebagai pemutar (youtube-nocookie / player.vimeo.com) plus tautan ke sumber. Provider x tidak punya pemutar, dan pemeriksaan approval menolaknya sebagai galat.",
+      "agentRule": "Lihat outputContract.embedRules."
+    },
+    {
+      "rule": "images",
+      "source": "templates/news/src/styles.css",
+      "behavior": "Gambar cover tampil 16:9 di halaman artikel dan kartu utama, tetapi dipotong 1:1 di kartu daftar. Gambar di dalam isi tidak dipotong (object-fit: contain, tinggi dibatasi min(55svh, 26rem)). Kartu tanpa gambar tampil satu kolom tanpa ruang kosong.",
+      "agentRule": "Untuk cover, subjek utama WAJIB di tengah, atau isi focalX/focalY (0..1)."
+    },
+    {
+      "rule": "format-has-no-layout-effect",
+      "source": "templates/base/src/views/ArticleView.vue, templates/news/src/styles.css",
+      "behavior": "format menambah class article--<FORMAT>, tetapi template news belum membedakan tampilannya.",
+      "agentRule": "format tetap WAJIB sesuai articleTypeRules (dipakai untuk data dan tampilan di masa depan)."
+    },
+    {
+      "rule": "end-of-article",
+      "source": "templates/base/src/views/ArticleView.vue",
+      "behavior": "Urutan akhir halaman: tombol bagikan, 'Baca juga' (sisa artikel terkait, total terkait maks 4), 'Sumber dan referensi' (references sesuai urutan), lalu tag. Kotak terkait membuka artikel di tab yang sama."
+    }
+  ],
+  "articleShapes": {
+    "sequenceSemantics": "Block disusun persis sesuai urutan `blocks`. Entri dengan required: false BOLEH dihilangkan. Entri dengan repeat: true BOLEH muncul lebih dari sekali di posisinya. DILARANG menambah block di luar urutan ini.",
+    "panduan-layanan": {
+      "id": "panduan-layanan",
+      "label": "Panduan layanan dan tata cara (dengan lembar Intinya)",
+      "applicableCategories": ["surat-pribadi", "perizinan", "tata-cara", "bantuan-sosial", "cpns"],
+      "format": "STANDARD",
+      "bodyVersion": 3,
+      "blocks": [
+        { "order": 1, "type": "facts", "required": true, "notes": "Baris diisi hanya dari sumber, urutan: Biaya (highlight), Daftar (di mana/bagaimana), Bawa (berkas), Lama (lama proses), Tenggat (highlight), lalu baris lain yang penting. Baris yang tidak disebut sumber WAJIB dihilangkan dan dicatat di agent_note. source WAJIB diisi dengan situs resmi, dan URL-nya WAJIB ada di references." },
+        { "order": 2, "type": "paragraph", "required": true, "notes": "Pembuka 2-4 kalimat: inti prosedur dan siapa yang membutuhkannya." },
+        { "order": 3, "type": "heading", "level": 2, "required": true, "exampleText": "Syarat dan berkas yang disiapkan" },
+        { "order": 4, "type": "list", "style": "bullet", "required": true, "notes": "Syarat atau berkas." },
+        { "order": 5, "type": "heading", "level": 2, "required": true, "exampleText": "Langkah mengurus" },
+        { "order": 6, "type": "list", "style": "numbered", "required": true, "notes": "Langkah berurutan." },
+        { "order": 7, "type": "section", "required": false, "repeat": true, "notes": "Bagian tambahan: heading level 2, lalu satu atau lebih paragraph, list, quote, heading level 3, image (hanya bila ada di images), atau embed (embedRules)." },
+        { "order": 8, "type": "link", "required": true, "repeat": true, "notes": "Tautan ke portal atau halaman layanan resmi." },
+        { "order": 9, "type": "paragraph", "required": true, "notes": "Penutup sesuai writingRules.warnings." }
+      ],
+      "examplePayload": {
+        "version": 1,
+        "title": "Cara Mengurus SKCK Online Lewat Aplikasi Super App Presisi Polri",
+        "slug": "cara-mengurus-skck-online-super-app-presisi",
+        "excerpt": "Pemohon SKCK bisa mendaftar dan membayar lewat aplikasi Super App Presisi Polri sebelum mengambil dokumen fisik di kantor polisi.",
+        "category": "surat-pribadi",
+        "author": "redaksi",
+        "tags": ["SKCK", "Polri", "Layanan Publik"],
+        "format": "STANDARD",
+        "body": {
+          "version": 3,
+          "blocks": [
+            {
+              "type": "facts",
+              "items": [
+                { "label": "Biaya", "value": "Rp30.000", "note": "Tarif PNBP resmi untuk WNI.", "highlight": true },
+                { "label": "Daftar", "value": "Aplikasi Super App Presisi Polri" },
+                { "label": "Bawa", "value": "KTP-el, KK, akta kelahiran/ijazah, pas foto 4x6 latar merah" },
+                { "label": "Lama", "value": "Umumnya selesai di hari yang sama saat ambil fisik" }
+              ],
+              "source": { "label": "Kepolisian Negara Republik Indonesia", "url": "https://skck.polri.go.id" }
+            },
+            {
+              "type": "paragraph",
+              "text": "Pembuatan Surat Keterangan Catatan Kepolisian (SKCK) kini dimulai secara daring lewat aplikasi Super App Presisi Polri. Anda mengisi formulir, mengunggah berkas, dan membayar PNBP sebelum datang ke loket untuk verifikasi dan pengambilan."
+            },
+            { "type": "heading", "level": 2, "text": "Syarat dan berkas yang disiapkan" },
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "KTP elektronik asli yang masih berlaku.",
+                "Kartu Keluarga.",
+                "Akta kelahiran atau ijazah terakhir.",
+                "Pas foto berwarna ukuran 4x6 berlatar belakang merah."
+              ]
+            },
+            { "type": "heading", "level": 2, "text": "Langkah daftar lewat Super App Presisi" },
+            {
+              "type": "list",
+              "style": "numbered",
+              "items": [
+                "Unduh dan daftar akun pada aplikasi Super App Presisi Polri, lalu pilih menu SKCK.",
+                "Isi data diri, riwayat pendidikan, serta keperluan pembuatan SKCK.",
+                "Unggah pindaian dokumen persyaratan dan bayar Rp30.000 melalui kanal pembayaran yang tersedia di aplikasi.",
+                "Simpan bukti pendaftaran dan datang ke polsek/polres/polda sesuai domisili atau tujuan pengajuan untuk cetak fisik."
+              ]
+            },
+            {
+              "type": "link",
+              "url": "https://skck.polri.go.id",
+              "label": "Portal Informasi SKCK Polri",
+              "description": "Cek ketentuan terbaru lokasi layanan dan persyaratan penerbitan SKCK."
+            },
+            {
+              "type": "paragraph",
+              "text": "Ketentuan layanan dan jam loket bisa berbeda di tiap satuan wilayah, jadi cek informasi terbaru di situs resmi Polri sebelum datang. Bayar hanya lewat kanal resmi di aplikasi; Anda tidak perlu membayar pihak lain untuk mengurus SKCK."
+            }
+          ]
+        },
+        "references": [
+          { "title": "Portal SKCK Online Polri", "url": "https://skck.polri.go.id", "publisher": "Kepolisian Negara Republik Indonesia", "kind": "OTHER" }
+        ],
+        "seo": {
+          "title": "Cara Mengurus SKCK Online: Syarat, Biaya Rp30.000, dan Langkahnya",
+          "description": "Panduan membuat SKCK online lewat Super App Presisi Polri: syarat berkas, biaya PNBP Rp30.000, hingga pengambilan di loket."
+        }
+      }
+    },
+    "berita-kebijakan": {
+      "id": "berita-kebijakan",
+      "label": "Berita pemerintahan, kebijakan, atau pengumuman",
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "cpns"],
+      "format": "STANDARD",
+      "bodyVersion": 3,
+      "blocks": [
+        { "order": 1, "type": "facts", "required": false, "notes": "Hanya bila berita memuat angka penting bagi warga dari sumber resmi: tenggat pendaftaran, nilai ambang batas, besaran bantuan, jadwal penyaluran. DILARANG untuk berita peristiwa politik biasa." },
+        { "order": 2, "type": "paragraph", "required": true, "notes": "Teras berita: apa yang diputuskan/diumumkan, oleh lembaga mana, kapan berlaku, siapa yang terdampak." },
+        { "order": 3, "type": "heading", "level": 2, "required": true, "exampleText": "Poin utama kebijakan" },
+        { "order": 4, "type": "paragraph", "required": true, "notes": "Rincian dari sumber resmi." },
+        { "order": 5, "type": "list", "style": "bullet", "required": false, "notes": "Rincian poin aturan, jadwal, atau dampak." },
+        { "order": 6, "type": "section", "required": false, "repeat": true, "notes": "Bagian tambahan: heading level 2, lalu satu atau lebih paragraph, list, quote, heading level 3, image, atau embed." },
+        { "order": 7, "type": "link", "required": false, "repeat": true, "notes": "Tautan ke pengumuman resmi, JDIH, atau portal instansi." },
+        { "order": 8, "type": "paragraph", "required": true, "notes": "Konteks lanjutan atau hal yang perlu dipantau pembaca. Untuk bantuan-sosial dan cpns juga memenuhi writingRules.warnings." }
+      ],
+      "examplePayload": {
+        "version": 1,
+        "title": "DPR dan Pemerintah Sepakati Daftar Prioritas RUU Pembahasan Tahun Berjalan",
+        "slug": "dpr-pemerintah-sepakati-daftar-prioritas-ruu",
+        "excerpt": "Badan Legislasi DPR bersama pemerintah menetapkan daftar rancangan undang-undang prioritas untuk dibahas pada masa sidang berjalan.",
+        "category": "politik-nasional",
+        "author": "redaksi",
+        "tags": ["Politik Nasional", "Prolegnas", "DPR"],
+        "format": "STANDARD",
+        "body": {
+          "version": 3,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Dewan Perwakilan Rakyat (DPR) bersama pemerintah menyepakati daftar Rancangan Undang-Undang (RUU) dalam Program Legislasi Nasional (Prolegnas) prioritas tahunan. Daftar ini menjadi acuan pembahasan regulasi tingkat nasional sepanjang masa sidang."
+            },
+            { "type": "heading", "level": 2, "text": "Alur pembahasan selanjutnya" },
+            {
+              "type": "paragraph",
+              "text": "Setelah masuk daftar prioritas, setiap RUU disiapkan naskah akademiknya lalu dibahas pada Pembicaraan Tingkat I di komisi atau panitia khusus bersama kementerian terkait."
+            },
+            {
+              "type": "list",
+              "style": "bullet",
+              "items": [
+                "Penyusunan dan harmonisasi draf RUU oleh pengusul.",
+                "Pembahasan daftar inventarisasi masalah (DIM) antara DPR dan pemerintah.",
+                "Pengambilan keputusan tingkat II dalam rapat paripurna sebelum disahkan Presiden."
+              ]
+            },
+            {
+              "type": "link",
+              "url": "https://www.dpr.go.id",
+              "label": "Situs Resmi DPR RI",
+              "description": "Pantau daftar Prolegnas dan perkembangan pembahasan RUU."
+            },
+            {
+              "type": "paragraph",
+              "text": "Masyarakat dapat memantau perkembangan draf serta jadwal rapat dengar pendapat umum melalui kanal informasi resmi parlemen."
+            }
+          ]
+        },
+        "references": [
+          { "title": "Daftar Prolegnas Resmi DPR RI", "url": "https://www.dpr.go.id", "publisher": "DPR RI", "kind": "OTHER" }
+        ],
+        "seo": {
+          "description": "Penetapan daftar prioritas RUU dalam Prolegnas oleh DPR dan pemerintah serta tahapan pembahasannya."
+        }
+      }
+    },
+    "daftar-materi-atau-latihan": {
+      "id": "daftar-materi-atau-latihan",
+      "label": "Daftar materi, kisi-kisi, atau latihan soal",
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "tata-cara", "cpns"],
+      "format": "LISTICLE",
+      "bodyVersion": 3,
+      "blocks": [
+        { "order": 1, "type": "facts", "required": false, "notes": "Untuk materi/latihan CPNS: jumlah soal, waktu, nilai ambang batas (hanya bila tertulis di sumber resmi KemenPANRB/BKN)." },
+        { "order": 2, "type": "paragraph", "required": true, "notes": "Pembuka: cakupan materi atau tujuan latihan. Untuk soal latihan, memenuhi writingRules.practiceQuestions." },
+        { "order": 3, "type": "section", "required": true, "repeat": true, "notes": "Tiap bagian: heading level 2, lalu list numbered (soal, langkah, atau peringkat) atau bullet (poin tanpa urutan), dengan paragraph atau heading level 3 untuk pembahasan." },
+        { "order": 4, "type": "link", "required": false, "repeat": true, "notes": "Tautan ke sumber resmi atau ke artikel seri (seriesAndInternalLinks)." },
+        { "order": 5, "type": "paragraph", "required": true, "notes": "Ringkasan atau penutup; untuk cpns juga memenuhi writingRules.warnings." }
+      ]
+    },
+    "media-visual": {
+      "id": "media-visual",
+      "label": "Artikel berbasis video resmi atau galeri foto",
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "tata-cara", "cpns"],
+      "format": "VIDEO atau GALLERY (articleTypeRules)",
+      "bodyVersion": 3,
+      "constraints": "Hanya bila video lolos outputContract.embedRules, atau foto sudah tersimpan di storage dan memenuhi outputContract.imageRules.",
+      "blocks": [
+        { "order": 1, "type": "facts", "required": false },
+        { "order": 2, "type": "paragraph", "required": true, "notes": "Konteks sebelum video atau foto." },
+        { "order": 3, "type": "embed atau image", "required": true, "repeat": true },
+        { "order": 4, "type": "heading", "level": 2, "required": true, "notes": "Ringkasan isi video/foto untuk pembaca yang tidak memutar video (kuota terbatas)." },
+        { "order": 5, "type": "list", "style": "bullet", "required": true },
+        { "order": 6, "type": "paragraph", "required": true, "notes": "Penutup; untuk kategori layanan juga memenuhi writingRules.warnings." }
+      ]
+    },
+    "hub-seri": {
+      "id": "hub-seri",
+      "label": "Artikel hub (induk) dalam seri",
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "tata-cara", "cpns"],
+      "format": "STANDARD",
+      "bodyVersion": 3,
+      "constraints": "Hanya untuk seri (seriesAndInternalLinks). Contoh: seriesAndInternalLinks.clusterExample.parentHubArticle.",
+      "blocks": [
+        { "order": 1, "type": "facts", "required": false, "notes": "Ringkasan seri bila sumber resmi memuat angka penting (biaya, tahap, tenggat)." },
+        { "order": 2, "type": "paragraph", "required": true, "notes": "Pembuka: apa yang dibahas seri dan untuk siapa." },
+        { "order": 3, "type": "section", "required": false, "repeat": true, "notes": "Ringkasan umum sebelum daftar bagian: heading level 2, lalu paragraph atau list." },
+        { "order": 4, "type": "heading", "level": 2, "required": true, "exampleText": "Pilih bagian" },
+        { "order": 5, "type": "link", "required": true, "repeat": true, "notes": "Satu block link per sub-artikel, urut sesuai bagian seri; label diawali 'Bagian N: '." },
+        { "order": 6, "type": "paragraph", "required": true, "notes": "Penutup sesuai writingRules.warnings bila kategori layanan, bantuan-sosial, atau cpns." }
+      ]
+    }
+  },
+  "seriesAndInternalLinks": {
+    "systemFacts": [
+      "Tabel articles tidak punya kolom induk (parent) atau urutan seri.",
+      "Satu URL artikel (/:category/:slug) = satu artikel utuh; tidak ada ?page=N untuk artikel (pagination hanya di daftar kategori, tag, penulis, indeks, pencarian).",
+      "Perpindahan antarartikel yang sudah ada: (1) block link di isi artikel (tab baru), (2) kotak 'Mungkin ini yang Anda cari' dan 'Baca juga' (tab yang sama; maks 4: pilihan redaksi dulu, sisanya otomatis dengan skor 3 x tag sama + 2 bila kategori sama + 20 x ts_rank kata kunci judul), (3) halaman kategori induk yang memuat subkategorinya."
+    ],
+    "whenToUseSeries": [
+      "Topik yang bila dijadikan satu artikel melebihi 1.200 kata, atau terdiri dari beberapa bagian mandiri (mis. latihan SKD: TWK, TIU, TKP).",
+      "Redaksi meminta satu artikel induk dengan beberapa sub-artikel yang bisa diklik."
+    ],
+    "rules": [
+      "1. Seri = satu artikel hub + N sub-artikel, masing-masing satu baris generated_articles dengan external_id sendiri (<RUN_ID>/<slug>), ditulis dalam run yang sama.",
+      "2. Setiap artikel seri WAJIB mengisi slug secara eksplisit. Tanpa slug, slug dibuat dari judul saat approve dan bisa mendapat akhiran -2, sehingga tautan tidak bisa ditebak.",
+      "3. Tautan internal WAJIB berbentuk `${SITE_BASE_URL}/<category>/<slug>`, dengan <category> = category artikel tujuan. DILARANG path relatif (ditolak skema).",
+      "4. Tujuan tautan internal HANYA boleh: (a) artikel dalam seri yang sama di run ini, atau (b) artikel di contextQueries.approvedSlugs yang URL publiknya dibuka dan mengembalikan HTTP 200 saat run. DILARANG menautkan slug tebakan.",
+      "5. Semua artikel seri WAJIB memakai category yang sama dan satu tag seri yang sama (mis. 'Seri SKD CPNS'), agar saling muncul di kotak artikel terkait.",
+      "6. Setiap artikel seri WAJIB bisa dibaca sendiri: punya paragraf pembuka, references sendiri, dan lolos semua aturan lain. Sub-artikel WAJIB punya tautan balik ke hub; tautan ke bagian berikutnya BOLEH.",
+      "7. agent_note setiap artikel seri WAJIB menyebut: nama seri dan daftar external_id anggotanya; bahwa sub-artikel perlu diterbitkan sebelum atau bersamaan dengan hub agar tautan tidak 404; dan permintaan agar admin memilih sub-artikel (maks 4) sebagai artikel terkait di editor artikel hub.",
+      "8. Untuk menu Latihan CPNS: hub dan sub-artikel ditulis di category cpns; daftar URL-nya ditulis di agent_note bila admin ingin menautkannya dari halaman /p/latihan-cpns."
+    ],
+    "clusterExample": {
+      "note": "Contoh memakai host https://beritakonoha.id. Saat menulis, host WAJIB diganti dengan SITE_BASE_URL yang sedang aktif. Isi soal hanya ilustrasi bentuk.",
+      "parentHubArticle": {
+        "externalId": "run-contoh/panduan-lengkap-latihan-soal-skd-cpns",
+        "payload": {
+          "version": 1,
+          "title": "Panduan Lengkap dan Latihan Soal SKD CPNS (TWK, TIU, TKP)",
+          "slug": "panduan-lengkap-latihan-soal-skd-cpns",
+          "excerpt": "Ringkasan format Seleksi Kompetensi Dasar CPNS beserta tautan ke halaman latihan soal TWK, TIU, dan TKP.",
+          "category": "cpns",
+          "author": "redaksi",
+          "tags": ["CPNS", "SKD", "Latihan CPNS", "Seri SKD CPNS"],
+          "format": "STANDARD",
+          "body": {
+            "version": 3,
+            "blocks": [
+              {
+                "type": "facts",
+                "items": [
+                  { "label": "Biaya", "value": "Gratis (resmi via SSCASN)", "highlight": true },
+                  { "label": "Tahap", "value": "Seleksi Kompetensi Dasar (CAT BKN)" },
+                  { "label": "Materi", "value": "TWK, TIU, dan TKP" }
+                ],
+                "source": { "label": "Portal SSCASN BKN", "url": "https://sscasn.bkn.go.id" }
+              },
+              {
+                "type": "paragraph",
+                "text": "Seleksi Kompetensi Dasar (SKD) CPNS menguji tiga kelompok kompetensi melalui sistem Computer Assisted Test (CAT). Halaman ini merangkum alur persiapan dan mengarahkan Anda ke halaman latihan terpisah untuk tiap subtes."
+              },
+              { "type": "heading", "level": 2, "text": "Pilih latihan berdasarkan subtes" },
+              {
+                "type": "link",
+                "url": "https://beritakonoha.id/cpns/latihan-soal-twk-cpns-dan-pembahasan",
+                "label": "Bagian 1: Latihan Soal TWK CPNS dan Pembahasan",
+                "description": "Materi Pancasila, UUD 1945, NKRI, integritas, dan bela negara."
+              },
+              {
+                "type": "link",
+                "url": "https://beritakonoha.id/cpns/latihan-soal-tiu-cpns-dan-pembahasan",
+                "label": "Bagian 2: Latihan Soal TIU CPNS dan Pembahasan",
+                "description": "Kemampuan verbal, numerik, deret angka, dan penalaran logis."
+              },
+              {
+                "type": "link",
+                "url": "https://beritakonoha.id/cpns/latihan-soal-tkp-cpns-dan-pembahasan",
+                "label": "Bagian 3: Latihan Soal TKP CPNS dan Pembahasan",
+                "description": "Studi kasus pelayanan publik, jejaring kerja, dan profesionalisme ASN."
+              },
+              {
+                "type": "paragraph",
+                "text": "Jumlah soal, durasi ujian, dan nilai ambang batas bisa berubah tiap tahun. Selalu cek pengumuman resmi Kementerian PANRB dan BKN, dan daftar hanya lewat portal SSCASN tanpa membayar pihak mana pun."
+              }
+            ]
+          },
+          "references": [
+            { "title": "Portal SSCASN BKN", "url": "https://sscasn.bkn.go.id", "publisher": "Badan Kepegawaian Negara", "kind": "OTHER" },
+            { "title": "Kebijakan Pengadaan ASN", "url": "https://www.menpan.go.id", "publisher": "Kementerian PANRB", "kind": "OTHER" }
+          ],
+          "seo": {
+            "description": "Panduan SKD CPNS dan daftar latihan soal TWK, TIU, dan TKP lengkap dengan pembahasannya."
+          }
+        },
+        "agentNote": "Seri SKD CPNS: run-contoh/panduan-lengkap-latihan-soal-skd-cpns (hub), run-contoh/latihan-soal-twk-cpns-dan-pembahasan, run-contoh/latihan-soal-tiu-cpns-dan-pembahasan, run-contoh/latihan-soal-tkp-cpns-dan-pembahasan. Terbitkan ketiga sub-artikel sebelum atau bersamaan dengan hub agar tautan tidak 404, lalu pilih ketiganya sebagai artikel terkait di editor artikel hub."
+      },
+      "subArticleSample": {
+        "externalId": "run-contoh/latihan-soal-twk-cpns-dan-pembahasan",
+        "payload": {
+          "version": 1,
+          "title": "Latihan Soal TWK CPNS dan Pembahasan",
+          "slug": "latihan-soal-twk-cpns-dan-pembahasan",
+          "excerpt": "Contoh latihan soal Tes Wawasan Kebangsaan (TWK) SKD CPNS dengan kunci dan pembahasan singkat.",
+          "category": "cpns",
+          "author": "redaksi",
+          "tags": ["CPNS", "SKD", "Latihan CPNS", "Seri SKD CPNS", "TWK"],
+          "format": "LISTICLE",
+          "body": {
+            "version": 3,
+            "blocks": [
+              {
+                "type": "paragraph",
+                "text": "Tes Wawasan Kebangsaan (TWK) menilai pemahaman Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan NKRI dalam tugas ASN. Soal di bawah adalah latihan buatan redaksi berdasarkan kisi-kisi resmi, bukan soal ujian yang sebenarnya."
+              },
+              { "type": "heading", "level": 2, "text": "Contoh soal latihan TWK" },
+              {
+                "type": "list",
+                "style": "numbered",
+                "items": [
+                  "Soal 1 (Integritas ASN): ... [isi soal dan pilihan]",
+                  "Soal 2 (UUD 1945 dan lembaga negara): ... [isi soal dan pilihan]"
+                ]
+              },
+              { "type": "heading", "level": 2, "text": "Kunci dan pembahasan singkat" },
+              {
+                "type": "list",
+                "style": "numbered",
+                "items": [
+                  "Pembahasan soal 1: ...",
+                  "Pembahasan soal 2: ..."
+                ]
+              },
+              {
+                "type": "link",
+                "url": "https://beritakonoha.id/cpns/latihan-soal-tiu-cpns-dan-pembahasan",
+                "label": "Lanjut ke Bagian 2: Latihan Soal TIU CPNS",
+                "description": "Materi Tes Intelegensia Umum."
+              },
+              {
+                "type": "link",
+                "url": "https://beritakonoha.id/cpns/panduan-lengkap-latihan-soal-skd-cpns",
+                "label": "Kembali ke Panduan Lengkap Latihan SKD CPNS",
+                "description": "Daftar seluruh latihan subtes TWK, TIU, dan TKP."
+              },
+              {
+                "type": "paragraph",
+                "text": "Kisi-kisi dan jumlah soal TWK ditetapkan lewat aturan KemenPANRB dan bisa berubah. Cek pengumuman resmi sebelum ujian, dan jangan percaya pihak yang menawarkan bocoran soal."
+              }
+            ]
+          },
+          "references": [
+            { "title": "Portal SSCASN BKN", "url": "https://sscasn.bkn.go.id", "publisher": "Badan Kepegawaian Negara", "kind": "OTHER" }
+          ],
+          "seo": {
+            "description": "Latihan soal TWK CPNS dan pembahasan materi Pancasila, UUD 1945, integritas, dan bela negara."
+          }
+        }
+      }
+    },
+    "futureCodeExtensionNote": "Satu URL artikel yang dipecah menjadi ?page=N atau hierarki seri bawaan di database butuh perubahan aplikasi (block atau kolom seri, routes.ts, build-page.ts, komponen navigasi di ArticleView.vue, dan skema payload). Sampai itu ada, pola hub + sub-artikel di atas adalah satu-satunya cara yang sah."
+  },
+  "outputContract": {
+    "description": "Payload v1 (generatedPayloadSchema) ditambah aturan Berita Konoha yang lebih ketat. Kolom 'schema' = batas kode; kolom 'rule' = aturan file ini. Keduanya WAJIB dipenuhi.",
+    "fields": {
+      "version": { "schema": "literal 1", "rule": "WAJIB 1." },
+      "title": { "schema": "string 1-300", "rule": "WAJIB. Teks polos." },
+      "slug": { "schema": "^[a-z0-9]+(-[a-z0-9]+)*$, maks 200", "rule": "WAJIB diisi, maks 120 karakter, dibuat dari judul, ringkas." },
+      "excerpt": { "schema": "string 1-1000, opsional", "rule": "WAJIB, 1-2 kalimat, tidak sama dengan paragraf pembuka." },
+      "category": { "schema": "slug kategori ACTIVE di site", "rule": "WAJIB salah satu validPostingCategorySlugs, hasil categoryRoutingRules." },
+      "author": { "schema": "slug penulis ACTIVE, opsional", "rule": "WAJIB = agentConfig.AUTHOR_SLUG." },
+      "tags": { "schema": "array maks 50, tiap nama 1-120, unik per slug", "rule": "WAJIB 1-6 tag, tiap nama maks 60 karakter. Bila tag yang cocok sudah ada (contextQueries.tags), WAJIB memakai nama persis yang sudah ada. DILARANG dua tag dengan slug sama. DILARANG tag 'Urusan populer' (kurasi beranda oleh admin; sarankan di agent_note bila perlu)." },
+      "format": { "schema": "STANDARD | LISTICLE | GALLERY | VIDEO, bawaan STANDARD", "rule": "WAJIB diisi sesuai articleTypeRules." },
+      "cover": { "schema": "key di images, opsional", "rule": "BOLEH hanya bila images tidak kosong." },
+      "images": { "schema": "array maks 100", "rule": "Lihat imageRules. Tanpa akses tulis ke storage media site, WAJIB []." },
+      "body": { "schema": "{ version: 1|2|3, blocks: 1-2000 }", "rule": "version WAJIB 3. blocks WAJIB 3-200 dan sesuai articleShapes." },
+      "references": { "schema": "array maks 100, URL unik", "rule": "WAJIB minimal 1: semua sumber yang dipakai, urut sesuai kemunculan di artikel. URL facts.source dan URL embed WAJIB ada di sini." },
+      "seo": { "schema": "{ title?: 1-200, description?: 1-320 }", "rule": "description WAJIB. title BOLEH (menggantikan judul di <title> dan hasil pencarian; pola judul situs '%s | Berita Konoha')." },
+      "agent_note (kolom, bukan payload)": { "schema": "teks maks 5000", "rule": "WAJIB: sumber yang dicek, klaim yang masih diragukan, baris facts yang dihilangkan karena tidak ada di sumber, info seri (bila seri), dan saran untuk admin (Pilihan redaksi, Urusan populer, artikel terkait). BOLEH: model dan pemakaian token." }
+    },
+    "blockRules": {
+      "paragraph": "text 1-20000, teks polos, 2-4 kalimat.",
+      "heading": "level 2 atau 3 (schema juga menerima 4, aturan ini tidak). text 1-1000.",
+      "list": "style bullet atau numbered (renderingRules). items 1-50 (schema 1-200), tiap item 1-1000.",
+      "quote": "text 1-20000 kata per kata dari sumber; cite WAJIB, 1-1000.",
+      "link": "url WAJIB cocok ^(https?://[^\\s/]+\\S*|mailto:[^\\s@]+@[^\\s@]+\\.[^\\s@]+)$ (huruf kecil, tanpa spasi), maks 2048. label 1-200. description opsional 1-500. Tautan internal: seriesAndInternalLinks.",
+      "facts": "Hanya di indeks 0, maksimal satu. title opsional 1-80 (kosong = 'Intinya'; WAJIB dikosongkan). items 1-12: label 1-40, value 1-300, note opsional 1-300, highlight opsional (hanya Biaya/Tenggat). source opsional di skema, WAJIB di panduan-layanan: label 1-200, url http(s) maks 2048.",
+      "image": "image = key di images; caption opsional 1-1000. Hanya bila imageRules terpenuhi.",
+      "embed": "Lihat embedRules."
+    },
+    "embedRules": [
+      "provider WAJIB 'youtube' atau 'vimeo'. DILARANG 'x': tidak punya pemutar dan selalu menjadi galat saat approval (embedSrc mengembalikan null).",
+      "url WAJIB https dan cocok dengan salah satu: https://(www.|m.)youtube.com/watch?v=<id 11 karakter [A-Za-z0-9_-]>, https://youtu.be/<id>, https://(www.|m.)youtube.com/(embed|shorts|live)/<id>, https://www.youtube-nocookie.com/embed/<id>, https://(www.)vimeo.com/<angka 1-12 digit>, https://player.vimeo.com/video/<angka>.",
+      "Hanya video dari kanal resmi instansi atau media kredibel. URL yang sama WAJIB ada di references dengan kind VIDEO.",
+      "Post X/Twitter WAJIB ditulis sebagai references (kind OTHER) atau block link, bukan embed."
+    ],
+    "imageRules": [
+      "BOLEH hanya bila agent punya akses tulis ke storage media site (MEDIA_DIR di server, atau object storage setelah adapternya ada). Agent yang berjalan di luar server tanpa akses itu WAJIB mengosongkan images dan cover.",
+      "File WAJIB sudah tersimpan sebelum INSERT. storageKey WAJIB diawali 'beritakonoha/', minimal dua segmen dipisah '/', tiap segmen hanya [a-zA-Z0-9._-] (bukan '.' atau '..'), maks 500 karakter, mis. beritakonoha/2026/12/skck-loket.webp.",
+      "File WAJIB JPEG, PNG, atau WebP yang sah, ekstensi sesuai isi (.jpg/.jpeg, .png, .webp), maks 10 MB. storageKey yang sudah tercatat sebagai media site lain = galat.",
+      "key unik per payload (^[a-z0-9][a-z0-9_-]{0,63}$); storageKey unik per payload.",
+      "altText WAJIB (1-500). credit atau sourceUrl WAJIB (skema hanya memberi peringatan; aturan ini menjadikannya wajib). Gambar dari sumber lain WAJIB berlisensi yang membolehkan pemakaian ulang dan dikreditkan sesuai lisensinya.",
+      "caption opsional 1-1000; sourceUrl http(s) maks 2048; focalX/focalY 0-1 (bawaan 0,5)."
+    ],
+    "forbiddenFields": "Field lain di payload DILARANG dan ditolak skema, termasuk status, published_at, publishedAt, isFeatured, relatedIds, attributes, seo.canonical, seo.robots, seo.og_image_id."
+  },
+  "preInsertValidation": {
+    "description": "Dijalankan oleh kode orkestrator setelah LLM selesai dan sebelum upsertSql. Satu saja gagal = jangan INSERT.",
+    "checks": [
+      "1. Skema payload v1: semua batas di outputContract.fields kolom 'schema' dan payloadSchemaReference. Bila agent ditulis dengan TypeScript, cara paling pasti adalah memakai generatedPayloadSchema dari packages/core/src/generated/payload.ts.",
+      "2. Aturan Berita Konoha: semua kolom 'rule' di outputContract.fields, blockRules, embedRules, dan imageRules.",
+      "3. Urutan block sesuai articleShapes untuk bentuk yang dipilih.",
+      "4. category ada di hasil contextQueries.categories; author ada di contextQueries.authors.",
+      "5. Tag unik per slug. Slug tag dihitung seperti slugify() aplikasi: normalisasi NFKD, buang tanda diakritik, huruf kecil, '&' menjadi ' dan ', setiap deret karakter selain [a-z0-9] menjadi '-', buang '-' di awal dan akhir, potong 200 karakter. Hasil kosong = tag tidak sah.",
+      "6. URL references unik.",
+      "7. Slug: GET `${SITE_BASE_URL}/<category>/<slug>` WAJIB tidak mengembalikan 200. Agent tidak bisa membaca tabel articles, jadi slug yang dipakai artikel draft atau artikel di kategori lain baru ketahuan saat approval (galat; admin menolak, agent menulis ulang dengan slug dan external_id baru).",
+      "8. Setiap URL di references, link, facts.source, dan embed dibuka ulang dan mengembalikan HTTP 200 (setelah redirect). Pengecualian: tautan internal ke anggota seri yang ditulis di run yang sama.",
+      "9. Gambar (bila ada): file ada di storage, ukuran, jenis, dan ekstensi sesuai imageRules.",
+      "10. agent_note maks 5000 karakter; external_id 1-200 karakter."
+    ]
+  },
+  "approvalChecks": {
+    "description": "Pemeriksaan aplikasi di layar Antrian terbit (generated-repository.ts). Galat memblokir approve; peringatan hanya ditampilkan. Bila skema gagal, hanya galat skema yang ditampilkan dan pemeriksaan lain belum berjalan.",
+    "blockingErrors": [
+      "Hasil AI sudah diputuskan (APPROVED/ARCHIVED)",
+      "Payload gagal skema: tipe atau panjang salah, field tidak dikenal, heading level 1, URL link relatif atau tidak sah, block link/facts di body versi lama, key gambar tidak ada di images, key atau storageKey gambar dobel, cover tidak ada di images, tag tidak bisa dijadikan slug atau dobel per slug, URL referensi dobel",
+      "Kategori tidak ada di site atau tidak ACTIVE",
+      "Penulis (bila diisi) tidak ada di site atau tidak ACTIVE",
+      "Slug sudah dipakai artikel lain di site ini",
+      "storageKey tidak diawali 'beritakonoha/', file sudah tercatat sebagai media site lain, storage belum diatur di server, file tidak ada, lebih dari 10 MB, bukan JPEG/PNG/WebP yang sah, atau ekstensi tidak sesuai isi",
+      "URL embed tidak dikenali provider (termasuk semua embed provider x)"
+    ],
+    "warningsNonBlocking": [
+      "Tag belum ada di site (dibuat saat approve)",
+      "Tidak ada referensi sama sekali",
+      "Gambar tanpa credit dan sourceUrl",
+      "URL embed tidak tercantum di references"
+    ],
+    "agentRule": "Aturan file ini mengubah semua peringatan di atas kecuali tag baru menjadi WAJIB dipenuhi, jadi hasil agent yang benar hanya boleh mendapat peringatan 'tag baru'."
+  },
+  "payloadSchemaReference": {
+    "source": "packages/core/src/generated/payload.ts dan packages/core/src/content/blocks.ts (dicek 3 Des 2026)",
+    "rootFields": {
+      "version": { "type": "literal(1)", "required": true },
+      "title": { "type": "string", "trim": true, "minLength": 1, "maxLength": 300, "required": true },
+      "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 200, "required": false },
+      "excerpt": { "type": "string", "minLength": 1, "maxLength": 1000, "required": false },
+      "category": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 200, "required": true },
+      "author": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 200, "required": false },
+      "tags": { "type": "array<string>", "maxItems": 50, "itemMinLength": 1, "itemMaxLength": 120, "default": [], "unique": "per slug" },
+      "format": { "type": "enum", "values": ["STANDARD", "LISTICLE", "GALLERY", "VIDEO"], "default": "STANDARD" },
+      "cover": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "required": false, "mustMatch": "images[].key" },
+      "images": {
+        "type": "array<object>",
+        "maxItems": 100,
+        "default": [],
+        "itemFields": {
+          "key": { "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "required": true, "unique": true },
+          "storageKey": { "maxLength": 500, "segments": ">= 2, tiap segmen ^(?!\\.{1,2}$)[a-zA-Z0-9._-]+$", "required": true, "unique": true },
+          "altText": { "minLength": 1, "maxLength": 500, "required": true },
+          "caption": { "minLength": 1, "maxLength": 1000, "required": false },
+          "credit": { "minLength": 1, "maxLength": 300, "required": false },
+          "sourceUrl": { "pattern": "^https?://\\S+$", "maxLength": 2048, "required": false },
+          "focalX": { "type": "number", "min": 0, "max": 1, "required": false },
+          "focalY": { "type": "number", "min": 0, "max": 1, "required": false }
+        }
+      },
+      "body": {
+        "type": "object",
+        "required": true,
+        "fields": {
+          "version": { "enum": [1, 2, 3], "note": "link butuh versi >= 2, facts butuh versi 3" },
+          "blocks": { "type": "array<block>", "minItems": 1, "maxItems": 2000 }
+        }
+      },
+      "references": {
+        "type": "array<object>",
+        "maxItems": 100,
+        "default": [],
+        "unique": "url",
+        "itemFields": {
+          "title": { "minLength": 1, "maxLength": 300, "required": true },
+          "url": { "pattern": "^https?://\\S+$", "maxLength": 2048, "required": true },
+          "publisher": { "minLength": 1, "maxLength": 200, "required": false },
+          "kind": { "enum": ["ARTICLE", "VIDEO", "IMAGE", "OTHER"], "default": "ARTICLE" }
+        }
+      },
+      "seo": {
+        "type": "object",
+        "default": {},
+        "fields": {
+          "title": { "minLength": 1, "maxLength": 200, "required": false },
+          "description": { "minLength": 1, "maxLength": 320, "required": false }
+        }
+      }
+    },
+    "blockSchemas": {
+      "paragraph": { "sinceBodyVersion": 1, "fields": { "text": "string 1-20000" } },
+      "heading": { "sinceBodyVersion": 1, "fields": { "level": "2 | 3 | 4", "text": "string 1-1000" } },
+      "list": { "sinceBodyVersion": 1, "fields": { "style": "bullet | numbered", "items": "array 1-200 of string 1-1000" } },
+      "quote": { "sinceBodyVersion": 1, "fields": { "text": "string 1-20000", "cite": "string 1-1000, opsional" } },
+      "image": { "sinceBodyVersion": 1, "fields": { "image": "images[].key", "caption": "string 1-1000, opsional" } },
+      "embed": { "sinceBodyVersion": 1, "fields": { "provider": "youtube | vimeo | x (x selalu gagal approval)", "url": "URL https maks 2048" } },
+      "link": { "sinceBodyVersion": 2, "fields": { "url": "^(https?://[^\\s/]+\\S*|mailto:[^\\s@]+@[^\\s@]+\\.[^\\s@]+)$ maks 2048", "label": "string 1-200", "description": "string 1-500, opsional" } },
+      "facts": { "sinceBodyVersion": 3, "fields": { "title": "string 1-80, opsional (kosong = 'Intinya')", "items": "array 1-12 of { label 1-40, value 1-300, note? 1-300, highlight? boolean }", "source": "opsional { label 1-200, url http(s) maks 2048 }" } }
+    },
+    "strictness": "Semua object strict: field yang tidak dikenal ditolak. Semua string di-trim sebelum dicek panjangnya."
+  }
+}
