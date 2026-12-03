@@ -74,12 +74,19 @@ interface Photo {
   caption: string
   credit: string
   focal?: [number, number]
+  /**
+   * Grafik lebar berlatar putih yang isinya tersebar ke samping (mis. tiga
+   * benda berjajar): diberi pinggiran putih atas-bawah sampai 16:9, supaya
+   * potongan 16:9 di sampul artikel dan kartu utama tidak memotong tepi kiri
+   * dan kanan. Titik fokus tidak menolong karena tidak ada satu pusat.
+   */
+  padTo169?: boolean
 }
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file.replaceAll(' ', '_')}`
 
 const PHOTO = {
-  paspor: { id: '01930000-0000-7000-8000-0000000e0020', file: 'Indonesian passport types.png', key: 'paspor-jenis', alt: 'Sampul tiga jenis paspor Indonesia: paspor biasa biru muda, paspor dinas biru tua, dan paspor diplomatik hitam', caption: 'Tiga jenis paspor Indonesia. Warga umum memakai paspor biasa (kiri).', credit: 'Amadhannn / Wikimedia Commons (domain publik)' },
+  paspor: { id: '01930000-0000-7000-8000-0000000e0020', file: 'Indonesian passport types.png', key: 'paspor-jenis', alt: 'Sampul tiga jenis paspor Indonesia: paspor biasa biru muda, paspor dinas biru tua, dan paspor diplomatik hitam', caption: 'Tiga jenis paspor Indonesia. Warga umum memakai paspor biasa (kiri).', credit: 'Amadhannn / Wikimedia Commons (domain publik)', padTo169: true },
   kantor: { id: '01930000-0000-7000-8000-0000000e0021', file: 'Kantor Imigrasi Jakarta Selatan (2024).jpg', key: 'kantor-imigrasi-jaksel', alt: 'Gedung Kantor Imigrasi Jakarta Selatan dengan fasad kuning dan kaca', caption: 'Kantor Imigrasi Jakarta Selatan. Datang sesuai jadwal yang dipilih di M-Paspor.', credit: 'Medelam / Wikimedia Commons (CC BY-SA 4.0)' },
   loket: { id: '01930000-0000-7000-8000-0000000e0022', file: 'Loket Kantor Imigrasi Musi Rawas.jpg', key: 'loket-imigrasi', alt: 'Petugas di loket pelayanan kantor imigrasi dengan layar nomor antrean B 003', caption: 'Loket pemeriksaan berkas. Nomor antrean dipanggil lewat layar di setiap loket.', credit: 'Mesin Antrian Vorsea / Wikimedia Commons (CC BY-SA 4.0)' },
   ruangTunggu: { id: '01930000-0000-7000-8000-0000000e0023', file: 'Ruang Tunggu Kantor Imigrasi Musi Rawas.jpg', key: 'ruang-tunggu-imigrasi', alt: 'Ruang tunggu kantor imigrasi dengan deretan kursi dan pemohon yang mengantre', caption: 'Ruang tunggu. Datang 30 menit sebelum jadwal supaya tidak terburu-buru.', credit: 'Mesin Antrian Vorsea / Wikimedia Commons (CC BY-SA 4.0)' },
@@ -330,6 +337,19 @@ async function commonsJpeg(photo: Photo): Promise<Buffer> {
   }
 }
 
+/** Tambah pinggiran putih atas-bawah sampai rasio 16:9 (hanya bila gambar lebih lebar dari 16:9). */
+async function padTo169(jpeg: Buffer): Promise<Buffer> {
+  const { width, height } = await sharp(jpeg).metadata()
+  if (!width || !height) return jpeg
+  const extra = Math.round((width * 9) / 16) - height
+  if (extra <= 0) return jpeg
+  const top = Math.floor(extra / 2)
+  return sharp(jpeg)
+    .extend({ top, bottom: extra - top, background: '#ffffff' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer()
+}
+
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
 async function remove(tx: Tx, siteId: string) {
@@ -357,7 +377,7 @@ try {
   const files = new Map<string, { width: number; height: number; size: number; variants: number[] }>()
   if (!values.remove) {
     for (const photo of PHOTOS) {
-      const jpeg = await commonsJpeg(photo)
+      const jpeg = photo.padTo169 ? await padTo169(await commonsJpeg(photo)) : await commonsJpeg(photo)
       const meta = await sharp(jpeg).metadata()
       const storageKey = `${SITE_CODE}/demo/${photo.key}.jpg`
       await storage.put(storageKey, new Uint8Array(jpeg))
