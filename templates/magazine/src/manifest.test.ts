@@ -15,6 +15,7 @@ describe('template magazine', () => {
     expect(magazine.tokens.defaults).toEqual({
       color: { primary: '#0f62fe', surface: '#ffffff', text: '#161616', accent: '#fde68a' },
       font: { heading: 'Inter', body: 'Inter' },
+      weight: { heading: '700' },
       radius: { card: '8px' },
     })
     expect(magazine.options.defaults).toEqual({ header: { style: 'centered', showDate: true }, cards: { image: 'wide' } })
@@ -36,7 +37,7 @@ describe('template magazine', () => {
       options,
     })
     expect(theme).toMatchObject({ templateKey: 'magazine', templateVersion: '1.1.0', rootClass: 'tpl-magazine', options: { header: { style: 'centered', showDate: true } } })
-    expect(theme.css).toBe('.tpl-magazine{--color-primary:#0f62fe;--color-surface:#ffffff;--color-text:#161616;--color-accent:#fde68a;--font-heading:"Inter";--font-body:"Inter";--radius-card:8px}')
+    expect(theme.css).toBe('.tpl-magazine{--color-primary:#0f62fe;--color-primary-contrast:#ffffff;--color-surface:#ffffff;--color-surface-contrast:#000000;--color-text:#161616;--color-text-contrast:#ffffff;--color-accent:#fde68a;--color-accent-contrast:#000000;--font-heading:"Inter";--font-body:"Inter";--weight-heading:700;--radius-card:8px}')
     expect(theme.issues).toEqual([])
     // Config tersimpan tidak diubah (baris database tidak ditulis ulang).
     expect(options.adSlots).toEqual({ header_banner: null })

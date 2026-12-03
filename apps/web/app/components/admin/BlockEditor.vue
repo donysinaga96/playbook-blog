@@ -353,7 +353,7 @@ const EMBED_HINT: Record<string, string> = {
             type="text"
             :value="block.source?.label ?? ''"
             aria-label="Nama sumber resmi"
-            placeholder="Sumber resmi, mis. skck.polri.go.id (opsional)"
+            placeholder="Sumber resmi, mis. alamat situs instansi (opsional)"
             @input="updateSource(index, { label: ($event.target as HTMLInputElement).value })"
           >
           <input

@@ -1,5 +1,5 @@
 <!--
-  Slot iklan berukuran tetap (MASTER.md: iklan tidak merusak bacaan).
+  Slot iklan berukuran tetap (design-system/komponen.md: iklan tidak merusak bacaan).
   Hanya dirender bila site memakai AdSense DAN posisi ini punya ID unit;
   selain itu tidak ada apa pun (bukan kotak kosong). Tinggi minimum
   dipesan agar isi di bawahnya tidak bergeser saat iklan dimuat (CLS).

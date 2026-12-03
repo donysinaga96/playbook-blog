@@ -72,6 +72,10 @@ export interface SiteView {
   homeHref: string
   /** Halaman cari (form GET dengan parameter q), untuk header dan kotak cari beranda. */
   searchHref: string
+  /** Kosakata kotak cari site (settings.labels), mis. "Cari artikel". */
+  searchLabel: string
+  /** Contoh di dalam kotak cari; null = tanpa placeholder. */
+  searchPlaceholder: string | null
 }
 
 /** Bagian halaman yang sama untuk semua view: identitas site, menu, tanggal. */
@@ -190,13 +194,14 @@ export interface HomeView {
   featured: ArticleCardView[]
   latest: ArticleCardView[]
   /**
-   * Tautan ke Indeks berita. Beranda tidak memakai pagination: artikel lama
-   * dijangkau lewat indeks (semua artikel per hari).
+   * Tautan ke indeks (judul dari kosakata site, mis. "Indeks artikel") dan
+   * keterangannya. Beranda tidak memakai pagination: artikel lama dijangkau
+   * lewat indeks (semua artikel per hari).
    */
-  archive: LinkView
+  archive: LinkView & { hint: string }
 }
 
-/** Indeks berita: semua artikel terbit, terbaru dulu, dikelompokkan per hari (zona waktu site). */
+/** Indeks: semua artikel terbit, terbaru dulu, dikelompokkan per hari (zona waktu site). */
 export interface ArchiveView {
   view: 'archive'
   title: string

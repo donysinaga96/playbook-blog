@@ -5,10 +5,10 @@ import { computed } from 'vue'
 import SectionHeading from './SectionHeading.vue'
 import { textProp } from './props'
 
-// Daftar panduan: judul + rubrik, label fakta kunci (biaya) di kanan.
+// Daftar ringkas: judul + rubrik, label fakta kunci (mis. biaya) di kanan.
 // Satu baris penuh bisa diketuk; tanpa gambar dan ikon.
 const props = defineProps<{ section: SectionView; index: number }>()
-const title = computed(() => textProp(props.section, 'title') ?? 'Urusan paling dicari')
+const title = computed(() => textProp(props.section, 'title') ?? 'Paling dicari')
 </script>
 
 <template>

@@ -425,6 +425,29 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
       expect(current.ads).toEqual({ adsenseClient: null, slots: { 'in-article': null, 'home-feed': null, listing: null } })
     })
 
+    it('kosakata tampilan: disimpan, dikosongkan = kembali ke bawaan, tidak dikirim = dipertahankan', async () => {
+      const base = { name: 'Site Uji', seo: {} }
+      let current = await editor.getSiteSettings(SITE)
+      expect(current.labels).toEqual({ search: null, searchPlaceholder: null, archive: null, archiveHint: null })
+      expect(current.labelDefaults).toMatchObject({ search: 'Cari artikel', archive: 'Indeks artikel' })
+      current = await editor.updateSiteSettings(SITE, {
+        ...base, labels: { search: ' Cari resep ', searchPlaceholder: 'Contoh: rendang', archive: '', archiveHint: null },
+      }, current.updatedAt.toISOString())
+      expect(current.labels).toEqual({ search: 'Cari resep', searchPlaceholder: 'Contoh: rendang', archive: null, archiveHint: null })
+      const [row] = await db.select({ settings: sites.settings }).from(sites).where(eq(sites.id, SITE))
+      expect((row?.settings as { labels: unknown }).labels).toEqual({ search: 'Cari resep', searchPlaceholder: 'Contoh: rendang' })
+
+      current = await editor.updateSiteSettings(SITE, { ...base, tagline: 'Tanpa labels di body' }, current.updatedAt.toISOString())
+      expect(current.labels.search).toBe('Cari resep')
+
+      await rejects(editor.updateSiteSettings(SITE, { ...base, labels: { search: 'x'.repeat(61) } }, current.updatedAt.toISOString()), 'invalid', 'labels.search')
+
+      const reset = await editor.updateSiteSettings(SITE, { ...base, labels: { search: null, searchPlaceholder: null, archive: null, archiveHint: null } }, current.updatedAt.toISOString())
+      expect(reset.labels.search).toBeNull()
+      const [row2] = await db.select({ settings: sites.settings }).from(sites).where(eq(sites.id, SITE))
+      expect(row2?.settings).not.toHaveProperty('labels')
+    })
+
     it.each([
       ['logo milik site lain', { logoMediaId: OTHER_MEDIA }, 'logoMediaId'],
       ['favicon milik site lain', { faviconMediaId: OTHER_MEDIA }, 'faviconMediaId'],

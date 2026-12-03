@@ -42,6 +42,7 @@
 .tpl h3,
 .tpl h4 {
   font-family: var(--f-heading);
+  font-weight: var(--weight-heading, 700);
   line-height: 1.2;
   margin: 0 0 0.5em;
 }
@@ -512,7 +513,7 @@
   margin: 0;
   padding: 0.625rem 0.875rem;
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
   font-size: 1.0625rem;
   line-height: 1.3;
 }
@@ -539,7 +540,7 @@
 
 .tpl .facts mark {
   background: var(--color-accent);
-  color: #0f172a;
+  color: var(--color-accent-contrast);
   padding: 0 0.25rem;
   border-radius: 3px;
   font-weight: 700;
@@ -755,7 +756,7 @@
   border: 0;
   border-radius: var(--radius-card);
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -903,11 +904,11 @@
   font-size: 0.9375rem;
 }
 
-/* ---------- Header compact (MASTER.md komponen 1) ---------------------- */
+/* ---------- Header compact (design-system/komponen.md, komponen 1) ---- */
 .tpl .site-header--compact {
   position: relative;
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
 }
 
 .tpl .site-header__bar {
@@ -938,7 +939,7 @@
 
 .tpl .site-header--compact a:focus-visible,
 .tpl .site-header--compact summary:focus-visible {
-  outline: 3px solid #fcd34d;
+  outline: 3px solid var(--color-primary-contrast);
   outline-offset: 2px;
 }
 
@@ -1032,7 +1033,7 @@
   border: 0;
   border-radius: 8px;
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -1160,7 +1161,7 @@
   padding: 0.125rem 0.5rem;
   border-radius: 4px;
   background: var(--color-accent);
-  color: #0f172a;
+  color: var(--color-accent-contrast);
   font-size: 0.9375rem;
   font-weight: 700;
   white-space: nowrap;

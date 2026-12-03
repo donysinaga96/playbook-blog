@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # /srv/blog/bin/tools <perintah> [argumen]  -  image tools versi terpasang.
 # Contoh: bin/tools admin:create --email kamu@contoh.id --name "Nama" --superadmin
-#         bin/tools site:domain --site beritakonoha --add beritakonoha.id --primary
+#         bin/tools site:domain --site <kode> --add contoh.id --primary
 #         bin/tools backup | bin/tools size | bin/tools help
 set -euo pipefail
 cd "${BLOG_ROOT:-/srv/blog}"

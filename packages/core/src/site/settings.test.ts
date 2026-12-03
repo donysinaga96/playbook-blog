@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_PERMALINK, parseSiteSettings, siteSettingsSchema } from './settings'
+import { DEFAULT_PERMALINK, parseSiteSettings, resolveSiteLabels, siteSettingsSchema } from './settings'
 
 describe('sites.settings', () => {
   it('object kosong valid dan diisi default', () => {
@@ -9,6 +9,7 @@ describe('sites.settings', () => {
       social: {},
       analytics: {},
       ads: {},
+      labels: {},
     })
   })
 
@@ -76,5 +77,12 @@ describe('settings iklan (AdSense)', () => {
     expect(() => parseSiteSettings({ ads: { adsense: { client: 'pub-123' } } })).toThrow()
     expect(() => parseSiteSettings({ ads: { adsense: { client: 'ca-pub-1234567890123456', slots: { 'in-article': '<script>' } } } })).toThrow()
     expect(() => parseSiteSettings({ ads: { adsense: { client: 'ca-pub-1234567890123456', slots: { popup: '1234567890' } } } })).toThrow()
+  })
+
+  it('kosakata: bawaan netral, isian site menimpa per key', () => {
+    expect(resolveSiteLabels(parseSiteSettings({}))).toEqual({ search: 'Cari artikel', searchPlaceholder: null, archive: 'Indeks artikel', archiveHint: 'Semua artikel, terbaru dulu, per hari' })
+    const own = resolveSiteLabels(parseSiteSettings({ labels: { search: 'Cari panduan atau berita', archive: 'Indeks berita' } }))
+    expect(own).toEqual({ search: 'Cari panduan atau berita', searchPlaceholder: null, archive: 'Indeks berita', archiveHint: 'Semua artikel, terbaru dulu, per hari' })
+    expect(() => parseSiteSettings({ labels: { search: ' ' } })).toThrow()
   })
 })

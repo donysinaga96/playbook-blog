@@ -19,7 +19,7 @@ const INLINE_RELATED = 2
 const AD_AFTER_BLOCKS = 3
 
 /**
- * Urutan di HP (MASTER.md): lembar Intinya (bila block pertama) langsung di
+ * Urutan di HP (design-system/komponen.md): lembar Intinya (bila block pertama) langsung di
  * bawah judul, lalu tombol bagikan, gambar utama, dan isi. Isi dipecah tepat
  * setelah paragraf pertama agar 1-2 panduan serupa terlihat di layar awal.
  * Bila paragraf pertama adalah block terakhir (atau tidak ada paragraf),
@@ -111,7 +111,7 @@ const layout = computed(() => {
       v-if="layout.inline.length > 0"
       :items="layout.inline"
       title="Mungkin ini yang Anda cari"
-      heading-id="panduan-serupa"
+      heading-id="artikel-terkait"
       variant="inline"
     />
     <BlockRenderer

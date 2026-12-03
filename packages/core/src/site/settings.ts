@@ -70,9 +70,56 @@ export const siteSettingsSchema = z.object({
         .optional(),
     })
     .default({}),
+  /** Kosakata tampilan site; key kosong = SITE_LABEL_DEFAULTS. */
+  labels: z
+    .object({
+      /** Label kotak cari (header dan section search-box). */
+      search: z.string().trim().min(1).max(60).optional(),
+      /** Contoh di dalam kotak cari, mis. "Contoh: paspor, SKCK". */
+      searchPlaceholder: z.string().trim().min(1).max(80).optional(),
+      /** Judul halaman /archive dan tautannya di beranda. */
+      archive: z.string().trim().min(1).max(60).optional(),
+      /** Keterangan di samping tautan indeks di beranda. */
+      archiveHint: z.string().trim().min(1).max(120).optional(),
+    })
+    .default({}),
 })
 
 export type SiteSettings = z.infer<typeof siteSettingsSchema>
+
+/**
+ * Kosakata tampilan bawaan, netral untuk jenis site apa pun (semua site
+ * berbahasa Indonesia). Site mengganti lewat settings.labels, mis. portal
+ * panduan: "Cari panduan atau berita" dan "Indeks berita".
+ */
+export const SITE_LABEL_DEFAULTS = {
+  search: 'Cari artikel',
+  searchPlaceholder: null,
+  archive: 'Indeks artikel',
+  archiveHint: 'Semua artikel, terbaru dulu, per hari',
+} as const satisfies Record<SiteLabelKey, string | null>
+
+export type SiteLabelKey = keyof NonNullable<SiteSettings['labels']>
+
+export const SITE_LABEL_KEYS = ['search', 'searchPlaceholder', 'archive', 'archiveHint'] as const satisfies readonly SiteLabelKey[]
+
+export interface SiteLabels {
+  search: string
+  searchPlaceholder: string | null
+  archive: string
+  archiveHint: string
+}
+
+/** Kosakata site: isian settings.labels, sisanya bawaan netral. */
+export function resolveSiteLabels(settings: Pick<SiteSettings, 'labels'>): SiteLabels {
+  const own = settings.labels
+  return {
+    search: own.search ?? SITE_LABEL_DEFAULTS.search,
+    searchPlaceholder: own.searchPlaceholder ?? SITE_LABEL_DEFAULTS.searchPlaceholder,
+    archive: own.archive ?? SITE_LABEL_DEFAULTS.archive,
+    archiveHint: own.archiveHint ?? SITE_LABEL_DEFAULTS.archiveHint,
+  }
+}
 
 /**
  * Membaca settings dari database atau input admin. Key yang tidak dikenal

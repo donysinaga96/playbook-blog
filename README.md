@@ -32,6 +32,25 @@ Aturan dependency (dijaga ESLint, diuji di `tests/architecture.test.ts`):
   tidak pernah `core` atau `db`.
 - Kode Vue di `apps/web/app/` hanya boleh import tipe dari `core` dan `db`.
 
+## Aturan multi-site
+
+Semua site memakai codebase, database, backup, dan template yang sama. Sebelum memberi nama atau
+menulis teks, tanyakan: apakah ini tetap benar untuk site kedua dengan template dan topik lain?
+(Latar belakang: [docs/audit/multisite.md](docs/audit/multisite.md).)
+
+- **Nama bersama netral.** Database, bucket, folder, image, unit systemd, perintah CLI, dan variabel
+  env tidak memakai nama satu site (`blog`, `blog-backup`, `site:policies --site <kode>`).
+- **Identitas site lewat data, bukan kode:** warna, huruf, dan bobot judul lewat token tema; bentuk
+  dan hiasan lewat opsi tema (mis. `ornament` di template news); kata-kata yang bergantung jenis
+  site lewat kosakata site (`settings.labels`, di `/admin/<site>/settings`). Spesifikasi komponen
+  bersama: [design-system/komponen.md](design-system/komponen.md).
+- **Teks di template bersama netral** untuk jenis site apa pun (portal panduan, resep, teknologi).
+  Semua site berbahasa Indonesia.
+- **Yang memang khusus satu site** tinggal di `apps/web/scripts/sites/<kode>/` (konten contoh
+  `demo.ts`, nilai halaman kebijakan `kebijakan.json`) dan `design-system/<kode>/`.
+- Dijaga `tests/multisite-names.test.ts`: nama site nyata di luar tempat yang diizinkan membuat
+  `pnpm test` gagal. Site produksi baru ditambahkan ke daftar `REAL_SITES` di test itu.
+
 ## Mulai
 
 Butuh Node 24 (`nvm use`), Docker, dan pnpm lewat corepack:

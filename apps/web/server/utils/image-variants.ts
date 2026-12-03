@@ -1,4 +1,4 @@
-// Membuat varian WebP untuk srcset saat upload (U3; design-system MASTER.md).
+// Membuat varian WebP untuk srcset saat upload (U3; design-system/komponen.md).
 // Lebar dan nama file ditentukan core (media/variants.ts); di sini hanya
 // mengubah ukuran dengan sharp lalu menulis ke storage yang sama.
 //

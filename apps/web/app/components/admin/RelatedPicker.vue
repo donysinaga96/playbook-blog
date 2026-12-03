@@ -1,5 +1,5 @@
 <!--
-  Pemilih "Panduan serupa" (design-system/berita-konoha/MASTER.md, komponen 3).
+  Pemilih artikel terkait (design-system/komponen.md, komponen 3).
   Redaksi memilih paling banyak 4 artikel, urut tampil; 2 pertama muncul
   setelah paragraf pembuka, sisanya di "Baca juga". Kosong = semua saran
   dibuat otomatis (tag, rubrik, kemiripan judul). Di bawahnya tampil saran
@@ -92,7 +92,7 @@ defineExpose({ refreshPreview })
     :class="{ 'is-invalid': invalid }"
   >
     <p class="field__hint">
-      Pilih paling banyak {{ MAX }} panduan, urut tampil. Dua pertama tampil setelah paragraf pembuka sebagai
+      Pilih paling banyak {{ MAX }} artikel, urut tampil. Dua pertama tampil setelah paragraf pembuka sebagai
       "Mungkin ini yang Anda cari", sisanya di "Baca juga". Kosongkan agar dipilih otomatis.
     </p>
 

@@ -142,11 +142,21 @@ export const siteSettingsInputSchema = z.strictObject({
   logoMediaId: id.nullish().transform((v) => v ?? null),
   faviconMediaId: id.nullish().transform((v) => v ?? null),
   seo: z.strictObject({
-    /** Pola judul halaman; %s diganti judul konten, mis. "%s | Berita Konoha". */
+    /** Pola judul halaman; %s diganti judul konten, mis. "%s | Nama Site". */
     titleTemplate: optionalText(120).refine((t) => t === null || t.includes('%s'), 'harus memuat %s'),
     defaultDescription: optionalText(320),
     defaultOgImageId: id.nullish().transform((v) => v ?? null),
   }),
+  /**
+   * Kosakata tampilan (settings.labels). Tidak dikirim = dipertahankan;
+   * nilai null/kosong = kembali ke bawaan netral (SITE_LABEL_DEFAULTS).
+   */
+  labels: z.strictObject({
+    search: optionalText(60),
+    searchPlaceholder: optionalText(80),
+    archive: optionalText(60),
+    archiveHint: optionalText(120),
+  }).optional(),
   /**
    * Iklan AdSense. Tidak dikirim = pengaturan iklan tersimpan dipertahankan;
    * adsenseClient null = iklan dimatikan (slot dan skrip hilang).

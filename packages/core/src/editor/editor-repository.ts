@@ -45,7 +45,7 @@ import type { z } from 'zod'
 import type { Body } from '../content/blocks'
 import { extractBodyText } from '../content/extract-body-text'
 import type { ContentSeo } from '../content/seo'
-import { AD_POSITIONS, parseSiteSettings, siteSettingsSchema, type AdPosition } from '../site/settings'
+import { AD_POSITIONS, parseSiteSettings, SITE_LABEL_DEFAULTS, SITE_LABEL_KEYS, siteSettingsSchema, type AdPosition, type SiteLabelKey } from '../site/settings'
 import { createUrlBuilder } from '../views/urls'
 import type { Page, RepositoryContext, SiteId, SiteScoped } from '../repositories/types'
 import { normalizePaging, toPage } from '../repositories/types'
@@ -164,6 +164,10 @@ export interface SiteSettingsRecord {
   permalink: string
   /** AdSense; adsenseClient null = tanpa iklan. Slot tanpa ID tidak dirender. */
   ads: { adsenseClient: string | null; slots: Record<AdPosition, string | null> }
+  /** Kosakata milik site; null = memakai bawaan (labelDefaults). */
+  labels: Record<SiteLabelKey, string | null>
+  /** Kosakata bawaan netral, untuk placeholder form. */
+  labelDefaults: Record<SiteLabelKey, string | null>
   updatedAt: Date
 }
 
@@ -577,6 +581,8 @@ export function createEditorRepository(ctx: RepositoryContext) {
         adsenseClient: settings.ads.adsense?.client ?? null,
         slots: Object.fromEntries(AD_POSITIONS.map((p) => [p, settings.ads.adsense?.slots[p] ?? null])) as Record<AdPosition, string | null>,
       },
+      labels: Object.fromEntries(SITE_LABEL_KEYS.map((k) => [k, settings.labels[k] ?? null])) as Record<SiteLabelKey, string | null>,
+      labelDefaults: { ...SITE_LABEL_DEFAULTS },
       updatedAt: row.updatedAt,
     }
   }
@@ -624,7 +630,7 @@ export function createEditorRepository(ctx: RepositoryContext) {
     },
 
     /**
-     * Simpan identitas, logo, favicon, dan SEO bawaan. Key settings lain
+     * Simpan identitas, logo, favicon, SEO bawaan, kosakata, dan iklan. Key settings lain
      * (permalink, social, analytics) dipertahankan. Logo, favicon, dan
      * gambar OG harus media milik site ini. expectedUpdatedAt = updatedAt
      * saat form dibuka.
@@ -647,6 +653,11 @@ export function createEditorRepository(ctx: RepositoryContext) {
           tagline: input.tagline,
           seo: drop({ ...currentSeo, titleTemplate: input.seo.titleTemplate, defaultDescription: input.seo.defaultDescription, defaultOgImageId: input.seo.defaultOgImageId }),
         })
+        if (input.labels) {
+          const own = drop(input.labels)
+          if (Object.keys(own).length > 0) next['labels'] = own
+          else delete next['labels']
+        }
         if (input.ads) {
           const { adsenseClient, slots } = input.ads
           const filled = Object.fromEntries(Object.entries(slots).filter(([, v]) => v))

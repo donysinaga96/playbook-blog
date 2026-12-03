@@ -510,7 +510,7 @@ onBeforeRouteLeave(() => {
         </section>
 
         <section class="adm-panel">
-          <h2>Panduan serupa</h2>
+          <h2>Artikel terkait</h2>
           <AdminRelatedPicker
             ref="relatedPicker"
             v-model="form.related"

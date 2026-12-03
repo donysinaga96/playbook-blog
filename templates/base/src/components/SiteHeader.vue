@@ -15,7 +15,7 @@ const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
 
 <template>
   <!--
-    compact (MASTER.md komponen 1): satu baris 56 px berisi nama site, Cari,
+    compact (design-system/komponen.md, komponen 1): satu baris 56 px berisi nama site, Cari,
     dan Menu (teks, tanpa ikon). Cari dan Menu memakai <details>, jadi bisa
     dibuka tanpa JavaScript; name yang sama membuat hanya satu yang terbuka.
     Di layar lebar rubrik tampil sebaris dan tombol Menu disembunyikan.
@@ -64,7 +64,7 @@ const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
           method="get"
           :action="chrome.site.searchHref"
         >
-          <label for="cari-header">Cari panduan atau berita</label>
+          <label for="cari-header">{{ chrome.site.searchLabel }}</label>
           <div class="site-header__search-row">
             <input
               id="cari-header"
@@ -72,6 +72,7 @@ const headerMenu = computed(() => props.chrome.menus['header'] ?? [])
               name="q"
               enterkeyhint="search"
               autocomplete="off"
+              :placeholder="chrome.site.searchPlaceholder ?? undefined"
             >
             <button type="submit">
               Cari

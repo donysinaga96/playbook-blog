@@ -20,9 +20,8 @@
     "gate:admin": "node --env-file-if-exists=../../.env scripts/gate-admin.mjs",
     "log:report": "node scripts/log-report.mjs",
     "gate:content": "node --env-file-if-exists=../../.env --import tsx scripts/gate-content.ts",
-    "demo:saksang": "node --env-file-if-exists=../../.env --import tsx scripts/demo-saksang.ts",
-    "demo:konoha": "node --env-file-if-exists=../../.env --import tsx scripts/demo-konoha.ts",
-    "konoha:kebijakan": "node --env-file-if-exists=../../.env --import tsx scripts/konoha-kebijakan.ts",
+    "demo": "node --env-file-if-exists=../../.env --import tsx scripts/demo.ts",
+    "site:policies": "node --env-file-if-exists=../../.env --import tsx scripts/site-policies.ts",
     "revenue:sync": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-sync.ts",
     "revenue:demo": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-demo.ts"
   },

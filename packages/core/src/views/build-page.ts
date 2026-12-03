@@ -28,6 +28,7 @@ import type { Repositories } from '../repositories'
 import type { ArticleSummary, CategoryRef } from '../repositories/content-repository'
 import type { MenuNode } from '../repositories/menu-repository'
 import type { SiteInfo } from '../repositories/site-repository'
+import { resolveSiteLabels } from '../site/settings'
 import type { MediaRef, Page } from '../repositories/types'
 import { calendarDay, createDateFormatter, type DateFormatter } from './format'
 import { canonicalPathname, matchRoute, parsePageParam } from './routes'
@@ -74,13 +75,12 @@ export interface PageBuilderOptions {
   menuLocations?: readonly string[]
   /** Artikel per halaman listing. Default 10. */
   pageSize?: number
-  /** Artikel per halaman Indeks berita (judul saja). Default 30. */
+  /** Artikel per halaman indeks (judul saja). Default 30. */
   archivePageSize?: number
 }
 
 /** Label breadcrumb pertama. Site saat ini berbahasa Indonesia; dipindah ke settings bila perlu. */
 const HOME_LABEL = 'Beranda'
-const ARCHIVE_TITLE = 'Indeks berita'
 /** Ubahan sesaat setelah terbit (salah ketik) tidak ditandai "Diperbarui". */
 const UPDATED_MIN_MS = 30 * 60 * 1000
 /** Batas panjang kata kunci pencarian, sama dengan repository. */
@@ -179,14 +179,15 @@ export function createPageBuilder(
   // ---------- Jenis halaman ------------------------------------------------
 
   /**
-   * Beranda tanpa pagination: artikel lama dijangkau lewat Indeks berita.
+   * Beranda tanpa pagination: artikel lama dijangkau lewat indeks (/archive).
    * ?page=N (N >= 2; tautan pagination beranda lama) dialihkan permanen ke
    * indeks, agar tautan dan hasil pencarian lama tetap berguna.
    */
   async function home(ctx: BuildContext, page: number, plans: readonly ResolvedSection[]): Promise<Built | Redirect | null> {
     if (page > 1) return redirect(301, ctx.urls.archive())
     const seo: SeoInput = { title: null, description: null, type: 'website', image: null, canonicalPath: ctx.urls.home(), page: 1 }
-    const archive = { label: ARCHIVE_TITLE, href: ctx.urls.archive() }
+    const labels = resolveSiteLabels(ctx.site.settings)
+    const archive = { label: labels.archive, href: ctx.urls.archive(), hint: labels.archiveHint }
 
     if (plans.length > 0) {
       // Mode section (ADR-008).
@@ -225,13 +226,14 @@ export function createPageBuilder(
   }
 
   /**
-   * Indeks berita: semua artikel tampil publik, terbaru dulu, dikelompokkan
+   * Indeks (/archive): semua artikel tampil publik, terbaru dulu, dikelompokkan
    * per hari kalender di zona waktu site, dengan jam terbit. Halaman di luar
    * jangkauan = 404; halaman 1 tetap tampil walau belum ada artikel.
    */
   async function archive(ctx: BuildContext, page: number): Promise<Built | null> {
     const list = await content.listPublishedArticles(ctx.site.id, { page, pageSize: archivePageSize })
     if (beyondLastPage(list)) return null
+    const labels = resolveSiteLabels(ctx.site.settings)
     const days: ArchiveView['days'] = []
     for (const a of list.items) {
       const day = ctx.dates.day(a.publishedAt)
@@ -241,10 +243,10 @@ export function createPageBuilder(
     }
     const href = ctx.urls.archive()
     return {
-      vm: { view: 'archive', title: ARCHIVE_TITLE, days, pagination: pagination(ctx, list, href) },
+      vm: { view: 'archive', title: labels.archive, days, pagination: pagination(ctx, list, href) },
       seo: {
-        title: ARCHIVE_TITLE,
-        description: `Semua berita dan panduan ${ctx.site.name}, terbaru dulu, dikelompokkan per hari.`,
+        title: labels.archive,
+        description: `${labels.archive} ${ctx.site.name}: ${lowerFirst(labels.archiveHint)}.`,
         type: 'website',
         image: null,
         canonicalPath: ctx.urls.withPage(href, page),
@@ -486,6 +488,7 @@ export function createPageBuilder(
       menuViews[location] = (trees[i]?.items ?? []).map((node) => menuItem(ctx, node))
     })
     const { site } = ctx
+    const labels = resolveSiteLabels(site.settings)
     return {
       site: {
         name: site.name,
@@ -495,6 +498,8 @@ export function createPageBuilder(
         icon: site.favicon ? image(site.favicon, site.name) : null,
         homeHref: ctx.urls.home(),
         searchHref: ctx.urls.search(),
+        searchLabel: labels.search,
+        searchPlaceholder: labels.searchPlaceholder,
       },
       menus: menuViews,
       today: ctx.dates.today(now()),
@@ -668,4 +673,9 @@ function pagination(ctx: BuildContext, list: Pick<Page<unknown>, 'page' | 'total
       ? pageWindow(page, totalPages).map((n) => (n === null ? null : { number: n, href: href(n), current: n === page }))
       : [],
   }
+}
+
+/** Huruf pertama kecil, untuk kosakata yang disambung ke kalimat. */
+function lowerFirst(text: string): string {
+  return text.charAt(0).toLowerCase() + text.slice(1)
 }

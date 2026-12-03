@@ -7,7 +7,9 @@ import { textProp } from './props'
 // Kotak cari besar (form GET ke halaman cari, berfungsi tanpa JavaScript).
 const props = defineProps<{ section: SectionView; index: number }>()
 const chrome = inject(CHROME_KEY, null)
-const title = computed(() => textProp(props.section, 'title') ?? 'Mau mengurus apa hari ini?')
+const label = computed(() => chrome?.value.site.searchLabel ?? 'Cari artikel')
+// Judul bawaan = label cari site; portal panduan mengisi judul sendiri di layout.
+const title = computed(() => textProp(props.section, 'title') ?? label.value)
 const hint = computed(() => textProp(props.section, 'hint'))
 const inputId = computed(() => `section-${props.index}-q`)
 </script>
@@ -32,7 +34,7 @@ const inputId = computed(() => `section-${props.index}-q`)
       <label
         class="search-box__label"
         :for="inputId"
-      >Cari panduan atau berita</label>
+      >{{ label }}</label>
       <div class="search-box__row">
         <input
           :id="inputId"
@@ -40,7 +42,7 @@ const inputId = computed(() => `section-${props.index}-q`)
           name="q"
           enterkeyhint="search"
           autocomplete="off"
-          placeholder="Contoh: paspor, SKCK, cek bansos"
+          :placeholder="chrome?.site.searchPlaceholder ?? undefined"
         >
         <button type="submit">
           Cari

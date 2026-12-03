@@ -48,10 +48,10 @@ const links = computed(() => {
   )[] = []
   // Font judul dan isi tema aktif (subset latin): teks tampil dengan huruf
   // yang benar sejak awal, tanpa berganti huruf saat font selesai diunduh.
-  const font = (theme.value?.tokens as { font?: { heading?: string; body?: string } } | undefined)?.font
+  const tokens = theme.value?.tokens as { font?: { heading?: string; body?: string }; weight?: { heading?: string } } | undefined
   // key dari nama file: di klien URL aset berbentuk absolut, di server relatif;
   // dengan key yang sama tag dari server diganti, bukan ditambah, saat hidrasi.
-  for (const href of fontPreloads(font)) {
+  for (const href of fontPreloads(tokens?.font, tokens?.weight?.heading)) {
     out.push({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous', key: `font-${href.split('/').pop()}` })
   }
   const meta = seo.value

@@ -11,7 +11,7 @@ Jenis temuan:
 - **(c)** gaya atau perilaku tema yang tertanam di template bersama
 - **(d)** skrip atau data yang wajar khusus site, tetapi tempat atau namanya perlu jelas
 
-Tidak ada perubahan kode sebelum usulan disetujui. Sudah dikerjakan sebelum audit: bucket R2 `beritakonoha-backup` → `blog-backup` (8308d74).
+Sudah dikerjakan sebelum audit: bucket R2 `beritakonoha-backup` → `blog-backup` (8308d74). Keputusan pemilik proyek (3 Des 2026): semua site berbahasa Indonesia; kerjakan sesuai rekomendasi (A1, B, C1–C4, E1, F1–F2; D1 menunggu pembahasan mutu artikel). Hasilnya: [Pelaksanaan](#pelaksanaan-3-des-2026).
 
 ## Yang sudah benar
 
@@ -104,3 +104,16 @@ Site dengan aksen gelap atau header terang akan mendapat kontras buruk. Hijau to
 | F2 | Aturan multi-site tertulis | dokumen | Setuju |
 
 Pertanyaan sebelum B dikerjakan: apakah semua site akan berbahasa Indonesia? Bila ya, kosakata per site sudah cukup. Bila ada site berbahasa lain, teks template perlu kamus per locale (lebih besar), dan kosakata site menjadi lapisan di atasnya.
+
+## Pelaksanaan (3 Des 2026)
+
+- **A1** di VPS: backup dulu (`blog-blog_konoha-20261203T044826Z`), `DROP DATABASE blog` (kosong: 0 site, 0 artikel, 0 user), app dihentikan, `ALTER DATABASE blog_konoha RENAME TO blog`, `DB_NAME=blog` (salinan `.env.sebelum-a1`). Situs mati 9 detik; health, beranda, dan sitemap 200. Backup berikutnya bernama `blog-blog-*`; set lama tetap bisa direstore.
+- **B** kosakata site: `settings.labels` (`search`, `searchPlaceholder`, `archive`, `archiveHint`) dengan bawaan netral `SITE_LABEL_DEFAULTS` ("Cari artikel", tanpa contoh, "Indeks artikel", "Semua artikel, terbaru dulu, per hari"); `SiteView.searchLabel/searchPlaceholder` dan `HomeView.archive.hint`; form "Kosakata tampilan" di `/admin/<site>/settings`. Judul bawaan section: `search-box` = label cari site, `guide-list` = "Paling dicari". Judul artikel terkait di halaman publik ternyata sudah netral ("Mungkin ini yang Anda cari", "Baca juga"), jadi tidak perlu kosakata; teks admin "Panduan serupa" menjadi "Artikel terkait", placeholder admin dinetralkan. Berita Konoha mengisi kosakata lamanya (dev 3 Des 2026, produksi saat deploy).
+- **C1** opsi tema news `ornament: 'none' | 'ticket'` (bawaan `none`; template news 1.1.0, tanpa migrateConfig) → kelas `layout--ornament-<nilai>` di layout base; mask karcis hanya di bawah kelas itu. Berita Konoha: `ornament: 'ticket'`.
+- **C2** token `weight.heading` (600/700/800; base 700, news 800 = CSS lama) → `--weight-heading`; setiap font memuat bobot 400, 600, 700, 800; preload font isi selalu 400 (dulu Plus Jakarta Sans sebagai huruf isi dimuat 800).
+- **C3** `--color-<nama>-contrast` (hitam/putih menurut kontras WCAG) untuk setiap warna hex token; semua teks dan garis di atas `primary` atau `accent` di base, news, dan magazine memakainya (dulu `--color-surface`, `--color-text`, `#0f172a`, `#fcd34d`).
+- **C4** [design-system/komponen.md](../../design-system/komponen.md): spesifikasi komponen bersama; `MASTER.md` Berita Konoha tinggal identitas site; rujukan di kode dipindah.
+- **E1** `site:policies --site <kode>` (teks bersama + `scripts/sites/<kode>/kebijakan.json`), `demo --site <kode>` (skrip di `scripts/sites/<kode>/demo.ts`); `konoha:kebijakan`, `demo:konoha`, `demo:saksang` dihapus; `deploy/tools.sh` ikut. Folder per site berada di `apps/web/scripts/sites/`, bukan `sites/` di root, karena skrip butuh paket workspace yang hanya terpasang di `apps/web` (pnpm).
+- **F1** `tests/multisite-names.test.ts`: nama site nyata (`REAL_SITES`) di luar folder yang diizinkan, dan contoh portal panduan (paspor, SKCK, bansos, CPNS) di `templates/` atau admin, membuat `pnpm test` gagal. **F2** bagian "Aturan multi-site" di README.
+- Tetap terbuka: **D1** (prompt AI per site), dikerjakan bersama pembahasan mutu artikel.
+

@@ -41,8 +41,8 @@ export const baseSections = {
   }),
 
   /**
-   * Kotak cari besar di beranda ("Mau mengurus apa hari ini?"); tanpa artikel.
-   * Untuk portal panduan: pembaca datang dengan satu urusan (MASTER.md).
+   * Kotak cari besar di beranda; tanpa artikel. Judul bawaan = label cari
+   * site (settings.labels.search), mis. portal panduan: "Mau mengurus apa hari ini?".
    */
   'search-box': defineSection({
     props: z.object({
@@ -53,16 +53,16 @@ export const baseSections = {
   }),
 
   /**
-   * Daftar panduan ("Urusan paling dicari") dari satu tag, atau pilihan
-   * redaksi bila tag kosong. Label di kanan diambil dari baris lembar Intinya
-   * yang diberi stabilo (mis. biaya), jadi tidak diisi dua kali.
+   * Daftar ringkas bernomor (judul bawaan "Paling dicari") dari satu tag, atau
+   * pilihan redaksi bila tag kosong. Label di kanan diambil dari baris lembar
+   * Intinya yang diberi stabilo (mis. biaya), jadi tidak diisi dua kali.
    */
   'guide-list': defineSection({
     props: z.object({
       title,
       tagSlug: slug.optional().meta({ title: 'Slug tag', description: 'Kosong: artikel pilihan redaksi' }),
       limit: limit(5, 8),
-    }).meta({ title: 'Daftar panduan' }),
+    }).meta({ title: 'Daftar ringkas bernomor' }),
     data: ({ tagSlug, limit }) => (tagSlug ? { source: 'tag', slug: tagSlug, limit } : { source: 'featured', limit }),
   }),
 

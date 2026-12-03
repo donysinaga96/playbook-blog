@@ -10,6 +10,7 @@ import { renderToString } from 'vue/server-renderer'
 import base from './index'
 import { baseOptionDefaults } from './config'
 import SmartImage from './components/SmartImage.vue'
+import { fontPreloads } from './fonts'
 import { chrome, homeWithSections, image, views } from './test-fixtures'
 
 async function load(loader: ComponentLoader): Promise<Component> {
@@ -27,17 +28,19 @@ describe('template base: view', () => {
     expect(html).toContain(`view--${name}`)
   })
 
-  it('home: kartu utama, daftar terbaru, tautan Indeks berita (tanpa pagination)', async () => {
+  it('home: kartu utama, daftar terbaru, tautan indeks + keterangan dari kosakata site (tanpa pagination)', async () => {
     const html = await render(await load(base.views.home), { vm: views.home })
     expect(html).toContain('article-card--lead')
     expect(html).toContain('Artikel 2')
-    expect(html).toMatch(/<a class="home__archive-link" href="\/archive">Indeks berita<\/a>/)
+    expect(html).toMatch(/<a class="home__archive-link" href="\/archive">Indeks artikel<\/a>/)
+    expect(html).toContain('<span class="home__archive-hint">Semua artikel, terbaru dulu, per hari</span>')
+    expect(html).toContain('aria-label="Indeks artikel"')
     expect(html).not.toContain('class="pagination')
   })
 
-  it('Indeks berita: kelompok per hari dengan jam, judul di-escape, rubrik; pagination dengan celah; tanpa gambar', async () => {
+  it('indeks: kelompok per hari dengan jam, judul di-escape, rubrik; pagination dengan celah; tanpa gambar', async () => {
     const html = await render(await load(base.views.archive), { vm: views.archive })
-    expect(html).toMatch(/<h1 class="listing__title">\s*Indeks berita\s*<\/h1>/)
+    expect(html).toMatch(/<h1 class="listing__title">\s*Indeks artikel\s*<\/h1>/)
     expect(html).toMatch(/<h2 id="hari-2026-11-29" class="archive__date"><time datetime="2026-11-29">Minggu, 29 November 2026<\/time><\/h2>/)
     expect(html).toContain('<time class="archive__time" datetime="2026-11-29T01:10:00.000Z">08.10 WIB</time>')
     expect(html).toContain('Judul &lt;b&gt;indeks&lt;/b&gt;')
@@ -50,7 +53,7 @@ describe('template base: view', () => {
     expect(empty).toContain('Belum ada artikel.')
   })
 
-  it('home dengan section: setiap tipe dirender dari base, urutan sesuai layout, tautan Indeks berita', async () => {
+  it('home dengan section: setiap tipe dirender dari base, urutan sesuai layout, tautan indeks', async () => {
     const html = await render(await load(base.views.home), { vm: homeWithSections })
     const order = ['section--hero', 'section--latest-grid', 'section--headline-list', 'section--category-strip'].map((c) => html.indexOf(c))
     expect(order.every((i) => i >= 0)).toBe(true)
@@ -69,13 +72,26 @@ describe('template base: view', () => {
     expect(html).not.toContain('judul-terbaru')
   })
 
-  it('kotak cari: form GET ke halaman cari dengan label terlihat; keterangan di-escape', async () => {
+  it('kotak cari: form GET ke halaman cari dengan label terlihat; keterangan di-escape; kata bawaan netral', async () => {
     const html = await render(await load(base.views.home), { vm: homeWithSections })
-    expect(html).toContain('Mau mengurus apa hari ini?')
+    expect(html).toMatch(/<h2 id="section-\d+-title" class="search-box__title">\s*Cari artikel\s*<\/h2>/)
     expect(html).toMatch(/<form class="search-box__form" role="search" method="get" action="\/search">/)
-    expect(html).toMatch(/<label class="search-box__label" for="section-\d+-q">Cari panduan atau berita<\/label>/)
+    expect(html).toMatch(/<label class="search-box__label" for="section-\d+-q">Cari artikel<\/label>/)
     expect(html).toContain('name="q"')
+    expect(html).not.toContain('placeholder=')
     expect(html).toContain('Biaya resmi &lt;selalu&gt; disebut.')
+  })
+
+  it('kotak cari dan cari di header: label dan contoh dari kosakata site (settings.labels)', async () => {
+    const own = { ...chrome, site: { ...chrome.site, searchLabel: 'Cari resep', searchPlaceholder: 'Contoh: rendang, soto' } }
+    const Home = await load(base.views.home)
+    // Kotak cari di header hanya ada pada gaya compact.
+    const html = await render(await load(base.layout), { chrome: own, options: { ...baseOptionDefaults, header: { style: 'compact', showDate: true } } }, () => h(Home, { vm: homeWithSections }))
+    expect(html).toMatch(/<label for="cari-header">Cari resep<\/label>/)
+    expect(html).toMatch(/<label class="search-box__label" for="section-\d+-q">Cari resep<\/label>/)
+    expect(html.match(/placeholder="Contoh: rendang, soto"/g)).toHaveLength(2)
+    expect(html).not.toContain('Cari panduan')
+    expect(html).not.toContain('paspor')
   })
 
   it('daftar panduan: judul, rubrik, dan label fakta kunci (stabilo) bila ada; tanpa gambar', async () => {
@@ -83,7 +99,7 @@ describe('template base: view', () => {
     const start = html.indexOf('section--guide-list')
     expect(start).toBeGreaterThan(0)
     const section = html.slice(start)
-    expect(section).toContain('Urusan paling dicari')
+    expect(section).toContain('Paling dicari')
     expect(section).toMatch(/Membuat SKCK online<\/span><span class="guide-list__category">Gadget<\/span><span class="guide-list__fact"><span class="visually-hidden">Biaya: <\/span>Rp30\.000<\/span>/)
     expect(section).not.toMatch(/Artikel 8<\/span><span class="guide-list__category">Gadget<\/span><span class="guide-list__fact"/)
     expect(section).not.toContain('<img')
@@ -157,7 +173,7 @@ describe('template base: view', () => {
     expect(html.indexOf('Artikel 8')).toBeLessThan(html.indexOf('Subjudul'))
     expect(html.indexOf('Baca juga')).toBeGreaterThan(html.indexOf('Lihat di X'))
     expect(html.indexOf('Artikel 9')).toBeGreaterThan(html.indexOf('Baca juga'))
-    expect(html).toMatch(/<aside class="related related--inline" aria-labelledby="panduan-serupa">/)
+    expect(html).toMatch(/<aside class="related related--inline" aria-labelledby="artikel-terkait">/)
     expect(html).toContain('href="/gadget/artikel-7"')
     // Tanpa ikon: hanya teks judul dan rubrik.
     expect(html.slice(inline, html.indexOf('Subjudul'))).not.toMatch(/<svg|<img/)
@@ -323,3 +339,25 @@ describe('slot iklan (AdSense)', () => {
     expect(await inLayout('home', false)).not.toContain('adsbygoogle')
   })
 })
+
+describe('template base: hiasan dan font per site', () => {
+  it('opsi ornament template turunan menjadi kelas layout; none dan nilai aneh tanpa kelas', async () => {
+    const Layout = await load(base.layout)
+    const withTicket = await render(Layout, { chrome, options: { ...baseOptionDefaults, ornament: 'ticket' } })
+    expect(withTicket).toContain('<div class="layout layout--ornament-ticket">')
+    for (const ornament of ['none', 'x" onclick="y', undefined]) {
+      const html = await render(Layout, { chrome, options: { ...baseOptionDefaults, ornament } })
+      expect(html).toContain('<div class="layout">')
+    }
+  })
+
+  it('preload font: isi bobot 400, judul sesuai token weight.heading (bawaan 700)', () => {
+    const [heading, body] = fontPreloads({ heading: 'Plus Jakarta Sans', body: 'Plus Jakarta Sans' }, '800')
+    expect(heading).toMatch(/plus-jakarta-sans-latin-800-normal/)
+    expect(body).toMatch(/plus-jakarta-sans-latin-400-normal/)
+    expect(fontPreloads({ heading: 'Lexend', body: 'Inter' })).toEqual([expect.stringMatching(/lexend-latin-700-normal/), expect.stringMatching(/inter-latin-400-normal/)])
+    expect(fontPreloads({ heading: 'Merriweather', body: 'Merriweather' }, '700')).toHaveLength(2)
+    expect(fontPreloads({ heading: 'Tidak Ada' }, '999')).toEqual([])
+  })
+})
+

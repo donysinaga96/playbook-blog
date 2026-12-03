@@ -592,6 +592,8 @@ exports[`snapshot view model per jenis halaman > chrome dapur-nusantara 1`] = `
         },
         "name": "Dapur Nusantara",
         "searchHref": "/search",
+        "searchLabel": "Cari artikel",
+        "searchPlaceholder": null,
         "tagline": "Resep rumahan dari seluruh Indonesia",
       },
       "today": {
@@ -681,6 +683,8 @@ exports[`snapshot view model per jenis halaman > chrome kabar-tekno 1`] = `
         },
         "name": "Kabar Tekno",
         "searchHref": "/search",
+        "searchLabel": "Cari artikel",
+        "searchPlaceholder": null,
         "tagline": "Teknologi tanpa jargon",
       },
       "today": {
@@ -719,8 +723,9 @@ exports[`snapshot view model per jenis halaman > home dengan section: dapur-nusa
   "status": 200,
   "vm": {
     "archive": {
+      "hint": "Semua artikel, terbaru dulu, per hari",
       "href": "/archive",
-      "label": "Indeks berita",
+      "label": "Indeks artikel",
     },
     "featured": [],
     "latest": [],
@@ -832,8 +837,9 @@ exports[`snapshot view model per jenis halaman > home dengan section: kabar-tekn
   "status": 200,
   "vm": {
     "archive": {
+      "hint": "Semua artikel, terbaru dulu, per hari",
       "href": "/archive",
-      "label": "Indeks berita",
+      "label": "Indeks artikel",
     },
     "featured": [],
     "latest": [],
@@ -965,8 +971,9 @@ exports[`snapshot view model per jenis halaman > home: kabar-tekno / 1`] = `
   "status": 200,
   "vm": {
     "archive": {
+      "hint": "Semua artikel, terbaru dulu, per hari",
       "href": "/archive",
-      "label": "Indeks berita",
+      "label": "Indeks artikel",
     },
     "featured": [
       {

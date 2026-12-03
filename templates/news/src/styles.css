@@ -1,26 +1,20 @@
 /*
- * News: portal berita dan panduan, dirancang dari layar HP ke atas
- * (design-system/berita-konoha/MASTER.md). Semua di bawah .tpl-news agar
- * tidak bocor ke site lain di server yang sama (ADR-005); warna hanya dari
- * token tema (primary, surface, text, accent), jadi site lain yang memakai
- * news (mis. Dapur Nusantara) mendapat bentuk yang sama dengan warnanya
- * sendiri.
+ * News: portal berita dan panduan, dirancang dari layar HP ke atas. Semua
+ * di bawah .tpl-news agar tidak bocor ke site lain di server yang sama
+ * (ADR-005). Warna hanya dari token tema (primary, surface, text, accent,
+ * dan pasangan -contrast-nya), bobot judul dari token weight.heading.
  *
- * Satu ciri khas: karcis antrean. Bentuk karcis (persegi dengan takik
- * setengah lingkaran di kiri dan kanan, warna sorotan) hanya dipakai untuk
- * angka yang memang urutan: nomor langkah dan peringkat "Urusan paling
- * dicari". Sisanya tenang: latar putih untuk bacaan, garis tipis, tanpa
- * bayangan dekoratif.
+ * Nomor urut (langkah dan peringkat daftar ringkas) tampil di kotak warna
+ * sorotan. Hiasan khas satu identitas site dipilih lewat opsi `ornament`,
+ * bukan melekat di template: 'ticket' = karcis antrean bertakik. Komponen
+ * bersama: design-system/komponen.md. Sisanya tenang: latar putih untuk
+ * bacaan, garis tipis, tanpa bayangan dekoratif.
  */
 
 .tpl-news {
   --container: 70rem;
-  /* Takik karcis: dua lingkaran transparan di sisi kiri dan kanan. */
   /* Teks redup ≥ 7:1 di putih dan ≈ 7:1 di latar pucat (base: 62% = 5:1). */
   --c-muted: color-mix(in srgb, var(--color-text) 75%, var(--color-surface));
-  --ticket-mask:
-    radial-gradient(circle at 0 50%, transparent 0.3rem, #000 calc(0.3rem + 0.5px)) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent 0.3rem, #000 calc(0.3rem + 0.5px)) right / 51% 100% no-repeat;
 
   font-size: 1.0625rem;
 }
@@ -29,9 +23,9 @@
 .tpl-news h2,
 .tpl-news h3,
 .tpl-news h4 {
-  font-weight: 800;
+  font-weight: var(--weight-heading);
   letter-spacing: -0.01em;
-  /* Spasi bawaan Plus Jakarta Sans sempit pada bobot 800; judul jadi lebih mudah dipindai. */
+  /* Beberapa font (mis. Plus Jakarta Sans) rapat pada bobot tebal; sedikit spasi membuat judul lebih mudah dipindai. */
   word-spacing: 0.06em;
   text-wrap: balance;
 }
@@ -143,7 +137,7 @@
 }
 
 .tpl-news .site-header--compact .site-header__toggle {
-  border-color: color-mix(in srgb, var(--color-surface) 35%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary-contrast) 35%, transparent);
 }
 
 /* HP: rubrik sebaris di bawah logo, bisa digeser ke samping. Pembaca dari
@@ -162,7 +156,7 @@
     padding-inline: calc(var(--space) - 0.625rem);
     overflow-x: auto;
     scrollbar-width: none;
-    border-top: 1px solid color-mix(in srgb, var(--color-surface) 15%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-primary-contrast) 15%, transparent);
   }
 
   .tpl-news .site-header--compact .site-header__inline::-webkit-scrollbar {
@@ -177,7 +171,7 @@
   .tpl-news .site-header__inline .menu-tree__link {
     display: block;
     padding: 0.75rem 0.625rem;
-    color: var(--color-surface);
+    color: var(--color-primary-contrast);
     font-size: 0.9375rem;
     font-weight: 700;
     white-space: nowrap;
@@ -203,7 +197,7 @@
   background: var(--color-primary);
   box-shadow: 0 0 0 100vmax var(--color-primary);
   clip-path: inset(0 -100vmax);
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
 }
 
 .tpl-news .search-box__title {
@@ -215,21 +209,21 @@
 }
 
 .tpl-news .search-box__label {
-  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  color: color-mix(in srgb, var(--color-primary-contrast) 85%, transparent);
   font-weight: 600;
 }
 
 .tpl-news .search-box__row input {
-  border-color: var(--color-surface);
+  border-color: var(--color-primary-contrast);
 }
 
 .tpl-news .search-box__row button {
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-accent-contrast);
 }
 
 .tpl-news .search-box__hint {
-  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  color: color-mix(in srgb, var(--color-primary-contrast) 85%, transparent);
 }
 
 .tpl-news .search-box :focus-visible {
@@ -274,7 +268,7 @@
   font-size: 0.9375rem;
 }
 
-/* ---------- Urusan paling dicari: peringkat bernomor karcis ---------- */
+/* ---------- Daftar ringkas: peringkat bernomor ---------- */
 
 .tpl-news .guide-list {
   counter-reset: peringkat;
@@ -298,12 +292,10 @@
   place-items: center;
   height: 2rem;
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-accent-contrast);
   font-family: var(--f-heading);
-  font-weight: 800;
+  font-weight: var(--weight-heading);
   border-radius: 4px;
-  -webkit-mask: var(--ticket-mask);
-  mask: var(--ticket-mask);
 }
 
 .tpl-news .guide-list__title,
@@ -546,7 +538,7 @@
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
-/* Isi artikel: 18 px di HP, 19 px di layar lebar (MASTER.md). */
+/* Isi artikel: 18 px di HP, 19 px di layar lebar. */
 .tpl-news .view--article .prose {
   font-size: 1.125rem;
   line-height: 1.65;
@@ -585,7 +577,7 @@
   background: color-mix(in srgb, var(--color-text) 90%, var(--color-surface));
 }
 
-/* Daftar bernomor = langkah: nomor di karcis sorotan. */
+/* Daftar bernomor = langkah: nomor di kotak sorotan. */
 .tpl-news .prose ol {
   list-style: none;
   counter-reset: langkah;
@@ -612,10 +604,22 @@
   margin-top: 0.125rem;
   border-radius: 4px;
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-accent-contrast);
   font-family: var(--f-heading);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: var(--weight-heading);
+}
+
+/* Hiasan karcis antrean (opsi ornament: 'ticket'): takik setengah lingkaran
+   transparan di kiri dan kanan nomor langkah dan peringkat. */
+.tpl-news .layout--ornament-ticket {
+  --ticket-mask:
+    radial-gradient(circle at 0 50%, transparent 0.3rem, #000 calc(0.3rem + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.3rem, #000 calc(0.3rem + 0.5px)) right / 51% 100% no-repeat;
+}
+
+.tpl-news .layout--ornament-ticket .guide-list__link::before,
+.tpl-news .layout--ornament-ticket .prose ol > li::before {
   -webkit-mask: var(--ticket-mask);
   mask: var(--ticket-mask);
 }
@@ -651,8 +655,8 @@
   letter-spacing: 0;
 }
 
-/* Lembar Intinya: kepala warna primer, garis sobek bertakik di bawahnya
-   (karcis), label di kolom kiri. */
+/* Lembar Intinya: kepala warna primer, label di kolom kiri, sumber
+   dipisah garis putus-putus. */
 .tpl-news .facts {
   position: relative;
   border-width: 1px;
@@ -728,7 +732,7 @@
 
 .tpl-news .prose__link a {
   font-family: var(--f-heading);
-  font-weight: 800;
+  font-weight: var(--weight-heading);
 }
 
 /* Panduan serupa di tengah artikel: kotak pucat, bukan garis tepi. */
@@ -776,8 +780,8 @@
   border-top: 0;
   background: var(--color-primary);
   /* Baris pertama = cadangan untuk WebView lama tanpa color-mix(). */
-  color: var(--color-surface);
-  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  color: var(--color-primary-contrast);
+  color: color-mix(in srgb, var(--color-primary-contrast) 88%, transparent);
 }
 
 .tpl-news .site-footer a {
@@ -785,7 +789,7 @@
 }
 
 .tpl-news .site-footer a:hover {
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
 }
 
 .tpl-news .site-footer a:focus-visible {
@@ -795,19 +799,19 @@
 
 .tpl-news .site-footer__name,
 .tpl-news .site-footer__heading {
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
 }
 
 .tpl-news .site-footer__name {
   font-family: var(--f-heading);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: var(--weight-heading);
 }
 
 .tpl-news .site-footer__copy {
-  border-top-color: color-mix(in srgb, var(--color-surface) 20%, transparent);
-  color: var(--color-surface);
-  color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  border-top-color: color-mix(in srgb, var(--color-primary-contrast) 20%, transparent);
+  color: var(--color-primary-contrast);
+  color: color-mix(in srgb, var(--color-primary-contrast) 85%, transparent);
 }
 
 /* ---------- Tambahan review UI/UX (U4) ------------------------------- */
@@ -854,7 +858,7 @@
     display: none;
   }
 
-  /* Urusan paling dicari: tiga kolom, bukan baris selebar 1088 px. */
+  /* Daftar ringkas: tiga kolom, bukan baris selebar 1088 px. */
   .tpl-news .guide-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -877,7 +881,7 @@
 /* Rubrik yang sedang dibuka (chrome.activeHrefs -> aria-current): garis
    sorotan di baris rubrik, penanda kiri di laci Menu. */
 .tpl-news .site-header__inline .menu-tree__link[aria-current] {
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
   box-shadow: inset 0 -3px 0 var(--color-accent);
 }
 

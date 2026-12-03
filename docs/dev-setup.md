@@ -214,7 +214,7 @@ multi: buka http://admin.localhost:3000/admin; path admin di domain site dijawab
 
 ## Konten contoh
 
-`pnpm --filter @framework/web demo:saksang` memasang satu artikel resep saksang di site
+`pnpm --filter @framework/web demo --site dapur-nusantara` (dulu `demo:saksang`) memasang satu artikel resep saksang di site
 dapur-nusantara yang memakai semua yang didukung konten (kategori bertingkat, penulis dengan
 avatar, gambar dengan keterangan dan kredit, keenam tipe block termasuk embed, tag, SEO, menu,
 redirect, revisi). Buka http://kuliner.localhost:3000/sumatera/saksang-khas-batak.

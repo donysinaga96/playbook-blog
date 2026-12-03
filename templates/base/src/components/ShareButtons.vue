@@ -1,5 +1,5 @@
 <!--
-  Tombol bagikan artikel (design-system/berita-konoha/MASTER.md, komponen 5):
+  Tombol bagikan artikel (design-system/komponen.md, komponen 5):
   WhatsApp dan Salin tautan, keduanya teks tanpa ikon, tinggi ≥ 44 px.
   WhatsApp berupa tautan biasa (berfungsi tanpa JavaScript). Salin tautan
   memakai Clipboard API setelah hidrasi; bila ditolak browser, URL tampil di

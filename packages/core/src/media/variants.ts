@@ -1,4 +1,4 @@
-// Varian ukuran gambar untuk srcset (design-system/berita-konoha/MASTER.md):
+// Varian ukuran gambar untuk srcset (design-system/komponen.md):
 // salinan WebP selebar 320/640/960/1600 px di samping file asli, dibuat
 // saat upload. HP mengunduh varian kecil, bukan file asli 1600+ px.
 //

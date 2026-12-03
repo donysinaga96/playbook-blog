@@ -4,8 +4,8 @@
 // database DEV; bukan bagian seed, karena snapshot dan test database
 // memakai data seed apa adanya.
 //
-//   pnpm --filter @framework/web demo:saksang            pasang (ulang)
-//   pnpm --filter @framework/web demo:saksang --remove   hapus semuanya
+//   pnpm --filter @framework/web demo --site dapur-nusantara            pasang (ulang)
+//   pnpm --filter @framework/web demo --site dapur-nusantara --remove   hapus semuanya
 //
 // Selama konten ini terpasang, test database lokal (snapshot, daftar
 // artikel kuliner) berbeda dari seed dan bisa gagal; hapus dulu sebelum

@@ -1,8 +1,8 @@
 <!--
-  "Panduan serupa" (design-system/berita-konoha/MASTER.md, komponen 3).
+  Artikel terkait (design-system/komponen.md, komponen 3).
   Daftar tautan teks tanpa ikon; setiap baris bisa diketuk penuh (≥ 44 px).
   variant="inline": 1-2 saran di tengah artikel, tepat setelah paragraf
-  pembuka, untuk pembaca yang mendarat di panduan yang kurang tepat.
+  pembuka, untuk pembaca yang mendarat di artikel yang kurang tepat.
   variant="list": sisa saran di akhir artikel ("Baca juga").
 -->
 <script setup lang="ts">

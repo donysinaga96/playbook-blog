@@ -65,6 +65,8 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
       icon: null,
       homeHref: '/',
       searchHref: '/search',
+      searchLabel: 'Cari artikel',
+      searchPlaceholder: null,
     })
     expect(page.chrome.menus['header']).toEqual([
       { label: 'Beranda', href: '/', external: false, openInNewTab: false, children: [] },
@@ -77,13 +79,14 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     expect(page.chrome.today).toEqual({ iso: '2026-11-19', label: 'Kamis, 19 November 2026' })
   })
 
-  it('home: artikel featured di atas, sisanya terbaru, tautan Indeks berita (tanpa pagination); terjadwal tidak muncul', async () => {
+  it('home: artikel featured di atas, sisanya terbaru, tautan indeks (tanpa pagination); terjadwal tidak muncul', async () => {
     const { status, page } = await render('kabar-tekno', '/')
     expect(status).toBe(200)
     if (page.vm.view !== 'home') throw new Error('bukan home')
     expect(page.vm.featured.map((a) => a.href)).toEqual(['/review/ponsel-lipat-makin-murah'])
     expect(page.vm.latest.map((a) => a.href)).toEqual(['/kecerdasan-buatan/cara-kerja-model-bahasa'])
-    expect(page.vm.archive).toEqual({ label: 'Indeks berita', href: '/archive' })
+    expect(page.vm.archive).toEqual({ label: 'Indeks artikel', href: '/archive', hint: 'Semua artikel, terbaru dulu, per hari' })
+    expect(page.chrome.site).toMatchObject({ searchLabel: 'Cari artikel', searchPlaceholder: null })
     expect(page.vm).not.toHaveProperty('pagination')
     const card = page.vm.featured[0]
     expect(card).toMatchObject({
@@ -95,17 +98,17 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     })
   })
 
-  it('home ?page=N (pagination lama) -> 301 ke Indeks berita; ?page tidak valid = 404', async () => {
+  it('home ?page=N (pagination lama) -> 301 ke indeks; ?page tidak valid = 404', async () => {
     expect(await build('kabar-tekno', '/?page=2')).toEqual({ kind: 'redirect', status: 301, location: '/archive' })
     expect(await build('kabar-tekno', '/?page=99')).toEqual({ kind: 'redirect', status: 301, location: '/archive' })
     expect((await render('kabar-tekno', '/?page=abc')).status).toBe(404)
   })
 
-  it('Indeks berita: per hari (zona waktu site) dengan jam, terbaru dulu, pagination; luar jangkauan = 404', async () => {
+  it('indeks: per hari (zona waktu site) dengan jam, terbaru dulu, pagination; luar jangkauan = 404', async () => {
     const first = await render('kabar-tekno', '/archive')
     if (first.page.vm.view !== 'archive') throw new Error('bukan indeks')
     expect(first.page.vm).toMatchObject({
-      title: 'Indeks berita',
+      title: 'Indeks artikel',
       days: [{ day: { iso: '2026-11-12', label: 'Kamis, 12 November 2026' }, entries: [{ article: { href: '/kecerdasan-buatan/cara-kerja-model-bahasa' }, time: { label: '10.00 WIB' } }] }],
       pagination: { page: 1, totalPages: 2, nextHref: '/archive?page=2' },
     })
@@ -113,11 +116,25 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     if (second.page.vm.view !== 'archive') throw new Error('bukan indeks')
     expect(second.page.vm.days.map((d) => d.day.label)).toEqual(['Selasa, 10 November 2026'])
     expect((await render('kabar-tekno', '/archive?page=3')).status).toBe(404)
-    expect(first.page.seo).toMatchObject({ title: 'Indeks berita | Kabar Tekno', canonical: 'https://tekno.localhost/archive', robots: null })
+    expect(first.page.seo).toMatchObject({ title: 'Indeks artikel | Kabar Tekno', description: 'Indeks artikel Kabar Tekno: semua artikel, terbaru dulu, per hari.', canonical: 'https://tekno.localhost/archive', robots: null })
     // Artikel dari hari yang sama berada dalam satu kelompok.
     const all = await createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW }).build({ site: (await repos.sites.findByCode('dapur-nusantara'))!, pathname: '/archive', searchParams: new URLSearchParams(), origin: 'https://kuliner.localhost' })
     if (all.kind !== 'render' || all.page.vm.view !== 'archive') throw new Error('bukan indeks')
     expect(all.page.vm.days.map((d) => [d.day.iso, d.entries.length])).toEqual([['2026-11-13', 1], ['2026-11-11', 1]])
+  })
+
+  it('kosakata site (settings.labels) mengganti kata bawaan di chrome, beranda, dan indeks', async () => {
+    const tekno = (await repos.sites.findByCode('kabar-tekno'))!
+    const site = { ...tekno, settings: { ...tekno.settings, labels: { search: 'Cari ulasan', searchPlaceholder: 'Contoh: ponsel lipat', archive: 'Arsip ulasan', archiveHint: 'Semua ulasan per hari' } } }
+    const builder = createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW })
+    const home = await builder.build({ site, pathname: '/', searchParams: new URLSearchParams(), origin: 'https://tekno.localhost' })
+    if (home.kind !== 'render' || home.page.vm.view !== 'home') throw new Error('bukan home')
+    expect(home.page.chrome.site).toMatchObject({ searchLabel: 'Cari ulasan', searchPlaceholder: 'Contoh: ponsel lipat' })
+    expect(home.page.vm.archive).toEqual({ label: 'Arsip ulasan', href: '/archive', hint: 'Semua ulasan per hari' })
+    const archive = await builder.build({ site, pathname: '/archive', searchParams: new URLSearchParams(), origin: 'https://tekno.localhost' })
+    if (archive.kind !== 'render' || archive.page.vm.view !== 'archive') throw new Error('bukan indeks')
+    expect(archive.page.vm.title).toBe('Arsip ulasan')
+    expect(archive.page.seo).toMatchObject({ title: 'Arsip ulasan | Kabar Tekno', description: 'Arsip ulasan Kabar Tekno: semua ulasan per hari.' })
   })
 
   // ---------- Section home (ADR-008) ----------
@@ -300,7 +317,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     const home = (await render('kabar-tekno', '/')).page.seo
     expect(home).toMatchObject({ title: 'Kabar Tekno – Teknologi tanpa jargon', description: 'Berita dan ulasan teknologi.', canonical: 'https://tekno.localhost/', robots: null, og: { type: 'website', title: 'Kabar Tekno', image: null } })
     const second = (await render('kabar-tekno', '/archive?page=2')).page.seo
-    expect(second).toMatchObject({ title: 'Indeks berita – Halaman 2 | Kabar Tekno', canonical: 'https://tekno.localhost/archive?page=2' })
+    expect(second).toMatchObject({ title: 'Indeks artikel – Halaman 2 | Kabar Tekno', canonical: 'https://tekno.localhost/archive?page=2' })
     expect((await render('kabar-tekno', '/category/gadget')).page.seo).toMatchObject({ title: 'Gadget | Kabar Tekno', canonical: 'https://tekno.localhost/category/gadget' })
     expect((await render('kabar-tekno', '/search?q=ponsel')).page.seo).toMatchObject({ title: 'Pencarian: ponsel | Kabar Tekno', robots: 'noindex, follow' })
     expect((await render('kabar-tekno', '/tidak/ada')).page.seo).toMatchObject({ title: 'Halaman tidak ditemukan | Kabar Tekno', canonical: null, robots: 'noindex, follow' })

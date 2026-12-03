@@ -1,17 +1,30 @@
 /*
  * Font yang boleh dipilih lewat token (config.ts: FONTS), di-self-host dari
  * paket @fontsource: file woff2 ikut di-bundle ke /_nuxt/, tanpa CDN pihak
- * ketiga. Browser hanya mengunduh family yang benar-benar dipakai halaman,
- * dan hanya subset karakter yang dibutuhkan (unicode-range).
+ * ketiga. Browser hanya mengunduh family dan bobot yang benar-benar dipakai
+ * halaman, dan hanya subset karakter yang dibutuhkan (unicode-range).
+ *
+ * Setiap font memuat bobot yang sama: 400 untuk isi dan 600/700/800 untuk
+ * judul (token weight.heading), supaya font mana pun bisa dipakai untuk isi
+ * maupun judul. Menambah font = tambah di config.ts, di sini, dan di fonts.ts.
  */
 @import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
 @import '@fontsource/inter/700.css';
-/* Lexend hanya bobot 600 (judul Berita Konoha, design-system/berita-konoha/MASTER.md). */
+@import '@fontsource/inter/800.css';
+@import '@fontsource/lexend/400.css';
 @import '@fontsource/lexend/600.css';
+@import '@fontsource/lexend/700.css';
+@import '@fontsource/lexend/800.css';
 @import '@fontsource/merriweather/400.css';
+@import '@fontsource/merriweather/600.css';
 @import '@fontsource/merriweather/700.css';
-/* Plus Jakarta Sans hanya bobot 800: judul dan logo Berita Konoha (huruf
-   buatan Tokotype untuk identitas kota Jakarta; design-system MASTER.md). */
+@import '@fontsource/merriweather/800.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
 @import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/source-sans-3/400.css';
+@import '@fontsource/source-sans-3/600.css';
 @import '@fontsource/source-sans-3/700.css';
+@import '@fontsource/source-sans-3/800.css';

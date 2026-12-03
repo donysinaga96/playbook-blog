@@ -60,7 +60,7 @@ export const newSiteSchema = z.strictObject({
   template: z.string().min(1),
   locale: z.string().regex(/^[a-z]{2}-[A-Z]{2}$/, 'locale mis. id-ID').default('id-ID'),
   timezone: timezone.default('Asia/Jakarta'),
-  settings: siteSettingsSchema.default({ permalink: '/:category/:slug', seo: {}, social: {}, analytics: {}, ads: {} }),
+  settings: siteSettingsSchema.default({ permalink: '/:category/:slug', seo: {}, social: {}, analytics: {}, ads: {}, labels: {} }),
   /** Email user yang sudah ada; menjadi OWNER site. */
   owner: z.email().optional(),
 })

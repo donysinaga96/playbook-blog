@@ -79,21 +79,13 @@ Aturan latar:
 - Tanpa animasi, kecuali buka/tutup menu (≤ 200 ms, dimatikan bila `prefers-reduced-motion`).
 - `touch-action: manipulation` pada tombol.
 
-## Gambar dan kinerja
+## Komponen
 
-- Setiap gambar punya `width`/`height` atau `aspect-ratio` (CLS < 0,1).
-- `srcset` + `sizes` dengan varian 320/640/960/1600 px WebP, dibuat saat upload. Hero `eager` + `fetchpriority=high`; sisanya `lazy`.
-- Slot iklan berukuran tetap (336×280 di HP, 300×600/300×250 di desktop) dan selalu berlabel "Iklan".
+Spesifikasi komponen bersama (header ringkas, lembar Intinya, artikel terkait, langkah bernomor, tombol bagikan, kotak cari, kartu daftar) serta aturan gambar dan kinerja ada di [design-system/komponen.md](../komponen.md), karena dipakai semua site (dipindah 3 Des 2026). Pilihan khusus Berita Konoha:
 
-## Komponen khas
-
-1. **Header ringkas** (56 px): logo, tombol teks Cari dan Menu. Di bawahnya baris rubrik yang bisa digeser (HP, tepi kanan memudar sebagai tanda), sebaris penuh di desktop.
-2. **Lembar Intinya**: tabel bergaya formulir (Biaya, Daftar, Bawa, Lama, Sumber resmi); biaya diberi stabilo. Di HP label pindah ke atas isi agar isi memakai lebar penuh.
-3. **Panduan serupa** (`RelatedGuides`): **1–2 tautan** ke panduan yang mirip dengan halaman yang sedang dibuka, ditaruh tepat setelah paragraf pembuka dengan judul "Mungkin ini yang Anda cari". Isinya dari backend (pilihan redaksi dulu, lalu otomatis dari tag, rubrik, dan kemiripan judul). Sisa saran tampil sebagai "Baca juga" di akhir artikel.
-4. **Langkah bernomor**: angka adalah isi (urutan langkah), ditaruh di karcis sorotan.
-5. **Tombol bagikan**: WhatsApp dan Salin tautan, keduanya teks; tampil setelah Intinya dan lagi di akhir artikel.
-6. **Pita cari** di puncak beranda: warna primer menyambung header, tombol Cari warna sorotan.
-7. **Kartu daftar** (opsi tema `cards.image = thumb`): judul di kiri, gambar persegi 96 px di kanan; HP hanya mengunduh varian 320 px. Ringkasan dan penulis hanya di kartu utama.
+- Opsi tema `ornament: 'ticket'`: nomor langkah dan peringkat di **karcis sorotan** (persegi bertakik setengah lingkaran di kiri dan kanan).
+- Kosakata site: label cari "Cari panduan atau berita", contoh "Contoh: paspor, SKCK, cek bansos", indeks "Indeks berita". Judul section beranda ("Mau mengurus apa hari ini?", "Urusan paling dicari") diisi di layout tema.
+- Komponen 3 bagi pembaca Berita Konoha disebut "Panduan serupa".
 
 ## Checklist sebelum rilis
 

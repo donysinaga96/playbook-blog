@@ -209,7 +209,7 @@ const warningsList = computed(() => (result.value?.issues ?? []).filter((i) => i
             v-model="topic"
             rows="2"
             maxlength="2000"
-            placeholder="mis. jadwal dan syarat pendaftaran CPNS 2027. Kosong = Claude memilih topik sendiri."
+            placeholder="Topik atau arahan khusus untuk artikel ini. Kosong = Claude memilih topik sendiri."
           />
         </label>
         <label class="field">

@@ -1,5 +1,5 @@
 <!--
-  Pengaturan site: nama, tagline, logo, favicon, SEO bawaan, dan iklan AdSense. Permalink
+  Pengaturan site: nama, tagline, logo, favicon, SEO bawaan, kosakata tampilan, dan iklan AdSense. Permalink
   hanya ditampilkan: mengubahnya mengganti URL semua artikel. Simpan membawa
   updatedAt yang dibaca saat halaman dibuka (409 bila diubah di tempat lain).
 -->
@@ -21,6 +21,7 @@ const form = reactive({
   name: '', tagline: '', logoMediaId: null as string | null, faviconMediaId: null as string | null,
   titleTemplate: '', defaultDescription: '', defaultOgImageId: null as string | null,
   adsenseClient: '', slotInArticle: '', slotHomeFeed: '', slotListing: '',
+  labelSearch: '', labelSearchPlaceholder: '', labelArchive: '', labelArchiveHint: '',
 })
 watch(data, (d) => {
   if (!d) return
@@ -29,6 +30,8 @@ watch(data, (d) => {
     titleTemplate: d.seo.titleTemplate ?? '', defaultDescription: d.seo.defaultDescription ?? '', defaultOgImageId: d.seo.defaultOgImageId,
     adsenseClient: d.ads.adsenseClient ?? '', slotInArticle: d.ads.slots['in-article'] ?? '',
     slotHomeFeed: d.ads.slots['home-feed'] ?? '', slotListing: d.ads.slots['listing'] ?? '',
+    labelSearch: d.labels.search ?? '', labelSearchPlaceholder: d.labels.searchPlaceholder ?? '',
+    labelArchive: d.labels.archive ?? '', labelArchiveHint: d.labels.archiveHint ?? '',
   })
 }, { immediate: true })
 
@@ -49,6 +52,12 @@ async function save() {
         settings: {
           name: form.name, tagline: form.tagline || null, logoMediaId: form.logoMediaId, faviconMediaId: form.faviconMediaId,
           seo: { titleTemplate: form.titleTemplate || null, defaultDescription: form.defaultDescription || null, defaultOgImageId: form.defaultOgImageId },
+          labels: {
+            search: form.labelSearch.trim() || null,
+            searchPlaceholder: form.labelSearchPlaceholder.trim() || null,
+            archive: form.labelArchive.trim() || null,
+            archiveHint: form.labelArchiveHint.trim() || null,
+          },
           ads: {
             adsenseClient: form.adsenseClient.trim() || null,
             slots: {
@@ -180,6 +189,72 @@ async function save() {
               :invalid="!!err('seo.defaultOgImageId')"
             />
           </div>
+        </section>
+        <section class="adm-panel stack">
+          <h2>Kosakata tampilan</h2>
+          <p class="field__hint">
+            Kata-kata di halaman publik yang bergantung pada jenis site. Kosong: memakai kata bawaan yang netral (tampil abu-abu).
+          </p>
+          <label class="field">
+            <span>Label kotak cari</span>
+            <input
+              v-model="form.labelSearch"
+              type="text"
+              maxlength="60"
+              :placeholder="data.labelDefaults.search ?? ''"
+              :aria-invalid="!!err('labels.search') || undefined"
+            >
+            <span class="field__hint">Di kepala halaman dan kotak cari beranda, mis. "Cari resep".</span>
+            <span
+              v-if="err('labels.search')"
+              class="field__error"
+            >{{ err('labels.search') }}</span>
+          </label>
+          <label class="field">
+            <span>Contoh di kotak cari</span>
+            <input
+              v-model="form.labelSearchPlaceholder"
+              type="text"
+              maxlength="80"
+              :placeholder="data.labelDefaults.searchPlaceholder ?? ''"
+              :aria-invalid="!!err('labels.searchPlaceholder') || undefined"
+            >
+            <span class="field__hint">Teks samar di dalam kotak cari, mis. "Contoh: rendang, soto". Kosong: tanpa contoh.</span>
+            <span
+              v-if="err('labels.searchPlaceholder')"
+              class="field__error"
+            >{{ err('labels.searchPlaceholder') }}</span>
+          </label>
+          <label class="field">
+            <span>Judul indeks</span>
+            <input
+              v-model="form.labelArchive"
+              type="text"
+              maxlength="60"
+              :placeholder="data.labelDefaults.archive ?? ''"
+              :aria-invalid="!!err('labels.archive') || undefined"
+            >
+            <span class="field__hint">Judul halaman /archive dan tautannya di bawah beranda.</span>
+            <span
+              v-if="err('labels.archive')"
+              class="field__error"
+            >{{ err('labels.archive') }}</span>
+          </label>
+          <label class="field">
+            <span>Keterangan indeks</span>
+            <input
+              v-model="form.labelArchiveHint"
+              type="text"
+              maxlength="120"
+              :placeholder="data.labelDefaults.archiveHint ?? ''"
+              :aria-invalid="!!err('labels.archiveHint') || undefined"
+            >
+            <span class="field__hint">Di samping tautan indeks di beranda.</span>
+            <span
+              v-if="err('labels.archiveHint')"
+              class="field__error"
+            >{{ err('labels.archiveHint') }}</span>
+          </label>
         </section>
         <section class="adm-panel stack">
           <h2>Iklan (Google AdSense)</h2>

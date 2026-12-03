@@ -99,7 +99,7 @@ describe('createTemplateRegistry', () => {
       tokens: { color: { primary: '#0f62fe', surface: '#ffffff' }, radius: { card: '8px' }, scale: 1 },
       options: { showDate: true },
       layouts: { home: [grid(3)] },
-      css: '.tpl-magazine{--color-primary:#0f62fe;--color-surface:#ffffff;--radius-card:8px;--scale:1}',
+      css: '.tpl-magazine{--color-primary:#0f62fe;--color-primary-contrast:#ffffff;--color-surface:#ffffff;--color-surface-contrast:#000000;--radius-card:8px;--scale:1}',
       issues: [],
     })
   })

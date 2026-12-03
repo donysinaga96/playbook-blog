@@ -63,16 +63,16 @@ function sectionComponent(type: string) {
         <ArticleList :articles="vm.latest" />
       </section>
     </template>
-    <!-- Pengganti pagination: artikel lama dijangkau lewat Indeks berita. -->
+    <!-- Pengganti pagination: artikel lama dijangkau lewat indeks (/archive). -->
     <nav
       class="home__archive"
-      aria-label="Indeks berita"
+      :aria-label="vm.archive.label"
     >
       <a
         class="home__archive-link"
         :href="vm.archive.href"
       >{{ vm.archive.label }}</a>
-      <span class="home__archive-hint">Semua berita, terbaru dulu, per hari</span>
+      <span class="home__archive-hint">{{ vm.archive.hint }}</span>
     </nav>
   </div>
 </template>

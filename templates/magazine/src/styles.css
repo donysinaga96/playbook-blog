@@ -67,7 +67,7 @@
   align-self: flex-start;
   padding: 0.125rem 0.5rem;
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-primary-contrast);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.6875rem;

@@ -1,0 +1,25 @@
+{
+  "email": "redaksi@beritakonoha.id",
+  "effectiveDate": "30 November 2026",
+  "googleAds": true,
+  "aiAssisted": true,
+  "pages": {
+    "mediaGuidelines": {
+      "notes": ["Berita Konoha adalah portal informasi independen dan belum terverifikasi sebagai perusahaan pers oleh Dewan Pers."]
+    },
+    "privacy": {},
+    "disclaimer": {
+      "description": "Berita Konoha bukan situs resmi pemerintah. Informasi bersifat umum; pastikan selalu ke sumber resmi.",
+      "first": ["Berita Konoha bukan situs resmi pemerintah dan tidak berafiliasi dengan instansi, partai, atau calon mana pun."],
+      "general": "Informasi di situs ini bersifat umum dan bukan nasihat hukum. Aturan, biaya, dan jadwal pemerintah bisa berubah setelah tulisan terbit. Pastikan selalu ke situs atau kantor resmi instansi terkait sebelum mengurus sesuatu.",
+      "last": ["Berita Konoha tidak melayani pengurusan dokumen, pendaftaran bantuan sosial, atau seleksi CPNS, dan tidak pernah meminta biaya, data pribadi, PIN, atau kode OTP."]
+    }
+  },
+  "footer": {
+    "groups": [
+      { "label": "Redaksi", "slugs": ["tentang-kami", "kontak"] },
+      { "label": "Kebijakan", "slugs": ["pedoman-media-siber", "kebijakan-privasi", "disclaimer"] }
+    ],
+    "looseLinksLabel": "Sumber resmi"
+  }
+}

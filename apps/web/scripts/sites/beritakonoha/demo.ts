@@ -4,9 +4,9 @@
 // seed. Dipakai di dev, dan di produksi hanya atas keputusan pemilik proyek
 // (29 Nov 2026: dipasang di produksi, docs/desain/u4.md).
 //
-//   pnpm --filter @framework/web demo:konoha [--user <email>]   pasang (ulang)
-//   pnpm --filter @framework/web demo:konoha --remove           hapus semuanya
-//   produksi: /srv/blog/bin/tools demo:konoha [--user <email>] [--remove]
+//   pnpm --filter @framework/web demo --site beritakonoha [--user <email>]   pasang (ulang)
+//   pnpm --filter @framework/web demo --site beritakonoha --remove           hapus semuanya
+//   produksi: /srv/blog/bin/tools demo --site beritakonoha [--user <email>] [--remove]
 //
 // --user: pembuat konten (created_by); bawaan superadmin pertama. Folder
 // cache unduhan bisa dipindah dengan DEMO_CACHE_DIR (bawaan .data/demo-cache).
@@ -48,10 +48,10 @@ import {
   users,
 } from '@framework/db'
 import sharp from 'sharp'
-import { writeImageVariants } from '../server/utils/image-variants'
+import { writeImageVariants } from '../../../server/utils/image-variants'
 
 const SITE_CODE = 'beritakonoha'
-const REPO = join(import.meta.dirname, '../../..')
+const REPO = join(import.meta.dirname, '../../../../..')
 const CACHE = process.env['DEMO_CACHE_DIR']?.trim() || join(REPO, '.data/demo-cache')
 
 // Id tetap (awalan ...e0..) agar skrip bisa diulang dan dihapus bersih.

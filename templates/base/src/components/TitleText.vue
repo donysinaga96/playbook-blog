@@ -1,7 +1,7 @@
 <!--
-  Judul dengan kata bertanda hubung yang pendek (mis. "M-Paspor",
+  Judul dengan kata bertanda hubung yang pendek (mis. "E-Wallet",
   "undang-undang") dijaga tetap utuh di satu baris: browser boleh mematahkan
-  baris setelah tanda hubung, dan "M-" di ujung baris sulit dibaca di HP.
+  baris setelah tanda hubung, dan "E-" di ujung baris sulit dibaca di HP.
   Kata yang panjang (> 16 huruf) dibiarkan agar tidak membuat halaman bisa
   digeser ke samping. Teks tetap polos (tanpa v-html). Render function,
   bukan template, agar tidak ada spasi tambahan di antara potongan teks.

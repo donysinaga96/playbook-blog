@@ -7,6 +7,11 @@
 // sudah divalidasi skema manifest: karakter yang bisa menutup deklarasi atau
 // blok CSS (; { } < > \ dan baris baru) ditolak.
 //
+// Warna hex di grup `color` juga mendapat pasangan `--color-<nama>-contrast`
+// (#000000 atau #ffffff, mana yang kontrasnya lebih tinggi menurut WCAG),
+// untuk teks atau garis di atas warna itu. CSS template tidak perlu
+// mengandaikan warna site tertentu terang atau gelap.
+//
 // Konvensi: nilai di grup `font` adalah nama font family dan ditulis
 // dengan tanda kutip, karena nama seperti "Source Sans 3" tidak sah tanpa
 // kutip. CSS template memakainya dengan fallback:
@@ -24,6 +29,22 @@ export class TokenError extends Error {
 const SAFE_VALUE = /^[#a-zA-Z0-9 .,%()+\-/*]+$/
 const SAFE_FONT = /^[a-zA-Z0-9 -]+$/
 const SAFE_KEY = /^[a-zA-Z][a-zA-Z0-9]*$/
+const HEX = /^#[0-9a-fA-F]{6}$/
+
+/** Luminans relatif WCAG 2.x dari warna #rrggbb. */
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }) as [number, number, number]
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+/** Hitam atau putih, mana yang kontrasnya lebih tinggi di atas warna ini. */
+export function contrastOn(hex: string): '#000000' | '#ffffff' {
+  const l = luminance(hex)
+  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? '#000000' : '#ffffff'
+}
 
 /** camelCase -> kebab-case: lineHeight -> line-height. */
 function kebab(key: string): string {
@@ -44,6 +65,7 @@ export function tokensToCssVars(tokens: TokenTree): Record<string, string> {
       }
       const name = `--${next.map(kebab).join('-')}`
       vars[name] = formatValue(next, value)
+      if (next[0] === 'color' && typeof value === 'string' && HEX.test(value.trim())) vars[`${name}-contrast`] = contrastOn(value.trim())
     }
   }
 
