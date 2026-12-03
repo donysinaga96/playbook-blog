@@ -117,7 +117,7 @@ BACKUP_KEEP=7
 R2_ACCESS_KEY_ID=
 R2_SECRET_ACCESS_KEY=
 R2_ENDPOINT=
-R2_BUCKET=beritakonoha-backup
+R2_BUCKET=blog-backup
 R2_KEEP_DAYS=30
 EOF
   echo ".env dibuat (domain sementara: *.$dashed.sslip.io)"

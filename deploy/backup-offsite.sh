@@ -41,6 +41,10 @@ export RCLONE_CONFIG_R2_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID
 export RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY
 export RCLONE_CONFIG_R2_ENDPOINT=$R2_ENDPOINT
 export RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true
+# rclone 1.60 (paket Ubuntu 24.04) memeriksa hasil upload dengan HEAD ?versionId=,
+# yang dijawab R2 dengan 501 NotImplemented meski PUT-nya berhasil. Lewati HEAD
+# itu; isi tetap dijaga Content-MD5 saat PUT (diuji dengan rclone check --download).
+export RCLONE_CONFIG_R2_NO_HEAD=true
 
 rclone copy backups "r2:$R2_BUCKET/backups" --exclude offsite-status --immutable --stats-one-line -v
 rclone delete "r2:$R2_BUCKET/backups" --min-age "${R2_KEEP_DAYS:-30}d" -v
