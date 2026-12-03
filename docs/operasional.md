@@ -16,9 +16,12 @@ dijalankan sebagai root, kecuali disebut lain. Folder kerja: `/srv/blog`.
 
 ## Deploy
 
-1. Push ke `main`. Pipeline menjalankan `check`, `build`, `db`, lalu `image`
+1. Push ke `main`. Pipeline menjalankan `check`, `build`, `db`, lalu `build-image`
    (build + uji image + push ke registry).
-2. Di GitLab, buka pipeline commit itu, klik ▶ pada job `deploy`.
+2. Jika semua job sebelumnya lulus, job `deploy` berjalan otomatis (tetap
+   memakai `resource_group: production` agar deploy tidak tumpang tindih).
+   Artinya setiap push ke `main` yang lulus CI langsung tayang; yang belum
+   siap produksi jangan di-push ke `main`.
 3. Job login ke VPS sebagai `deploy` (key yang hanya bisa menjalankan
    deploy), lalu `bin/deploy <sha>`: pull, backup, migrate, start, cek health.
    Bila versi baru tidak sehat, versi sebelumnya otomatis dijalankan lagi dan

@@ -1,6 +1,6 @@
 # ADR-012: Infrastruktur produksi pertama: satu VPS, Docker Compose, Caddy, image dari CI, backup ke R2
 
-Status: Diterima (25 Nov 2026)
+Status: Diterima (25 Nov 2026); revisi 3 Des 2026: deploy otomatis (butir 6)
 
 ## Konteks
 
@@ -44,7 +44,9 @@ image yang dibangun CI (usulan M5-B), dan Cloudflare R2 sebagai tujuan backup
    source workspace). Job `image` di `main` membangun keduanya, mengujinya
    tanpa source repo (`deploy/ci-image-check.sh`), lalu push ke GitLab
    Container Registry dengan tag commit SHA.
-6. **Deploy manual dari CI lewat SSH dengan forced command.** Key CI di VPS
+6. **Deploy dari CI lewat SSH dengan forced command.** Sejak 3 Des 2026 job
+   `deploy` berjalan otomatis di `main` setelah check, build, db, dan
+   `build-image` lulus (sebelumnya job manual). Key CI di VPS
    hanya bisa menjalankan `deploy-ssh` (`deploy <sha>`), yang login ke
    registry dengan token job (berlaku selama job), lalu `deploy.sh`: pull,
    salin compose/Caddyfile/skrip dari image versi itu, backup, migrate, start,
@@ -74,6 +76,9 @@ image yang dibangun CI (usulan M5-B), dan Cloudflare R2 sebagai tujuan backup
 
 - Migration harus tetap kompatibel dengan versi aplikasi sebelumnya, karena
   rollback tidak membalik migration.
+- Sejak deploy otomatis (3 Des 2026), setiap push ke `main` yang lulus CI
+  langsung tayang: yang belum siap produksi tidak di-push ke `main`. Bila
+  versi baru tidak sehat, `deploy.sh` kembali sendiri ke versi sebelumnya.
 - User `deploy` ada di grup docker (setara root di VPS); karena itu key CI
   dibatasi forced command, dan login root hanya dengan key.
 - Cache di Caddy belum dipasang; TTL 60 detik di header aplikasi siap untuk

@@ -14,9 +14,10 @@
 #           runtime + tools, uji image itu tanpa source repo
 #           (deploy/ci-image-check.sh), push ke GitLab Container Registry
 #           bertag commit SHA (ADR-012)
-#   deploy: (main, manual) SSH ke VPS dengan key yang hanya boleh menjalankan
-#           deploy-ssh; VPS menarik image commit ini, backup, migrate,
-#           restart, rollback otomatis bila tidak sehat
+#   deploy: (main, otomatis setelah check, build, db, dan build-image lulus)
+#           SSH ke VPS dengan key yang hanya boleh menjalankan deploy-ssh;
+#           VPS menarik image commit ini, backup, migrate, restart,
+#           rollback otomatis bila tidak sehat
 # =====================================================================
 
 stages:
@@ -203,8 +204,6 @@ deploy:
   needs: ["build-image"]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: manual
-      allow_failure: true
   environment:
     name: production
   resource_group: production
