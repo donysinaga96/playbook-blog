@@ -4,9 +4,39 @@
 // (ADR-005).
 // Mode single-site nanti cukup mendaftarkan template yang dipakai (env
 // TEMPLATES, ADR-001) agar bundle kecil.
+import type { Component } from 'vue'
+import { defineAsyncComponent } from 'vue'
 import base from '@framework/template-base'
-import { createTemplateRegistry } from '@framework/template-kit'
+import { createTemplateRegistry, type ViewName } from '@framework/template-kit'
 import magazine from '@framework/template-magazine'
 import news from '@framework/template-news'
 
 export const templateRegistry = createTemplateRegistry([base, magazine, news], { fallback: 'base' })
+
+/**
+ * Cache komponen async per template & view agar tidak dibuat ulang di dalam
+ * computed() setiap kali reaktif berubah (anti-pattern defineAsyncComponent).
+ */
+const layoutCache = new Map<string, Component>()
+const viewCache = new Map<string, Component>()
+
+export function getTemplateLayout(templateKey: string): Component {
+  const tpl = templateRegistry.get(templateKey)
+  let comp = layoutCache.get(tpl.key)
+  if (!comp) {
+    comp = defineAsyncComponent(tpl.layout)
+    layoutCache.set(tpl.key, comp)
+  }
+  return comp
+}
+
+export function getTemplateView(templateKey: string, view: ViewName): Component {
+  const tpl = templateRegistry.get(templateKey)
+  const cacheKey = `${tpl.key}:${view}`
+  let comp = viewCache.get(cacheKey)
+  if (!comp) {
+    comp = defineAsyncComponent(tpl.views[view])
+    viewCache.set(cacheKey, comp)
+  }
+  return comp
+}

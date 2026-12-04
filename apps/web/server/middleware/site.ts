@@ -33,7 +33,7 @@ const BYPASS_PREFIXES = ['/api/health', '/api/internal/tls-ask', '/_nuxt/', '/__
  */
 const WEBHOOK_PATH = /^\/api\/webhooks\/revenue\/[a-z0-9_]{1,40}$/
 /** Route yang butuh site tetapi bukan halaman: dilayani server/routes, tanpa theme dan view model. */
-const NON_PAGE_PREFIXES = ['/api/', '/media/', '/sitemap.xml', '/robots.txt', '/rss.xml']
+const NON_PAGE_PREFIXES = ['/api/', '/media/', '/sitemap.xml', '/robots.txt', '/rss.xml', '/ads.txt']
 
 export default defineEventHandler(async (event) => {
   // X-Forwarded-Proto hanya memengaruhi skema URL redirect ke domain primary.

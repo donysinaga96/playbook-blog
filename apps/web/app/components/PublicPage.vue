@@ -7,14 +7,14 @@
 -->
 <script setup lang="ts">
 import { fontPreloads, type BaseOptions } from '@framework/template-base'
-import { templateRegistry } from '../templates'
+import { getTemplateLayout, getTemplateView, templateRegistry } from '../templates'
 
 const theme = useSiteTheme()
 const page = usePageState()
 
 const template = computed(() => templateRegistry.get(theme.value?.templateKey ?? templateRegistry.fallback.key))
-const Layout = computed(() => defineAsyncComponent(template.value.layout))
-const View = computed(() => (page.value ? defineAsyncComponent(template.value.views[page.value.vm.view]) : null))
+const Layout = computed(() => getTemplateLayout(template.value.key))
+const View = computed(() => (page.value ? getTemplateView(template.value.key, page.value.vm.view) : null))
 const options = computed(() => (theme.value?.options ?? template.value.options.defaults) as BaseOptions)
 
 // Metadata <head> dibangun core (page.seo); di sini hanya dipasang.
