@@ -1216,7 +1216,13 @@
     font-size: 1rem;
   }
 
-  .tpl .site-header__inline .menu-tree--sub {
+  /* Baris rubrik tidak membuka submenu. Selektor hover/focus-within perlu
+     ditulis ulang agar mengalahkan aturan submenu umum di atas: tanpa itu
+     submenu absolut muncul di dalam kontainer overflow-x: auto dan
+     memunculkan scrollbar vertikal saat item ber-anak disorot. */
+  .tpl .site-header__inline .menu-tree--sub,
+  .tpl .site-header__inline .menu-tree__item--parent:hover > .menu-tree--sub,
+  .tpl .site-header__inline .menu-tree__item--parent:focus-within > .menu-tree--sub {
     display: none;
   }
 

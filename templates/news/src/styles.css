@@ -178,7 +178,11 @@
     text-decoration: none;
   }
 
-  .tpl-news .site-header__inline .menu-tree--sub {
+  /* Hover/focus-within ditulis ulang agar mengalahkan aturan submenu umum
+     di base.css (lihat catatan di sana). */
+  .tpl-news .site-header__inline .menu-tree--sub,
+  .tpl-news .site-header__inline .menu-tree__item--parent:hover > .menu-tree--sub,
+  .tpl-news .site-header__inline .menu-tree__item--parent:focus-within > .menu-tree--sub {
     display: none;
   }
 }
