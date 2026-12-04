@@ -53,6 +53,16 @@ services:
       ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?isi ADMIN_SESSION_SECRET di .env}
       TRUST_PROXY: "true"
       MEDIA_DIR: /media
+      MEDIA_BASE_URL: ${MEDIA_BASE_URL:-}
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      MEDIA_R2_ENDPOINT: ${MEDIA_R2_ENDPOINT:-}
+      MEDIA_R2_BUCKET: ${MEDIA_R2_BUCKET:-}
+      MEDIA_R2_ACCESS_KEY_ID: ${MEDIA_R2_ACCESS_KEY_ID:-}
+      MEDIA_R2_SECRET_ACCESS_KEY: ${MEDIA_R2_SECRET_ACCESS_KEY:-}
+      MEDIA_R2_PREFIX: ${MEDIA_R2_PREFIX:-media}
       PUBLIC_CACHE_TTL: ${PUBLIC_CACHE_TTL:-60}
       REVENUE_TIMEZONE: Asia/Jakarta
     volumes:
@@ -97,8 +107,17 @@ services:
       BACKUP_DIR: /backups
       BACKUP_KEEP: ${BACKUP_KEEP:-7}
       MEDIA_SRC: /media
-      # media:variants menulis varian gambar ke folder media yang sama dengan app.
+      # media:variants menulis varian gambar ke storage yang sama dengan app (R2 / lokal).
       MEDIA_DIR: /media
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      MEDIA_R2_ENDPOINT: ${MEDIA_R2_ENDPOINT:-}
+      MEDIA_R2_BUCKET: ${MEDIA_R2_BUCKET:-}
+      MEDIA_R2_ACCESS_KEY_ID: ${MEDIA_R2_ACCESS_KEY_ID:-}
+      MEDIA_R2_SECRET_ACCESS_KEY: ${MEDIA_R2_SECRET_ACCESS_KEY:-}
+      MEDIA_R2_PREFIX: ${MEDIA_R2_PREFIX:-media}
       REVENUE_TIMEZONE: Asia/Jakarta
     volumes:
       - ./backups:/backups

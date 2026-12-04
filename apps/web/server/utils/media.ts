@@ -1,6 +1,7 @@
-// Storage media di server (M4 4.3): disk lokal di MEDIA_DIR. Dipakai route
-// publik /media (baca) dan API admin (upload, hapus, pratinjau).
-import { createLocalMediaStorage, MAX_IMAGE_BYTES, splitStorageKey, type MediaStorage } from '@framework/core'
+// Storage media di server: Cloudflare R2 / S3 (bila kredensial R2_* atau
+// MEDIA_R2_* diisi) atau disk lokal di MEDIA_DIR. Dipakai route publik /media
+// (baca) dan API admin (upload, hapus, pratinjau, approval hasil AI).
+import { createMediaStorageFromEnv, MAX_IMAGE_BYTES, splitStorageKey, type MediaStorage } from '@framework/core'
 import { getRouterParam, type RequestEvent } from 'nuxt/server'
 
 /** Batas ukuran satu file upload. */
@@ -8,11 +9,10 @@ export const MAX_UPLOAD_BYTES = MAX_IMAGE_BYTES
 
 let storage: MediaStorage | null | undefined
 
-/** Null bila MEDIA_DIR belum diatur (upload ditolak; di dev media seed tampil sebagai placeholder). */
+/** Null bila R2 maupun MEDIA_DIR belum diatur (upload ditolak; di dev media seed tampil sebagai placeholder). */
 export function useMediaStorage(): MediaStorage | null {
   if (storage === undefined) {
-    const dir = process.env['MEDIA_DIR']?.trim()
-    storage = dir ? createLocalMediaStorage(dir) : null
+    storage = createMediaStorageFromEnv(process.env)
   }
   return storage
 }

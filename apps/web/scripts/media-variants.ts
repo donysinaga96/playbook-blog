@@ -8,7 +8,7 @@
 // ditulis dulu, baru dicatat, jadi gagal di tengah tidak meninggalkan catatan
 // yang menunjuk file yang tidak ada.
 import { parseArgs } from 'node:util'
-import { createLocalMediaStorage, createRepositories, variantWidthsFor } from '@framework/core'
+import { createMediaStorageFromEnv, createRepositories, variantWidthsFor } from '@framework/core'
 import { and, createDatabase, databaseUrlFromEnv, eq, inArray, media, sites, sql } from '@framework/db'
 import { writeImageVariants } from '../server/utils/image-variants'
 
@@ -40,11 +40,10 @@ if (values.help) {
 }
 const limit = values.limit ? Number(values.limit) : 10_000
 if (!Number.isInteger(limit) || limit < 1) fail(`--limit harus bilangan bulat positif\n${USAGE}`)
-const dir = process.env['MEDIA_DIR']?.trim()
-if (!dir) fail('MEDIA_DIR belum diatur')
+const storage = createMediaStorageFromEnv(process.env)
+if (!storage) fail('Storage media belum diatur (isi R2_* / MEDIA_R2_* atau MEDIA_DIR)')
 
 const db = createDatabase({ connectionString: databaseUrlFromEnv(), max: 1, applicationName: 'media-variants' })
-const storage = createLocalMediaStorage(dir)
 const { editor } = createRepositories(db)
 try {
   const conditions = [
