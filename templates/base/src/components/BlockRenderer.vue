@@ -42,6 +42,7 @@ const PROVIDER_LABEL: Record<Extract<BlockView, { type: 'embed' }>['provider'], 
       <component
         :is="`h${block.level}`"
         v-else-if="block.type === 'heading'"
+        :id="`bagian-${offset + index}`"
       >
         {{ block.text }}
       </component>

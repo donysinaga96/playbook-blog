@@ -191,6 +191,33 @@ describe('template base: view', () => {
     expect(none).not.toContain('Baca juga')
   })
 
+  it('artikel: waktu baca, inisial penulis, dan daftar isi untuk >= 2 subjudul', async () => {
+    const singleHeading = await render(await load(base.views.article), { vm: views.article })
+    expect(singleHeading).toContain('menit baca')
+    expect(singleHeading).toContain('class="article__avatar"')
+    expect(singleHeading).not.toContain('Daftar isi artikel')
+    expect(singleHeading).not.toContain('article__rail')
+
+    const multiHeading = await render(await load(base.views.article), {
+      vm: {
+        ...views.article,
+        blocks: [
+          { type: 'heading', level: 2, text: 'Syarat dokumen' },
+          { type: 'paragraph', text: 'Siapkan KTP dan KK.' },
+          { type: 'heading', level: 3, text: 'Biaya resmi' },
+          { type: 'paragraph', text: 'Gratis tanpa pungutan.' },
+        ],
+      },
+    })
+    expect(multiHeading).toContain('article--with-rail')
+    expect(multiHeading).toContain('Daftar isi artikel')
+    expect(multiHeading).toContain('href="#bagian-0"')
+    expect(multiHeading).toContain('id="bagian-0"')
+    expect(multiHeading).toContain('href="#bagian-2"')
+    expect(multiHeading).toContain('id="bagian-2"')
+    expect(multiHeading).toContain('article__toc-item--sub')
+  })
+
   it('block link: web dibuka di tab baru, mailto tidak; keterangan tampil', async () => {
     const vm = { ...views.article, blocks: [
       { type: 'link' as const, url: 'https://sscasn.bkn.go.id', label: 'Portal SSCASN', description: 'Pendaftaran resmi', kind: 'web' as const },
