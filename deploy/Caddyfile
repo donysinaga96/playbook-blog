@@ -5,14 +5,24 @@
 #   Caddy bertanya ke aplikasi apakah domain itu ada di site_domains atau
 #   sama dengan ADMIN_HOST. Site/domain baru tidak perlu mengubah file ini.
 # - Host asli diteruskan apa adanya (site dipilih dari Host, ADR-001).
-# - X-Forwarded-For diisi IP klien (Caddy tidak mempercayai nilai dari klien
-#   karena trusted_proxies tidak diatur) dan X-Forwarded-Proto = https;
-#   aplikasi berjalan dengan TRUST_PROXY=true.
+# - X-Forwarded-For diisi IP klien (lihat Cloudflare di bawah)
+#   dan X-Forwarded-Proto = https; aplikasi berjalan dengan TRUST_PROXY=true.
+# - Cloudflare (cache CDN) boleh berada di depan sebagian domain. Hanya
+#   koneksi dari rentang IP Cloudflare yang dipercaya; untuk koneksi itu IP
+#   klien diambil dari CF-Connecting-IP. Koneksi langsung (domain tanpa
+#   Cloudflare) tetap memakai alamat koneksi, jadi header palsu tidak berlaku.
+#   X-Forwarded-For ke aplikasi = satu IP klien itu ({client_ip}).
+#   Rentang IP: https://www.cloudflare.com/ips (diperbarui 4 Des 2026).
 # - /api/internal/* hanya untuk jaringan compose, tidak dari internet.
 # =====================================================================
 {
 	on_demand_tls {
 		ask http://app:3000/api/internal/tls-ask
+	}
+	servers {
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		trusted_proxies_strict
+		client_ip_headers CF-Connecting-IP
 	}
 }
 
@@ -32,7 +42,9 @@ https:// {
 	}
 
 	encode zstd gzip
-	reverse_proxy app:3000
+	reverse_proxy app:3000 {
+		header_up X-Forwarded-For {client_ip}
+	}
 }
 
 http:// {
