@@ -112,11 +112,15 @@ describe('storage media S3 / Cloudflare R2', () => {
     expect(fallbackMap.has('beritakonoha/brand/logo.png')).toBe(false)
   })
 
-  it('createMediaStorageFromEnv mengembalikan null bila env kosong, dan memilih R2 bila kredensial lengkap', () => {
+  it('createMediaStorageFromEnv mengembalikan null bila env kosong, dan memilih R2 bila kredensial lengkap (termasuk saat MEDIA_R2_* string kosong dari compose)', () => {
     expect(createMediaStorageFromEnv({})).toBeNull()
     expect(createMediaStorageFromEnv({ MEDIA_DIR: '/tmp/media-test' })).not.toBeNull()
     expect(
       createMediaStorageFromEnv({
+        MEDIA_R2_ENDPOINT: '',
+        MEDIA_R2_BUCKET: '',
+        MEDIA_R2_ACCESS_KEY_ID: '',
+        MEDIA_R2_SECRET_ACCESS_KEY: '',
         R2_ENDPOINT: 'https://acc123.r2.cloudflarestorage.com',
         R2_BUCKET: 'blog-backup',
         R2_ACCESS_KEY_ID: 'k',

@@ -200,10 +200,10 @@ export function createLayeredMediaStorage(primary: MediaStorage, fallback: Media
 export function createMediaStorageFromEnv(
   env: Record<string, string | undefined> = process.env,
 ): MediaStorage | null {
-  const endpoint = (env['MEDIA_R2_ENDPOINT'] ?? env['R2_ENDPOINT'])?.trim()
-  const bucket = (env['MEDIA_R2_BUCKET'] ?? env['R2_BUCKET'])?.trim()
-  const accessKeyId = (env['MEDIA_R2_ACCESS_KEY_ID'] ?? env['R2_ACCESS_KEY_ID'])?.trim()
-  const secretAccessKey = (env['MEDIA_R2_SECRET_ACCESS_KEY'] ?? env['R2_SECRET_ACCESS_KEY'])?.trim()
+  const endpoint = env['MEDIA_R2_ENDPOINT']?.trim() || env['R2_ENDPOINT']?.trim() || ''
+  const bucket = env['MEDIA_R2_BUCKET']?.trim() || env['R2_BUCKET']?.trim() || ''
+  const accessKeyId = env['MEDIA_R2_ACCESS_KEY_ID']?.trim() || env['R2_ACCESS_KEY_ID']?.trim() || ''
+  const secretAccessKey = env['MEDIA_R2_SECRET_ACCESS_KEY']?.trim() || env['R2_SECRET_ACCESS_KEY']?.trim() || ''
   const region = env['MEDIA_R2_REGION']?.trim() || 'auto'
   const prefix = env['MEDIA_R2_PREFIX'] !== undefined ? env['MEDIA_R2_PREFIX'].trim() : 'media'
   const localDir = env['MEDIA_DIR']?.trim()
