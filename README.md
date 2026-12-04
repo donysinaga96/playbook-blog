@@ -22,8 +22,10 @@ templates/
   magazine/         template pertama
   news/             template kedua, pembuktian kontrak
 docs/
-  dev-setup.md      setup development (Docker, role database, migration)
-  adr/              catatan keputusan arsitektur
+  dev-setup.md                 setup development (Docker, role database, migration)
+  kontrak-agent.md             kontrak payload & database untuk AI agent konten
+  panduan-generate-artikel.md  aturan kerja membuat artikel dari daftar judul ke Antrian terbit
+  adr/                         catatan keputusan arsitektur
 ```
 
 Aturan dependency (dijaga ESLint, diuji di `tests/architecture.test.ts`):
