@@ -181,10 +181,11 @@ Dipanggil oleh node **Publisher** di n8n untuk memasukkan artikel ke **Antrian t
 |---|---|---|---|
 | `201` | `{ id, externalId, status: "READY_TO_PUBLISH", warnings, adminReviewUrl }` | Berhasil masuk Antrian terbit | Kirim notifikasi Telegram ke pemilik proyek beserta `adminReviewUrl` |
 | `200` | `{ id, externalId, status, duplicate: true, adminReviewUrl }` | Retry dari `externalId` yang sama (idempotent) | Anggap sukses, tidak buat duplikat |
+| `200` (`dryRun: true`) | `{ ok: true, dryRun: true, warnings }` | Hanya pemeriksaan, tidak disimpan | Lanjut kirim tanpa `dryRun` |
 | `401` | `{ statusMessage: "Unauthorized" }` | `AGENT_API_TOKEN` salah/kosong | Stop workflow, kirim alert error ke Telegram |
 | `404` | `{ statusMessage: "Site tidak ditemukan" }` | `siteCode` tidak terdaftar/nonaktif | Stop workflow, cek konfigurasi site di n8n |
-| `409` | `{ statusMessage: "Slug sudah dipakai", data: { field: "slug" } }` | `payload.slug` sudah dipakai artikel lain di `articles` | Tambah suffix `-2` (maks 1×) lalu retry `POST` |
-| `422` | `{ statusMessage: "Payload tidak valid", data: { issues: [...] } }` | Skema/aturan redaksi gagal | Kirim daftar `issues` ke **Editor Agent** untuk perbaikan otomatis (maks 1×), lalu retry; bila tetap gagal → alert Telegram |
+| `409` | `{ statusMessage: "Slug sudah dipakai", data: { kind: "conflict", issues: [{ field: "payload.slug", message }] } }` | `payload.slug` sudah dipakai artikel lain di `articles` | Tambah suffix `-2` (maks 1×) lalu retry `POST` |
+| `422` | `{ statusMessage, data: { kind: "invalid", issues: [{ field: "payload.<path>", message }] } }` | Skema/aturan redaksi gagal | Kirim daftar `issues` ke **Editor Agent** untuk perbaikan otomatis (maks 1×), lalu retry; bila tetap gagal → alert Telegram |
 | `503` | `{ statusMessage: "Agent API belum diaktifkan" }` | `AGENT_API_TOKEN` belum diatur di env server | Stop workflow, alert Telegram |
 
 ---

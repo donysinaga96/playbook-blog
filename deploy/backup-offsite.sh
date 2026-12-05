@@ -5,6 +5,7 @@
 #   /srv/blog/bin/backup-offsite
 #
 # 1. bin/tools backup  -> /srv/blog/backups (retensi lokal BACKUP_KEEP set)
+#    bin/tools n8n:backup -> dump database n8n (bila ada) ke folder yang sama
 # 2. rclone copy ke r2:<R2_BUCKET>/backups (file yang sudah ada dilewati)
 # 3. hapus objek di R2 yang lebih tua dari R2_KEEP_DAYS (bawaan 30)
 # 4. tulis backups/offsite-status (waktu + hasil) untuk dipantau:
@@ -23,6 +24,9 @@ trap 'status GAGAL' ERR
 # Backup lokal selalu dibuat dulu, juga saat R2 belum diatur (sebelumnya
 # pemeriksaan R2 di awal membuat timer gagal tanpa backup sama sekali).
 ./bin/tools backup
+# Database n8n (bila otomasi n8n dipasang): dump terpisah di folder yang sama,
+# ikut terkirim ke R2. Tanpa database n8n perintah ini hanya melewatinya.
+./bin/tools n8n:backup
 
 missing=""
 for v in R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_ENDPOINT R2_BUCKET; do

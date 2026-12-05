@@ -63,6 +63,8 @@ services:
       MEDIA_R2_ACCESS_KEY_ID: ${MEDIA_R2_ACCESS_KEY_ID:-}
       MEDIA_R2_SECRET_ACCESS_KEY: ${MEDIA_R2_SECRET_ACCESS_KEY:-}
       MEDIA_R2_PREFIX: ${MEDIA_R2_PREFIX:-media}
+      # API internal agent (otomasi n8n); kosong = nonaktif (503).
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:-}
       PUBLIC_CACHE_TTL: ${PUBLIC_CACHE_TTL:-60}
       ALERT_TELEGRAM_BOT_TOKEN: ${ALERT_TELEGRAM_BOT_TOKEN:-}
       ALERT_TELEGRAM_CHAT_ID: ${ALERT_TELEGRAM_CHAT_ID:-}
@@ -110,6 +112,22 @@ services:
       AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:-}
       BACKUP_DIR: /backups
       BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      # Otomasi n8n (opsional): tools n8n:db-setup / n8n:backup.
+      N8N_DB_USER: ${N8N_DB_USER:-n8n}
+      N8N_DB_NAME: ${N8N_DB_NAME:-n8n}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:-}
+      # n8n:render (bin/n8n-import): Config workflow + credential.
+      N8N_SITE_CODES: ${N8N_SITE_CODES:-}
+      N8N_AUTHOR_SLUG: ${N8N_AUTHOR_SLUG:-}
+      N8N_TELEGRAM_CHAT_ID: ${N8N_TELEGRAM_CHAT_ID:-}
+      N8N_TELEGRAM_BOT_TOKEN: ${N8N_TELEGRAM_BOT_TOKEN:-}
+      ALERT_TELEGRAM_CHAT_ID: ${ALERT_TELEGRAM_CHAT_ID:-}
+      ALERT_TELEGRAM_BOT_TOKEN: ${ALERT_TELEGRAM_BOT_TOKEN:-}
+      N8N_GEMINI_API_KEY: ${N8N_GEMINI_API_KEY:-}
+      N8N_GEMINI_MODEL: ${N8N_GEMINI_MODEL:-}
+      N8N_GEMINI_MODEL_WRITER: ${N8N_GEMINI_MODEL_WRITER:-}
+      N8N_IMAGE_ENABLED: ${N8N_IMAGE_ENABLED:-}
+      AGENT_API_TOKEN: ${AGENT_API_TOKEN:-}
       MEDIA_SRC: /media
       # media:variants menulis varian gambar ke storage yang sama dengan app (R2 / lokal).
       MEDIA_DIR: /media

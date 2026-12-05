@@ -1,0 +1,129 @@
+{
+  "id": "pbkErrorHandler0",
+  "name": "Playbook: notifikasi galat otomasi",
+  "active": false,
+  "nodes": [
+    {
+      "id": "pbkErrorHandler0-n00",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "pbkErrorHandler0-n01",
+      "name": "Pesan galat",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Dibangun dari n8n/src (node \"errorMessage\"). Ubah di repo lalu impor ulang, bukan di editor n8n.\n\nfunction mergeConfig(base, overrides) {\n  const out = { ...base }\n  for (const [k, v] of Object.entries(overrides ?? {})) {\n    out[k] = v && typeof v === 'object' && !Array.isArray(v) && base[k] && typeof base[k] === 'object' ? mergeConfig(base[k], v) : v\n  }\n  return out\n}\n\nconst OVERRIDES = {} // diisi n8n/render.mjs dari .env VPS\n\nconst cfg = mergeConfig({\"siteCodes\":[],\"apiUrl\":\"http://app:3000\",\"authorSlug\":\"\",\"telegramChatId\":\"\",\"geminiBaseUrl\":\"https://generativelanguage.googleapis.com/v1beta\",\"models\":{\"research\":\"gemini-flash-latest\",\"writer\":\"gemini-flash-latest\",\"checker\":\"gemini-flash-latest\",\"editor\":\"gemini-flash-latest\"},\"minWords\":600,\"maxWords\":1200,\"maxFixAttempts\":2,\"maxSources\":6,\"image\":{\"enabled\":true,\"commonsApiUrl\":\"https://commons.wikimedia.org/w/api.php\",\"minWidth\":800},\"userAgent\":\"PlaybookContentBot/1.0 (otomasi redaksi; +n8n)\"}, OVERRIDES)\n\nreturn (function () {\n      const e = $json\n      const exec = e.execution ?? {}\n      const message = [\n        `GAGAL: workflow \"${e.workflow?.name ?? '?'}\"`,\n        exec.lastNodeExecuted ? `Node: ${exec.lastNodeExecuted}` : '',\n        `Galat: ${exec.error?.message ?? e.trigger?.error?.message ?? 'tidak diketahui'}`.slice(0, 3_000),\n        exec.id ? `Eksekusi: ${exec.id}${exec.url ? ` (${exec.url})` : ''}` : '',\n      ].filter(Boolean).join('\\n')\n      return [{ json: { message, chatId: cfg.telegramChatId, routeIndex: cfg.telegramChatId ? 0 : 1 } }]\n    })()"
+      }
+    },
+    {
+      "id": "pbkErrorHandler0-n02",
+      "name": "Telegram diatur?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ $json.routeIndex }}"
+      }
+    },
+    {
+      "id": "pbkErrorHandler0-n03",
+      "name": "Kabari galat",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        -80
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "pbkTelegramBot00",
+          "name": "Telegram Playbook"
+        }
+      }
+    },
+    {
+      "id": "pbkErrorHandler0-n04",
+      "name": "Tanpa notifikasi",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        80
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Pesan galat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pesan galat": {
+      "main": [
+        [
+          {
+            "node": "Telegram diatur?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram diatur?": {
+      "main": [
+        [
+          {
+            "node": "Kabari galat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tanpa notifikasi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "pinData": {},
+  "tags": []
+}

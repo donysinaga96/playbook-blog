@@ -13,6 +13,9 @@
 #   size                        ukuran database dan per tabel
 #   log:report                  ringkasan latency/4xx/5xx per site dari log JSON (stdin)
 #   psql                        konsol psql sebagai pemilik schema
+#   n8n:db-setup                role + database n8n terpisah (deploy/n8n-db-setup.sql)
+#   n8n:backup                  pg_dump database n8n ke BACKUP_DIR (dilewati bila belum ada)
+#   n8n:render workflows|credentials   file impor n8n dari .env (dipakai bin/n8n-import)
 #
 # Koneksi: PG* (pemilik schema) untuk perintah database, DATABASE_URL (role
 # aplikasi) untuk skrip Node, keduanya diisi compose.prod.yml.
@@ -45,8 +48,35 @@ case "$cmd" in
   log:report) cd /repo/apps/web; exec node scripts/log-report.mjs "$@" ;;
   node) exec node "$@" ;;
   psql) exec psql -X "$@" ;;
+  n8n:db-setup)
+    : "${N8N_DB_PASSWORD:?isi N8N_DB_PASSWORD di /srv/blog/.env}"
+    exec psql -X -q -d postgres -v ON_ERROR_STOP=1 \
+      -v n8n_user="${N8N_DB_USER:-n8n}" -v n8n_password="$N8N_DB_PASSWORD" \
+      -v n8n_db="${N8N_DB_NAME:-n8n}" -v app_db="$PGDATABASE" \
+      -f /repo/deploy/n8n-db-setup.sql
+    ;;
+  n8n:backup)
+    db=${N8N_DB_NAME:-n8n}
+    exists=$(echo "SELECT 1 FROM pg_database WHERE datname = :'db';" | psql -X -tA -d postgres -v db="$db")
+    if [ -z "$exists" ]; then
+      echo "database $db belum ada: backup n8n dilewati"
+      exit 0
+    fi
+    dir=${BACKUP_DIR:-/backups}
+    keep=${BACKUP_KEEP:-14}
+    name="n8n-$db-$(date -u +%Y%m%dT%H%M%SZ)"
+    pg_dump --format=custom --no-password -d "$db" --file="$dir/$name.dump.tmp"
+    mv "$dir/$name.dump.tmp" "$dir/$name.dump"
+    (cd "$dir" && sha256sum "$name.dump" > "$name.sha256")
+    ls -1 "$dir"/n8n-"$db"-*.sha256 2>/dev/null | sort -r | tail -n +"$((keep + 1))" | while read -r old; do
+      rm -f "${old%.sha256}.dump" "$old"
+      echo "hapus  $(basename "${old%.sha256}") (retensi $keep)"
+    done
+    echo "backup n8n selesai: $name.dump"
+    ;;
+  n8n:render) exec node /repo/n8n/render.mjs "$@" ;;
   help|-h|--help)
-    sed -n '3,18p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '3,21p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
     echo "perintah tidak dikenal: $cmd (lihat: tools help)" >&2

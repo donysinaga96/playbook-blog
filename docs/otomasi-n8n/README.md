@@ -17,4 +17,5 @@ Folder ini menyimpan rancangan arsitektur, kontrak API, konfigurasi infrastruktu
 | Dokumen | Isi |
 |---|---|
 | [arsitektur-dan-desain.md](arsitektur-dan-desain.md) | Evaluasi bahan acuan `Impl-n8n` vs codebase Playbook, inventaris penarikan Claude API, kontrak API internal, topologi Docker/VPS 4 GB, dan desain workflow multi-agent n8n. |
+| [../../n8n/README.md](../../n8n/README.md) | Implementasi: isi folder `n8n/`, alur pipeline, cara mengubah dan menguji workflow, setup VPS, operasional. |
 | [TASKS.md](TASKS.md) | Daftar task bertahap (Fase 0–5), kriteria lulus tiap fase, serta daftar keputusan yang perlu dikonfirmasi sebelum eksekusi kode. |

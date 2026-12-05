@@ -83,14 +83,18 @@ caddy_changed=0
 cmp -s "$tmp/Caddyfile" Caddyfile || caddy_changed=1
 # Salinan konfigurasi versi terpasang: dikembalikan bila versi baru gagal.
 [ -f compose.yml ] && cp -p compose.yml compose.yml.prev
+[ -f compose.n8n.yml ] && cp -p compose.n8n.yml compose.n8n.yml.prev
 [ -f Caddyfile ] && cp -p Caddyfile Caddyfile.prev
 install -m 0644 "$tmp/compose.prod.yml" compose.yml
+# Otomasi n8n: selalu disalin, aktif hanya bila .env memuat COMPOSE_FILE=compose.yml:compose.n8n.yml.
+install -m 0644 "$tmp/compose.n8n.yml" compose.n8n.yml
 install -m 0644 "$tmp/Caddyfile" Caddyfile
 install -m 0755 "$tmp/deploy.sh" bin/deploy.new && mv -f bin/deploy.new bin/deploy
 install -m 0755 "$tmp/deploy-ssh.sh" bin/deploy-ssh.new && mv -f bin/deploy-ssh.new bin/deploy-ssh
 install -m 0755 "$tmp/bin-tools.sh" bin/tools.new && mv -f bin/tools.new bin/tools
 install -m 0755 "$tmp/backup-offsite.sh" bin/backup-offsite.new && mv -f bin/backup-offsite.new bin/backup-offsite
 install -m 0755 "$tmp/daily-report.sh" bin/daily-report.new && mv -f bin/daily-report.new bin/daily-report
+install -m 0755 "$tmp/n8n-import.sh" bin/n8n-import.new && mv -f bin/n8n-import.new bin/n8n-import
 rm -rf -- "$tmp"
 
 log "3/6 database"
@@ -114,6 +118,7 @@ if ! wait_healthy; then
   if [ -n "$current" ] && [ "$current" != "$tag" ]; then
     log "kembali ke $current (berikut compose.yml dan Caddyfile-nya)"
     [ -f compose.yml.prev ] && mv -f compose.yml.prev compose.yml
+    [ -f compose.n8n.yml.prev ] && mv -f compose.n8n.yml.prev compose.n8n.yml
     [ -f Caddyfile.prev ] && mv -f Caddyfile.prev Caddyfile
     start_app "$current"
     if [ "$caddy_changed" = 1 ]; then
