@@ -15,7 +15,7 @@ Acuan rancangan lengkap: [arsitektur-dan-desain.md](arsitektur-dan-desain.md).
 | Fase 2 — API Internal Playbook untuk n8n | 🟨 Kode selesai (5 Des 2026) | Migration 0007 + 3 endpoint + test; gate lokal hijau, menunggu CI |
 | Fase 3 — Infrastruktur n8n di VPS | 🟨 Kode selesai (6 Des 2026) | `compose.n8n.yml`, DB `n8n`, deploy, backup, `bin/n8n-import`; menunggu setup VPS |
 | Fase 4 — Workflow Multi-Agent n8n & Uji E2E | 🟨 Workflow selesai (6 Des 2026) | Pipeline + error handler di `n8n/`, E2E lokal (mock) hijau; menunggu uji artikel nyata |
-| Fase 5 — Operasional & Pembersihan Lanjutan | ⬜ Belum mulai | Jadwal rutin, evaluasi mutu artikel, pensiunkan `blog_agent` |
+| Fase 5 — Operasional & Pembersihan Lanjutan | 🟨 5.6 selesai (6 Des 2026) | Jadwal rutin, evaluasi mutu artikel, pensiunkan `blog_agent` |
 
 ---
 
@@ -109,4 +109,4 @@ Acuan rancangan lengkap: [arsitektur-dan-desain.md](arsitektur-dan-desain.md).
 - [ ] **5.3** Migrasi akses UI n8n dari SSH tunnel ke subdomain `N8N_HOST` lewat Caddy + Cloudflare Access (Zero Trust).
 - [ ] **5.4** (Opsional) Tambahkan skrip pembersih file media yatim di R2 (file yang diunggah Image Agent untuk artikel yang akhirnya ditolak/diarsipkan).
 - [ ] **5.5** (Opsional) Setelah pipeline n8n stabil dan tidak ada lagi agent yang login langsung ke Postgres, pensiunkan role `blog_agent` (`packages/db/scripts/agent_role.*`).
-- [ ] **5.6** Perbarui catatan status di [TASKS.md](../../TASKS.md) utama (tutup item Claude API & tautkan ke `docs/otomasi-n8n/TASKS.md`).
+- [x] **5.6** Perbarui catatan status di [TASKS.md](../../TASKS.md) utama (tutup item Claude API & tautkan ke `docs/otomasi-n8n/TASKS.md`). Selesai 6 Des 2026; tautan ke `examples/agent-minimal` di dokumen lama juga dilepas.
