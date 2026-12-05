@@ -20,7 +20,6 @@ const ALLOWED: [prefix: RegExp, reason: string][] = [
   [/^docs\//, 'dokumen, catatan desain, dan riwayat keputusan'],
   [/^TASKS\.md$/, 'daftar task'],
   [/^packages\/db\/migrations\//, 'migration yang sudah jalan di produksi tidak diedit'],
-  [/^examples\//, 'contoh agent di luar workspace; satu agent memang untuk satu site'],
   [/^apps\/web\/scripts\/revenue-demo\.ts$/, 'data contoh konsol pendapatan menautkan properti contoh ke site dev'],
   [/^packages\/core\/src\/revenue\/adapters\/mock-fetch\.ts$/, 'data tiruan API iklan untuk mode mock'],
   [/\.test\.ts$|\/test-fixtures\.ts$/, 'data uji'],

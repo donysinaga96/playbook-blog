@@ -1,7 +1,5 @@
 // Prompt pembuat konten AI: aturan umum netral + arahan redaksi per site dari
 // spec agent site (audit multi-site D1).
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { GENERAL_RULES, briefBlocker, buildChatPrompt, type BriefContext } from './brief'
 import { parseSiteAgentSpec, specCategoryMismatch } from './site-spec'
@@ -32,11 +30,6 @@ const now = new Date('2026-12-03T00:00:00Z')
 describe('aturan umum', () => {
   it('netral: tidak menyebut jenis site atau contoh khas satu site', () => {
     expect(GENERAL_RULES).not.toMatch(/berita\/panduan|\.go\.id|paspor|skck|bansos|cpns|\b(Daftar|Bawa|Lama)\b \(/i)
-  })
-
-  it('agent contoh memuat aturan umum yang sama persis', () => {
-    const file = fileURLToPath(new URL('../../../../examples/agent-minimal/src/generate.ts', import.meta.url))
-    expect(readFileSync(file, 'utf8'), 'salin GENERAL_RULES ke examples/agent-minimal/src/generate.ts').toContain(GENERAL_RULES)
   })
 })
 

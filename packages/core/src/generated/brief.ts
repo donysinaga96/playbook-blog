@@ -1,13 +1,11 @@
 // Brief untuk pembuat konten AI (docs/usulan-agent-cadangan.md): aturan
 // umum, arahan redaksi site, konteks site, dan skema jawaban. Dipakai jalur
-// cadangan tanpa Claude API (Mode A: prompt disalin ke Claude Chat / Claude
-// Code, jawabannya ditempel kembali di admin).
+// manual salin-tempel (Mode A: prompt disalin ke Claude Chat / Claude Code,
+// jawabannya ditempel kembali di admin).
 //
 // Dua lapis aturan (audit multi-site D1):
 //  - GENERAL_RULES: berlaku untuk semua site, netral terhadap jenis site
-//    (riset, kejujuran, struktur, sumber, block). Agent contoh
-//    (examples/agent-minimal/src/generate.ts) memuat teks yang sama; test
-//    brief.test.ts menjaganya.
+//    (riset, kejujuran, struktur, sumber, block).
 //  - Arahan redaksi per site: spec agent site (site-spec.ts), sumber yang sama
 //    dengan agent luar. Site tanpa spec hanya mendapat aturan umum.
 //
@@ -106,7 +104,6 @@ export interface BriefOptions {
  * Aturan umum pembuat konten AI untuk semua site, netral terhadap jenis site.
  * Hal khusus satu site (jenis situs, pembaca, kategori, bentuk artikel, kapan
  * lembar Intinya wajib) masuk lewat spec agent site, bukan ke sini.
- * Agent contoh memuat teks yang sama persis (dijaga brief.test.ts).
  */
 export const GENERAL_RULES = `Anda penulis dan editor artikel berbahasa Indonesia. Jenis situs, pembaca, dan gaya ditentukan oleh arahan redaksi situs bila ada. Tanpa arahan, tulis untuk masyarakat umum dalam bahasa Indonesia baku yang jelas dan mudah diikuti.
 
@@ -243,7 +240,7 @@ export function buildChatPrompt(ctx: BriefContext, options: BriefOptions): strin
   ].join('\n')
 }
 
-/** Jawaban AI -> payload v1 (sama dengan pemetaan agent contoh). */
+/** Jawaban AI -> payload v1. */
 export function answerToPayload(answer: BriefAnswer, author: string | null): GeneratedPayload {
   return {
     version: GENERATED_PAYLOAD_VERSION,

@@ -1,7 +1,7 @@
 <!--
-  Buat dengan Claude tanpa API (jalur cadangan, docs/usulan-agent-cadangan.md):
-  saat kredit Claude API habis, konten dibuat lewat Claude Chat atau Claude
-  Code memakai langganan.
+  Buat manual dengan impor JSON (jalur salin-tempel, docs/usulan-agent-cadangan.md):
+  konten dibuat lewat Claude Chat atau Claude Code memakai langganan, tanpa
+  API berbayar.
     1. Server menyusun prompt dari konteks site (sama dengan agent).
     2. Admin menyalinnya ke claude.ai atau sesi Claude Code.
     3. Admin menempel jawaban JSON. Server memeriksa (skema + pemeriksaan
@@ -172,10 +172,10 @@ const warningsList = computed(() => (result.value?.issues ?? []).filter((i) => i
       </NuxtLink>
     </p>
     <header class="adm-head">
-      <h1>Buat dengan Claude (tanpa API)</h1>
+      <h1>Buat manual (impor JSON)</h1>
     </header>
     <p class="muted lead">
-      Untuk saat kredit Claude API habis. Prompt di bawah dijalankan di Claude Chat atau Claude Code dengan langganan Anda,
+      Prompt di bawah dijalankan di Claude Chat atau Claude Code dengan langganan Anda,
       lalu jawabannya ditempel kembali di sini. Hasilnya masuk Antrian terbit dan tetap perlu Anda setujui.
     </p>
 

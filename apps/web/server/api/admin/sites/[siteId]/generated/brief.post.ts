@@ -1,5 +1,5 @@
 // POST { topic?, category? }: prompt lengkap untuk disalin ke Claude Chat atau
-// Claude Code (jalur cadangan tanpa Claude API, docs/usulan-agent-cadangan.md).
+// Claude Code (jalur manual salin-tempel, docs/usulan-agent-cadangan.md).
 import { briefBlocker, buildChatPrompt, invalid } from '@framework/core'
 import { readBody } from 'nuxt/server'
 import { defineAdminSiteHandler } from '../../../../../utils/admin-api'
