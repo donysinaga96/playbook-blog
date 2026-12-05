@@ -13,7 +13,7 @@ Diambil dari dokumen pada 19 Nov 2026. Sejak itu file ini menjadi daftar task ke
 | M3 — Template kedua (titik evaluasi) | 25 / 25 | ✅ Lulus 21 Nov 2026 — pipeline hijau (commit a0b1a23) |
 | M4 — Admin minimal | 27 / 27 | ✅ Lulus 22 Nov 2026 — pipeline hijau (commit bbc42fb) |
 | M5a — Alur konten AI dan approval | 22 / 22 | ✅ Lulus 22 Nov 2026 — pipeline hijau (commit e7a7cdb) |
-| M5 — Produksi pertama (titik evaluasi) | 21 / 28 | ✅ Syarat gate terpenuhi 3 Des 2026 — live di beritakonoha.id + restore dari backup R2 lulus; retro M5 belum |
+| M5 — Produksi pertama (titik evaluasi) | 23 / 28 | ✅ Syarat gate terpenuhi 3 Des 2026 — live di beritakonoha.id + restore dari backup R2 lulus; retro M5 belum |
 
 **Posisi 5 Des 2026:** Berita Konoha live di https://beritakonoha.id (sejak 3 Des 2026; sslip.io dan www dialihkan 301; admin https://admin.139-190-109-46.sslip.io) dengan desain U4 "karcis antrean": logo, tema, 11 artikel terbit bergambar. Backup harian terkirim ke Cloudflare R2 (bucket `blog-backup`, satu untuk semua site) dan restore dari R2 sudah diuji, jadi syarat gate M5 terpenuhi. Pembaruan 4 Des 2026: penyegaran UI halaman artikel (daftar isi, sticky rail desktop, waktu baca, avatar penulis — `9f10b34`), adapter media object storage Cloudflare R2/S3 (`8f19c20`, `1a00969`), Caddy membaca `CF-Connecting-IP` (`af09a16`), panduan generate artikel (`docs/panduan-generate-artikel.md`, `352b323`), dan perbaikan `/ads.txt` & hover submenu header (`7802ced`, `402723f`).
 
@@ -466,9 +466,9 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
 **Deploy (M5; tidak ditahan lagi sejak 25 Nov 2026, dikerjakan lewat [Rencana 25 Nov 2026](#rencana-25-nov-2026-deploy-pertama-lalu-ui-blog-dan-dashboard))**
 - [x] 5.0 Riset VPS, reverse proxy (TLS otomatis per domain), tujuan backup, alat monitoring → ADR-012 (nomor ADR-011 dipakai dashboard pendapatan)
 - [x] 5.1 Dockerfile multi-stage + stage `tools`, `compose.prod.yml`, env produksi, image di CI (K1, K4)
-- [ ] 5.2 VPS dasar, TLS per domain + `ADMIN_HOST`, kontrak proxy (usulan H) teruji di CI, deploy dari CI dengan rollback — skrip `gate:proxy` ditambahkan ke CI (5 Des 2026); tinggal verifikasi run lokal/CI
+- [x] 5.2 VPS dasar, TLS per domain + `ADMIN_HOST`, kontrak proxy (usulan H) teruji di CI, deploy dari CI dengan rollback — skrip `gate:proxy` ditambahkan ke CI (5 Des 2026); pipeline CI hijau 5 Des 2026 (511537a)
 - [x] 5.3 Backup terjadwal dan dikirim ke luar server — timer harian 03:00 WIB ke R2 `blog-backup` (3 Des 2026)
-- [ ] 5.4 Cache di reverse proxy (kunci Host), gate paralel melewati cache — diuji lewat `gate:proxy` di CI (5 Des 2026); produksi memakai cache Cloudflare (s-maxage); tinggal verifikasi run lokal/CI
+- [x] 5.4 Cache di reverse proxy (kunci Host), gate paralel melewati cache — diuji lewat `gate:proxy` di CI (5 Des 2026); produksi memakai cache Cloudflare (s-maxage); pipeline CI hijau 5 Des 2026 (511537a)
 - [ ] 5.5 Notifikasi galat, uptime check eksternal, laporan ukuran database harian — notifikasi 5xx (`alert.ts`) dan timer laporan harian (`daily-report.sh` + `blog-report.timer`) selesai 5 Des 2026; uptime check eksternal tetap ditahan (3 Des 2026)
 - [ ] 5.6 Go-live site nyata, runbook `docs/operasional.md`, retro M5 — go-live (`beritakonoha.id`) dan runbook selesai; retro setelah gate M5
 
@@ -527,7 +527,7 @@ Usulan A–I untuk M5 ada di [docs/usulan-m4-m5.md](docs/usulan-m4-m5.md#m5--pro
 **5.2 VPS, TLS, deploy [A] [B] [H]**
 - [x] VPS dasar: login SSH key saja, firewall 22/80/443, update keamanan otomatis
 - [x] Reverse proxy: TLS otomatis per domain (hanya domain di `site_domains` dan `ADMIN_HOST`), meneruskan Host asli
-- [ ] [H] Kontrak proxy: `X-Forwarded-Proto`, `X-Forwarded-For` ditambahkan (bukan ditimpa klien), `TRUST_PROXY=true`; smoke di CI melewati proxy: login admin + satu POST lolos cek Origin, cookie `Secure`, rate limit memakai IP klien — diuji langsung di VPS 29 Nov 2026 (K6); `apps/web/scripts/gate-proxy.mjs` dipasang di `.gitlab-ci.yml` (5 Des 2026), tinggal verifikasi run lokal/CI
+- [x] [H] Kontrak proxy: `X-Forwarded-Proto`, `X-Forwarded-For` ditambahkan (bukan ditimpa klien), `TRUST_PROXY=true`; smoke di CI melewati proxy: login admin + satu POST lolos cek Origin, cookie `Secure`, rate limit memakai IP klien — diuji langsung di VPS 29 Nov 2026 (K6); `apps/web/scripts/gate-proxy.mjs` dipasang di `.gitlab-ci.yml` (5 Des 2026), pipeline CI hijau 5 Des 2026 (511537a)
 - [x] [B] Deploy dari CI (job manual): push image bertag commit → VPS pull → migrate → restart; rollback ke tag sebelumnya
 - › Skill: `/security-review` pada Dockerfile, compose, konfigurasi proxy, dan job deploy
 
@@ -538,13 +538,13 @@ Usulan A–I untuk M5 ada di [docs/usulan-m4-m5.md](docs/usulan-m4-m5.md#m5--pro
 
 **5.4 Cache publik [D]**
 - [x] Header cache HTML publik dengan TTL pendek, hanya untuk respons tanpa cookie sesi (`blog_admin`); admin dan preview `no-store` — `apps/web/server/utils/cache-control.ts`: 200 = `public, max-age=0, s-maxage=<PUBLIC_CACHE_TTL>` (bawaan 60 detik), status lain `no-store`, cookie sesi `private, no-store`; RSS/sitemap memakai TTL yang sama (sebelumnya `max-age=300`); diperiksa di build produksi dan di gate admin (57 pemeriksaan)
-- [ ] Cache di reverse proxy dengan kunci Host + path + query; gate paralel M2 dijalankan ulang melewati cache — `apps/web/scripts/gate-proxy.mjs` dipasang di `.gitlab-ci.yml` (5 Des 2026), tinggal verifikasi run lokal/CI
-- [ ] Test: artikel terjadwal tampil paling lambat TTL setelah `published_at` (gate M4 tetap memukul aplikasi langsung) — bagian aplikasi + uji lewat proxy cache ada di `apps/web/scripts/gate-proxy.mjs` (5 Des 2026), tinggal verifikasi run lokal/CI
+- [x] Cache di reverse proxy dengan kunci Host + path + query; gate paralel M2 dijalankan ulang melewati cache — `apps/web/scripts/gate-proxy.mjs` dipasang di `.gitlab-ci.yml` (5 Des 2026), pipeline CI hijau 5 Des 2026 (511537a)
+- [x] Test: artikel terjadwal tampil paling lambat TTL setelah `published_at` (gate M4 tetap memukul aplikasi langsung) — bagian aplikasi + uji lewat proxy cache ada di `apps/web/scripts/gate-proxy.mjs` (5 Des 2026), pipeline CI hijau 5 Des 2026 (511537a)
 - [x] R2: adapter object storage Cloudflare R2/S3 (SigV4 + fallback lokal) selesai 4 Des 2026 di `packages/core/src/media/s3-storage.ts` (`8f19c20`, `1a00969`)
 
 **5.5 Monitoring [E]**
 - [x] Log JSON per request: request id, site, path, status, durasi — `apps/web/server/utils/log.ts` + `server/plugins/request-log.ts` (juga method, host, header `x-request-id`; tanpa query string; health sukses tidak dicatat; request bergalat lewat hook `error`); 9 log teks bebas diganti log terstruktur
-- [ ] Error → notifikasi ke pemilik proyek — 5 Des 2026: `apps/web/server/utils/alert.ts` (Telegram/webhook + cooldown deduplikasi + unit test `alert.test.ts`), terhubung di `request-log.ts` untuk 5xx; tinggal verifikasi `pnpm test`
+- [x] Error → notifikasi ke pemilik proyek — 5 Des 2026: `apps/web/server/utils/alert.ts` (Telegram/webhook + cooldown deduplikasi + unit test `alert.test.ts`), terhubung di `request-log.ts` untuk 5xx; CI hijau 5 Des 2026 (511537a)
 - [ ] Latency p50/p95 per site dari log; ukuran database dan per tabel tiap hari — alatnya selesai (`log:report` di `deploy/tools.sh` + `pnpm db:size`); penjadwalan harian `deploy/daily-report.sh` + `blog-report.timer` ditambahkan di `bootstrap.sh` & `deploy.sh` (5 Des 2026); aktifkan timer di VPS bila belum dibootstrap ulang
 - [ ] Uptime check eksternal ke `/api/health` dan home setiap domain
 - › Skill: `dataviz` bila latency dan ukuran database ditampilkan sebagai grafik
