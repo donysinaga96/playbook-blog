@@ -6,7 +6,7 @@
 // Host + path + query:
 //
 //   A. Kontrak proxy (5.2, usulan M5-H):
-//      - /api/internal/* diblokir proxy (404)
+//      - /api/internal/* diblokir proxy (404), termasuk API agent n8n
 //      - X-Forwarded-Proto: https -> login admin butuh Origin https://,
 //        cookie sesi ber-atribut Secure + HttpOnly + SameSite=Lax, satu POST
 //        terautentikasi lolos cek Origin
@@ -174,7 +174,7 @@ const SITES = {
 const server = await startBuiltServer({
   port: appPort,
   label: 'gate-proxy',
-  env: { TRUST_PROXY: 'true', PUBLIC_CACHE_TTL: String(cacheTtlSec) },
+  env: { TRUST_PROXY: 'true', PUBLIC_CACHE_TTL: String(cacheTtlSec), AGENT_API_TOKEN: '' },
 })
 let proxy
 try {
@@ -184,6 +184,13 @@ try {
   // === A. Kontrak proxy (5.2, usulan M5-H) ===
   let r = await requestWithHost(proxyPort, { path: '/api/internal/tls-ask?domain=tekno.localhost', host: 'tekno.localhost' })
   check('proxy: /api/internal/* diblokir 404', r.status === 404, String(r.status))
+  // API agent (otomasi n8n): diblokir proxy walau membawa token; langsung ke app
+  // (jaringan compose) route-nya ada (503 karena AGENT_API_TOKEN tidak diisi di gate ini).
+  const agentPath = '/api/internal/agent/sites/kabar-tekno/context'
+  r = await requestWithHost(proxyPort, { path: agentPath, host: 'tekno.localhost', headers: { authorization: `Bearer ${'x'.repeat(40)}` } })
+  check('proxy: /api/internal/agent/* diblokir 404', r.status === 404, String(r.status))
+  r = await requestWithHost(appPort, { path: agentPath, host: 'app:3000' })
+  check('app langsung: /api/internal/agent/* ada (503 tanpa token di env), bukan 404', r.status === 503, String(r.status))
 
   r = await adminViaProxy('/api/admin/login', { method: 'POST', body: { email, password }, origin: `http://${adminHost}` })
   check('proxy: login Origin http:// ditolak 403 saat X-Forwarded-Proto=https', r.status === 403 && !sessionCookie(r), String(r.status))

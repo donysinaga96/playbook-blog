@@ -24,8 +24,8 @@ export const GENERATED_PAYLOAD_VERSION = 1
 export const GENERATED_STATUSES = ['READY_TO_PUBLISH', 'APPROVED', 'ARCHIVED'] as const
 export type GeneratedStatus = (typeof GENERATED_STATUSES)[number]
 
-/** Asal hasil AI (kolom generated_articles.source, migration 0004). */
-export const GENERATED_SOURCES = ['AGENT', 'CHAT', 'CLAUDE_CODE'] as const
+/** Asal hasil AI (kolom generated_articles.source, migration 0004 dan 0007). */
+export const GENERATED_SOURCES = ['AGENT', 'CHAT', 'CLAUDE_CODE', 'N8N'] as const
 export type GeneratedSource = (typeof GENERATED_SOURCES)[number]
 
 export const REFERENCE_KINDS = ['ARTICLE', 'VIDEO', 'IMAGE', 'OTHER'] as const

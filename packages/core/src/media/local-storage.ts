@@ -9,6 +9,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve, sep } from 'node:path'
 import { splitStorageKey } from './storage'
+import { slugify } from '../editor/slug'
 
 export interface MediaStorage {
   put(storageKey: string, data: Uint8Array): Promise<void>
@@ -21,10 +22,12 @@ export interface MediaStorage {
 }
 
 /** storage_key baru: <kode-site>/<yyyy>/<mm>/<uuid>.<ext>. */
-export function newStorageKey(siteCode: string, extension: string, now = new Date()): string {
+export function newStorageKey(siteCode: string, extension: string, now = new Date(), hint?: string): string {
   const yyyy = String(now.getUTCFullYear())
   const mm = String(now.getUTCMonth() + 1).padStart(2, '0')
-  const key = `${siteCode}/${yyyy}/${mm}/${randomUUID()}.${extension}`
+  // Petunjuk nama (mis. slug artikel) hanya untuk keterbacaan; UUID tetap menjamin unik.
+  const prefix = hint ? slugify(hint).slice(0, 60).replace(/-+$/, '') : ''
+  const key = `${siteCode}/${yyyy}/${mm}/${prefix ? `${prefix}-` : ''}${randomUUID()}.${extension}`
   if (!splitStorageKey(key)) throw new Error(`storage_key tidak valid: ${key}`)
   return key
 }
