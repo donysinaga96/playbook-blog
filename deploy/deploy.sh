@@ -90,6 +90,7 @@ install -m 0755 "$tmp/deploy.sh" bin/deploy.new && mv -f bin/deploy.new bin/depl
 install -m 0755 "$tmp/deploy-ssh.sh" bin/deploy-ssh.new && mv -f bin/deploy-ssh.new bin/deploy-ssh
 install -m 0755 "$tmp/bin-tools.sh" bin/tools.new && mv -f bin/tools.new bin/tools
 install -m 0755 "$tmp/backup-offsite.sh" bin/backup-offsite.new && mv -f bin/backup-offsite.new bin/backup-offsite
+install -m 0755 "$tmp/daily-report.sh" bin/daily-report.new && mv -f bin/daily-report.new bin/daily-report
 rm -rf -- "$tmp"
 
 log "3/6 database"

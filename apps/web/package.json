@@ -18,6 +18,7 @@
     "site:domain": "node --env-file-if-exists=../../.env --import tsx scripts/site-domain.ts",
     "media:variants": "node --env-file-if-exists=../../.env --import tsx scripts/media-variants.ts",
     "gate:admin": "node --env-file-if-exists=../../.env scripts/gate-admin.mjs",
+    "gate:proxy": "node --env-file-if-exists=../../.env scripts/gate-proxy.mjs",
     "log:report": "node scripts/log-report.mjs",
     "gate:content": "node --env-file-if-exists=../../.env --import tsx scripts/gate-content.ts",
     "demo": "node --env-file-if-exists=../../.env --import tsx scripts/demo.ts",

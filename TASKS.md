@@ -13,9 +13,9 @@ Diambil dari dokumen pada 19 Nov 2026. Sejak itu file ini menjadi daftar task ke
 | M3 — Template kedua (titik evaluasi) | 25 / 25 | ✅ Lulus 21 Nov 2026 — pipeline hijau (commit a0b1a23) |
 | M4 — Admin minimal | 27 / 27 | ✅ Lulus 22 Nov 2026 — pipeline hijau (commit bbc42fb) |
 | M5a — Alur konten AI dan approval | 22 / 22 | ✅ Lulus 22 Nov 2026 — pipeline hijau (commit e7a7cdb) |
-| M5 — Produksi pertama (titik evaluasi) | 20 / 28 | ✅ Syarat gate terpenuhi 3 Des 2026 — live di sslip.io sejak 29 Nov 2026 + restore dari backup R2 lulus; retro M5 belum |
+| M5 — Produksi pertama (titik evaluasi) | 21 / 28 | ✅ Syarat gate terpenuhi 3 Des 2026 — live di beritakonoha.id + restore dari backup R2 lulus; retro M5 belum |
 
-**Posisi 3 Des 2026:** Berita Konoha live di https://beritakonoha.id (sejak 3 Des 2026; sslip.io dan www dialihkan 301; admin https://admin.139-190-109-46.sslip.io) dengan desain U4 "karcis antrean": logo, tema, 11 artikel terbit bergambar (commit terakhir yang dideploy: 1e4c153). Backup harian kini terkirim ke Cloudflare R2 (bucket `blog-backup`, satu untuk semua site) dan restore dari R2 sudah diuji, jadi syarat gate M5 terpenuhi.
+**Posisi 5 Des 2026:** Berita Konoha live di https://beritakonoha.id (sejak 3 Des 2026; sslip.io dan www dialihkan 301; admin https://admin.139-190-109-46.sslip.io) dengan desain U4 "karcis antrean": logo, tema, 11 artikel terbit bergambar. Backup harian terkirim ke Cloudflare R2 (bucket `blog-backup`, satu untuk semua site) dan restore dari R2 sudah diuji, jadi syarat gate M5 terpenuhi. Pembaruan 4 Des 2026: penyegaran UI halaman artikel (daftar isi, sticky rail desktop, waktu baca, avatar penulis — `9f10b34`), adapter media object storage Cloudflare R2/S3 (`8f19c20`, `1a00969`), Caddy membaca `CF-Connecting-IP` (`af09a16`), panduan generate artikel (`docs/panduan-generate-artikel.md`, `352b323`), dan perbaikan `/ads.txt` & hover submenu header (`7802ced`, `402723f`).
 
 **Task berikutnya:** audit multi-site selesai 3 Des 2026, termasuk struktur D1 (prompt AI per site); isi aturan menulis ikut pembahasan mutu artikel yang ditahan. Ditahan atas keputusan pemilik proyek (3 Des 2026), diingatkan Claude: uji agent dengan Claude API (pemilik proyek belum puas dengan mutu artikel hasil generate dan tampilan halaman artikel, yang terasa kuno), dan uptime check (5.5); A9 domain beritakonoha.id selesai 3 Des 2026. Sisa langkah produksi U3: ID AdSense setelah disetujui. Task lainnya: [Antrian task berikutnya](#antrian-task-berikutnya). Kontrak untuk AI agent: [docs/kontrak-agent.md](docs/kontrak-agent.md); aturan pasti agent Berita Konoha: [apps/web/scripts/sites/beritakonoha/agent-spec.json](apps/web/scripts/sites/beritakonoha/agent-spec.json). Skill Claude Code per task: lihat [Skill Claude Code](#skill-claude-code).
 
@@ -429,7 +429,7 @@ Menu Agent AI dibatalkan 3 Des 2026 (agent tetap di luar repo, ADR-010); ADR-013
 Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesai. Urutan bukan prioritas; prioritas ditentukan pemilik proyek saat mengambil task.
 
 **Lokal (bisa dikerjakan sekarang)**
-- [ ] Site nyata pertama **Berita Konoha** (`beritakonoha`, domain beritakonoha.id dibeli pemilik proyek nanti; dev `beritakonoha.localhost`): portal informasi independen tentang berita politik pusat/daerah, bantuan sosial, tata cara surat pribadi dan perizinan, CPNS
+- [x] Site nyata pertama **Berita Konoha** (`beritakonoha`, domain produksi `beritakonoha.id`; dev `beritakonoha.localhost`): portal informasi independen tentang berita politik pusat/daerah, bantuan sosial, tata cara surat pribadi dan perizinan, CPNS
   - [x] 22 Nov 2026: site dibuat dengan `site:create` (template news); 8 kategori, halaman Tentang Kami, Latihan Ujian CPNS (panduan SKD + sumber resmi), Kontak; menu header/footer; tema biru tua + beranda per rubrik — semua lewat CLI dan API admin, tanpa SQL. Domain dicek tersedia via RDAP (beritakonoha.id dan .com)
   - [x] 6 hasil AI contoh ("[Contoh]", panduan umum, dengan referensi resmi) ditulis sebagai `blog_agent` ke Antrian terbit; semuanya lolos pemeriksaan (peringatan: tag baru)
   - [x] Pemilik proyek meninjau dan meng-approve/menolak contoh di Antrian terbit — 29 Nov 2026: keenamnya di-approve (dev dan produksi)
@@ -445,7 +445,7 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
   - [x] Pencatat token dan perkiraan biaya per run (1 Des 2026): `src/usage.ts` menjumlahkan `usage` setiap panggilan API (per model, termasuk model cadangan; web search/fetch), dicetak di akhir run (juga bila gagal) dan ditambahkan ke `agent_note`. Diuji dengan data dan API tiruan
   - [ ] **DITAHAN (3 Des 2026, keputusan pemilik proyek; Claude mengingatkan):** pemilik proyek belum puas dengan mutu artikel hasil generate dan tampilan halaman artikel (terasa seperti artikel 10 tahun lalu). Perlu dibahas dulu sebelum uji berbayar. Isi `ANTHROPIC_API_KEY`, jalankan `pnpm start`, lalu ulangi alur penuh (approve, tayang dengan referensi); catat biaya per run dari Console
   - [ ] Sumber gambar untuk mode Claude (belum ada sampul) dan block `embed` untuk video
-- [ ] **Audit penamaan dan kode khusus satu site** (permintaan pemilik proyek, 3 Des 2026). Proyek ini satu codebase dan satu database untuk banyak site; nama atau kode yang mengikat ke satu site (Berita Konoha) atau satu tema adalah kelalaian. Pemicunya: bucket backup sempat dinamai `beritakonoha-backup` padahal isinya seluruh database. Langkah:
+- [x] **Audit penamaan dan kode khusus satu site** (permintaan pemilik proyek, 3 Des 2026). Proyek ini satu codebase dan satu database untuk banyak site; nama atau kode yang mengikat ke satu site (Berita Konoha) atau satu tema adalah kelalaian. Pemicunya: bucket backup sempat dinamai `beritakonoha-backup` padahal isinya seluruh database. Selesai 3 Des 2026 (`d2d9107`, `8f87070`, `9d09ea3`). Langkah:
   - [x] Telusuri seluruh repo (kode, migration, seed, skrip, `deploy/`, CI, dokumen operasional) dan VPS (`.env`, nama database, folder) untuk nama, teks, nilai, atau aturan yang khusus satu site/tema; catat setiap temuan beserta jenisnya: (a) nama infrastruktur, (b) teks atau label tampilan yang tertulis mati, (c) gaya atau perilaku tema yang tertanam di template bersama, (d) skrip atau data yang wajar khusus site (boleh tetap, tetapi diberi nama dan tempat yang jelas)
   - [x] Usulan perbaikan per temuan, dengan alasan dan dampaknya (mis. perlu migration, deploy, atau perubahan di VPS), menunggu persetujuan pemilik proyek sebelum dikerjakan — 3 Des 2026: temuan dan usulan A1, B, C1–C4, D1, E1, F1–F2 di [docs/audit/multisite.md](docs/audit/multisite.md); disetujui sesuai rekomendasi (semua site berbahasa Indonesia) dan dikerjakan hari itu kecuali D1, lihat bagian Pelaksanaan di dokumen itu
   - [x] D1: prompt AI per site (aturan umum di kode + arahan redaksi per site, satu sumber untuk aplikasi dan agent) — 3 Des 2026, struktur saja (keputusan pemilik proyek): sumbernya file spec per site `apps/web/scripts/sites/<kode>/agent-spec.json` (bukan `sites.settings`, supaya isi spec tidak tersalin dua kali); `GENERAL_RULES` netral di brief.ts; prompt jalur cadangan dan agent contoh memakai bagian `llmSections` spec; kategori spec ≠ kategori ACTIVE = berhenti. Isi aturan menulis tidak diubah; perbaikannya ikut pembahasan mutu artikel yang ditahan. Lihat bagian Pelaksanaan di docs/audit/multisite.md
@@ -453,7 +453,7 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
   - Ringkasan temuan: database produksi `blog_konoha`; teks bernada portal panduan di template bersama ("Contoh: paspor, SKCK, cek bansos", "Panduan serupa", "Indeks berita"); identitas karcis Berita Konoha tertanam di template `news`; bobot font dan warna yang mengandaikan palet Berita Konoha; prompt AI tertulis mati untuk situs berita/panduan; skrip konten Berita Konoha bercampur dengan skrip bersama
   - › Skill: `/code-review` untuk diff perbaikan
 - [ ] **Pemeriksaan fakta sebelum terbit (pre-publish)** (rencana pemilik proyek, 3 Des 2026; belum dirinci): uji kelayakan terbit, termasuk pengecekan fakta, sebelum hasil AI bisa di-approve. Menggantikan task lama "hapus atau arsipkan artikel [Contoh] setelah cek fakta"
-- [ ] Adapter object storage (S3-compatible, uji lokal dengan MinIO) setelah pemilik proyek memilih provider
+- [x] Adapter object storage (S3-compatible, Cloudflare R2) — 4 Des 2026: `packages/core/src/media/s3-storage.ts` (SigV4 + fallback lokal + test, commit `8f19c20`, `1a00969`)
 - [x] **Menu Agent AI** (permintaan pemilik proyek, 23 Nov 2026) — **DIBATALKAN 3 Des 2026, keputusan pemilik proyek:** agent berjalan di luar repo ini, dan batas biaya diatur di luar repo ini. Rencana yang dibatalkan: ADR-013 (worker `pnpm agent:worker` di dalam repo), paket `packages/agent`, tabel `agents`/`agent_prompt_revisions`/`agent_runs`, halaman Agent AI di `/admin`, scheduler, dan batas biaya per agent. ADR-010 tetap berlaku apa adanya: agent di luar repo menulis ke `generated_articles` sebagai `blog_agent`. Pertanyaan notifikasi tidak dibahas.
   - Pengganti di repo ini: aturan pasti untuk agent Berita Konoha di [apps/web/scripts/sites/beritakonoha/agent-spec.json](apps/web/scripts/sites/beritakonoha/agent-spec.json) (v2, diverifikasi terhadap kode dan database dev 3 Des 2026), di atas kontrak umum [docs/kontrak-agent.md](docs/kontrak-agent.md)
 - [ ] **Jalur cadangan pembuat konten tanpa Claude API** (permintaan pemilik proyek, 28 Nov 2026; usulan [docs/usulan-agent-cadangan.md](docs/usulan-agent-cadangan.md)). Tahap A disetujui dan dikerjakan 28 Nov 2026. Untuk saat kredit API habis: konten dibuat lewat Claude Chat atau Claude Code (langganan), dipicu dari dashboard, dan hasilnya tetap masuk Antrian terbit.
@@ -466,11 +466,11 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
 **Deploy (M5; tidak ditahan lagi sejak 25 Nov 2026, dikerjakan lewat [Rencana 25 Nov 2026](#rencana-25-nov-2026-deploy-pertama-lalu-ui-blog-dan-dashboard))**
 - [x] 5.0 Riset VPS, reverse proxy (TLS otomatis per domain), tujuan backup, alat monitoring → ADR-012 (nomor ADR-011 dipakai dashboard pendapatan)
 - [x] 5.1 Dockerfile multi-stage + stage `tools`, `compose.prod.yml`, env produksi, image di CI (K1, K4)
-- [ ] 5.2 VPS dasar, TLS per domain + `ADMIN_HOST`, kontrak proxy (usulan H) teruji di CI, deploy dari CI dengan rollback — selesai kecuali kontrak proxy di CI (sudah diuji langsung di VPS, K6)
+- [ ] 5.2 VPS dasar, TLS per domain + `ADMIN_HOST`, kontrak proxy (usulan H) teruji di CI, deploy dari CI dengan rollback — skrip `gate:proxy` ditambahkan ke CI (5 Des 2026); tinggal verifikasi run lokal/CI
 - [x] 5.3 Backup terjadwal dan dikirim ke luar server — timer harian 03:00 WIB ke R2 `blog-backup` (3 Des 2026)
-- [ ] 5.4 Cache di reverse proxy (kunci Host), gate paralel melewati cache
-- [ ] 5.5 Notifikasi galat, uptime check eksternal, laporan ukuran database harian
-- [ ] 5.6 Go-live site nyata, runbook `docs/operasional.md`, retro M5 — go-live (sslip.io) dan runbook selesai; retro setelah gate M5
+- [ ] 5.4 Cache di reverse proxy (kunci Host), gate paralel melewati cache — diuji lewat `gate:proxy` di CI (5 Des 2026); produksi memakai cache Cloudflare (s-maxage); tinggal verifikasi run lokal/CI
+- [ ] 5.5 Notifikasi galat, uptime check eksternal, laporan ukuran database harian — notifikasi 5xx (`alert.ts`) dan timer laporan harian (`daily-report.sh` + `blog-report.timer`) selesai 5 Des 2026; uptime check eksternal tetap ditahan (3 Des 2026)
+- [ ] 5.6 Go-live site nyata, runbook `docs/operasional.md`, retro M5 — go-live (`beritakonoha.id`) dan runbook selesai; retro setelah gate M5
 
 ---
 
@@ -527,25 +527,25 @@ Usulan A–I untuk M5 ada di [docs/usulan-m4-m5.md](docs/usulan-m4-m5.md#m5--pro
 **5.2 VPS, TLS, deploy [A] [B] [H]**
 - [x] VPS dasar: login SSH key saja, firewall 22/80/443, update keamanan otomatis
 - [x] Reverse proxy: TLS otomatis per domain (hanya domain di `site_domains` dan `ADMIN_HOST`), meneruskan Host asli
-- [ ] [H] Kontrak proxy: `X-Forwarded-Proto`, `X-Forwarded-For` ditambahkan (bukan ditimpa klien), `TRUST_PROXY=true`; smoke di CI melewati proxy: login admin + satu POST lolos cek Origin, cookie `Secure`, rate limit memakai IP klien — diuji langsung di VPS 29 Nov 2026 (K6); smoke di CI belum
+- [ ] [H] Kontrak proxy: `X-Forwarded-Proto`, `X-Forwarded-For` ditambahkan (bukan ditimpa klien), `TRUST_PROXY=true`; smoke di CI melewati proxy: login admin + satu POST lolos cek Origin, cookie `Secure`, rate limit memakai IP klien — diuji langsung di VPS 29 Nov 2026 (K6); `apps/web/scripts/gate-proxy.mjs` dipasang di `.gitlab-ci.yml` (5 Des 2026), tinggal verifikasi run lokal/CI
 - [x] [B] Deploy dari CI (job manual): push image bertag commit → VPS pull → migrate → restart; rollback ke tag sebelumnya
 - › Skill: `/security-review` pada Dockerfile, compose, konfigurasi proxy, dan job deploy
 
 **5.3 Backup dan restore [C]**
-- [ ] `pg_dump` terjadwal (format custom) + retensi, dikirim ke luar VPS; `MEDIA_DIR` ikut dibackup — bagian lokal selesai: `packages/db/scripts/backup.sh` (`pnpm db:backup`: dump + media + jumlah baris + SHA-256, retensi `BACKUP_KEEP`); penjadwalan harian di VPS (systemd timer) dan pengiriman ke R2 jalan sejak 3 Des 2026; uji restore dari R2 lulus (K6)
+- [x] `pg_dump` terjadwal (format custom) + retensi, dikirim ke luar VPS; `MEDIA_DIR` ikut dibackup — bagian lokal selesai: `packages/db/scripts/backup.sh` (`pnpm db:backup`: dump + media + jumlah baris + SHA-256, retensi `BACKUP_KEEP`); penjadwalan harian di VPS (systemd timer) dan pengiriman ke R2 jalan sejak 3 Des 2026; uji restore dari R2 lulus (K6)
 - [x] Skrip restore ke database kosong, lalu `integrity_test.sql` + smoke — `restore.sh` (`pnpm db:restore`): hanya ke database baru, checksum, role, jumlah baris per tabel dibanding saat backup (bukan `integrity_test.sql`, yang bergantung pada data seed), jumlah file media; smoke aplikasi terhadap database hasil restore; bagian 8 `run_all.sh` di CI (84 pemeriksaan)
 - [x] Uji restore sekali; catat tanggal, durasi, dan ukuran di TASKS.md — 22 Nov 2026, database dev (10 MB): dump 91.648 byte, media 5.843 byte (7 file), restore 4 detik (19 tabel, jumlah baris sama), smoke OK; restore ke database yang sudah ada dan backup yang diubah ditolak
 
 **5.4 Cache publik [D]**
 - [x] Header cache HTML publik dengan TTL pendek, hanya untuk respons tanpa cookie sesi (`blog_admin`); admin dan preview `no-store` — `apps/web/server/utils/cache-control.ts`: 200 = `public, max-age=0, s-maxage=<PUBLIC_CACHE_TTL>` (bawaan 60 detik), status lain `no-store`, cookie sesi `private, no-store`; RSS/sitemap memakai TTL yang sama (sebelumnya `max-age=300`); diperiksa di build produksi dan di gate admin (57 pemeriksaan)
-- [ ] Cache di reverse proxy dengan kunci Host + path + query; gate paralel M2 dijalankan ulang melewati cache
-- [ ] Test: artikel terjadwal tampil paling lambat TTL setelah `published_at` (gate M4 tetap memukul aplikasi langsung) — bagian aplikasi selesai (404 terjadwal `no-store`, `s-maxage` setelah terbit, di gate admin); pembuktian lewat cache menunggu proxy (deploy, ditahan)
-- [ ] R2: tidak dikerjakan sampai pemicunya terpenuhi (angka ditetapkan di ADR-010); storage adapter sudah menjadi titik gantinya
+- [ ] Cache di reverse proxy dengan kunci Host + path + query; gate paralel M2 dijalankan ulang melewati cache — `apps/web/scripts/gate-proxy.mjs` dipasang di `.gitlab-ci.yml` (5 Des 2026), tinggal verifikasi run lokal/CI
+- [ ] Test: artikel terjadwal tampil paling lambat TTL setelah `published_at` (gate M4 tetap memukul aplikasi langsung) — bagian aplikasi + uji lewat proxy cache ada di `apps/web/scripts/gate-proxy.mjs` (5 Des 2026), tinggal verifikasi run lokal/CI
+- [x] R2: adapter object storage Cloudflare R2/S3 (SigV4 + fallback lokal) selesai 4 Des 2026 di `packages/core/src/media/s3-storage.ts` (`8f19c20`, `1a00969`)
 
 **5.5 Monitoring [E]**
 - [x] Log JSON per request: request id, site, path, status, durasi — `apps/web/server/utils/log.ts` + `server/plugins/request-log.ts` (juga method, host, header `x-request-id`; tanpa query string; health sukses tidak dicatat; request bergalat lewat hook `error`); 9 log teks bebas diganti log terstruktur
-- [ ] Error → notifikasi ke pemilik proyek
-- [ ] Latency p50/p95 per site dari log; ukuran database dan per tabel tiap hari — alatnya selesai: `log:report` (p50/p95/4xx/5xx per site) dan `pnpm db:size`; penjadwalan harian menunggu deploy
+- [ ] Error → notifikasi ke pemilik proyek — 5 Des 2026: `apps/web/server/utils/alert.ts` (Telegram/webhook + cooldown deduplikasi + unit test `alert.test.ts`), terhubung di `request-log.ts` untuk 5xx; tinggal verifikasi `pnpm test`
+- [ ] Latency p50/p95 per site dari log; ukuran database dan per tabel tiap hari — alatnya selesai (`log:report` di `deploy/tools.sh` + `pnpm db:size`); penjadwalan harian `deploy/daily-report.sh` + `blog-report.timer` ditambahkan di `bootstrap.sh` & `deploy.sh` (5 Des 2026); aktifkan timer di VPS bila belum dibootstrap ulang
 - [ ] Uptime check eksternal ke `/api/health` dan home setiap domain
 - › Skill: `dataviz` bila latency dan ukuran database ditampilkan sebagai grafik
 

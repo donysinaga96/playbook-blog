@@ -70,6 +70,12 @@ Host admin pindah ke domain asli: ubah `ADMIN_HOST` di `.env`, lalu
 `cd /srv/blog && APP_TAG=$(cat current-tag) docker compose up -d app`. Sesi
 admin yang sedang login ikut berakhir.
 
+## Monitoring dan laporan harian
+
+- **Notifikasi galat 5xx** (`apps/web/server/utils/alert.ts`): otomatis mengirim ringkasan galat 5xx ke Telegram (`ALERT_TELEGRAM_BOT_TOKEN` + `ALERT_TELEGRAM_CHAT_ID`) dan/atau webhook JSON (`ALERT_WEBHOOK_URL`) di `/srv/blog/.env` atau `/srv/blog/app.env`. Diredam per `(site, path, status)` selama `ALERT_COOLDOWN_SEC` detik (bawaan 300). Kosong = nonaktif.
+- **Laporan harian latency & ukuran database**: otomatis 07:00 WIB (`systemctl list-timers blog-report.timer`) lewat `/srv/blog/bin/daily-report`. Hasil disimpan di `/srv/blog/backups/reports/YYYY-MM-DD.txt` (retensi 14 hari) dan dikirim ke kanal notifikasi bila diisi.
+- Manual: `/srv/blog/bin/daily-report`, atau `docker compose logs app --since 24h --no-log-prefix | /srv/blog/bin/tools log:report`.
+
 ## Backup
 
 - Otomatis 03:00 WIB (`systemctl list-timers blog-backup.timer`), ke

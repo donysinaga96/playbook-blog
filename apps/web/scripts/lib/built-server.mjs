@@ -11,9 +11,9 @@ const entry = fileURLToPath(new URL('../../.output/server/index.mjs', import.met
  * (status apa pun). `response` undefined bila tidak menjawab dalam batas waktu
  * atau server berhenti sendiri.
  */
-export async function startBuiltServer({ port, label, timeoutMs = 30_000 }) {
+export async function startBuiltServer({ port, label, timeoutMs = 30_000, env = {} }) {
   const server = spawn(process.execPath, [entry], {
-    env: { ...process.env, PORT: port, HOST: '127.0.0.1' },
+    env: { ...process.env, ...env, PORT: port, HOST: '127.0.0.1' },
     stdio: ['ignore', 'inherit', 'inherit'],
   })
   let exited = false

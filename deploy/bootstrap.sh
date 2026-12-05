@@ -93,6 +93,7 @@ install -m 0755 -o deploy -g deploy "$SRC/deploy.sh" "$ROOT/bin/deploy"
 install -m 0755 -o deploy -g deploy "$SRC/deploy-ssh.sh" "$ROOT/bin/deploy-ssh"
 install -m 0755 -o deploy -g deploy "$SRC/bin-tools.sh" "$ROOT/bin/tools"
 install -m 0755 -o deploy -g deploy "$SRC/backup-offsite.sh" "$ROOT/bin/backup-offsite"
+install -m 0755 -o deploy -g deploy "$SRC/daily-report.sh" "$ROOT/bin/daily-report"
 
 if [ ! -f "$ROOT/.env" ]; then
   ip=$(curl -fsS4 https://api.ipify.org || hostname -I | awk '{print $1}')
@@ -152,6 +153,32 @@ WantedBy=timers.target
 EOF
 systemctl daemon-reload
 systemctl enable --now blog-backup.timer > /dev/null
+
+step "9. Timer laporan harian 07:00 WIB (00:00 UTC)"
+cat > /etc/systemd/system/blog-report.service <<EOF
+[Unit]
+Description=Laporan harian latency per site dan ukuran database
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=$ROOT/bin/daily-report
+EOF
+cat > /etc/systemd/system/blog-report.timer <<'EOF'
+[Unit]
+Description=Laporan harian blog (07:00 WIB)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 UTC
+Persistent=true
+RandomizedDelaySec=5m
+
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --now blog-report.timer > /dev/null
 
 step "Selesai"
 echo "Berikutnya: isi R2_* di $ROOT/.env, lalu jalankan job deploy di GitLab."

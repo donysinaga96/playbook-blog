@@ -11,6 +11,7 @@
 #   site:policies --site <kode>             halaman kebijakan + menu footer (scripts/sites/<kode>/)
 #   demo --site <kode> [argumen]            konten contoh satu site (scripts/sites/<kode>/demo.ts)
 #   size                        ukuran database dan per tabel
+#   log:report                  ringkasan latency/4xx/5xx per site dari log JSON (stdin)
 #   psql                        konsol psql sebagai pemilik schema
 #
 # Koneksi: PG* (pemilik schema) untuk perintah database, DATABASE_URL (role
@@ -41,6 +42,8 @@ case "$cmd" in
   site:policies) cd /repo/apps/web; exec node --import tsx scripts/site-policies.ts "$@" ;;
   demo) cd /repo/apps/web; DEMO_CACHE_DIR=${DEMO_CACHE_DIR:-/tmp/demo-cache} exec node --import tsx scripts/demo.ts "$@" ;;
   size) exec psql -X -q -f "$DB_SCRIPTS/size.sql" ;;
+  log:report) cd /repo/apps/web; exec node scripts/log-report.mjs "$@" ;;
+  node) exec node "$@" ;;
   psql) exec psql -X "$@" ;;
   help|-h|--help)
     sed -n '3,18p' "$0" | sed 's/^# \{0,1\}//'

@@ -8,6 +8,7 @@
 // Folder plugins/ boleh memakai API Nitro (lihat site-mode.ts).
 import { randomUUID } from 'node:crypto'
 import type { H3Event } from 'h3'
+import { notifyServerError } from '../utils/alert'
 import { log } from '../utils/log'
 
 const INCOMING_ID = /^[A-Za-z0-9._-]{8,100}$/
@@ -40,14 +41,26 @@ function logRequest(event: H3Event, status: number, error?: unknown) {
   event.context.requestLogged = true
   const path = event.path.split('?')[0] ?? event.path
   if (path === '/api/health' && status === 200) return
+  const host = getRequestHost(event)
   log(status >= 500 ? 'error' : 'info', 'request', {
     id: event.context.requestId,
     site: event.context.site?.code,
     method: event.method,
-    host: getRequestHost(event),
+    host,
     path,
     status,
     ms: Math.round((performance.now() - start) * 10) / 10,
     error,
   })
+  if (status >= 500) {
+    notifyServerError({
+      id: event.context.requestId,
+      site: event.context.site?.code,
+      host,
+      method: event.method,
+      path,
+      status,
+      error,
+    })
+  }
 }
