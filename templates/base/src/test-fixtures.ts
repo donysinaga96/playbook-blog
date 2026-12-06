@@ -40,6 +40,7 @@ export const chrome: ChromeView = {
   today: { iso: '2026-11-19', label: 'Kamis, 19 November 2026' },
   activeHrefs: [],
   ads: null,
+  analytics: null,
 }
 
 export const card = (n: number, extra: Partial<ArticleCardView> = {}): ArticleCardView => ({

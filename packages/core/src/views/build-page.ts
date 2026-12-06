@@ -507,6 +507,7 @@ export function createPageBuilder(
       ads: site.settings.ads.adsense
         ? { provider: 'adsense', client: site.settings.ads.adsense.client, slots: { ...site.settings.ads.adsense.slots } }
         : null,
+      analytics: site.settings.analytics.googleTagManagerId ? { googleTagManagerId: site.settings.analytics.googleTagManagerId } : null,
     }
   }
 

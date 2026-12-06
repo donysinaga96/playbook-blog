@@ -30,6 +30,9 @@ export const ADSENSE_CLIENT = /^ca-pub-\d{16}$/
 /** ID unit iklan (data-ad-slot) AdSense: angka. */
 export const ADSENSE_SLOT = /^\d{6,20}$/
 
+/** ID container Google Tag Manager, mis. GTM-WQXRKLBZ. */
+export const GTM_ID = /^GTM-[A-Z0-9]{4,}$/
+
 export const siteSettingsSchema = z.object({
   tagline: z.string().trim().max(160).optional(),
   permalink: permalink.default(DEFAULT_PERMALINK),
@@ -54,6 +57,8 @@ export const siteSettingsSchema = z.object({
   analytics: z
     .object({
       googleAnalyticsId: z.string().regex(/^G-[A-Z0-9]{4,}$/).optional(),
+      /** ID container Google Tag Manager; GA4 dipasang lewat container ini. */
+      googleTagManagerId: z.string().regex(GTM_ID).optional(),
     })
     .default({}),
   /**

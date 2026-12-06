@@ -164,6 +164,8 @@ export interface SiteSettingsRecord {
   permalink: string
   /** AdSense; adsenseClient null = tanpa iklan. Slot tanpa ID tidak dirender. */
   ads: { adsenseClient: string | null; slots: Record<AdPosition, string | null> }
+  /** Google Tag Manager; null = tanpa pelacakan. */
+  analytics: { googleTagManagerId: string | null }
   /** Kosakata milik site; null = memakai bawaan (labelDefaults). */
   labels: Record<SiteLabelKey, string | null>
   /** Kosakata bawaan netral, untuk placeholder form. */
@@ -581,6 +583,7 @@ export function createEditorRepository(ctx: RepositoryContext) {
         adsenseClient: settings.ads.adsense?.client ?? null,
         slots: Object.fromEntries(AD_POSITIONS.map((p) => [p, settings.ads.adsense?.slots[p] ?? null])) as Record<AdPosition, string | null>,
       },
+      analytics: { googleTagManagerId: settings.analytics.googleTagManagerId ?? null },
       labels: Object.fromEntries(SITE_LABEL_KEYS.map((k) => [k, settings.labels[k] ?? null])) as Record<SiteLabelKey, string | null>,
       labelDefaults: { ...SITE_LABEL_DEFAULTS },
       updatedAt: row.updatedAt,
@@ -662,6 +665,10 @@ export function createEditorRepository(ctx: RepositoryContext) {
           const { adsenseClient, slots } = input.ads
           const filled = Object.fromEntries(Object.entries(slots).filter(([, v]) => v))
           next['ads'] = adsenseClient ? { adsense: { client: adsenseClient, slots: filled } } : {}
+        }
+        if (input.analytics) {
+          const currentAnalytics = (typeof current['analytics'] === 'object' && current['analytics'] !== null ? current['analytics'] : {}) as Record<string, unknown>
+          next['analytics'] = drop({ ...currentAnalytics, googleTagManagerId: input.analytics.googleTagManagerId })
         }
         // Pastikan hasil gabungan tetap lolos skema settings yang dibaca halaman publik.
         const check = siteSettingsSchema.safeParse(next, { error: editorErrorMap })

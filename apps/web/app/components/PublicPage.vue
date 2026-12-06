@@ -83,6 +83,21 @@ useHead(() => ({
     ...(preview.value ? [{ key: 'theme-preview', textContent: '.tpl a,.tpl form{pointer-events:none;cursor:default}' }] : []),
   ],
 }))
+// Google Tag Manager: snippet resmi di <head> dan iframe noscript di awal <body>.
+// ID sudah divalidasi skema (GTM-XXXX), jadi aman disisipkan ke kode inline.
+// Tidak dimuat di pratinjau tema (iframe admin) agar tidak mengotori data.
+const gtmId = computed(() => (!preview.value ? page.value?.chrome.analytics?.googleTagManagerId ?? null : null))
+useHead(() => ({
+  script: gtmId.value
+    ? [{
+        key: 'gtm',
+        textContent: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId.value}');`,
+      }]
+    : [],
+  noscript: gtmId.value
+    ? [{ key: 'gtm-noscript', tagPosition: 'bodyOpen', innerHTML: `<iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId.value}" height="0" width="0" style="display:none;visibility:hidden"></iframe>` }]
+    : [],
+}))
 useHead(() => ({
   script: adsenseClient.value
     ? [{

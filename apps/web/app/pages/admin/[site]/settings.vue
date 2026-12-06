@@ -20,6 +20,7 @@ const { data, error, refresh } = await useAsyncData(
 const form = reactive({
   name: '', tagline: '', logoMediaId: null as string | null, faviconMediaId: null as string | null,
   titleTemplate: '', defaultDescription: '', defaultOgImageId: null as string | null,
+  googleTagManagerId: '',
   adsenseClient: '', slotInArticle: '', slotHomeFeed: '', slotListing: '',
   labelSearch: '', labelSearchPlaceholder: '', labelArchive: '', labelArchiveHint: '',
 })
@@ -28,6 +29,7 @@ watch(data, (d) => {
   Object.assign(form, {
     name: d.name, tagline: d.tagline ?? '', logoMediaId: d.logoMediaId, faviconMediaId: d.faviconMediaId,
     titleTemplate: d.seo.titleTemplate ?? '', defaultDescription: d.seo.defaultDescription ?? '', defaultOgImageId: d.seo.defaultOgImageId,
+    googleTagManagerId: d.analytics.googleTagManagerId ?? '',
     adsenseClient: d.ads.adsenseClient ?? '', slotInArticle: d.ads.slots['in-article'] ?? '',
     slotHomeFeed: d.ads.slots['home-feed'] ?? '', slotListing: d.ads.slots['listing'] ?? '',
     labelSearch: d.labels.search ?? '', labelSearchPlaceholder: d.labels.searchPlaceholder ?? '',
@@ -58,6 +60,7 @@ async function save() {
             archive: form.labelArchive.trim() || null,
             archiveHint: form.labelArchiveHint.trim() || null,
           },
+          analytics: { googleTagManagerId: form.googleTagManagerId.trim() || null },
           ads: {
             adsenseClient: form.adsenseClient.trim() || null,
             slots: {
@@ -254,6 +257,27 @@ async function save() {
               v-if="err('labels.archiveHint')"
               class="field__error"
             >{{ err('labels.archiveHint') }}</span>
+          </label>
+        </section>
+        <section class="adm-panel stack">
+          <h2>Analitik (Google Tag Manager)</h2>
+          <p class="field__hint">
+            Kosongkan untuk mematikan pelacakan. GA4 dipasang dari dasbor Tag Manager sebagai tag di container ini.
+            Tidak dimuat di pratinjau tema.
+          </p>
+          <label class="field">
+            <span>ID container</span>
+            <input
+              v-model="form.googleTagManagerId"
+              type="text"
+              autocomplete="off"
+              placeholder="GTM-XXXXXXX"
+              :aria-invalid="!!err('analytics.googleTagManagerId') || undefined"
+            >
+            <span
+              v-if="err('analytics.googleTagManagerId')"
+              class="field__error"
+            >{{ err('analytics.googleTagManagerId') }}</span>
           </label>
         </section>
         <section class="adm-panel stack">

@@ -2,7 +2,7 @@
 // meneruskan body request. Referensi ke data lain (kategori, penulis, media,
 // tag, induk) dicek terpisah: harus milik site yang sama.
 import { z } from 'zod'
-import { AD_POSITIONS, ADSENSE_CLIENT, ADSENSE_SLOT, type AdPosition } from '../site/settings'
+import { AD_POSITIONS, ADSENSE_CLIENT, GTM_ID, ADSENSE_SLOT, type AdPosition } from '../site/settings'
 import { bodySchema } from '../content/blocks'
 import { contentSeoSchema } from '../content/seo'
 import { referenceSchema } from '../generated/payload'
@@ -134,7 +134,7 @@ export type MenuItemInput = z.output<typeof menuItemInputSchema>
 /**
  * Pengaturan site yang bisa diubah admin: identitas, logo, favicon, dan SEO
  * bawaan. Permalink sengaja tidak ada di sini: mengubahnya mengganti URL
- * semua artikel. Media sosial dan analytics belum dirender template.
+ * semua artikel. Media sosial belum dirender template.
  */
 export const siteSettingsInputSchema = z.strictObject({
   name: z.string().trim().min(1).max(120),
@@ -161,6 +161,9 @@ export const siteSettingsInputSchema = z.strictObject({
    * Iklan AdSense. Tidak dikirim = pengaturan iklan tersimpan dipertahankan;
    * adsenseClient null = iklan dimatikan (slot dan skrip hilang).
    */
+  analytics: z.strictObject({
+    googleTagManagerId: z.string().trim().regex(GTM_ID, 'format GTM- diikuti huruf/angka kapital').nullable(),
+  }).optional(),
   ads: z.strictObject({
     adsenseClient: z.string().trim().regex(ADSENSE_CLIENT, 'format ca-pub- diikuti 16 angka').nullable(),
     slots: z.strictObject(Object.fromEntries(AD_POSITIONS.map((p) => [p, z.string().trim().regex(ADSENSE_SLOT, 'ID unit iklan berupa angka').nullable().optional()])) as Record<AdPosition, z.ZodOptional<z.ZodNullable<z.ZodString>>>),

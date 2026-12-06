@@ -62,6 +62,11 @@ describe('sites.settings', () => {
     expect(siteSettingsSchema.safeParse({ analytics: { googleAnalyticsId: 'UA-1234-1' } }).success).toBe(false)
   })
 
+  it('ID Google Tag Manager harus berformat GTM-XXXX', () => {
+    expect(siteSettingsSchema.safeParse({ analytics: { googleTagManagerId: 'GTM-WQXRKLBZ' } }).success).toBe(true)
+    expect(siteSettingsSchema.safeParse({ analytics: { googleTagManagerId: "GTM-X');alert(1)//" } }).success).toBe(false)
+  })
+
   it('membuang key yang tidak dikenal alih-alih gagal (data lama tetap terbaca)', () => {
     const parsed = parseSiteSettings({ tagline: 'x', fieldLama: 'abc', seo: { warisan: 1 } })
     expect(parsed).not.toHaveProperty('fieldLama')

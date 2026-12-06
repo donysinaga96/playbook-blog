@@ -91,6 +91,8 @@ export interface ChromeView {
   activeHrefs: string[]
   /** Iklan site; null = tanpa iklan (tidak ada slot maupun skrip iklan). */
   ads: AdsView | null
+  /** Pelacakan site; null = tanpa Google Tag Manager. */
+  analytics: { googleTagManagerId: string } | null
 }
 
 /** Posisi slot iklan yang dikenal template base. */
