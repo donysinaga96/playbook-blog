@@ -10,13 +10,20 @@
 #   prod.sh upsert <folder-artikel> <RUN_ID>   tulis ke generated_articles sebagai blog_agent
 #   prod.sh queue <RUN_ID>               status baris run itu di antrian
 #
-# Env opsional: VPS (bawaan bangnaga@139.190.109.46), SITE (bawaan beritakonoha),
-# SITE_HOST (bawaan beritakonoha.id).
+# Site dipilih lewat env SITE (kode site); bila kosong dibaca dari
+# apps/web/scripts/sites/DEFAULT. VPS, SITE_HOST, dan ADMIN_HOST dibaca dari
+# apps/web/scripts/sites/<kode>/skill.env; env dengan nama sama menimpanya.
 set -euo pipefail
 
-VPS="${VPS:-bangnaga@139.190.109.46}"
-SITE="${SITE:-beritakonoha}"
-SITE_HOST="${SITE_HOST:-beritakonoha.id}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
+SITES_DIR="$ROOT/apps/web/scripts/sites"
+SITE="${SITE:-$(tr -d '[:space:]' < "$SITES_DIR/DEFAULT")}"
+ENV_FILE="$SITES_DIR/$SITE/skill.env"
+[ -f "$ENV_FILE" ] || { echo "skill.env tidak ada untuk site '$SITE': $ENV_FILE" >&2; exit 2; }
+_vps="${VPS:-}"; _host="${SITE_HOST:-}"; _admin="${ADMIN_HOST:-}"
+# shellcheck disable=SC1090
+. "$ENV_FILE"
+VPS="${_vps:-$VPS}"; SITE_HOST="${_host:-$SITE_HOST}"; ADMIN_HOST="${_admin:-$ADMIN_HOST}"
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 "$VPS")
 # Situs instansi sering menolak klien tanpa User-Agent peramban; cek ini
 # meniru pembaca biasa yang membuka tautan dari artikel.

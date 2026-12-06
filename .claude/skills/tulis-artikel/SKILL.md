@@ -1,6 +1,6 @@
 ---
 name: tulis-artikel
-description: Orkestrasi pembuatan artikel dari daftar judul untuk site blog repo ini (saat ini Berita Konoha) dengan subagent riset, penulis, pemeriksa fakta, dan ilustrator sampul AI (Figma), lalu menulis hasilnya ke Antrian terbit (generated_articles, READY_TO_PUBLISH) produksi untuk di-approve admin. Pakai skill ini setiap kali pemilik proyek memberi judul atau topik artikel, minta "generate artikel", "buatkan artikel", "isi antrian terbit", "tulis berita/panduan", atau menyebut batch artikel, walau tidak menyebut subagent atau skill ini.
+description: Orkestrasi pembuatan artikel dari daftar judul untuk site blog repo ini (kode site dipilih lewat `apps/web/scripts/sites/DEFAULT`) dengan subagent riset, penulis, pemeriksa fakta, dan ilustrator sampul AI (Figma), lalu menulis hasilnya ke Antrian terbit (generated_articles, READY_TO_PUBLISH) produksi untuk di-approve admin. Pakai skill ini setiap kali pemilik proyek memberi judul atau topik artikel, minta "generate artikel", "buatkan artikel", "isi antrian terbit", "tulis berita/panduan", atau menyebut batch artikel, walau tidak menyebut subagent atau skill ini.
 ---
 
 # Tulis artikel → Antrian terbit
@@ -48,7 +48,7 @@ Jalankan `riset-artikel` untuk tiap judul. Periksa hasilnya sebelum lanjut: kate
 ### 2. Tulis
 Jalankan `penulis-artikel`. Lalu:
 ```bash
-pnpm --filter @framework/web articles:check --site beritakonoha "$PWD/.data/article-runs/<RUN_ID>"
+pnpm --filter @framework/web articles:check --site <kode> "$PWD/.data/article-runs/<RUN_ID>"
 ```
 Galat → kembalikan ke penulis bersama daftar galatnya (maks 2 putaran). Masih gagal → buang, laporkan.
 
@@ -62,16 +62,16 @@ Gambar dibuat setelah lulus supaya kredit AI Figma tidak terbuang untuk artikel 
 Per artikel, berurutan:
 1. `prod.sh urls <folder>/payload.json`: status HTTP semua URL dari VPS. 200 = lulus. 404/410/5xx atau mati = ganti sumber atau hapus klaimnya (lewat penulis), jangan dimasukkan. **403 atau tanpa respons** (mis. kemensos.go.id, indonesia.go.id menolak cek otomatis) boleh dipakai hanya bila riset (`status_url: diblokir`) dan pemeriksa fakta (`hasil: diblokir`) sama-sama berhasil membaca isinya; tulis di `agent_note` "URL berikut menolak cek otomatis tetapi isinya terbaca saat riset: …" (keputusan pemilik 6 Des 2026).
 2. `prod.sh slugs <kategori>/<slug>`: harus bukan 200.
-3. `prod.sh upload <folder>/<slug>.webp beritakonoha/<yyyy>/<mm>/<slug>.webp`: harus mencetak `200 image/webp`.
+3. `prod.sh upload <folder>/<slug>.webp <kode>/<yyyy>/<mm>/<slug>.webp`: harus mencetak `200 image/webp`.
 4. `prod.sh upsert <folder> <RUN_ID>`: menulis dengan `SET ROLE blog_agent` (hak agent ditegakkan database), `external_id` = `<RUN_ID>/<slug>`.
 5. Setelah semua: `prod.sh queue <RUN_ID>` untuk memastikan jumlah baris `READY_TO_PUBLISH` sama dengan jumlah artikel lulus.
 
 ### 6. Laporan ke pemilik
-Satu tabel: judul, kategori, bentuk, jumlah kata, status (masuk antrian / dibuang + alasan singkat), catatan penting (pelurusan judul, sumber yang berbeda pendapat). Tutup dengan tautan Antrian terbit: `https://admin.139-190-109-46.sslip.io/admin/beritakonoha/queue`.
+Satu tabel: judul, kategori, bentuk, jumlah kata, status (masuk antrian / dibuang + alasan singkat), catatan penting (pelurusan judul, sumber yang berbeda pendapat). Tutup dengan tautan Antrian terbit: `https://<ADMIN_HOST>/admin/<kode>/queue` (`ADMIN_HOST` dan `<kode>` dari `apps/web/scripts/sites/<kode>/skill.env` dan `DEFAULT`).
 
 ## Hal yang mudah salah
 - **Menulis dari ingatan.** Semua angka, tanggal, biaya, syarat, nama pejabat, nomor peraturan harus berasal dari halaman yang dibuka saat riset. Pembaca situs ini mengurus bansos, dokumen, dan CPNS; satu angka salah bisa membuat orang tertipu atau datang ke kantor dengan berkas keliru.
 - **Judul clickbait dari pemilik** dipertahankan, tetapi faktanya diluruskan di paragraf pembuka dan dicatat di `agent_note`.
 - **Gambar tanpa label AI** atau berisi orang nyata, logo instansi, lambang negara, atau teks: ditolak (lihat `references/role-gambar.md`).
 - **Tag**: pakai ejaan persis tag yang sudah ada (`konteks.txt`); jangan pakai "Urusan populer" (sarankan di `agent_note`).
-- Jaringan lokal punya proxy TLS yang memblokir domain site; semua cek ke `beritakonoha.id` lewat `prod.sh` (dari VPS).
+- Jaringan lokal punya proxy TLS yang memblokir domain site; semua cek ke `SITE_HOST` (lihat `skill.env` site) lewat `prod.sh` (dari VPS).

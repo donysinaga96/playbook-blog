@@ -1,6 +1,6 @@
 // Pemeriksaan sebelum hasil AI ditulis ke generated_articles
 // (preInsertValidation di spec agent site, mis.
-// apps/web/scripts/sites/beritakonoha/agent-spec.json). Fungsi murni tanpa
+// apps/web/scripts/sites/<kode>/agent-spec.json). Fungsi murni tanpa
 // database dan jaringan: cek URL HTTP 200, slug bentrok, dan file gambar di
 // storage dijalankan terpisah oleh pemanggil.
 //
@@ -184,7 +184,7 @@ export function contractIssues(p: GeneratedPayload, options: ContractOptions): P
 export interface EditorialOptions {
   /** `short` untuk berita singkat, hub seri, dan sub-artikel seri. Bawaan `standard`. */
   length?: WordRangeKind
-  /** Host site sendiri (mis. beritakonoha.id): tautan internal seri tidak wajib masuk references. */
+  /** Host site sendiri (mis. situs.example): tautan internal seri tidak wajib masuk references. */
   internalHosts?: readonly string[]
 }
 

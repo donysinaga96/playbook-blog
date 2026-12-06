@@ -5,7 +5,7 @@ Tujuan: satu sampul ilustrasi AI per artikel yang ringan, jelas di layar HP, dan
 Keputusan pemilik 6 Des 2026: sampul dibuat dengan AI lewat Figma `generate_image` (setiap panggilan memakai kredit AI Figma). Karena berbayar: **satu gambar per artikel**; ulang paling banyak satu kali bila hasil melanggar aturan di bawah.
 
 ## File Figma
-- fileKey: `i4FESuUGNU1KKVqURLoNdp` (file "Sampul Berita Konoha", plan pribadi "Dony Sinaga's team"; jangan pakai plan lain)
+- fileKey dan credit: baca `apps/web/scripts/sites/<kode>/sampul.md` (kode dari `apps/web/scripts/sites/DEFAULT`); jangan pakai plan Figma lain dari yang tertulis di sana.
 - Model: `gpt-image-2.5-flare` (dipilih pemilik 6 Des 2026; gemini-3.1-flash-lite-image menghasilkan pita kosong kiri-kanan); ukuran diminta 1536×864 (16:9).
 - sessionId dari orkestrator (`create_session` sekali per run).
 
@@ -31,9 +31,9 @@ Flat editorial illustration, clean vector style, warm palette with golden yellow
 "cover": "cover",
 "images": [{
   "key": "cover",
-  "storageKey": "beritakonoha/<yyyy>/<mm>/<slug>.webp",
+  "storageKey": "<kode>/<yyyy>/<mm>/<slug>.webp",
   "altText": "<apa yang terlihat di gambar, 1 kalimat, bukan judul>",
-  "credit": "Ilustrasi AI: Redaksi Berita Konoha",
+  "credit": "<credit dari sampul.md>",
   "focalX": 0.5, "focalY": 0.5
 }]
 ```
