@@ -7,10 +7,7 @@
 //  - hasil yang rusak tidak bisa di-approve, dan tolak = ARCHIVED;
 //  - approve lewat API admin membuat artikel tampil di semua tempat itu,
 //    dengan bagian referensi, sumber gambar, tautan sumber video, dan JSON-LD citation;
-//  - hasil yang sudah diputuskan tidak bisa diubah agent;
-//  - API internal agent (otomasi n8n, /api/internal/agent/*): token wajib,
-//    konteks site, unggah gambar, masuk Antrian terbit sebagai N8N
-//    (idempoten, 409 slug, 422 issues), tetap tidak tampil sebelum approve.
+//  - hasil yang sudah diputuskan tidak bisa diubah agent.
 // Pemilik proyek tidak menulis SQL apa pun. Artikel uji diarsipkan di akhir.
 //
 // Koneksi agent:
@@ -23,8 +20,7 @@
 // (ADMIN_HOST, ADMIN_SESSION_SECRET, ADMIN_PASSWORD).
 //
 //   pnpm build && pnpm --filter @framework/web gate:content
-import { randomBytes } from 'node:crypto'
-import { access, mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { createDatabase, sql, type Database } from '@framework/db'
 import { requestWithHost, startBuiltServer } from './lib/built-server.mjs'
@@ -134,29 +130,7 @@ const payload = {
   ],
 }
 
-// Token API agent khusus gate ini (server uji dimulai dengan token ini).
-const agentToken = randomBytes(24).toString('hex')
-const agentApi = (path: string, { method = 'GET', body, token = agentToken, rawBody, headers = {} }: { method?: string; body?: unknown; token?: string | null; rawBody?: Buffer; headers?: Record<string, string> } = {}) =>
-  requestWithHost(port, {
-    method,
-    path: `/api/internal/agent/sites${path}`,
-    host: 'app:3000',
-    headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...headers },
-    body,
-    rawBody,
-  })
-
-/** multipart/form-data dengan satu file dan field teks. */
-function multipart(file: { name: string; type: string; data: Uint8Array }, fields: Record<string, string> = {}) {
-  const boundary = `----gate${run}`
-  const parts: Buffer[] = []
-  for (const [k, v] of Object.entries(fields)) parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`))
-  parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${file.name}"\r\nContent-Type: ${file.type}\r\n\r\n`), Buffer.from(file.data), Buffer.from(`\r\n--${boundary}--\r\n`))
-  const raw = Buffer.concat(parts)
-  return { rawBody: raw, headers: { 'content-type': `multipart/form-data; boundary=${boundary}`, 'content-length': String(raw.length) } }
-}
-
-const server = await startBuiltServer({ port, label: 'gate-content', env: { AGENT_API_TOKEN: agentToken } })
+const server = await startBuiltServer({ port, label: 'gate-content' })
 let articleToArchive: { siteId: string; id: string; cookie: string } | null = null
 try {
   if (server.response?.status !== 200) throw new Error(`server/database tidak siap (${server.healthUrl} -> ${server.response?.status ?? 'tidak menjawab'})`)
@@ -207,7 +181,7 @@ try {
   const cookie = [login.headers['set-cookie'] ?? []].flat().find((c) => c.startsWith('blog_admin='))?.split(';')[0] ?? ''
   check('login admin', login.status === 200 && Boolean(cookie), String(login.status))
 
-  // ---- Jalur manual salin-tempel (Mode A): prompt + jawaban ditempel ----
+  // ---- Jalur cadangan tanpa Claude API (Mode A): prompt + jawaban ditempel ----
   const fallback = `/api/admin/sites/${siteId}/generated`
   let r = await admin(`${fallback}/brief`, { method: 'POST', body: {} })
   check('cadangan: prompt tanpa sesi 401', r.status === 401, String(r.status))
@@ -269,82 +243,6 @@ try {
 
   check('agent tidak bisa mengubah hasil yang sudah diputuskan', (await sqlState(() => asAgent((tx) => tx.execute(sql`
     UPDATE generated_articles SET payload = '{"version": 1}' WHERE id = ${ids.valid}`), { rollback: true }))) === 'P0001')
-
-  // ---- API internal agent (otomasi n8n) ----------------------------------
-  r = await agentApi(`/${siteCode}/context`, { token: null })
-  check('agent API: tanpa token 401', r.status === 401, String(r.status))
-  r = await agentApi(`/${siteCode}/context`, { token: `${agentToken}x` })
-  check('agent API: token salah 401', r.status === 401, String(r.status))
-  r = await agentApi('/tidak-ada-site/context')
-  check('agent API: site tidak dikenal 404', r.status === 404, String(r.status))
-  r = await agentApi(`/${siteCode}/context`)
-  const agentCtx = r.status === 200 ? json(r.body) : {}
-  check('agent API: konteks site (kategori aktif, slug terbaru, spec), no-store',
-    r.status === 200 && JSON.stringify(agentCtx['categories']).includes('"resep"') && Array.isArray(agentCtx['recentSlugs'])
-      && (agentCtx['recentSlugs'] as string[]).includes(slug) && agentCtx['specBlocker'] === null && String(r.headers['cache-control']).includes('no-store'),
-    `${r.status} ${r.body.slice(0, 160)}`)
-  const writing = (agentCtx['writing'] ?? {}) as Record<string, unknown>
-  check('agent API: konteks memuat aturan menulis + skema jawaban (kategori aktif)',
-    typeof writing['generalRules'] === 'string' && JSON.stringify(writing['answerSchema'] ?? null).includes('"resep"'),
-    JSON.stringify(writing).slice(0, 160))
-
-  r = await agentApi(`/${siteCode}/media`, { method: 'POST', ...multipart({ name: 'x.png', type: 'image/png', data: new TextEncoder().encode('<svg/>') }) })
-  check('agent API: unggah bukan gambar 415', r.status === 415, String(r.status))
-  r = await agentApi(`/${siteCode}/media`, { method: 'POST', ...multipart({ name: 'sampul.png', type: 'image/png', data: png(1280, 720) }, { slugHint: `Gate n8n ${run}` }) })
-  const uploaded = r.status === 201 ? json(r.body) : {}
-  const agentKey = String(uploaded['storageKey'] ?? '')
-  check('agent API: unggah gambar 201, storageKey di site ini',
-    r.status === 201 && agentKey.startsWith(`${siteCode}/`) && agentKey.includes(`gate-n8n-${run}`) && uploaded['width'] === 1280 && uploaded['mimeType'] === 'image/png',
-    `${r.status} ${r.body.slice(0, 160)}`)
-  check('agent API: file tersimpan di storage', await access(join(mediaDir, ...agentKey.split('/'))).then(() => true, () => false), agentKey)
-
-  const n8nSlug = `gate-n8n-${run}`
-  const n8nPayload = (overrides: Record<string, unknown> = {}) => ({
-    version: 1,
-    title: `Gate n8n ${run}`,
-    slug: n8nSlug,
-    excerpt: 'Hasil otomasi n8n uji gate.',
-    category: 'resep',
-    author: 'redaksi',
-    tags: ['Pedas'],
-    cover: 'sampul',
-    images: [{ key: 'sampul', storageKey: agentKey, altText: 'Gambar uji n8n', credit: 'Ilustrasi: Gate' }],
-    body: {
-      version: 3,
-      blocks: [
-        { type: 'paragraph', text: `Pembuka uji ${run}.` },
-        { type: 'heading', level: 2, text: 'Bahan' },
-        { type: 'list', style: 'bullet', items: ['Cabai', 'Garam'] },
-        { type: 'heading', level: 2, text: 'Cara' },
-        { type: 'link', label: 'Sumber resep', url: `https://contoh.test/n8n/${run}` },
-      ],
-    },
-    references: [{ title: `Sumber n8n ${run}`, url: `https://contoh.test/n8n/${run}`, publisher: 'Contoh' }],
-    ...overrides,
-  })
-  const externalId = `gate-n8n-${run}`
-  r = await agentApi(`/${siteCode}/generated`, { method: 'POST', body: { externalId: `${externalId}-mutu`, payload: n8nPayload({ references: [] }) } })
-  check('agent API: payload melanggar aturan mutu 422 dengan issues', r.status === 422 && JSON.stringify(json(r.body)['data']?.issues).includes('payload.references'), `${r.status} ${r.body.slice(0, 200)}`)
-  r = await agentApi(`/${siteCode}/generated`, { method: 'POST', body: { externalId: `${externalId}-slug`, payload: n8nPayload({ slug }) } })
-  check('agent API: slug sudah dipakai artikel 409', r.status === 409 && JSON.stringify(json(r.body)['data']?.issues).includes('payload.slug'), `${r.status} ${r.body.slice(0, 200)}`)
-  r = await agentApi(`/${siteCode}/generated`, { method: 'POST', body: { externalId: `${externalId}-dry`, payload: n8nPayload(), dryRun: true } })
-  check('agent API: dryRun lolos tanpa menyimpan', r.status === 200 && json(r.body)['dryRun'] === true, `${r.status} ${r.body.slice(0, 160)}`)
-  r = await agentApi(`/${siteCode}/generated`, { method: 'POST', body: { externalId, payload: n8nPayload(), agentNote: 'Fact-check lolos (gate).' } })
-  const n8n = r.status === 201 ? json(r.body) : {}
-  check('agent API: masuk Antrian terbit 201 dengan tautan review',
-    r.status === 201 && n8n['status'] === 'READY_TO_PUBLISH' && n8n['duplicate'] === false && String(n8n['adminReviewUrl']).endsWith(`/admin/${siteCode}/queue/${n8n['id']}`),
-    `${r.status} ${r.body.slice(0, 200)}`)
-  r = await agentApi(`/${siteCode}/generated`, { method: 'POST', body: { externalId, payload: n8nPayload({ title: 'Kiriman ulang' }) } })
-  check('agent API: kiriman ulang externalId sama 200 duplicate, id sama', r.status === 200 && json(r.body)['duplicate'] === true && json(r.body)['id'] === n8n['id'], `${r.status} ${r.body.slice(0, 160)}`)
-  const n8nPage = await site(`/resep/${n8nSlug}`)
-  check('agent API: hasil n8n belum tampil di web sebelum approve', n8nPage.status === 404, String(n8nPage.status))
-  if (n8n['id']) {
-    r = await admin(`${base}/${n8n['id']}`, { cookie })
-    const n8nReview = json(r.body)
-    check('agent API: di admin bersumber N8N dan bisa di-approve', r.status === 200 && n8nReview['record']?.source === 'N8N' && n8nReview['canApprove'] === true, `${r.status} ${JSON.stringify(n8nReview['issues'])}`)
-    r = await admin(`${base}/${n8n['id']}/reject`, { method: 'POST', cookie, body: { note: 'Uji gate n8n (dibersihkan)', expectedUpdatedAt: n8nReview['record']?.updatedAt } })
-    check('agent API: hasil uji ditolak (bersih-bersih)', r.status === 200, String(r.status))
-  }
 } catch (error) {
   failures.push(`galat: ${(error as Error).message}`)
 } finally {

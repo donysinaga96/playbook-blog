@@ -256,13 +256,6 @@ INSERT INTO generated_articles (site_id, external_id, payload)
 VALUES ('01930000-0000-7000-8000-000000000101', 'uji-1', '{}');
 SELECT pg_temp.expect_true('external_id sama boleh di site lain',
   (SELECT count(*) FROM generated_articles WHERE external_id = 'uji-1') = 2);
-INSERT INTO generated_articles (site_id, external_id, payload, source)
-VALUES ('01930000-0000-7000-8000-000000000101', 'uji-n8n', '{}', 'N8N');
-SELECT pg_temp.expect_true('asal hasil N8N diterima (0007)',
-  (SELECT source = 'N8N' FROM generated_articles WHERE external_id = 'uji-n8n'));
-SELECT pg_temp.expect_error('asal hasil tidak dikenal', '23514', $q$
-  INSERT INTO generated_articles (site_id, external_id, payload, source)
-  VALUES ('01930000-0000-7000-8000-000000000101', 'uji-asal', '{}', 'LAINNYA') $q$);
 SELECT pg_temp.expect_error('ditolak tanpa alasan', '23514', $q$
   UPDATE generated_articles SET status = 'ARCHIVED', reviewed_at = now()
    WHERE id = '01930000-0000-7000-8000-000000009901' $q$);

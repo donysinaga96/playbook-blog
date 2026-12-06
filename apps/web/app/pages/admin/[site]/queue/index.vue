@@ -86,7 +86,7 @@ async function publishSelected() {
           class="btn"
           :to="`/admin/${currentSite.code}/queue/buat`"
         >
-          Buat manual (impor JSON)
+          Buat dengan Claude (tanpa API)
         </NuxtLink>
         <button
           v-if="ready"

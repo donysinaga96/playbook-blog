@@ -1,4 +1,4 @@
-// GET: pilihan form "Buat manual (impor JSON)": kategori dan penulis aktif.
+// GET: pilihan form "Buat dengan Claude (tanpa API)": kategori dan penulis aktif.
 import { defineAdminSiteHandler } from '../../../../../utils/admin-api'
 import { useRepositories } from '../../../../../utils/database'
 

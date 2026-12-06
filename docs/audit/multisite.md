@@ -66,7 +66,7 @@ Site dengan aksen gelap atau header terang akan mendapat kontras buruk. Hijau to
 
 ### D. Prompt pembuat konten (b, c)
 
-**D1. Aturan penulis AI tertulis mati untuk satu jenis site.** Di [packages/core/src/generated/brief.ts](../../packages/core/src/generated/brief.ts) (jalur cadangan Mode A, dipakai semua site) dan duplikatnya di `examples/agent-minimal/src/generate.ts` (dihapus 5 Des 2026), aturannya berbunyi "Anda penulis dan editor untuk sebuah situs berita/panduan …" plus aturan lembar Intinya khas panduan (Biaya, Daftar, Bawa, Lama). Site resep atau teknologi akan mendapat arahan portal panduan.
+**D1. Aturan penulis AI tertulis mati untuk satu jenis site.** Di [packages/core/src/generated/brief.ts](../../packages/core/src/generated/brief.ts) (jalur cadangan Mode A, dipakai semua site) dan duplikatnya di [examples/agent-minimal/src/generate.ts](../../examples/agent-minimal/src/generate.ts), aturannya berbunyi "Anda penulis dan editor untuk sebuah situs berita/panduan …" plus aturan lembar Intinya khas panduan (Biaya, Daftar, Bawa, Lama). Site resep atau teknologi akan mendapat arahan portal panduan.
 *Usulan:* pisahkan **aturan umum** di kode (format block, sumber, kejujuran, `agentNote`) dari **arahan redaksi per site** (jenis site, gaya, pembaca, aturan khusus seperti Intinya), yang disimpan di `sites.settings`. Nanti arahan itu pindah ke tabel `agents` di Menu Agent AI. Satu sumber untuk kedua tempat, supaya tidak ada duplikat. Sebaiknya dikerjakan bersama pembahasan mutu artikel yang sedang ditahan, karena isinya prompt yang sama.
 
 ### E. Skrip dan data khusus site (d)

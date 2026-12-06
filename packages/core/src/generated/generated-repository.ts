@@ -1,7 +1,6 @@
 // Repository hasil AI (ADR-010, M5a 5a.2): antrian, pemeriksaan, approve,
-// tolak, dan masukan dari API internal agent (otomasi n8n,
-// ingestFromAgent/agentContext). Hasil AI selalu masuk sebagai
-// READY_TO_PUBLISH; terbit tetap lewat approve admin.
+// tolak. Agent menulis generated_articles langsung ke database; repository
+// ini hanya dipakai admin.
 //
 //  - review: menjalankan skema payload dan pemeriksaan yang butuh database
 //    atau storage. Galat memblokir approve; peringatan hanya ditampilkan.
@@ -25,7 +24,6 @@ import {
   generatedArticles,
   inArray,
   media,
-  siteDomains,
   sites,
   sql,
   tags,
@@ -39,13 +37,11 @@ import { conflict, EditorError, invalid, notFound } from '../editor/errors'
 import { updatedAtSchema } from '../editor/inputs'
 import { isReservedFirstSegment, permalinkFirstToken, slugify } from '../editor/slug'
 import { MAX_IMAGE_BYTES, sniffImage } from '../media/image-info'
-import { variantKey, variantWidthsFor } from '../media/variants'
 import type { MediaStorage } from '../media/local-storage'
 import { normalizePaging, toPage, type Page, type RepositoryContext, type SiteId } from '../repositories/types'
 import { parseSiteSettings } from '../site/settings'
 import type { BriefContext } from './brief'
 import { buildRepairPrompt, parseAnswerText } from './import'
-import { agentQualityIssues } from './agent-quality'
 import { parseGeneratedPayload, type GeneratedImage, type GeneratedPayload, type GeneratedSource, type GeneratedStatus } from './payload'
 
 type Db = RepositoryContext['db'] | Tx
@@ -131,7 +127,7 @@ export interface ApproveResult {
 export interface ImportAnswerInput {
   /** Jawaban apa adanya (boleh dengan pagar ```json dan kalimat lain). */
   text: string
-  source: 'CHAT' | 'CLAUDE_CODE'
+  source: Exclude<GeneratedSource, 'AGENT'>
   /** Slug penulis ACTIVE; null/kosong = tanpa byline. */
   author?: string | null
   /** true = hanya periksa, tidak menyimpan. */
@@ -151,39 +147,11 @@ export interface ImportAnswerResult {
   repairPrompt: string | null
 }
 
-/** Hasil AI dari API internal agent (otomasi n8n). */
-export interface AgentIngestInput {
-  /** Kunci idempotensi per site (1-200 karakter); kiriman ulang = hasil yang sama. */
-  externalId: string
-  /** Payload v1 apa adanya; divalidasi di sini. */
-  payload: unknown
-  agentNote?: string | null
-  /** true = hanya periksa, tidak menyimpan. */
-  dryRun?: boolean
-}
-
-export interface AgentIngestResult {
-  /** Hasil yang tersimpan (atau yang sudah ada untuk externalId itu); null untuk dryRun. */
-  record: GeneratedRecord | null
-  /** true = externalId sudah pernah dikirim; tidak ada yang diubah. */
-  duplicate: boolean
-  /** Peringatan pemeriksaan approval (galat selalu dilempar sebagai invalid/conflict). */
-  warnings: ReviewIssue[]
-}
-
-/** Konteks site untuk workflow agent: briefContext + slug terbaru + domain primary. */
-export interface AgentContext extends BriefContext {
-  primaryDomain: string | null
-  recentSlugs: string[]
-}
-
 /** Penyimpanan yang dibaca saat memeriksa gambar. null = storage belum diatur di server. */
 export type ImageReader = Pick<MediaStorage, 'read' | 'size'> | null
 
 const EXTENSION_MIME: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
 const NOTE_MAX = 1_000
-const AGENT_NOTE_MAX = 5_000
-const EXTERNAL_ID_MAX = 200
 
 const recordColumns = {
   id: generatedArticles.id,
@@ -447,27 +415,6 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
     }
   }
 
-  /**
-   * Varian srcset yang sudah ada di storage untuk file baru (mis. diunggah
-   * lewat API media agent), urut naik; berhenti di lebar pertama yang tidak
-   * ada, sama dengan cara varian ditulis. Kosong = halaman memakai file asli.
-   */
-  async function existingVariants(storage: ImageReader, storageKey: string, width: number): Promise<number[]> {
-    if (!storage) return []
-    const found: number[] = []
-    for (const w of variantWidthsFor(width)) {
-      if ((await storage.size(variantKey(storageKey, w))) === null) break
-      found.push(w)
-    }
-    return found
-  }
-
-  async function findByExternalId(siteId: SiteId, externalId: string): Promise<GeneratedRecord | null> {
-    const [row] = await db.select({ id: generatedArticles.id }).from(generatedArticles)
-      .where(and(eq(generatedArticles.siteId, siteId), eq(generatedArticles.externalId, externalId))).limit(1)
-    return row ? loadRecord(db, siteId, row.id) : null
-  }
-
   const api = {
     /** Antrian lintas site milik user, terbaru dulu. siteIds kosong = daftar kosong. */
     async list(siteIds: SiteId[], query: { status?: GeneratedStatus; page?: number; pageSize?: number } = {}): Promise<Page<GeneratedListItem>> {
@@ -536,7 +483,6 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
             width: resolved.width, height: resolved.height, altText: image.altText, caption: image.caption ?? null,
             credit: image.credit ?? null, sourceUrl: image.sourceUrl ?? null,
             focalX: image.focalX ?? 0.5, focalY: image.focalY ?? 0.5, createdBy: userId,
-            variantWidths: await existingVariants(storage, image.storageKey, resolved.width),
           }).onConflictDoNothing().returning({ id: media.id })
           if (!row) throw invalid([{ field: 'images', message: `file ${image.storageKey} baru saja dicatat di tempat lain; periksa lagi` }])
           mediaIds.set(key, row.id)
@@ -626,7 +572,7 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
       if (input.dryRun) return { ok: true, issues: resolved.issues, title: payload.title, record: null, repairPrompt: null }
 
       const label = input.source === 'CHAT' ? 'Claude Chat' : 'Claude Code'
-      const agentNote = [parsed.agentNote, `Dibuat lewat ${label} (salin-tempel manual dari dashboard).`].filter(Boolean).join('\n\n').slice(0, 5_000)
+      const agentNote = [parsed.agentNote, `Dibuat lewat ${label} (salin-tempel dari dashboard), bukan Claude API.`].filter(Boolean).join('\n\n').slice(0, 5_000)
       const slug = payload.slug ?? (slugify(payload.title) || 'tanpa-judul')
       const now = ctx.now()
       const day = now.toISOString().slice(0, 10).replaceAll('-', '')
@@ -646,67 +592,6 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
       return { ok: true, issues: resolved.issues, title: payload.title, record: await loadRecord(db, siteId, row.id), repairPrompt: null }
     },
 
-    /** briefContext + slug terbaru dan domain primary, untuk workflow agent (GET .../context). */
-    async agentContext(siteId: SiteId): Promise<AgentContext> {
-      const [brief, slugs, [domain]] = await Promise.all([
-        api.briefContext(siteId),
-        db.select({ slug: articles.slug }).from(articles).where(eq(articles.siteId, siteId)).orderBy(desc(articles.createdAt)).limit(30),
-        db.select({ domain: siteDomains.domain }).from(siteDomains).where(and(eq(siteDomains.siteId, siteId), eq(siteDomains.isPrimary, true))).limit(1),
-      ])
-      return { ...brief, primaryDomain: domain?.domain ?? null, recentSlugs: slugs.map((r) => r.slug) }
-    },
-
-    /**
-     * Hasil AI dari API internal agent (otomasi n8n) -> Antrian terbit
-     * (READY_TO_PUBLISH, source N8N). Urutan:
-     *  1. externalId yang sudah ada = kiriman ulang (retry): kembalikan hasil
-     *     itu apa adanya (duplicate), apa pun statusnya. Tidak ada yang diubah,
-     *     jadi hasil yang sudah ditinjau admin tidak pernah tertimpa.
-     *  2. Skema payload v1 + aturan mutu agent -> invalid (422) bila gagal.
-     *  3. Pemeriksaan approval (kategori, penulis, gambar, slug): slug yang
-     *     sudah dipakai artikel = conflict (409) agar agent bisa mengganti
-     *     slug; galat lain = invalid (422). Peringatan dikembalikan.
-     */
-    async ingestFromAgent(siteId: SiteId, input: AgentIngestInput, storage: ImageReader): Promise<AgentIngestResult> {
-      const externalId = typeof input.externalId === 'string' ? input.externalId.trim() : ''
-      if (!externalId || externalId.length > EXTERNAL_ID_MAX) {
-        throw invalid([{ field: 'externalId', message: `externalId wajib, 1-${EXTERNAL_ID_MAX} karakter` }])
-      }
-      if (input.agentNote !== undefined && input.agentNote !== null && typeof input.agentNote !== 'string') {
-        throw invalid([{ field: 'agentNote', message: 'agentNote harus teks' }])
-      }
-      const agentNote = input.agentNote?.trim() || null
-      if (agentNote && agentNote.length > AGENT_NOTE_MAX) throw invalid([{ field: 'agentNote', message: `Maksimal ${AGENT_NOTE_MAX} karakter` }])
-
-      const existing = await findByExternalId(siteId, externalId)
-      if (existing) return { record: existing, duplicate: true, warnings: [] }
-
-      const parsed = parseGeneratedPayload(input.payload)
-      if (!parsed.ok) throw invalid(parsed.issues.map((i) => ({ field: prefixed(i.path), message: i.message })))
-      const quality = agentQualityIssues(parsed.payload)
-      if (quality.length) throw invalid(quality.map((i) => ({ field: prefixed(i.path), message: i.message })))
-
-      const resolved = await resolvePlan(db, siteId, parsed.payload, storage)
-      const errors = resolved.issues.filter((i) => i.level === 'error')
-      const slugTaken = errors.find((i) => i.field === 'slug' && i.message.includes('sudah dipakai'))
-      if (slugTaken) throw new EditorError('conflict', 'Slug sudah dipakai', [{ field: 'payload.slug', message: slugTaken.message }])
-      if (errors.length) throw invalid(errors.map((i) => ({ field: prefixed(i.field), message: i.message })))
-      const warnings = resolved.issues.filter((i) => i.level === 'warning')
-      if (input.dryRun) return { record: null, duplicate: false, warnings }
-
-      const [row] = await db.insert(generatedArticles)
-        .values({ siteId, externalId, payload: parsed.payload, agentNote, source: 'N8N' })
-        .onConflictDoNothing({ target: [generatedArticles.siteId, generatedArticles.externalId] })
-        .returning({ id: generatedArticles.id })
-      // Dua kiriman bersamaan dengan externalId sama: yang kalah melihat milik pemenang.
-      if (!row) {
-        const winner = await findByExternalId(siteId, externalId)
-        if (!winner) throw new Error('hasil AI gagal disimpan')
-        return { record: winner, duplicate: true, warnings: [] }
-      }
-      return { record: await loadRecord(db, siteId, row.id), duplicate: false, warnings }
-    },
-
     /** Tolak: alasan wajib, status ARCHIVED. Hasil yang sudah diputuskan = conflict. */
     async reject(siteId: SiteId, id: string, rawNote: string, expectedUpdatedAt: string, userId: string | null): Promise<GeneratedRecord> {
       const note = parseNote(rawNote, true)
@@ -722,11 +607,6 @@ export function createGeneratedRepository(ctx: RepositoryContext, editor: Editor
     },
   }
   return api
-}
-
-/** Lokasi galat payload relatif ke body request API agent ({ payload: ... }). */
-function prefixed(path: string): string {
-  return path ? `payload.${path}` : 'payload'
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

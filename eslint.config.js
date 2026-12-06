@@ -47,13 +47,6 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
   },
 
-  // Isi Code node n8n: dijalankan di sandbox n8n ($json, $input, ...) dengan
-  // fungsi n8n/src/lib.mjs yang disalin n8n/build.mjs ke tiap node.
-  {
-    files: ['n8n/src/nodes.mjs'],
-    rules: { 'no-undef': 'off' },
-  },
-
   // File hasil generate drizzle-kit pull: tidak diedit tangan, jadi tidak di-lint.
   globalIgnores(['packages/db/src/schema/schema.ts', 'packages/db/src/schema/relations.ts']),
 

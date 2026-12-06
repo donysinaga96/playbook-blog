@@ -91,10 +91,9 @@ export function fieldError(errors: Record<string, string>, field: string): strin
 
 /** Asal hasil AI di Antrian terbit (generated_articles.source). */
 export const SOURCE_LABELS: Record<string, string> = {
-  AGENT: 'Agent',
+  AGENT: 'Agent (Claude API)',
   CHAT: 'Claude Chat',
   CLAUDE_CODE: 'Claude Code',
-  N8N: 'Otomasi n8n',
 }
 
 export const STATUS_LABELS: Record<string, string> = {

@@ -12,8 +12,6 @@ describe('storage media lokal', async () => {
   it('storage_key dibuat server: kode site, tahun/bulan UTC, uuid, ekstensi', () => {
     expect(newStorageKey('dapur-nusantara', 'webp', new Date('2026-11-30T20:00:00Z'))).toMatch(/^dapur-nusantara\/2026\/11\/[0-9a-f-]{36}\.webp$/)
     expect(newStorageKey('a', 'png')).not.toBe(newStorageKey('a', 'png'))
-    expect(newStorageKey('a', 'webp', new Date('2026-12-05T00:00:00Z'), 'Cara Cek Bansos 2026!')).toMatch(/^a\/2026\/12\/cara-cek-bansos-2026-[0-9a-f-]{36}\.webp$/)
-    expect(newStorageKey('a', 'png', undefined, '../..')).toMatch(/^a\/\d{4}\/\d{2}\/[0-9a-f-]{36}\.png$/)
   })
 
   it('tulis, baca, hapus; tanpa file sementara tersisa', async () => {

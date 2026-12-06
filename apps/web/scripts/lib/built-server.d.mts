@@ -12,7 +12,7 @@ export interface BuiltServer {
   stop(): Promise<void> | void
 }
 
-export function startBuiltServer(options: { port: string; label: string; timeoutMs?: number; env?: Record<string, string> }): Promise<BuiltServer>
+export function startBuiltServer(options: { port: string; label: string; timeoutMs?: number }): Promise<BuiltServer>
 export function getWithHost(port: string, path: string, host: string): Promise<HttpResult>
 export function requestWithHost(
   port: string,

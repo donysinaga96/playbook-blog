@@ -62,6 +62,7 @@
       "templates/news/src/styles.css",
       "apps/web/server/middleware/site.ts",
       "design-system/berita-konoha/MASTER.md",
+      "examples/agent-minimal/src/db.ts",
       "docs/kontrak-agent.md"
     ],
     "verifiedAgainstData": "Database dev lokal, 3 Des 2026: 8 kategori ACTIVE (sesuai `categories`), penulis ACTIVE `redaksi` dan `tim-layanan-publik`, menu header/footer dan 6 halaman (sesuai `menusAndClickableMap`), tata letak beranda (sesuai `site.homeLayout`).",

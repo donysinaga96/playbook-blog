@@ -4,7 +4,7 @@ Ditulis 28 Nov 2026 atas permintaan pemilik proyek. Status: **Mode A disetujui d
 
 ## Masalah
 
-Agent konten (`examples/agent-minimal`, dihapus 5 Des 2026 dan diganti otomasi n8n, nanti menu Agent AI / ADR-013) memakai **Claude API**. API ditagih per token dari saldo Claude Console. Bila saldo habis, produksi konten berhenti.
+Agent konten ([examples/agent-minimal](../examples/agent-minimal/README.md), nanti menu Agent AI / ADR-013) memakai **Claude API**. API ditagih per token dari saldo Claude Console. Bila saldo habis, produksi konten berhenti.
 
 Langganan claude.ai (Pro/Max) tidak bisa dipakai untuk API. Langganan itu hanya berlaku untuk **Claude Chat** (claude.ai / aplikasi) dan **Claude Code**. Jadi jalur cadangan harus memakai salah satu dari keduanya, dan hasilnya tetap masuk **Antrian terbit** seperti hasil agent (ADR-010: tidak ada yang tayang tanpa approve).
 
