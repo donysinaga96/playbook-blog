@@ -8,11 +8,8 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 *Karakteristik: Volume pencarian sangat tinggi, dicari sepanjang tahun, dan menjadi mesin trafik utama website.*
 
 ### 1. Cek & Pencairan Bansos
-- [ ] Cara Cek Status Penerima Bansos Kemensos Menggunakan NIK KTP
 - [ ] Panduan Lengkap PKH (Program Keluarga Harapan): Kriteria Penerima, Komponen Bantuan, dan Pencairan
 - [ ] Panduan BPNT (Bantuan Pangan Non-Tunai / Sembako): Syarat, Mekanisme, dan Cara Cek Saldo
-- [ ] Cara Daftar Data Penerima Bansos (DTKS) melalui Desa/Kelurahan dan Aplikasi Cek Bansos
-- [x] Panduan Program Indonesia Pintar (PIP) SD, SMP, dan SMA: Syarat, Aktivasi Rekening, dan Pencairan
 
 ### 2. BPJS Ketenagakerjaan (Fokus Pencairan Dana)
 - [ ] Cara Cek Saldo JHT BPJS Ketenagakerjaan lewat Aplikasi JMO dan Situs Resmi
@@ -59,7 +56,6 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 - [ ] Panduan KIP Kuliah: Syarat Pendaftaran, Cakupan Biaya, dan Alur Seleksi bagi Calon Mahasiswa
 - [ ] Cara Daftar BPJS Kesehatan Gratis dari Pemerintah (PBI-JK) untuk Keluarga Kurang Mampu
 - [ ] Cara Mengurus Surat Keterangan Tidak Mampu (SKTM) untuk Pendidikan, Kesehatan, dan Bansos
-- [ ] Penyebab Bansos Dihentikan secara Tiba-Tiba dan Cara Mengajukan Reaktivasi
 
 ### 4. Ketenagakerjaan & BPJS Lanjutan
 - [ ] Cara Pindah Segmen BPJS Kesehatan dari Perusahaan (PPU) ke Mandiri atau Sebaliknya
@@ -72,11 +68,7 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 *Karakteristik: Persaingan lebih longgar dibanding Tier 1, cocok untuk meraih klik organik awal.*
 
 ### 1. Administrasi Pernikahan (KUA & Dukcapil)
-- [ ] Cara Daftar Nikah di KUA (Online via SIMKAH dan Offline): Syarat, Alur, dan Biaya Resmi
-- [ ] Cara Mengurus Surat Pengantar Nikah (N1, N2, N4) dari RT/RW hingga Kelurahan
-- [ ] Cara Mengurus Surat Numpang Nikah bagi Calon Pengantin Beda Domisili
 - [ ] Cara Mendapatkan Kartu Nikah Digital setelah Akad di KUA
-- [ ] Panduan Pembaruan Dokumen Pasca-Nikah: Ubah Status KTP, Buat KK Baru, dan Gabung NPWP
 
 ### 2. Kendaraan & Properti Pribadi
 - [ ] Cara Balik Nama Kendaraan Bermotor (Mobil dan Motor Bekas) secara Lengkap
