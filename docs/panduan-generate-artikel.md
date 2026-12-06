@@ -86,6 +86,18 @@ Setiap artikel wajib memenuhi batas kode (`generatedPayloadSchema`) dan aturan r
 
 ---
 
+## 2a. Menjalankan dengan Subagent Claude Code
+
+Alur di atas sudah dikemas sebagai skill proyek [.claude/skills/tulis-artikel](../.claude/skills/tulis-artikel/SKILL.md) dengan empat subagent di `.claude/agents/` (riset, penulis, pemeriksa fakta, ilustrator sampul AI). Pemeriksaan pra-insert tanpa jaringan dijalankan dengan:
+
+```bash
+pnpm --filter @framework/web articles:check --site <kode-site> <folder-run>
+```
+
+Aturannya ada di `packages/core/src/generated/pre-insert.ts` (fungsi yang sama dipakai test spec agent). Perintah produksi (konteks DB, cek URL dan slug dari VPS, unggah sampul ke R2, upsert sebagai `blog_agent`) ada di `.claude/skills/tulis-artikel/scripts/prod.sh`.
+
+---
+
 ## 3. Template Prompt Siap Pakai
 
 Saat ingin membuat artikel baru dari daftar judul di sesi berikutnya, cukup salin dan isi template berikut:
