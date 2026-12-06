@@ -78,6 +78,9 @@ logs/
 # --- Claude Code: setelan pribadi (CLAUDE.md & .claude/settings.json tetap di-commit) ---
 .claude/settings.local.json
 
+# --- Gemini CLI: setup agent & skill lokal proyek ---
+.gemini/
+
 # --- Wajib di-commit walau diabaikan ~/.gitignore_global (scripts/, seed/) ---
 # Aturan repo didahulukan daripada core.excludesFile.
 !scripts/
