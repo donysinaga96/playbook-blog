@@ -8,31 +8,31 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 *Karakteristik: Volume pencarian sangat tinggi, dicari sepanjang tahun, dan menjadi mesin trafik utama website.*
 
 ### 1. Cek & Pencairan Bansos
-- [ ] Panduan Lengkap PKH (Program Keluarga Harapan): Kriteria Penerima, Komponen Bantuan, dan Pencairan
-- [ ] Panduan BPNT (Bantuan Pangan Non-Tunai / Sembako): Syarat, Mekanisme, dan Cara Cek Saldo
+- [x] Panduan Lengkap PKH (Program Keluarga Harapan): Kriteria Penerima, Komponen Bantuan, dan Pencairan
+- [x] Panduan BPNT (Bantuan Pangan Non-Tunai / Sembako): Syarat, Mekanisme, dan Cara Cek Saldo
 
 ### 2. BPJS Ketenagakerjaan (Fokus Pencairan Dana)
-- [ ] Cara Cek Saldo JHT BPJS Ketenagakerjaan lewat Aplikasi JMO dan Situs Resmi
-- [ ] Cara Klaim JHT BPJS Ketenagakerjaan: Resign, PHK, Pensiun, serta Klaim Sebagian 10% dan 30%
-- [ ] Cara Klaim JKP (Jaminan Kehilangan Pekerjaan) bagi Pekerja yang Terkena PHK
+- [x] Cara Cek Saldo JHT BPJS Ketenagakerjaan lewat Aplikasi JMO dan Situs Resmi
+- [x] Cara Klaim JHT BPJS Ketenagakerjaan: Resign, PHK, Pensiun, serta Klaim Sebagian 10% dan 30%
+- [x] Cara Klaim JKP (Jaminan Kehilangan Pekerjaan) bagi Pekerja yang Terkena PHK
 
 ### 3. BPJS Kesehatan (Fokus Masalah Harian)
-- [ ] Cara Daftar BPJS Kesehatan Mandiri (PBPU) secara Online lewat Aplikasi Mobile JKN
-- [ ] Cara Mengaktifkan Kembali BPJS Kesehatan yang Nonaktif karena Menunggak atau Berhenti Kerja
-- [ ] Cara Pindah Faskes Tingkat 1 (Puskesmas atau Klinik) BPJS Kesehatan lewat HP
-- [ ] Daftar Layanan Medis dan Penyakit yang Ditanggung serta Tidak Ditanggung BPJS Kesehatan
+- [x] Cara Daftar BPJS Kesehatan Mandiri (PBPU) secara Online lewat Aplikasi Mobile JKN
+- [x] Cara Mengaktifkan Kembali BPJS Kesehatan yang Nonaktif karena Menunggak atau Berhenti Kerja
+- [x] Cara Pindah Faskes Tingkat 1 (Puskesmas atau Klinik) BPJS Kesehatan lewat HP
+- [x] Daftar Layanan Medis dan Penyakit yang Ditanggung serta Tidak Ditanggung BPJS Kesehatan
 
 ### 4. Kendaraan & Kepolisian
-- [ ] Cara Perpanjang SIM Online lewat Aplikasi Digital Korlantas POLRI dan SIM Keliling
-- [ ] Cara Bayar Pajak Kendaraan Bermotor (PKB) Online lewat Aplikasi SIGNAL
-- [ ] Cara Perpanjang STNK Tahunan dan 5 Tahunan (Ganti Pelat Nomor) di Samsat
-- [ ] Cara Membuat SIM A dan SIM C Baru: Syarat, Tahapan Ujian, dan Biaya Resmi
-- [ ] Cara Membuat SKCK Baru dan Perpanjang secara Online lewat Aplikasi SuperApp Presisi
+- [x] Cara Perpanjang SIM Online lewat Aplikasi Digital Korlantas POLRI dan SIM Keliling
+- [x] Cara Bayar Pajak Kendaraan Bermotor (PKB) Online lewat Aplikasi SIGNAL
+- [x] Cara Perpanjang STNK Tahunan dan 5 Tahunan (Ganti Pelat Nomor) di Samsat
+- [x] Cara Membuat SIM A dan SIM C Baru: Syarat, Tahapan Ujian, dan Biaya Resmi
+- [x] Cara Membuat SKCK Baru dan Perpanjang secara Online lewat Aplikasi SuperApp Presisi
 
 ### 5. Identitas Dasar & Perjalanan
-- [ ] Cara Membuat Paspor Biasa dan E-Paspor Baru lewat Aplikasi M-Paspor
-- [ ] Cara Mengurus e-KTP Hilang atau Rusak: Syarat, Alur, dan Estimasi Waktu
-- [ ] Cara Membuat e-KTP Baru untuk Pemula dan Aktivasi Identitas Kependudukan Digital (IKD)
+- [x] Cara Membuat Paspor Biasa dan E-Paspor Baru lewat Aplikasi M-Paspor
+- [x] Cara Mengurus e-KTP Hilang atau Rusak: Syarat, Alur, dan Estimasi Waktu
+- [x] Cara Membuat e-KTP Baru untuk Pemula dan Aktivasi Identitas Kependudukan Digital (IKD)
 
 ---
 
@@ -40,27 +40,25 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 *Karakteristik: Volume pencarian tinggi dan mengalami lonjakan tajam pada momen tertentu (awal tahun, tahun ajaran baru, rekrutmen kerja).*
 
 ### 1. Pajak Pribadi (Puncak Januari–Maret)
-- [ ] Panduan Lengkap Lapor SPT Tahunan Orang Pribadi (Karyawan, Freelancer, dan Pekerja Bebas)
-- [ ] Cara Membuat NPWP Pribadi secara Online dan Panduan Pemadanan NIK-NPWP
-- [ ] Cara Mengajukan Status NPWP Non-Efektif (NE) jika Tidak Lagi Bekerja atau Penghasilan di Bawah PTKP
-- [ ] Cara Cek, Bayar, dan Mengajukan Keberatan atau Pengurangan PBB Rumah Tinggal
+- [x] Panduan Lengkap Lapor SPT Tahunan Orang Pribadi (Karyawan, Freelancer, dan Pekerja Bebas)
+- [x] Cara Membuat NPWP Pribadi secara Online dan Panduan Pemadanan NIK-NPWP
+- [x] Cara Mengajukan Status NPWP Non-Efektif (NE) jika Tidak Lagi Bekerja atau Penghasilan di Bawah PTKP
+- [x] Cara Cek, Bayar, dan Mengajukan Keberatan atau Pengurangan PBB Rumah Tinggal
 
 ### 2. Dukcapil Keluarga
-- [ ] Cara Membuat Kartu Keluarga (KK) Baru setelah Menikah atau Pisah KK
-- [ ] Cara Mengurus Surat Pindah Domisili (SKPWNI) Antar Kota dan Antar Provinsi
-- [ ] Cara Membuat Akta Kelahiran Anak Baru Lahir maupun yang Terlambat Diurus
-- [ ] Cara Menambah, Mengubah, atau Menghapus Anggota Keluarga di Kartu Keluarga (KK)
+- [x] Cara Mengurus Surat Pindah Domisili (SKPWNI) Antar Kota dan Antar Provinsi
+- [x] Cara Membuat Akta Kelahiran Anak Baru Lahir maupun yang Terlambat Diurus
+- [x] Cara Menambah, Mengubah, atau Menghapus Anggota Keluarga di Kartu Keluarga (KK)
 - [ ] Cara Memperbaiki Salah Nama, Tanggal Lahir, atau Data Lain di KTP, KK, dan Akta
 
 ### 3. Bansos Pendidikan & Kesehatan (Puncak Pertengahan Tahun)
-- [ ] Panduan KIP Kuliah: Syarat Pendaftaran, Cakupan Biaya, dan Alur Seleksi bagi Calon Mahasiswa
+- [x] Panduan KIP Kuliah: Syarat Pendaftaran, Cakupan Biaya, dan Alur Seleksi bagi Calon Mahasiswa
 - [ ] Cara Daftar BPJS Kesehatan Gratis dari Pemerintah (PBI-JK) untuk Keluarga Kurang Mampu
 - [ ] Cara Mengurus Surat Keterangan Tidak Mampu (SKTM) untuk Pendidikan, Kesehatan, dan Bansos
 
 ### 4. Ketenagakerjaan & BPJS Lanjutan
-- [ ] Cara Pindah Segmen BPJS Kesehatan dari Perusahaan (PPU) ke Mandiri atau Sebaliknya
-- [ ] Cara Daftar BPJS Ketenagakerjaan Mandiri (BPU) untuk Freelancer, Ojol, dan Pekerja Informal
-- [ ] Cara Mendaftarkan Bayi Baru Lahir dan Menambah Anggota Keluarga di BPJS Kesehatan
+- [x] Cara Daftar BPJS Ketenagakerjaan Mandiri (BPU) untuk Freelancer, Ojol, dan Pekerja Informal
+- [x] Cara Mendaftarkan Bayi Baru Lahir dan Menambah Anggota Keluarga di BPJS Kesehatan
 
 ---
 
@@ -68,19 +66,19 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 *Karakteristik: Persaingan lebih longgar dibanding Tier 1, cocok untuk meraih klik organik awal.*
 
 ### 1. Administrasi Pernikahan (KUA & Dukcapil)
-- [ ] Cara Mendapatkan Kartu Nikah Digital setelah Akad di KUA
+- [x] Cara Mendapatkan Kartu Nikah Digital setelah Akad di KUA
 
 ### 2. Kendaraan & Properti Pribadi
-- [ ] Cara Balik Nama Kendaraan Bermotor (Mobil dan Motor Bekas) secara Lengkap
-- [ ] Cara Mengurus STNK atau BPKB Hilang: Alur Lengkap dari Kepolisian hingga Samsat
-- [ ] Cara Mengurus SIM Hilang atau Rusak agar Tidak Perlu Membuat dari Awal
+- [x] Cara Balik Nama Kendaraan Bermotor (Mobil dan Motor Bekas) secara Lengkap
+- [x] Cara Mengurus STNK atau BPKB Hilang: Alur Lengkap dari Kepolisian hingga Samsat
+- [x] Cara Mengurus SIM Hilang atau Rusak agar Tidak Perlu Membuat dari Awal
 - [ ] Cara Mengurus Mutasi Kendaraan Antar Daerah dari Cabut Berkas hingga STNK Baru
 - [ ] Cara Mengurus Sertifikat Hak Milik (SHM) Tanah dari Girik, AJB, atau Program PTSL
 - [ ] Cara Balik Nama Sertifikat Tanah karena Jual Beli, Hibah, atau Warisan
 
 ### 3. Utilitas & Layanan Rumah Tangga
 - [ ] Cara Mengurus Pasang Baru Listrik, Tambah Daya, dan Balik Nama Meteran PLN
-- [ ] Cara Mengubah Kelas Rawat Inap dan Daftar Program Cicilan Tunggakan (REHAB) BPJS Kesehatan
+- [ ] Cara Mengubah Kelas Rawat Inap BPJS Kesehatan
 - [ ] Cara Perpanjang Paspor Habis Masa Berlaku, Rusak, atau Hilang
 
 ### 4. BPJS & Pajak Transaksi
@@ -107,13 +105,12 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 - [ ] Prosedur Mengajukan Gugatan Cerai dan Cerai Talak di Pengadilan Agama maupun Pengadilan Negeri
 - [ ] Cara Mengurus Akta Cerai dan Mengubah Status KTP serta KK Menjadi Cerai Hidup atau Cerai Mati
 - [ ] Cara Mengurus Isbat Nikah (Pengesahan Pernikahan Siri) di Pengadilan Agama
-- [ ] Cara Pencatatan Perkawinan Non-Muslim di Dinas Dukcapil hingga Terbit Akta Perkawinan
 - [ ] Syarat dan Prosedur Menikah dengan Warga Negara Asing (Nikah Campur) di Indonesia
 - [ ] Cara Membuat Perjanjian Pra-Nikah (Pisah Harta) dan Pendaftarannya agar Sah secara Hukum
 - [ ] Cara Mengurus Buku Nikah atau Akta Perkawinan yang Hilang, Rusak, atau Salah Penulisan
 
 ### 3. Dokumen Khusus & Darurat
-- [ ] Cara Mengurus Surat Keterangan Ahli Waris (SKAW) untuk Pembagian Harta dan Bank
+- [x] Cara Mengurus Surat Keterangan Ahli Waris (SKAW) untuk Pembagian Harta dan Bank
 - [ ] Cara Mengurus Akta Kematian Anggota Keluarga dan Manfaat Administrasinya
 - [ ] Cara Mengurus Ijazah SD, SMP, SMA, atau Kuliah yang Hilang maupun Rusak
 - [ ] Cara Legalisir Ijazah dan Dokumen Kependudukan (Termasuk Apostille untuk Keperluan Luar Negeri)
@@ -126,7 +123,7 @@ Dokumen ini berisi daftar judul artikel *evergreen* yang telah diurutkan berdasa
 - [ ] Cara Mengurus Administrasi Pernikahan Anggota TNI/Polri (Surat Izin Kawin dan Sidang)
 - [ ] Prosedur Mengurus Penetapan Hak Asuh Anak (Hadhanah) dan Nafkah secara Hukum
 - [ ] Cara Mengurus Kartu Keluarga Sejahtera (KKS) yang Hilang, Rusak, atau Terblokir
-- [ ] Cara Menggunakan Fitur Usul dan Sanggah di Aplikasi Cek Bansos
+- [ ] Cara Menggunakan Fitur Sanggah di Aplikasi Cek Bansos
 - [ ] Cara Memecah Sertifikat Tanah untuk Pembagian Waris Keluarga
 - [ ] Cara Mengurus Sertifikat Tanah yang Hilang atau Rusak di Kantor Pertanahan (BPN)
 - [ ] Cara Mengurus SLF (Sertifikat Laik Fungsi) untuk Bangunan Rumah Tinggal Pribadi
