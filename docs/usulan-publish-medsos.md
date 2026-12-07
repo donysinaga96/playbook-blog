@@ -1,6 +1,6 @@
 # Usulan: publish otomatis ke X dan Threads saat artikel terbit
 
-Ditulis 7 Des 2026 atas permintaan pemilik proyek. Status: **usulan, menunggu keputusan** (lihat [Keputusan yang dibutuhkan](#keputusan-yang-dibutuhkan)). Belum ada kode yang diubah. Kalau disetujui, bagian "Keputusan" di bawah dipindah menjadi ADR-014 (ADR-013 sudah dipakai rencana yang dibatalkan, lihat TASKS.md).
+Ditulis 7 Des 2026 atas permintaan pemilik proyek. Status: **disetujui pemilik proyek sebagai rancangan awal (7 Des 2026)**; bisa berubah selama implementasi, dan perubahan dicatat di dokumen ini. Tujuh butir di [Keputusan yang dibutuhkan](#keputusan-yang-dibutuhkan) masih terbuka dan diputuskan saat fase 1 dimulai. Belum ada kode yang diubah. Kalau disetujui, bagian "Keputusan" di bawah dipindah menjadi ADR-014 (ADR-013 sudah dipakai rencana yang dibatalkan, lihat TASKS.md).
 
 ## Tujuan
 
