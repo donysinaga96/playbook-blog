@@ -7,7 +7,7 @@ const ctx: BriefContext = {
   site: { code: 'beritakonoha', name: 'Berita Konoha' },
   categories: [
     { slug: 'cpns', name: 'CPNS', parentSlug: null },
-    { slug: 'perizinan', name: 'Perizinan', parentSlug: 'tata-cara' },
+    { slug: 'perizinan', name: 'Perizinan', parentSlug: 'panduan-layanan' },
   ],
   authors: [{ slug: 'redaksi', name: 'Redaksi' }],
   tags: ['Seleksi'],
@@ -36,7 +36,7 @@ const opts = { categorySlugs: ['cpns', 'perizinan'], author: 'redaksi' }
 describe('prompt Mode A', () => {
   it('memuat kategori, judul terbaru, alasan penolakan, topik, dan JSON Schema yang sah', () => {
     const prompt = buildChatPrompt(ctx, { topic: 'pendaftaran CPNS 2027', now: new Date('2026-11-28T00:00:00Z') })
-    for (const s of ['Berita Konoha', '- cpns: CPNS', '(sub dari tata-cara)', 'Jadwal SKD 2026', 'Sumber tidak resmi', 'pendaftaran CPNS 2027', '2026-11-28', 'Jangan pernah mengarang URL']) {
+    for (const s of ['Berita Konoha', '- cpns: CPNS', '(sub dari panduan-layanan)', 'Jadwal SKD 2026', 'Sumber tidak resmi', 'pendaftaran CPNS 2027', '2026-11-28', 'Jangan pernah mengarang URL']) {
       expect(prompt).toContain(s)
     }
     const schemaText = prompt.slice(prompt.lastIndexOf('```json') + 7, prompt.lastIndexOf('```')).trim()

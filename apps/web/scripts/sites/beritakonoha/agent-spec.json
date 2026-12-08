@@ -98,7 +98,7 @@
       { "section": "guide-list", "title": "Urusan paling dicari", "source": "tag urusan-populer", "limit": 5, "agentCanInfluence": false, "note": "Label kanan tiap baris (keyFact) diambil dari baris facts PERTAMA yang ber-highlight. Tag urusan-populer dikurasi admin (lihat outputContract.tags)." },
       { "section": "latest-grid", "title": "Terbaru", "limit": 6 },
       { "section": "category-strip", "title": "Politik", "categorySlug": "berita", "limit": 4, "note": "Termasuk artikel subkategori politik-nasional dan politik-daerah." },
-      { "section": "category-strip", "title": "Tata cara mengurus", "categorySlug": "tata-cara", "limit": 4, "note": "Termasuk artikel subkategori surat-pribadi dan perizinan." },
+      { "section": "category-strip", "title": "Panduan layanan", "categorySlug": "panduan-layanan", "limit": 4, "note": "Termasuk artikel subkategori surat-pribadi dan perizinan." },
       { "section": "category-strip", "title": "Bantuan sosial", "categorySlug": "bantuan-sosial", "limit": 4 },
       { "section": "category-strip", "title": "Seputar CPNS", "categorySlug": "cpns", "limit": 4 },
       { "component": "home__archive", "label": "Indeks berita", "href": "/archive" }
@@ -216,18 +216,18 @@
         "articleUrlPattern": "/bantuan-sosial/<slug>"
       },
       {
-        "menuLabel": "Tata Cara",
+        "menuLabel": "Panduan Layanan",
         "itemType": "CATEGORY",
-        "categorySlug": "tata-cara",
-        "href": "/category/tata-cara",
+        "categorySlug": "panduan-layanan",
+        "href": "/category/panduan-layanan",
         "hasSubmenu": true,
         "submenus": [
-          { "menuLabel": "Surat Pribadi", "itemType": "CATEGORY", "categorySlug": "surat-pribadi", "parentCategorySlug": "tata-cara", "href": "/category/surat-pribadi", "canAgentPostHereDirectly": true, "articleUrlPattern": "/surat-pribadi/<slug>" },
-          { "menuLabel": "Perizinan", "itemType": "CATEGORY", "categorySlug": "perizinan", "parentCategorySlug": "tata-cara", "href": "/category/perizinan", "canAgentPostHereDirectly": true, "articleUrlPattern": "/perizinan/<slug>" }
+          { "menuLabel": "Surat Pribadi", "itemType": "CATEGORY", "categorySlug": "surat-pribadi", "parentCategorySlug": "panduan-layanan", "href": "/category/surat-pribadi", "canAgentPostHereDirectly": true, "articleUrlPattern": "/surat-pribadi/<slug>" },
+          { "menuLabel": "Perizinan", "itemType": "CATEGORY", "categorySlug": "perizinan", "parentCategorySlug": "panduan-layanan", "href": "/category/perizinan", "canAgentPostHereDirectly": true, "articleUrlPattern": "/perizinan/<slug>" }
         ],
         "canAgentPostHereDirectly": true,
-        "articleUrlPattern": "/tata-cara/<slug>",
-        "notes": "Halaman /category/tata-cara menampilkan artikel kategori tata-cara beserta subkategorinya."
+        "articleUrlPattern": "/panduan-layanan/<slug>",
+        "notes": "Halaman /category/panduan-layanan menampilkan artikel kategori panduan-layanan beserta subkategorinya."
       },
       {
         "menuLabel": "CPNS",
@@ -281,7 +281,7 @@
     "bantuan-sosial",
     "surat-pribadi",
     "perizinan",
-    "tata-cara",
+    "panduan-layanan",
     "cpns"
   ],
   "categories": {
@@ -348,7 +348,7 @@
     "surat-pribadi": {
       "slug": "surat-pribadi",
       "name": "Surat Pribadi",
-      "parentSlug": "tata-cara",
+      "parentSlug": "panduan-layanan",
       "categoryUrl": "/category/surat-pribadi",
       "articleUrlPattern": "/surat-pribadi/<slug>",
       "dbDescription": "Dokumen kependudukan dan surat keterangan.",
@@ -363,7 +363,7 @@
     "perizinan": {
       "slug": "perizinan",
       "name": "Perizinan",
-      "parentSlug": "tata-cara",
+      "parentSlug": "panduan-layanan",
       "categoryUrl": "/category/perizinan",
       "articleUrlPattern": "/perizinan/<slug>",
       "dbDescription": "Izin usaha, bangunan, dan izin lainnya.",
@@ -375,13 +375,13 @@
       "recommendedTags": ["Perizinan", "OSS", "UMKM"],
       "sourceHints": ["oss.go.id", "simbg.pu.go.id", "halal.go.id", "pom.go.id"]
     },
-    "tata-cara": {
-      "slug": "tata-cara",
-      "name": "Tata Cara",
+    "panduan-layanan": {
+      "slug": "panduan-layanan",
+      "name": "Panduan Layanan",
       "parentSlug": null,
       "childrenSlugs": ["surat-pribadi", "perizinan"],
-      "categoryUrl": "/category/tata-cara",
-      "articleUrlPattern": "/tata-cara/<slug>",
+      "categoryUrl": "/category/panduan-layanan",
+      "articleUrlPattern": "/panduan-layanan/<slug>",
       "dbDescription": "Panduan mengurus surat dan perizinan.",
       "topicScope": [
         "Panduan layanan publik yang bukan dokumen pribadi, bukan perizinan, bukan bansos, bukan CPNS: SP4N-LAPOR, permohonan informasi publik (PPID), pengaduan layanan publik, cara menyampaikan aspirasi ke DPRD"
@@ -439,7 +439,7 @@
       {
         "priority": 5,
         "condition": "Artikel berjenis panduan (articleTypeRules: panduan-layanan) tentang layanan publik yang tidak cocok dengan aturan 1-4.",
-        "targetCategorySlug": "tata-cara"
+        "targetCategorySlug": "panduan-layanan"
       },
       {
         "priority": 6,
@@ -506,7 +506,7 @@
       "Kutipan (quote) WAJIB kata per kata dari sumber dan WAJIB mengisi cite (siapa yang dikutip)."
     ],
     "warnings": [
-      "Untuk kategori surat-pribadi, perizinan, tata-cara, bantuan-sosial, dan cpns: paragraph terakhir WAJIB mengingatkan bahwa ketentuan, jadwal, atau biaya bisa berubah dan pembaca perlu mengecek sumber resmi.",
+      "Untuk kategori surat-pribadi, perizinan, panduan-layanan, bantuan-sosial, dan cpns: paragraph terakhir WAJIB mengingatkan bahwa ketentuan, jadwal, atau biaya bisa berubah dan pembaca perlu mengecek sumber resmi.",
       "Untuk layanan yang memungut atau tidak memungut biaya: WAJIB menyebut bahwa pembayaran hanya sesuai ketentuan resmi (mis. lewat kode billing atau kanal resmi) dan pembaca tidak perlu membayar pihak lain."
     ],
     "practiceQuestions": [
@@ -600,7 +600,7 @@
     "panduan-layanan": {
       "id": "panduan-layanan",
       "label": "Panduan layanan dan tata cara (dengan lembar Intinya)",
-      "applicableCategories": ["surat-pribadi", "perizinan", "tata-cara", "bantuan-sosial", "cpns"],
+      "applicableCategories": ["surat-pribadi", "perizinan", "panduan-layanan", "bantuan-sosial", "cpns"],
       "format": "STANDARD",
       "bodyVersion": 3,
       "blocks": [
@@ -752,7 +752,7 @@
     "daftar-materi-atau-latihan": {
       "id": "daftar-materi-atau-latihan",
       "label": "Daftar materi, kisi-kisi, atau latihan soal",
-      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "tata-cara", "cpns"],
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "panduan-layanan", "cpns"],
       "format": "LISTICLE",
       "bodyVersion": 3,
       "blocks": [
@@ -766,7 +766,7 @@
     "media-visual": {
       "id": "media-visual",
       "label": "Artikel berbasis video resmi atau galeri foto",
-      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "tata-cara", "cpns"],
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "panduan-layanan", "cpns"],
       "format": "VIDEO atau GALLERY (articleTypeRules)",
       "bodyVersion": 3,
       "constraints": "Hanya bila video lolos outputContract.embedRules, atau foto sudah tersimpan di storage dan memenuhi outputContract.imageRules.",
@@ -782,7 +782,7 @@
     "hub-seri": {
       "id": "hub-seri",
       "label": "Artikel hub (induk) dalam seri",
-      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "tata-cara", "cpns"],
+      "applicableCategories": ["politik-nasional", "politik-daerah", "berita", "bantuan-sosial", "surat-pribadi", "perizinan", "panduan-layanan", "cpns"],
       "format": "STANDARD",
       "bodyVersion": 3,
       "constraints": "Hanya untuk seri (seriesAndInternalLinks). Contoh: seriesAndInternalLinks.clusterExample.parentHubArticle.",

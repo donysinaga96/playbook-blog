@@ -20,7 +20,7 @@ Tujuan: payload v1 yang lolos `articles:check` dan enak dibaca warga yang membuk
 - Teks polos: tanpa `**`, `*`, `#`, `[teks](url)`, HTML. Tautan yang bisa diklik = block `link` dengan URL absolut, dan URL itu juga di `references`.
 - `facts` (bila dipakai) di indeks 0, tanpa `title`, `highlight` hanya untuk Biaya/Tenggat, Biaya di baris pertama, `source.url` ada di `references`.
 - Panjang: `standard` 600–1.200 kata, `short` 350–700 (dari paragraph, heading, list, quote, facts).
-- Penutup untuk surat-pribadi, perizinan, tata-cara, bantuan-sosial, cpns: ketentuan bisa berubah, cek sumber resmi, bayar hanya lewat kanal resmi, jangan lewat perantara.
+- Penutup untuk surat-pribadi, perizinan, panduan-layanan, bantuan-sosial, cpns: ketentuan bisa berubah, cek sumber resmi, bayar hanya lewat kanal resmi, jangan lewat perantara.
 - `references` urut sesuai kemunculan, URL unik, semua sumber yang dipakai.
 - `tags` 1–6, ejaan persis tag yang ada; jangan "Urusan populer" (sarankan di agent_note bila cocok).
 - `slug` = slug dari orkestrator (nama folder). `author`: `redaksi`. `seo.description` ≤ 320 karakter.
