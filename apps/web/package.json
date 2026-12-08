@@ -25,7 +25,8 @@
     "site:policies": "node --env-file-if-exists=../../.env --import tsx scripts/site-policies.ts",
     "revenue:sync": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-sync.ts",
     "revenue:demo": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-demo.ts",
-    "articles:check": "node --import tsx scripts/articles-check.ts"
+    "articles:check": "node --import tsx scripts/articles-check.ts",
+    "practice:import": "node --env-file-if-exists=../../.env --import tsx scripts/practice-import.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

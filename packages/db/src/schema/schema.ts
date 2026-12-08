@@ -6,7 +6,7 @@
 // Schema ini hanya untuk query bertipe. Constraint ditegakkan database;
 // mis. ON DELETE SET NULL (kolom) tertulis di sini sebagai "set null" saja.
 // =====================================================================
-import { pgTable, uuid, text, integer, date, timestamp, numeric, smallint, boolean, jsonb, bigint, customType, index, uniqueIndex, foreignKey, primaryKey, unique, check, type PgTableExtraConfigValue } from "drizzle-orm/pg-core"
+import { pgTable, uuid, text, integer, timestamp, date, smallint, numeric, boolean, jsonb, bigint, customType, index, uniqueIndex, foreignKey, primaryKey, unique, check, type PgTableExtraConfigValue } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 
@@ -372,6 +372,37 @@ export const pages = pgTable("pages", {
 	}).onDelete("cascade"),
 	uniqueIndex("uq_pages_site_slug").using("btree", table.siteId.asc().nullsLast(), table.slug.asc().nullsLast()),
 	unique("pages_site_id_id").on(table.siteId, table.id),check("pages_body_shape", sql`((jsonb_typeof(body) = 'object'::text) AND (jsonb_typeof((body -> 'version'::text)) = 'number'::text) AND (jsonb_typeof((body -> 'blocks'::text)) = 'array'::text))`),check("pages_published_has_date", sql`((status <> 'PUBLISHED'::text) OR (published_at IS NOT NULL))`),check("pages_seo_object", sql`(jsonb_typeof(seo) = 'object'::text)`),check("pages_slug_format", sql`((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text) AND (length(slug) <= 200))`),check("pages_status_valid", sql`(status = ANY (ARRAY['DRAFT'::text, 'PUBLISHED'::text, 'ARCHIVED'::text]))`),check("pages_view_key_format", sql`(view_key ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text)`),]);
+
+export const practiceQuestions = pgTable("practice_questions", {
+	id: uuid().default(sql`uuidv7()`).primaryKey(),
+	siteId: uuid("site_id").notNull(),
+	setKey: text("set_key").notNull(),
+	ref: text().notNull(),
+	topic: text().notNull(),
+	prompt: text().notNull(),
+	options: jsonb().notNull(),
+	answer: text(),
+	scores: smallint().array(),
+	hint: text(),
+	explanation: text(),
+	source: text(),
+	origin: text(),
+	status: text().default("DRAFT").notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true }).default(sql`now()`).notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true }).default(sql`now()`).notNull(),
+}, (table) => [
+	foreignKey({
+		columns: [table.siteId],
+		foreignColumns: [sites.id],
+		name: "practice_questions_site_id_fkey"
+	}).onDelete("cascade"),
+	index("idx_practice_questions_published").using("btree", table.siteId.asc().nullsLast(), table.setKey.asc().nullsLast()).where(sql`(status = 'PUBLISHED'::text)`),
+	uniqueIndex("uq_practice_questions_ref").using("btree", table.siteId.asc().nullsLast(), table.ref.asc().nullsLast()),
+check("practice_questions_answer_valid", sql`((answer IS NULL) OR ((answer ~ '^[A-E]$'::text) AND ((ascii(answer) - ascii('A'::text)) < jsonb_array_length(options))))`),check("practice_questions_one_key", sql`(num_nonnulls(answer, scores) = 1)`),check("practice_questions_options_valid", sql`
+CASE
+    WHEN (jsonb_typeof(options) = 'array'::text) THEN ((jsonb_array_length(options) >= 2) AND (jsonb_array_length(options) <= 5))
+    ELSE false
+END`),check("practice_questions_prompt_length", sql`((length(btrim(prompt)) >= 1) AND (length(btrim(prompt)) <= 3000))`),check("practice_questions_ref_format", sql`((ref ~ '^[a-z0-9-]+$'::text) AND (length(ref) <= 80))`),check("practice_questions_scores_valid", sql`((scores IS NULL) OR ((cardinality(scores) = jsonb_array_length(options)) AND (1 <= ALL (scores)) AND (5 >= ALL (scores))))`),check("practice_questions_set_key_format", sql`((set_key ~ '^[a-z0-9-]+$'::text) AND (length(set_key) <= 40))`),check("practice_questions_status_valid", sql`(status = ANY (ARRAY['DRAFT'::text, 'PUBLISHED'::text, 'ARCHIVED'::text]))`),check("practice_questions_topic_length", sql`((length(btrim(topic)) >= 1) AND (length(btrim(topic)) <= 120))`),]);
 
 export const redirects = pgTable("redirects", {
 	id: uuid().default(sql`uuidv7()`).primaryKey(),

@@ -19,6 +19,7 @@ import { useRepositories } from './database'
 import { useMediaStorage } from './media'
 import { usePreviewPageBuilder } from './pages'
 import { getPreviewDraft } from './preview-drafts'
+import { attachPractice } from './site-practice'
 import { resolveSiteTheme, templateManifests } from './templates'
 
 export const PREVIEW_PREFIX = '/admin/preview/'
@@ -60,6 +61,7 @@ export async function preparePreview(event: RequestEvent) {
     if (target && draftId) target.searchParams.set('draft', draftId)
     return sendRedirect(event, target ? `${target.pathname}${target.search}` : result.location, result.status)
   }
+  await attachPractice(result.page.vm, site)
   event.context.site = site
   event.context.siteOrigin = `${url.origin}${prefix}`
   event.context.theme = theme

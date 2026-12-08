@@ -249,9 +249,78 @@ export interface ArticleView {
 export interface PageView {
   view: 'page'
   title: string
-  /** Varian tampilan halaman, mis. 'default', 'contact'. */
+  /** Varian tampilan halaman, mis. 'default', 'contact', 'practice'. */
   viewKey: string
   blocks: BlockView[]
+  /**
+   * Arena latihan soal (viewKey 'practice', ADR-014): bank soal per site
+   * dari file practice.json. Tidak ada = halaman biasa.
+   */
+  practice?: PracticeView
+}
+
+/** Karakter pemandu yang digambar base (SVG beranimasi). */
+export type PracticeCharacter = 'komodo' | 'owl' | 'orangutan' | 'anoa'
+
+/**
+ * Cara menilai satu set: 'right-wrong' = satu jawaban benar bernilai
+ * pointsCorrect, lainnya 0; 'weighted' = setiap pilihan punya nilai 1-5.
+ */
+export type PracticeScoring = 'right-wrong' | 'weighted'
+
+export interface PracticeGuideView {
+  name: string
+  /** Peran singkat, mis. "Pemandu TWK". */
+  role: string
+  character: PracticeCharacter
+  /** Kalimat sapaan di kartu menu. */
+  greeting: string
+  /** Kalimat pembuka sebelum mulai (dibacakan bergantian). */
+  briefing: string[]
+  /** Pilihan kalimat saat jawaban benar / nilai tertinggi. */
+  correct: string[]
+  /** Pilihan kalimat saat jawaban salah / bukan nilai tertinggi. */
+  wrong: string[]
+  /** Kalimat penutup bila lolos / belum lolos ambang batas. */
+  finishPass: string
+  finishFail: string
+}
+
+export interface PracticeQuestionView {
+  id: string
+  topic: string
+  prompt: string
+  options: string[]
+  /** Nilai tiap pilihan (sejajar dengan options). */
+  scores: number[]
+  hint: string | null
+  explanation: string | null
+  /** Dasar jawaban, mis. "UUD 1945 Pasal 1 ayat (3)". */
+  source: string | null
+}
+
+export interface PracticeSetView {
+  key: string
+  /** Kode pendek, mis. "TWK". */
+  code: string
+  title: string
+  summary: string
+  scoring: PracticeScoring
+  /** Batas waktu mode simulasi (menit). */
+  durationMinutes: number
+  /** Ambang batas resmi untuk ujian penuh; latihan membandingkan secara proporsional. */
+  threshold: { score: number, max: number, label: string } | null
+  guide: PracticeGuideView
+  questions: PracticeQuestionView[]
+}
+
+export interface PracticeView {
+  title: string
+  intro: string
+  /** Ketentuan resmi singkat (jumlah soal, waktu, nilai) dan sumbernya. */
+  facts: { label: string, value: string }[]
+  source: { label: string, url: string } | null
+  sets: PracticeSetView[]
 }
 
 export interface CategoryView {

@@ -85,3 +85,6 @@ logs/
 # Aturan repo didahulukan daripada core.excludesFile.
 !scripts/
 !seed/
+
+# --- Soal latihan dari sumber pihak ketiga: diimpor ke database, tidak di-commit ---
+apps/web/scripts/sites/*/practice-*.local.json

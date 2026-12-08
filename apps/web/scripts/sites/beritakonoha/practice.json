@@ -1,0 +1,181 @@
+{
+  "$comment": "Konfigurasi arena latihan (ADR-014): jenis tes, pemandu, ambang batas, jumlah soal per sesi. Soalnya ada di tabel practice_questions; isi awal: practice-questions.json (pnpm practice:import).",
+  "version": "2.0.0",
+  "site": {
+    "code": "beritakonoha"
+  },
+  "title": "Arena Latihan CPNS",
+  "intro": "Pilih jenis tes, lalu berlatih ditemani pemandu. Mode Belajar langsung membahas setiap jawaban; mode Simulasi memakai batas waktu seperti ujian berbasis komputer (CAT). Skor tersimpan di perangkat Anda saja.",
+  "facts": [
+    {
+      "label": "Jumlah soal SKD",
+      "value": "110 soal: TWK 30, TIU 35, TKP 45"
+    },
+    {
+      "label": "Waktu",
+      "value": "100 menit"
+    },
+    {
+      "label": "Penilaian",
+      "value": "TWK dan TIU: benar 5, salah atau kosong 0. TKP: setiap pilihan bernilai 1 sampai 5"
+    },
+    {
+      "label": "Nilai maksimal",
+      "value": "550 (TWK 150, TIU 175, TKP 225)"
+    },
+    {
+      "label": "Ambang batas terakhir (2024)",
+      "value": "TWK 65, TIU 80, TKP 166"
+    }
+  ],
+  "source": {
+    "label": "Kementerian PANRB (KepmenPANRB Nomor 321 Tahun 2024)",
+    "url": "https://www.menpan.go.id"
+  },
+  "sets": [
+    {
+      "key": "twk",
+      "code": "TWK",
+      "title": "Tes Wawasan Kebangsaan",
+      "summary": "Pancasila, UUD 1945, sejarah kebangsaan, bela negara, dan integritas.",
+      "scoring": "right-wrong",
+      "durationMinutes": 27,
+      "threshold": {
+        "score": 65,
+        "max": 150,
+        "label": "Ambang batas TWK 2024: 65 dari 150"
+      },
+      "guide": {
+        "name": "Pak Komo",
+        "role": "Pemandu TWK",
+        "character": "komodo",
+        "greeting": "Halo, saya Pak Komo. Yuk, kenali lagi dasar negara kita!",
+        "briefing": [
+          "Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada soal yang dikosongkan.",
+          "Soal saya berasal dari Pancasila, UUD 1945, sejarah kebangsaan, dan integritas.",
+          "Bingung? Kalau tombol Minta petunjuk muncul, ketuk saja. Saya beri arah tanpa membocorkan jawaban."
+        ],
+        "correct": [
+          "Tepat sekali! Wawasanmu kokoh.",
+          "Benar! Pasalnya kamu hafal.",
+          "Mantap, lanjut ke soal berikutnya!"
+        ],
+        "wrong": [
+          "Belum tepat. Perhatikan jawaban yang benar, ya.",
+          "Hampir! Pasal yang mirip memang sering tertukar.",
+          "Tidak apa-apa, tandai soal ini untuk diulang."
+        ],
+        "finishPass": "Nilaimu melewati ambang batas TWK secara proporsional. Pertahankan dengan rutin membaca ulang pasal penting!",
+        "finishFail": "Belum lewat ambang batas. Ulangi topik yang paling sering salah, lalu coba lagi. Saya tunggu!"
+      },
+      "sessionSize": 30
+    },
+    {
+      "key": "tiu",
+      "code": "TIU",
+      "title": "Tes Intelegensia Umum",
+      "summary": "Deret angka dan huruf, hitungan cepat, sinonim dan antonim, analogi, serta logika.",
+      "scoring": "right-wrong",
+      "durationMinutes": 32,
+      "threshold": {
+        "score": 80,
+        "max": 175,
+        "label": "Ambang batas TIU 2024: 80 dari 175"
+      },
+      "guide": {
+        "name": "Prof. Uhu",
+        "role": "Pemandu TIU",
+        "character": "owl",
+        "greeting": "Uhu! Saya Prof. Uhu. Siap mengasah logika?",
+        "briefing": [
+          "Di TIU, jawaban benar bernilai 5 dan salah bernilai 0. Kecepatan sama pentingnya dengan ketelitian.",
+          "Kerjakan soal yang mudah dulu. Soal hitungan yang panjang boleh ditandai ragu-ragu lalu dikerjakan belakangan.",
+          "Untuk deret, cari selisihnya. Untuk analogi, cari hubungan pasangan pertama."
+        ],
+        "correct": [
+          "Uhu! Analisismu tajam.",
+          "Benar! Polanya kamu temukan.",
+          "Hitunganmu tepat, lanjutkan!"
+        ],
+        "wrong": [
+          "Uhu... belum tepat. Coba telusuri lagi langkahnya.",
+          "Coba periksa lagi polanya.",
+          "Teliti sedikit lagi, kamu pasti bisa."
+        ],
+        "finishPass": "Logikamu siap tempur! Skormu melewati ambang batas TIU secara proporsional.",
+        "finishFail": "Belum lewat ambang batas. Latih deret dan hitungan cepat 15 menit setiap hari, hasilnya terasa."
+      },
+      "sessionSize": 35
+    },
+    {
+      "key": "tkp",
+      "code": "TKP",
+      "title": "Tes Karakteristik Pribadi",
+      "summary": "Pelayanan publik, jejaring kerja, sosial budaya, teknologi informasi, profesionalisme, dan antiradikalisme. Nilai pilihan di latihan ini perkiraan untuk berlatih, bukan kunci resmi BKN.",
+      "scoring": "weighted",
+      "durationMinutes": 41,
+      "threshold": {
+        "score": 166,
+        "max": 225,
+        "label": "Ambang batas TKP 2024: 166 dari 225"
+      },
+      "guide": {
+        "name": "Mbak Utan",
+        "role": "Pemandu TKP",
+        "character": "orangutan",
+        "greeting": "Hai, saya Mbak Utan. Yuk, latih sikap pelayan publik!",
+        "briefing": [
+          "Di TKP tidak ada jawaban salah: setiap pilihan bernilai 1 sampai 5.",
+          "Pilih sikap yang paling mencerminkan pelayan publik: proaktif, jujur, menghargai orang lain, dan tetap menyelesaikan masalah.",
+          "Setelah menjawab, saya tunjukkan nilai pilihanmu dan pilihan bernilai tertinggi."
+        ],
+        "correct": [
+          "Nilai 5! Itu sikap pelayan publik teladan.",
+          "Sempurna, pilihanmu paling solutif.",
+          "Keren! Kamu memilih yang terbaik."
+        ],
+        "wrong": [
+          "Pilihanmu tetap bernilai, tapi ada sikap yang lebih baik.",
+          "Lumayan! Bandingkan dengan pilihan bernilai 5.",
+          "Coba pikirkan: pilihan mana yang paling menuntaskan masalah?"
+        ],
+        "finishPass": "Sikapmu sudah sangat pelayan publik. Nilaimu melewati ambang batas TKP secara proporsional!",
+        "finishFail": "TKP butuh nilai tinggi di hampir semua soal. Pelajari pola pilihan bernilai 5, lalu coba lagi ya."
+      },
+      "sessionSize": 45
+    },
+    {
+      "key": "skb",
+      "code": "SKB",
+      "title": "Seleksi Kompetensi Bidang",
+      "summary": "Materi SKB mengikuti jabatan yang dilamar. Set ini melatih bekal umum yang berguna di banyak jabatan: wawasan ASN dan pelayanan publik.",
+      "scoring": "right-wrong",
+      "durationMinutes": 18,
+      "threshold": null,
+      "guide": {
+        "name": "Bang Noa",
+        "role": "Pemandu SKB",
+        "character": "anoa",
+        "greeting": "Salam kenal, saya Bang Noa. Kita siapkan bekal SKB-mu!",
+        "briefing": [
+          "Materi SKB berbasis CAT disusun sesuai jabatan yang kamu lamar. Cek kisi-kisinya di pengumuman instansi.",
+          "Di sini kita latih bekal umum: nilai dasar ASN, pelayanan publik, dan keterbukaan informasi.",
+          "Setiap soal punya dasar hukum. Baca sumbernya di pembahasan supaya makin yakin."
+        ],
+        "correct": [
+          "Betul! Kamu paham aturan mainnya.",
+          "Tepat, dasar hukumnya kamu kuasai.",
+          "Mantap, calon ASN teladan!"
+        ],
+        "wrong": [
+          "Belum tepat. Cek dasar hukumnya di pembahasan.",
+          "Tidak apa-apa, aturan ASN memang banyak.",
+          "Hampir! Bedakan undang-undangnya pelan-pelan."
+        ],
+        "finishPass": "Bekal umummu sudah kuat. Lanjutkan dengan kisi-kisi SKB jabatan yang kamu lamar!",
+        "finishFail": "Ulangi pembahasannya, lalu baca undang-undang yang disebut. Setelah itu coba lagi."
+      },
+      "sessionSize": 20
+    }
+  ]
+}

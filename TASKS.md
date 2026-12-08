@@ -435,6 +435,13 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
   - [x] Pemilik proyek meninjau dan meng-approve/menolak contoh di Antrian terbit — 29 Nov 2026: keenamnya di-approve (dev dan produksi)
   - [x] Domain asli: `site:domain --site beritakonoha --add beritakonoha.id --primary` + alias www — 3 Des 2026
   - [x] Logo dan favicon site — 29 Nov 2026: logo "karcis antrean" dipasang di dev dan produksi (`design-system/berita-konoha/logo/`); favicon juga tampil sebagai ikon di footer
+- [ ] **Arena latihan CPNS interaktif** (permintaan pemilik proyek, 8 Des 2026; [ADR-014](docs/adr/014-arena-latihan-soal.md)): halaman ber-viewKey `practice` menampilkan latihan TWK/TIU/TKP/SKB dengan pemandu SVG beranimasi per jenis tes, mode Belajar (pembahasan + petunjuk) dan Simulasi CAT (waktu, ragu-ragu, peta nomor), hasil per topik vs ambang batas proporsional, skor di `localStorage`. Soal di tabel `practice_questions` (migration 0009), konfigurasi di `apps/web/scripts/sites/beritakonoha/practice.json`. Aturan tampilan: [design-system/berita-konoha/pages/latihan-cpns.md](design-system/berita-konoha/pages/latihan-cpns.md)
+  - [x] Kode, test, dan uji browser (360 dan 1280 px) di dev; `view_key` halaman dev sudah `practice`
+  - [x] Soal dipindah ke database; di dev: 50 soal redaksi + 868 soal dari Drive "Tutorial CPNS" (TO Premium 1-10; 133 dibuang karena kunci/teksnya meragukan). Soal Drive ada di `practice-drive.local.json` (tidak di-commit)
+  - [ ] Pemilik proyek memastikan hak menayangkan soal Drive (materi pihak ketiga) dan memeriksa contoh kuncinya (kunci sumber tidak diverifikasi)
+  - [ ] Pemilik proyek meninjau isi soal dan nada pemandu
+  - [ ] Setelah deploy: `tools migrate`, lalu `tools practice:import --site beritakonoha --publish`; soal Drive lewat `--file -` (stdin), tanpa `--publish` sampai hak pakainya jelas
+  - [ ] Setelah deploy: ubah Varian tampilan halaman Latihan Ujian CPNS di admin produksi menjadi `practice`; pertimbangkan merapikan paragraf pembuka halaman (kini tampil di bawah arena)
 - [x] Celah dari penyiapan Berita Konoha (dikerjakan 22 Nov 2026; pipeline hijau pada eeb9ed8):
   - [x] Tautan di halaman dan artikel: block `link` (http(s) dan `mailto:`) di body versi 2; v1 tetap sah tanpa migrasi; editor admin, template base, kontrak agent diperbarui. Halaman Latihan CPNS dan Kontak Berita Konoha kini memakai tautan
   - [x] Pengaturan site dari admin: nama, tagline, logo, favicon, pola judul, deskripsi dan gambar bagikan bawaan (`/admin/<site>/settings`); permalink baca-saja

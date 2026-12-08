@@ -8,6 +8,7 @@ import { defineTemplate } from '@framework/template-kit'
 import manifest from './manifest'
 import './styles/fonts.css'
 import './styles/base.css'
+import './styles/practice.css'
 
 export default defineTemplate({
   manifest,

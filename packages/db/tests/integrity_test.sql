@@ -317,6 +317,23 @@ SELECT pg_temp.expect_true('hapus artikel tujuan: saran ikut terhapus, saran lai
   AND EXISTS (SELECT 1 FROM article_related WHERE article_id = '01930000-0000-7000-8000-000000000601'
                 AND related_article_id = '01930000-0000-7000-8000-000000000602'));
 
+\echo '--- 7b2. Soal latihan (0009) ---'
+INSERT INTO practice_questions (site_id, set_key, ref, topic, prompt, options, answer)
+VALUES ('01930000-0000-7000-8000-000000000101', 'twk', 'uji-1', 'Topik', 'Soal', '["a","b"]', 'B');
+SELECT pg_temp.expect_true('soal baru berstatus DRAFT',
+  (SELECT status = 'DRAFT' FROM practice_questions WHERE ref = 'uji-1'));
+SELECT pg_temp.expect_error('id soal ganda dalam satu site', '23505', $q$
+  INSERT INTO practice_questions (site_id, set_key, ref, topic, prompt, options, answer)
+  VALUES ('01930000-0000-7000-8000-000000000101', 'twk', 'uji-1', 'T', 'S', '["a","b"]', 'A') $q$);
+SELECT pg_temp.expect_error('jawaban di luar pilihan', '23514', $q$
+  UPDATE practice_questions SET answer = 'C' WHERE ref = 'uji-1' $q$);
+SELECT pg_temp.expect_error('dua jenis kunci sekaligus', '23514', $q$
+  UPDATE practice_questions SET scores = '{1,2}' WHERE ref = 'uji-1' $q$);
+SELECT pg_temp.expect_error('nilai pilihan tidak sejajar', '23514', $q$
+  UPDATE practice_questions SET answer = NULL, scores = '{1,2,3}' WHERE ref = 'uji-1' $q$);
+SELECT pg_temp.expect_error('pilihan bukan array', '23514', $q$
+  UPDATE practice_questions SET options = '["a"]', answer = 'A' WHERE ref = 'uji-1' $q$);
+
 \echo '--- 7c. Varian gambar (0006) ---'
 INSERT INTO media (id, site_id, storage_key, mime_type, size_bytes, width, height)
 VALUES ('01930000-0000-7000-8000-000000009821', '01930000-0000-7000-8000-000000000101',

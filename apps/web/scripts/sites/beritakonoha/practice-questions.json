@@ -1,0 +1,957 @@
+{
+  "site": {
+    "code": "beritakonoha"
+  },
+  "questions": [
+    {
+      "set": "twk",
+      "id": "twk-sila-keempat",
+      "topic": "Pancasila",
+      "prompt": "Bunyi sila keempat Pancasila adalah ...",
+      "options": [
+        "Persatuan Indonesia",
+        "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+        "Keadilan sosial bagi seluruh rakyat Indonesia",
+        "Kemanusiaan yang adil dan beradab",
+        "Ketuhanan Yang Maha Esa"
+      ],
+      "answer": "B",
+      "hint": "Sila ini berbicara tentang cara rakyat mengambil keputusan.",
+      "explanation": "Sila keempat menekankan musyawarah dan perwakilan dalam pengambilan keputusan. Urutan lengkapnya: Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan sosial.",
+      "source": "Pembukaan UUD 1945 alinea keempat",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-negara-hukum",
+      "topic": "UUD 1945",
+      "prompt": "Ketentuan \"Negara Indonesia adalah negara hukum\" tercantum dalam UUD 1945 ...",
+      "options": [
+        "Pasal 1 ayat (1)",
+        "Pasal 1 ayat (2)",
+        "Pasal 1 ayat (3)",
+        "Pasal 27 ayat (1)",
+        "Pasal 28D ayat (1)"
+      ],
+      "answer": "C",
+      "hint": "Pasal 1 punya tiga ayat: bentuk negara, kedaulatan, lalu ...",
+      "explanation": "Pasal 1 ayat (1) mengatur bentuk negara kesatuan berbentuk republik, ayat (2) kedaulatan di tangan rakyat, dan ayat (3) menegaskan Indonesia negara hukum.",
+      "source": "UUD 1945 Pasal 1 ayat (3)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-tidak-dapat-diubah",
+      "topic": "UUD 1945",
+      "prompt": "Menurut UUD 1945, hal yang khusus tidak dapat dilakukan perubahan adalah ...",
+      "options": [
+        "Susunan keanggotaan MPR",
+        "Bentuk Negara Kesatuan Republik Indonesia",
+        "Masa jabatan presiden",
+        "Jumlah kementerian negara",
+        "Wewenang Mahkamah Konstitusi"
+      ],
+      "answer": "B",
+      "hint": "Lihat pasal terakhir tentang perubahan Undang-Undang Dasar.",
+      "explanation": "Pasal 37 ayat (5) menyatakan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.",
+      "source": "UUD 1945 Pasal 37 ayat (5)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-sutasoma",
+      "topic": "Bhinneka Tunggal Ika",
+      "prompt": "Semboyan Bhinneka Tunggal Ika diambil dari kitab ...",
+      "options": [
+        "Negarakertagama karya Mpu Prapanca",
+        "Sutasoma karya Mpu Tantular",
+        "Arjunawiwaha karya Mpu Kanwa",
+        "Pararaton",
+        "Bharatayuddha karya Mpu Sedah dan Mpu Panuluh"
+      ],
+      "answer": "B",
+      "hint": "Kitab ini bukan kronik sejarah kerajaan, melainkan kakawin masa Majapahit yang mengajarkan kerukunan umat Buddha dan Siwa.",
+      "explanation": "Bhinneka Tunggal Ika berasal dari Kakawin Sutasoma karya Mpu Tantular (masa Majapahit). Semboyan ini tertulis pada lambang negara Garuda Pancasila.",
+      "source": "UUD 1945 Pasal 36A",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-pengesahan-uud",
+      "topic": "Sejarah kebangsaan",
+      "prompt": "UUD 1945 disahkan oleh PPKI pada tanggal ...",
+      "options": [
+        "17 Agustus 1945",
+        "18 Agustus 1945",
+        "1 Juni 1945",
+        "22 Juni 1945",
+        "29 Mei 1945"
+      ],
+      "answer": "B",
+      "hint": "Sehari setelah proklamasi kemerdekaan.",
+      "explanation": "PPKI mengesahkan UUD 1945 pada 18 Agustus 1945, sehari setelah proklamasi. Pada sidang yang sama PPKI memilih presiden dan wakil presiden.",
+      "source": "Sidang PPKI 18 Agustus 1945",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-piagam-jakarta",
+      "topic": "Sejarah kebangsaan",
+      "prompt": "Rumusan dasar negara yang disusun Panitia Sembilan dan ditandatangani pada 22 Juni 1945 dikenal sebagai ...",
+      "options": [
+        "Piagam Jakarta",
+        "Dekrit Presiden",
+        "Maklumat X",
+        "Sumpah Pemuda",
+        "Trisakti"
+      ],
+      "answer": "A",
+      "hint": "Namanya memakai nama sebuah kota.",
+      "explanation": "Panitia Sembilan menyusun Piagam Jakarta (Jakarta Charter) pada 22 Juni 1945. Rumusannya kemudian disempurnakan dan menjadi Pembukaan UUD 1945.",
+      "source": "Sejarah perumusan Pancasila",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-bela-negara",
+      "topic": "Bela negara",
+      "prompt": "Hak dan kewajiban setiap warga negara untuk ikut serta dalam upaya pembelaan negara diatur dalam UUD 1945 ...",
+      "options": [
+        "Pasal 27 ayat (3)",
+        "Pasal 28A",
+        "Pasal 29 ayat (2)",
+        "Pasal 31 ayat (1)",
+        "Pasal 33 ayat (3)"
+      ],
+      "answer": "A",
+      "hint": "Pasal ini juga mengatur persamaan kedudukan warga negara di depan hukum pada ayat pertamanya.",
+      "explanation": "Pasal 27 ayat (3): setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Pasal 28A tentang hak hidup, 29 ayat (2) kebebasan beragama, 31 ayat (1) hak pendidikan, 33 ayat (3) kekayaan alam.",
+      "source": "UUD 1945 Pasal 27 ayat (3)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-anggaran-pendidikan",
+      "topic": "UUD 1945",
+      "prompt": "UUD 1945 mewajibkan negara memprioritaskan anggaran pendidikan sekurang-kurangnya ... dari APBN dan APBD.",
+      "options": [
+        "10 persen",
+        "15 persen",
+        "20 persen",
+        "25 persen",
+        "30 persen"
+      ],
+      "answer": "C",
+      "hint": "Seperlima.",
+      "explanation": "Pasal 31 ayat (4) menetapkan anggaran pendidikan sekurang-kurangnya 20 persen dari APBN dan APBD.",
+      "source": "UUD 1945 Pasal 31 ayat (4)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-sumpah-pemuda",
+      "topic": "Sejarah kebangsaan",
+      "prompt": "Ikrar Sumpah Pemuda pada 28 Oktober 1928 berisi pengakuan ...",
+      "options": [
+        "Satu agama, satu bangsa, dan satu bahasa",
+        "Satu tanah air dan satu bangsa Indonesia, serta menjunjung bahasa persatuan, bahasa Indonesia",
+        "Satu pemerintahan, satu tanah air, dan satu bahasa",
+        "Satu bangsa, satu budaya, dan bahasa daerah",
+        "Satu tanah air, satu agama, dan satu pemerintahan"
+      ],
+      "answer": "B",
+      "hint": "Ikrar ini tidak meminta bahasa daerah ditinggalkan. Pilih rumusan yang tetap menghormati keberagaman bahasa.",
+      "explanation": "Isi ikrar: bertumpah darah yang satu, tanah Indonesia; berbangsa yang satu, bangsa Indonesia; dan menjunjung bahasa persatuan, bahasa Indonesia.",
+      "source": "Kongres Pemuda II, 28 Oktober 1928",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-masa-jabatan",
+      "topic": "UUD 1945",
+      "prompt": "Menurut Pasal 7 UUD 1945, Presiden dan Wakil Presiden memegang jabatan selama lima tahun dan sesudahnya ...",
+      "options": [
+        "Dapat dipilih kembali tanpa batas",
+        "Dapat dipilih kembali dalam jabatan yang sama, hanya untuk satu kali masa jabatan",
+        "Tidak dapat dipilih kembali",
+        "Dapat dipilih kembali setelah jeda satu periode, tanpa batas",
+        "Dapat diperpanjang oleh MPR"
+      ],
+      "answer": "B",
+      "hint": "Ketentuan ini lahir dari perubahan pertama UUD 1945 untuk membatasi kekuasaan.",
+      "explanation": "Pasal 7 (hasil perubahan pertama, 1999) membatasi masa jabatan: lima tahun, dapat dipilih kembali dalam jabatan yang sama hanya untuk satu kali masa jabatan.",
+      "source": "UUD 1945 Pasal 7",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-mk-menguji-uu",
+      "topic": "Lembaga negara",
+      "prompt": "Lembaga yang berwenang menguji undang-undang terhadap UUD 1945 adalah ...",
+      "options": [
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Dewan Perwakilan Rakyat",
+        "Majelis Permusyawaratan Rakyat"
+      ],
+      "answer": "B",
+      "hint": "Namanya memuat kata yang berarti undang-undang dasar.",
+      "explanation": "Pasal 24C ayat (1): Mahkamah Konstitusi berwenang menguji undang-undang terhadap UUD. Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang.",
+      "source": "UUD 1945 Pasal 24C ayat (1)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-kekayaan-alam",
+      "topic": "UUD 1945",
+      "prompt": "Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk ...",
+      "options": [
+        "Sebesar-besar kemakmuran rakyat",
+        "Kepentingan pemerintah daerah",
+        "Pembangunan ibu kota negara",
+        "Kepentingan para investor",
+        "Mengisi kas negara semata"
+      ],
+      "answer": "A",
+      "hint": "Ingat siapa pemegang kedaulatan menurut Pasal 1 ayat (2).",
+      "explanation": "Pasal 33 ayat (3) menegaskan kekayaan alam dikuasai negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.",
+      "source": "UUD 1945 Pasal 33 ayat (3)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-lahir-pancasila",
+      "topic": "Pancasila",
+      "prompt": "Soekarno pertama kali mengemukakan nama Pancasila untuk dasar negara dalam sidang BPUPKI tanggal ...",
+      "options": [
+        "29 Mei 1945",
+        "31 Mei 1945",
+        "1 Juni 1945",
+        "22 Juni 1945",
+        "18 Agustus 1945"
+      ],
+      "answer": "C",
+      "hint": "Tanggal ini kini diperingati sebagai Hari Lahir Pancasila.",
+      "explanation": "Pidato Soekarno pada 1 Juni 1945 di sidang BPUPKI memperkenalkan nama Pancasila. Tanggal itu ditetapkan sebagai Hari Lahir Pancasila (Keppres Nomor 24 Tahun 2016).",
+      "source": "Keputusan Presiden Nomor 24 Tahun 2016",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "twk",
+      "id": "twk-integritas-suap",
+      "topic": "Integritas",
+      "prompt": "Anda melihat rekan kerja menerima uang dari pemohon agar berkasnya didahulukan. Sikap yang mencerminkan integritas adalah ...",
+      "options": [
+        "Membiarkannya karena bukan urusan Anda",
+        "Menegur rekan itu dan melaporkannya melalui saluran pengaduan resmi instansi",
+        "Meminta bagian dari uang tersebut",
+        "Menyebarkannya di media sosial tanpa bukti",
+        "Menunggu sampai ada pemohon lain yang mengeluh"
+      ],
+      "answer": "B",
+      "hint": "Integritas berarti berani bertindak benar lewat jalur yang benar.",
+      "explanation": "Menerima imbalan untuk mendahulukan layanan adalah pungutan liar. Sikap berintegritas: menolak terlibat, menegur, dan melapor lewat saluran resmi, bukan diam atau menghakimi di media sosial.",
+      "source": "Materi integritas TWK",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-deret-selisih-genap",
+      "topic": "Deret angka",
+      "prompt": "2, 6, 12, 20, 30, ... Bilangan berikutnya adalah ...",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "36",
+        "48"
+      ],
+      "answer": "B",
+      "hint": "Hitung selisih antarbilangan: 4, 6, 8, ...",
+      "explanation": "Selisihnya bertambah 2: +4, +6, +8, +10, lalu +12. Jadi 30 + 12 = 42.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-deret-kuadrat",
+      "topic": "Deret angka",
+      "prompt": "3, 4, 8, 17, 33, ... Bilangan berikutnya adalah ...",
+      "options": [
+        "50",
+        "54",
+        "58",
+        "62",
+        "66"
+      ],
+      "answer": "C",
+      "hint": "Selisihnya 1, 4, 9, 16. Kenal pola ini?",
+      "explanation": "Selisihnya bilangan kuadrat: 1, 4, 9, 16, lalu 25. Jadi 33 + 25 = 58.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-deret-huruf",
+      "topic": "Deret huruf",
+      "prompt": "A, C, F, J, O, ... Huruf berikutnya adalah ...",
+      "options": [
+        "S",
+        "T",
+        "U",
+        "V",
+        "W"
+      ],
+      "answer": "C",
+      "hint": "Ubah huruf menjadi urutan angka: A=1, C=3, F=6, ...",
+      "explanation": "Urutannya 1, 3, 6, 10, 15 (selisih +2, +3, +4, +5). Berikutnya +6 = 21, yaitu huruf U.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-diskon-bertingkat",
+      "topic": "Aritmetika",
+      "prompt": "Harga sebuah tas Rp200.000 mendapat diskon 20%, lalu diskon lagi 10% dari harga setelah diskon pertama. Harga akhirnya adalah ...",
+      "options": [
+        "Rp140.000",
+        "Rp144.000",
+        "Rp150.000",
+        "Rp156.000",
+        "Rp160.000"
+      ],
+      "answer": "B",
+      "hint": "Diskon kedua dihitung dari harga setelah diskon pertama, bukan dari Rp200.000.",
+      "explanation": "Rp200.000 × 80% = Rp160.000, lalu Rp160.000 × 90% = Rp144.000. Diskon 20% + 10% bertingkat tidak sama dengan diskon 30%.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-kerja-bersama",
+      "topic": "Aritmetika",
+      "prompt": "Andi dapat menyelesaikan sebuah pekerjaan dalam 6 hari, sedangkan Budi dalam 3 hari. Jika bekerja bersama, pekerjaan itu selesai dalam ...",
+      "options": [
+        "1,5 hari",
+        "2 hari",
+        "2,5 hari",
+        "3 hari",
+        "4,5 hari"
+      ],
+      "answer": "B",
+      "hint": "Dalam sehari, Andi menyelesaikan 1/6 pekerjaan dan Budi 1/3.",
+      "explanation": "Sehari bersama: 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 pekerjaan. Jadi seluruh pekerjaan selesai dalam 2 hari.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-jarak-waktu",
+      "topic": "Aritmetika",
+      "prompt": "Sebuah bus berangkat pukul 07.30 dan menempuh jarak 150 km dengan kecepatan rata-rata 60 km/jam. Bus tiba pukul ...",
+      "options": [
+        "09.00",
+        "09.30",
+        "10.00",
+        "10.30",
+        "11.00"
+      ],
+      "answer": "C",
+      "hint": "Waktu = jarak ÷ kecepatan.",
+      "explanation": "150 ÷ 60 = 2,5 jam = 2 jam 30 menit. Pukul 07.30 + 2 jam 30 menit = 10.00.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-perbandingan-umur",
+      "topic": "Perbandingan",
+      "prompt": "Perbandingan umur ayah dan anaknya 7 : 2. Selisih umur mereka 30 tahun. Umur anak adalah ...",
+      "options": [
+        "10 tahun",
+        "12 tahun",
+        "14 tahun",
+        "15 tahun",
+        "18 tahun"
+      ],
+      "answer": "B",
+      "hint": "Selisih perbandingannya 7 − 2 = 5 bagian.",
+      "explanation": "5 bagian = 30 tahun, jadi 1 bagian = 6 tahun. Umur anak 2 × 6 = 12 tahun (ayah 42 tahun).",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-sinonim-nirmala",
+      "topic": "Sinonim",
+      "prompt": "NIRMALA = ...",
+      "options": [
+        "Kusam",
+        "Bersih",
+        "Megah",
+        "Tenang",
+        "Sakti"
+      ],
+      "answer": "B",
+      "hint": "Kata ini sering dipakai untuk sesuatu yang tanpa noda.",
+      "explanation": "Menurut KBBI, nirmala berarti bebas dari noda atau cacat; bersih; suci.",
+      "source": "KBBI",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-antonim-konkaf",
+      "topic": "Antonim",
+      "prompt": "KONKAF >< ...",
+      "options": [
+        "Cekung",
+        "Cembung",
+        "Datar",
+        "Lurus",
+        "Miring"
+      ],
+      "answer": "B",
+      "hint": "Ingat dua jenis lensa: konkaf dan konveks.",
+      "explanation": "Konkaf berarti cekung. Lawan katanya konveks, yaitu cembung. Pilihan Cekung adalah sinonim, jebakan yang sering muncul.",
+      "source": "KBBI",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-analogi-haus",
+      "topic": "Analogi",
+      "prompt": "HAUS : MINUM = LAPAR : ...",
+      "options": [
+        "Makan",
+        "Kenyang",
+        "Nasi",
+        "Perut",
+        "Lemas"
+      ],
+      "answer": "A",
+      "hint": "Apa yang dilakukan untuk mengatasi rasa haus?",
+      "explanation": "Rasa haus diatasi dengan minum; rasa lapar diatasi dengan makan. Kenyang adalah hasilnya, bukan tindakannya.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-silogisme-skb",
+      "topic": "Logika",
+      "prompt": "Semua peserta yang lulus SKD mengikuti SKB. Sebagian peserta dari Kota A lulus SKD. Kesimpulan yang tepat adalah ...",
+      "options": [
+        "Semua peserta dari Kota A mengikuti SKB",
+        "Sebagian peserta dari Kota A mengikuti SKB",
+        "Tidak ada peserta dari Kota A yang mengikuti SKB",
+        "Semua peserta SKB berasal dari Kota A",
+        "Tidak dapat ditarik kesimpulan"
+      ],
+      "answer": "B",
+      "hint": "Peserta Kota A yang lulus SKD termasuk kelompok \"semua yang lulus SKD\".",
+      "explanation": "Sebagian peserta Kota A lulus SKD, dan semua yang lulus SKD mengikuti SKB. Maka sebagian peserta Kota A (yang lulus) mengikuti SKB.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-modus-tollens",
+      "topic": "Logika",
+      "prompt": "Jika hujan turun, jalan menjadi basah. Jalan tidak basah. Kesimpulannya ...",
+      "options": [
+        "Hujan turun",
+        "Hujan tidak turun",
+        "Jalan menjadi licin",
+        "Hujan turun, tetapi jalan kering",
+        "Tidak dapat ditarik kesimpulan"
+      ],
+      "answer": "B",
+      "hint": "Jika P maka Q. Bukan Q, maka ...",
+      "explanation": "Pola modus tollens: jika P maka Q; bukan Q; jadi bukan P. Jalan tidak basah berarti hujan tidak turun.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-figural-panah",
+      "topic": "Figural",
+      "prompt": "→  ↓  ←  ↑  →  ↓  ... Gambar berikutnya adalah ...",
+      "options": [
+        "→",
+        "↓",
+        "←",
+        "↑",
+        "↗"
+      ],
+      "answer": "C",
+      "hint": "Panah berputar dengan sudut yang sama setiap langkah.",
+      "explanation": "Panah berputar 90° searah jarum jam: kanan, bawah, kiri, atas, lalu berulang. Setelah bawah datang kiri (←).",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-hitung-pecahan",
+      "topic": "Aritmetika",
+      "prompt": "0,25 × 48 + 3/4 × 16 = ...",
+      "options": [
+        "18",
+        "20",
+        "24",
+        "28",
+        "32"
+      ],
+      "answer": "C",
+      "hint": "0,25 sama dengan 1/4.",
+      "explanation": "0,25 × 48 = 12 dan 3/4 × 16 = 12. Jumlahnya 24.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tiu",
+      "id": "tiu-persen-kenaikan",
+      "topic": "Persentase",
+      "prompt": "Jumlah pelamar suatu formasi naik dari 800 menjadi 1.000 orang. Persentase kenaikannya adalah ...",
+      "options": [
+        "20%",
+        "22,5%",
+        "25%",
+        "30%",
+        "80%"
+      ],
+      "answer": "C",
+      "hint": "Kenaikan dibagi jumlah awal, bukan jumlah akhir.",
+      "explanation": "Kenaikan 200 orang. 200 ÷ 800 = 0,25 = 25%. Bila dibagi 1.000 hasilnya 20%, jebakan yang umum.",
+      "source": null,
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-lansia-formulir",
+      "topic": "Pelayanan publik",
+      "prompt": "Seorang warga lansia kebingungan mengisi formulir daring di loket Anda, sementara antrean cukup panjang. Sikap Anda ...",
+      "options": [
+        "Membantunya mengisi formulir dengan sabar sambil meminta rekan membantu melayani antrean",
+        "Menjelaskan langkah singkat, lalu memintanya mencoba sendiri di kursi tunggu",
+        "Mengarahkannya ke petugas informasi",
+        "Memintanya menelepon keluarga untuk membantu",
+        "Memintanya kembali besok saat loket sepi"
+      ],
+      "scores": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "hint": "Cari pilihan yang membantu warga tanpa menelantarkan antrean.",
+      "explanation": "Nilai tertinggi diberikan pada sikap yang menuntaskan kebutuhan warga sekaligus menjaga layanan bagi yang lain. Menunda layanan (kembali besok) bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-tim-lintas-bidang",
+      "topic": "Jejaring kerja",
+      "prompt": "Anda ditugaskan dalam tim lintas bidang dengan anggota yang belum Anda kenal. Sikap Anda ...",
+      "options": [
+        "Menunggu ketua tim membagi tugas, lalu mengerjakan bagian sendiri",
+        "Bekerja sendiri agar tidak bergantung pada orang lain",
+        "Memperkenalkan diri, mempelajari peran tiap anggota, dan mengusulkan cara koordinasi",
+        "Hanya berkomunikasi dengan anggota dari bidang yang sama",
+        "Bertanya tentang tugas kepada anggota yang paling berpengalaman"
+      ],
+      "scores": [
+        3,
+        1,
+        5,
+        2,
+        4
+      ],
+      "hint": "Jejaring kerja dinilai dari inisiatif membangun kerja sama.",
+      "explanation": "Pilihan terbaik membangun hubungan dan koordinasi sejak awal. Bekerja sendiri justru mengabaikan tujuan tim.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-adat-berbeda",
+      "topic": "Sosial budaya",
+      "prompt": "Anda ditempatkan di daerah dengan adat dan bahasa yang berbeda dari daerah asal Anda. Sikap Anda ...",
+      "options": [
+        "Mengajukan pindah tugas ke daerah asal",
+        "Menyesuaikan diri seperlunya untuk urusan pekerjaan",
+        "Bergaul terutama dengan pegawai dari daerah asal yang sama",
+        "Mempelajari adat dan bahasa setempat serta ikut dalam kegiatan warga",
+        "Menghormati adat setempat walau belum ikut kegiatan warga"
+      ],
+      "scores": [
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "hint": "Sosial budaya menilai kemampuan beradaptasi dan menghargai keberagaman.",
+      "explanation": "Mempelajari dan ikut serta dalam kehidupan warga menunjukkan adaptasi aktif. Menghormati tanpa terlibat masih baik, sedangkan menghindar bernilai rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-aplikasi-baru",
+      "topic": "Teknologi informasi",
+      "prompt": "Instansi Anda mulai memakai aplikasi persuratan elektronik, tetapi Anda belum terbiasa. Sikap Anda ...",
+      "options": [
+        "Meminta rekan yang lebih paham mengajari langkah dasarnya",
+        "Mempelajari panduan, berlatih, dan bertanya kepada pengelola aplikasi bila kesulitan",
+        "Tetap memakai surat kertas karena lebih nyaman",
+        "Memakai aplikasi hanya bila diminta atasan",
+        "Menunggu pelatihan resmi sebelum memakainya"
+      ],
+      "scores": [
+        4,
+        5,
+        1,
+        2,
+        3
+      ],
+      "hint": "Teknologi informasi menilai kemauan belajar dan memanfaatkan teknologi untuk kerja.",
+      "explanation": "Belajar mandiri lalu bertanya pada pengelola adalah sikap paling proaktif. Bertahan pada cara lama bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-selesai-cepat",
+      "topic": "Profesionalisme",
+      "prompt": "Pekerjaan Anda selesai lebih cepat dari jadwal, sementara jam kerja masih tersisa. Sikap Anda ...",
+      "options": [
+        "Pulang lebih awal karena pekerjaan sudah selesai",
+        "Beristirahat sampai jam kerja usai",
+        "Mengerjakan tugas berikutnya tanpa memeriksa ulang",
+        "Melaporkan hasil kepada atasan dan menunggu arahan",
+        "Memeriksa ulang hasil, melaporkannya, lalu mengerjakan tugas berikutnya atau membantu rekan"
+      ],
+      "scores": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hint": "Profesional berarti teliti dan memanfaatkan waktu kerja.",
+      "explanation": "Memeriksa ulang menjaga mutu, lalu waktu tersisa dipakai produktif. Meninggalkan jam kerja bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-pesan-kebencian",
+      "topic": "Antiradikalisme",
+      "prompt": "Di grup percakapan kantor, seorang rekan membagikan pesan yang mengajak membenci kelompok agama tertentu. Sikap Anda ...",
+      "options": [
+        "Keluar dari grup agar tidak terlibat",
+        "Mengingatkannya dengan baik, menjelaskan bahayanya, dan melapor ke atasan bila berlanjut",
+        "Diam saja karena itu urusan pribadi",
+        "Meneruskan pesan itu ke grup lain untuk didiskusikan",
+        "Tidak meneruskan pesan dan mengingatkan anggota lain agar tidak terpengaruh"
+      ],
+      "scores": [
+        3,
+        5,
+        2,
+        1,
+        4
+      ],
+      "hint": "Antiradikalisme menilai keberanian mencegah penyebaran paham kebencian.",
+      "explanation": "Menegur dengan baik dan melapor bila berlanjut mencegah kebencian menyebar. Meneruskan pesan justru ikut menyebarkannya.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-pemohon-marah",
+      "topic": "Pelayanan publik",
+      "prompt": "Seorang pemohon marah karena berkasnya ditolak akibat dokumen kurang lengkap. Sikap Anda ...",
+      "options": [
+        "Menerima berkas meski kurang agar tidak terjadi keributan",
+        "Meminta pemohon menunggu sampai tenang",
+        "Mendengarkan keluhannya dengan tenang, menjelaskan dokumen yang kurang, dan memberi daftarnya secara tertulis",
+        "Menjelaskan aturan secara singkat dan memintanya melengkapi dokumen",
+        "Memanggil atasan agar atasan yang menjelaskan"
+      ],
+      "scores": [
+        1,
+        2,
+        5,
+        4,
+        3
+      ],
+      "hint": "Tetap patuh aturan, tetapi pastikan pemohon tahu persis yang harus dilengkapi.",
+      "explanation": "Pelayan publik tetap tenang, taat aturan, dan memberi solusi yang jelas. Melanggar aturan demi menghindari keributan bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-ubah-tanggal",
+      "topic": "Profesionalisme",
+      "prompt": "Atasan meminta Anda mengubah tanggal pada laporan agar tampak selesai tepat waktu. Sikap Anda ...",
+      "options": [
+        "Menuruti karena itu perintah atasan",
+        "Menolak dengan sopan, menjelaskan risikonya, dan menawarkan laporan jujur beserta alasan keterlambatan",
+        "Meminta waktu untuk memikirkannya",
+        "Mengerjakannya sambil meminta agar ini yang terakhir",
+        "Menolak dengan sopan"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "hint": "Perintah atasan tidak membenarkan pemalsuan data.",
+      "explanation": "Menolak memalsukan data sambil memberi jalan keluar yang jujur adalah sikap paling profesional. Menuruti perintah yang melanggar aturan bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-beda-pendapat",
+      "topic": "Jejaring kerja",
+      "prompt": "Dalam rapat, rekan satu tim berbeda pendapat tajam dengan Anda. Sikap Anda ...",
+      "options": [
+        "Tetap memaksakan pendapat Anda",
+        "Diam, lalu membahasnya dengan rekan lain di luar rapat",
+        "Mengalah agar rapat cepat selesai",
+        "Menyampaikan pendapat Anda dengan data, lalu menyerahkan keputusan ke forum",
+        "Mendengarkan alasannya, membandingkan data, dan mencari titik temu demi tujuan tim"
+      ],
+      "scores": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hint": "Pilih sikap yang paling membuka jalan ke keputusan terbaik bagi tim.",
+      "explanation": "Mendengarkan dan mencari titik temu berbasis data menjaga hubungan sekaligus mutu keputusan. Memaksakan pendapat bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "tkp",
+      "id": "tkp-surel-phishing",
+      "topic": "Teknologi informasi",
+      "prompt": "Anda menerima surel yang mengaku dari bagian TI dan meminta kata sandi akun kantor melalui sebuah tautan. Sikap Anda ...",
+      "options": [
+        "Membuka tautannya tetapi tidak mengisi apa pun",
+        "Bertanya kepada rekan apakah mereka menerima surel serupa",
+        "Mengisi kata sandi karena mengira itu permintaan resmi",
+        "Tidak membuka tautan, memastikan ke bagian TI lewat saluran resmi, dan melaporkan surel itu",
+        "Tidak membuka tautan dan menghapus surel itu"
+      ],
+      "scores": [
+        2,
+        3,
+        1,
+        5,
+        4
+      ],
+      "hint": "Bagian TI resmi tidak pernah meminta kata sandi lewat tautan.",
+      "explanation": "Melapor membantu instansi menghentikan penipuan (phishing) sebelum ada korban. Menyerahkan kata sandi bernilai paling rendah.",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-jenis-asn",
+      "topic": "Wawasan ASN",
+      "prompt": "Menurut Undang-Undang Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara, pegawai ASN terdiri atas ...",
+      "options": [
+        "PNS dan tenaga honorer",
+        "PNS dan PPPK",
+        "PNS, anggota TNI, dan anggota Polri",
+        "PPPK dan tenaga alih daya",
+        "PNS dan pegawai BUMN"
+      ],
+      "answer": "B",
+      "hint": "Dua jenis pegawai: satu berstatus tetap, satu dengan perjanjian kerja.",
+      "explanation": "Pegawai ASN terdiri atas Pegawai Negeri Sipil (PNS) dan Pegawai Pemerintah dengan Perjanjian Kerja (PPPK).",
+      "source": "UU Nomor 20 Tahun 2023 tentang ASN",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-berakhlak",
+      "topic": "Nilai dasar ASN",
+      "prompt": "Nilai dasar ASN BerAKHLAK terdiri atas Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan ...",
+      "options": [
+        "Kreatif",
+        "Kolaboratif",
+        "Komunikatif",
+        "Kooperatif",
+        "Konsisten"
+      ],
+      "answer": "B",
+      "hint": "Huruf terakhir K: membangun kerja sama yang sinergis.",
+      "explanation": "BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.",
+      "source": "UU Nomor 20 Tahun 2023 tentang ASN; SE MenPANRB Nomor 20 Tahun 2021",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-akuntabel",
+      "topic": "Nilai dasar ASN",
+      "prompt": "Perilaku yang mencerminkan nilai Akuntabel adalah ...",
+      "options": [
+        "Melaksanakan tugas dengan jujur, bertanggung jawab, cermat, disiplin, dan berintegritas tinggi",
+        "Terus belajar dan mengembangkan kapabilitas",
+        "Menghargai setiap orang apa pun latar belakangnya",
+        "Cepat menyesuaikan diri menghadapi perubahan",
+        "Memberi kesempatan kepada berbagai pihak untuk berkontribusi"
+      ],
+      "answer": "A",
+      "hint": "Pilihan lain adalah panduan perilaku nilai BerAKHLAK yang lain. Cari yang berkaitan dengan kejujuran dan integritas.",
+      "explanation": "Pilihan lain adalah panduan perilaku nilai lain: Kompeten (terus belajar), Harmonis (menghargai setiap orang), Adaptif (menyesuaikan diri), dan Kolaboratif (memberi kesempatan berkontribusi).",
+      "source": "SE MenPANRB Nomor 20 Tahun 2021",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-employer-branding",
+      "topic": "Nilai dasar ASN",
+      "prompt": "Employer branding ASN yang diluncurkan bersama nilai dasar BerAKHLAK adalah ...",
+      "options": [
+        "Kerja, Kerja, Kerja",
+        "Bangga Melayani Bangsa",
+        "Melayani dengan Hati",
+        "ASN Bersih dan Melayani",
+        "Satu Data Indonesia"
+      ],
+      "answer": "B",
+      "hint": "Ungkapan ini menekankan kebanggaan menjadi abdi negara, bukan slogan kerja atau program data.",
+      "explanation": "Core values BerAKHLAK diluncurkan bersama employer branding \"Bangga Melayani Bangsa\".",
+      "source": "SE MenPANRB Nomor 20 Tahun 2021",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-uu-pelayanan-publik",
+      "topic": "Pelayanan publik",
+      "prompt": "Undang-undang yang mengatur penyelenggaraan pelayanan publik adalah ...",
+      "options": [
+        "UU Nomor 14 Tahun 2008",
+        "UU Nomor 25 Tahun 2009",
+        "UU Nomor 20 Tahun 2023",
+        "UU Nomor 30 Tahun 2014",
+        "UU Nomor 23 Tahun 2014"
+      ],
+      "answer": "B",
+      "hint": "Terbit setahun setelah UU Keterbukaan Informasi Publik.",
+      "explanation": "UU 25/2009 tentang Pelayanan Publik. UU 14/2008 tentang Keterbukaan Informasi Publik, UU 20/2023 tentang ASN, UU 30/2014 tentang Administrasi Pemerintahan, UU 23/2014 tentang Pemerintahan Daerah.",
+      "source": "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-uu-kip",
+      "topic": "Keterbukaan informasi",
+      "prompt": "Hak setiap orang untuk memperoleh informasi publik dari badan publik diatur dalam ...",
+      "options": [
+        "UU Nomor 25 Tahun 2009",
+        "UU Nomor 20 Tahun 2023",
+        "UU Nomor 14 Tahun 2008",
+        "UU Nomor 30 Tahun 2014",
+        "UU Nomor 37 Tahun 2008"
+      ],
+      "answer": "C",
+      "hint": "Undang-undang ini dikenal dengan singkatan KIP.",
+      "explanation": "UU 14/2008 tentang Keterbukaan Informasi Publik menjamin hak memperoleh informasi publik. UU 37/2008 mengatur Ombudsman RI.",
+      "source": "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-ombudsman",
+      "topic": "Pelayanan publik",
+      "prompt": "Lembaga negara yang berwenang mengawasi penyelenggaraan pelayanan publik, termasuk menerima laporan maladministrasi, adalah ...",
+      "options": [
+        "Komisi Pemberantasan Korupsi",
+        "Ombudsman Republik Indonesia",
+        "Badan Pemeriksa Keuangan",
+        "Komnas HAM",
+        "Badan Kepegawaian Negara"
+      ],
+      "answer": "B",
+      "hint": "Lembaga ini diatur UU Nomor 37 Tahun 2008.",
+      "explanation": "Ombudsman RI mengawasi penyelenggaraan pelayanan publik dan menerima laporan dugaan maladministrasi dari masyarakat.",
+      "source": "UU Nomor 37 Tahun 2008 tentang Ombudsman RI",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-maladministrasi",
+      "topic": "Pelayanan publik",
+      "prompt": "Contoh maladministrasi dalam pelayanan publik adalah ...",
+      "options": [
+        "Menolak berkas yang belum memenuhi persyaratan tertulis",
+        "Meminta imbalan di luar biaya resmi",
+        "Mengumumkan standar pelayanan di loket",
+        "Melayani sesuai nomor antrean",
+        "Memberi informasi persyaratan secara lengkap"
+      ],
+      "answer": "B",
+      "hint": "Pilihan lain justru kewajiban penyelenggara. Cari perbuatan yang menguntungkan petugas secara pribadi.",
+      "explanation": "Meminta imbalan uang, barang, atau jasa di luar ketentuan termasuk maladministrasi. Menolak berkas yang memang tidak lengkap justru sesuai aturan.",
+      "source": "UU Nomor 37 Tahun 2008 tentang Ombudsman RI",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-standar-pelayanan",
+      "topic": "Pelayanan publik",
+      "prompt": "Penyelenggara pelayanan publik wajib menyusun dan menetapkan ... sebagai tolok ukur penyelenggaraan pelayanan.",
+      "options": [
+        "Rencana strategis",
+        "Standar pelayanan",
+        "Anggaran pelayanan",
+        "Struktur organisasi",
+        "Laporan kinerja tahunan"
+      ],
+      "answer": "B",
+      "hint": "Isinya antara lain persyaratan, prosedur, waktu, dan biaya layanan.",
+      "explanation": "UU Pelayanan Publik mewajibkan penyelenggara menyusun dan menetapkan standar pelayanan, yang memuat antara lain persyaratan, prosedur, jangka waktu, dan biaya.",
+      "source": "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-netralitas",
+      "topic": "Wawasan ASN",
+      "prompt": "Sikap ASN yang sesuai asas netralitas menjelang pemilu adalah ...",
+      "options": [
+        "Ikut kampanye dengan memakai atribut dinas",
+        "Menggunakan hak pilih, tetapi tidak berpihak dalam tugas dan tidak ikut kampanye",
+        "Membagikan materi kampanye di grup kantor",
+        "Menjadi pengurus partai politik",
+        "Menyatakan dukungan kepada calon lewat akun media sosial instansi"
+      ],
+      "answer": "B",
+      "hint": "Netral bukan berarti golput. Bedakan sikap pribadi di bilik suara dengan sikap saat bertugas.",
+      "explanation": "Asas netralitas: ASN tidak berpihak dari segala bentuk pengaruh dan tidak memihak kepentingan politik siapa pun. Hak pilih tetap dipakai secara pribadi.",
+      "source": "UU Nomor 20 Tahun 2023 tentang ASN (asas netralitas)",
+      "origin": "Redaksi"
+    },
+    {
+      "set": "skb",
+      "id": "skb-materi-skb",
+      "topic": "Seleksi CPNS",
+      "prompt": "Dalam seleksi CPNS, materi SKB berbasis CAT pada umumnya disusun berdasarkan ...",
+      "options": [
+        "Materi TWK yang diulang",
+        "Kompetensi teknis jabatan yang dilamar",
+        "Nilai rapor sekolah",
+        "Pilihan topik dari peserta",
+        "Jumlah pendaftar di formasi tersebut"
+      ],
+      "answer": "B",
+      "hint": "SKB menguji kesesuaian peserta dengan jabatannya.",
+      "explanation": "SKB mengukur kompetensi bidang sesuai kebutuhan jabatan. Kisi-kisinya disusun instansi pembina jabatan dan diumumkan bersama jadwal seleksi.",
+      "source": "Ketentuan seleksi CPNS (KepmenPANRB yang berlaku setiap tahun)",
+      "origin": "Redaksi"
+    }
+  ]
+}

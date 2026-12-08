@@ -3,7 +3,8 @@
 // diawali kelas root template itu sendiri.
 //   templates/base     -> .tpl        (wrapper semua halaman)
 //   templates/<key>    -> .tpl-<key>
-// File font (@font-face) dikecualikan karena tidak memuat selector.
+// File font (@font-face) dikecualikan karena tidak memuat selector. Langkah
+// @keyframes (from, to, 50%) juga bukan selector elemen, jadi diabaikan.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -18,6 +19,8 @@ function cssFiles(dir: string): string[] {
   })
 }
 
+const KEYFRAME_STEP = /^(from|to|\d+(\.\d+)?%)$/
+
 /** Selector dari teks CSS: bagian sebelum '{' yang bukan at-rule (@media, @supports, ...). */
 function selectors(css: string): string[] {
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -25,7 +28,7 @@ function selectors(css: string): string[] {
   for (const match of clean.matchAll(/([^{};]+)\{/g)) {
     const prelude = (match[1] ?? '').trim()
     if (prelude === '' || prelude.startsWith('@')) continue
-    result.push(...prelude.split(',').map((s) => s.trim()))
+    result.push(...prelude.split(',').map((s) => s.trim()).filter((s) => !KEYFRAME_STEP.test(s)))
   }
   return result
 }
@@ -49,5 +52,7 @@ describe('CSS template dibatasi kelas root', () => {
   it('pemeriksa selector menangkap CSS yang bocor', () => {
     expect(selectors('.tpl-magazine a { color: red } body, .x { margin: 0 } @media (min-width: 1px) { .tpl p { x: y } }'))
       .toEqual(['.tpl-magazine a', 'body', '.x', '.tpl p'])
+    expect(selectors('@keyframes x { from { opacity: 0 } 50%, 75.5% { opacity: .5 } to { opacity: 1 } } p { x: y }'))
+      .toEqual(['p'])
   })
 })

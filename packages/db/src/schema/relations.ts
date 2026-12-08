@@ -153,6 +153,7 @@ export const relations = defineRelations(schema, (r) => ({
 		}),
 		menus: r.many.menus(),
 		pages: r.many.pages(),
+		practiceQuestions: r.many.practiceQuestions(),
 		redirects: r.many.redirects(),
 		revenueProperties: r.many.revenueProperties(),
 		siteDomains: r.one.siteDomains(),
@@ -291,6 +292,12 @@ export const relations = defineRelations(schema, (r) => ({
 		menuItems: r.many.menuItems(),
 		site: r.one.sites({
 			from: r.pages.siteId,
+			to: r.sites.id
+		}),
+	},
+	practiceQuestions: {
+		site: r.one.sites({
+			from: r.practiceQuestions.siteId,
 			to: r.sites.id
 		}),
 	},

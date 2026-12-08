@@ -1,0 +1,49 @@
+// Latihan soal per site (ADR-014): konfigurasi dari
+// scripts/sites/<kode>/practice.json (di-bundle lewat nitro.serverAssets),
+// soal dari tabel practice_questions. Halaman ber-viewKey 'practice' mendapat
+// vm.practice berisi satu sesi soal acak per jenis tes; tanpa file, tanpa
+// soal, atau konfigurasi tidak sah = halaman biasa (dicatat ke log).
+import { PRACTICE_VIEW_KEY, SITE_PRACTICE_FILE, buildPracticeView, createPracticeRepository, parsePracticeConfig, type PracticeConfig } from '@framework/core'
+import type { PageViewModel } from '@framework/template-kit'
+import { useDatabase } from './database'
+import { log } from './log'
+
+/** Per proses: file ikut image, jadi hanya berubah saat deploy. */
+const cache = new Map<string, Promise<PracticeConfig | null>>()
+
+async function load(siteCode: string): Promise<PracticeConfig | null> {
+  const raw: unknown = await useStorage('assets:sites').getItem(`${siteCode}:${SITE_PRACTICE_FILE}`)
+  if (raw === null || raw === undefined) return null
+  // Driver aset bisa mengembalikan objek (sudah di-parse), string, atau bytes.
+  const value = typeof raw === 'string' ? JSON.parse(raw)
+    : raw instanceof Uint8Array ? JSON.parse(new TextDecoder().decode(raw))
+      : raw
+  return parsePracticeConfig(value, siteCode)
+}
+
+function loadConfig(siteCode: string): Promise<PracticeConfig | null> {
+  // Dev: file bisa diubah sambil server jalan, jadi tidak di-cache.
+  if (import.meta.dev) return load(siteCode)
+  let pending = cache.get(siteCode)
+  if (!pending) {
+    pending = load(siteCode)
+    cache.set(siteCode, pending)
+  }
+  return pending
+}
+
+/** Isi vm.practice bila halaman memakai viewKey 'practice'. */
+export async function attachPractice(vm: PageViewModel, site: { id: string, code: string }, requestId?: string): Promise<void> {
+  if (vm.view !== 'page' || vm.viewKey !== PRACTICE_VIEW_KEY) return
+  const context = { id: requestId, site: site.code }
+  try {
+    const config = await loadConfig(site.code)
+    if (!config) return log('warn', 'practice config missing', context)
+    const practice = buildPracticeView(config, await createPracticeRepository(useDatabase()).sample(site.id, config))
+    if (practice) vm.practice = practice
+    else log('warn', 'practice questions missing', context)
+  } catch (error) {
+    cache.delete(site.code)
+    log('error', 'practice failed', { ...context, error: error instanceof Error ? error.message : String(error) })
+  }
+}

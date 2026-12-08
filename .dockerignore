@@ -21,3 +21,5 @@ playwright-report
 .vscode
 .claude
 docs/tutorial.md
+# Soal impor dari pihak ketiga (lihat .gitignore)
+**/*.local.json

@@ -21,6 +21,7 @@ import { useRepositories } from '../utils/database'
 import { usePageBuilder } from '../utils/pages'
 import { resolveSiteTheme } from '../utils/templates'
 import { isPreviewPath, preparePreview } from '../utils/theme-preview'
+import { attachPractice } from '../utils/site-practice'
 import { useSiteMode } from '../utils/site-mode'
 import { log } from '../utils/log'
 
@@ -73,6 +74,7 @@ export default defineEventHandler(async (event) => {
     })
     if (built.kind === 'redirect') return sendRedirect(event, built.location, built.status)
     for (const issue of built.issues) log('warn', 'page issue', { id: event.context.requestId, site: site.code, path: url.pathname, issue })
+    await attachPractice(built.page.vm, site, event.context.requestId)
     event.context.theme = theme
     event.context.page = { status: built.status, ...built.page }
     // TTL cache = batas keterlambatan artikel terjadwal (utils/cache-control.ts).
