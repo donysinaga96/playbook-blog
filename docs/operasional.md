@@ -51,11 +51,26 @@ otomatis setiap deploy) mengikuti bagian Restore.
 /srv/blog/bin/tools site:domain --site <kode> --add <domain> --primary
 /srv/blog/bin/tools media:variants --dry-run                        # gambar yang belum punya varian srcset
 /srv/blog/bin/tools media:variants                                  # buat varian WebP 320-1600 px
+/srv/blog/bin/tools practice:import --site <kode> [--publish]       # soal latihan bawaan ke database
 /srv/blog/bin/tools size                                            # ukuran database
 /srv/blog/bin/tools psql                                            # konsol (hati-hati)
 ```
 
 `media:variants` dijalankan sekali setelah deploy yang membawa migration 0006 (varian gambar), lalu sesekali untuk gambar hasil AI. Upload lewat admin sudah membuat varian sendiri. Aman diulang: media yang sudah punya varian dilewati.
+
+## Arena latihan soal (ADR-014)
+
+Setelah deploy yang membawa migration 0009 (`practice_questions`; `bin/deploy` menjalankan migrate sendiri):
+
+1. Soal bawaan redaksi (50 soal, ber-dasar hukum), langsung tayang:
+   `bin/tools practice:import --site beritakonoha --publish`. Aman diulang (id sama = diperbarui).
+2. Admin produksi → Halaman → Latihan Ujian CPNS → **Varian tampilan** = `practice`, simpan. Sebelum diubah halaman tampil seperti biasa, jadi urutan 1 lalu 2 aman.
+3. Soal dari sumber pihak ketiga (file `practice-*.local.json`, tidak di-commit) **jangan** dipublikasikan sebelum hak tayang dan kuncinya diperiksa pemilik proyek. Impor sebagai DRAFT lewat stdin, tanpa `--publish`:
+   `ssh <vps> "/srv/blog/bin/tools practice:import --site beritakonoha --file -" < practice-drive.local.json`
+   Menerbitkannya nanti: ulangi perintah itu dengan `--publish`.
+4. Cek `https://beritakonoha.id/p/latihan-cpns` di lebar 360 dan 1280 px; cache publik Cloudflare menahan perubahan sampai TTL habis.
+
+Rollback varian: kembalikan Varian tampilan ke kosong; tabel soal boleh dibiarkan.
 
 ## Domain baru untuk site
 

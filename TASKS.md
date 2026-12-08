@@ -441,6 +441,7 @@ Dicatat 22 Nov 2026 atas permintaan pemilik proyek, setelah task lokal M5 selesa
   - [ ] Pemilik proyek memastikan hak menayangkan soal Drive (materi pihak ketiga) dan memeriksa contoh kuncinya (kunci sumber tidak diverifikasi)
   - [ ] Pemilik proyek meninjau isi soal dan nada pemandu
   - [ ] Setelah deploy: `tools migrate`, lalu `tools practice:import --site beritakonoha --publish`; soal Drive lewat `--file -` (stdin), tanpa `--publish` sampai hak pakainya jelas
+    - Langkah rinci ditulis di [docs/operasional.md](docs/operasional.md#arena-latihan-soal-adr-014) (8 Des 2026); belum dijalankan di produksi
   - [ ] Setelah deploy: ubah Varian tampilan halaman Latihan Ujian CPNS di admin produksi menjadi `practice`; pertimbangkan merapikan paragraf pembuka halaman (kini tampil di bawah arena)
 - [x] Celah dari penyiapan Berita Konoha (dikerjakan 22 Nov 2026; pipeline hijau pada eeb9ed8):
   - [x] Tautan di halaman dan artikel: block `link` (http(s) dan `mailto:`) di body versi 2; v1 tetap sah tanpa migrasi; editor admin, template base, kontrak agent diperbarui. Halaman Latihan CPNS dan Kontak Berita Konoha kini memakai tautan
