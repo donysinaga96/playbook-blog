@@ -80,6 +80,15 @@ export const referenceSchema = z.strictObject({
   kind: z.enum(REFERENCE_KINDS).default('ARTICLE'),
 })
 
+/**
+ * Caption untuk dibagikan ke media sosial setelah artikel tayang (docs/social-auto-post).
+ * Teks polos tanpa URL: URL kanonik ditambahkan worker saat publish. Batas di sini
+ * longgar (bentuk saja); batas ketat 400 dan aturan gaya ada di pre-insert.ts.
+ */
+export const socialSchema = z.strictObject({
+  threads: z.string().trim().min(1).max(430).optional(),
+})
+
 export const generatedPayloadSchema = z
   .strictObject({
     version: z.literal(GENERATED_PAYLOAD_VERSION),
@@ -109,6 +118,8 @@ export const generatedPayloadSchema = z
         description: z.string().trim().min(1).max(320).optional(),
       })
       .default({}),
+    /** Opsional; payload lama tanpa field ini tetap sah. */
+    social: socialSchema.optional(),
   })
   .superRefine((p, ctx) => {
     const keys = new Set<string>()
@@ -145,6 +156,7 @@ export const generatedPayloadSchema = z
   })
 
 export type GeneratedPayload = z.output<typeof generatedPayloadSchema>
+export type GeneratedSocial = z.output<typeof socialSchema>
 export type GeneratedImage = z.output<typeof generatedImageSchema>
 export type GeneratedReference = z.output<typeof referenceSchema>
 

@@ -85,6 +85,7 @@ Kalau baris dengan `external_id` itu sudah diputuskan, `UPDATE` tidak mengubah a
 | `body` | ya | `{ "version": 3, "blocks": [...] }` (versi 1 dan 2 tetap diterima: v1 tanpa tautan, v2 tanpa lembar Intinya), minimal satu block |
 | `references` | tidak | Daftar sumber (lihat di bawah), maks 100. Kosong = peringatan di approval |
 | `seo` | tidak | `{ "title": maks 200, "description": maks 320 }` |
+| `social` | tidak | `{ "threads": "..." }`: caption Threads (teks polos tanpa URL, maks 400 karakter, tanpa frasa klise; aturan di `docs/social-auto-post/gaya-penulisan-caption.md`). Belum dipakai saat approve; antrean posting menyusul di Fase 2 |
 
 Field yang tidak dikenal ditolak, termasuk `status` dan `published_at`. Keduanya keputusan pemilik proyek.
 

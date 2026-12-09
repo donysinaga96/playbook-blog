@@ -5,7 +5,8 @@
 // agent_note, dan file gambar lokal (isi = JPEG/PNG/WebP sah, ekstensi
 // sesuai, maks 10 MB, sampul 16:9).
 //
-//   pnpm --filter @framework/web articles:check --site <kode> <folder-run>
+//   pnpm --filter @framework/web articles:check --site <kode> [--social] <folder-run>
+//   --social: caption Threads (payload.social.threads) wajib ada; dipakai setelah langkah caption.
 //
 // Bentuk folder run (satu subfolder per artikel):
 //   <folder-run>/<slug>/payload.json     payload v1 (wajib)
@@ -20,11 +21,11 @@ import { basename, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { MAX_IMAGE_BYTES, preInsertIssues, sniffImage, type PreInsertIssue } from '@framework/core'
 
-const { values, positionals } = parseArgs({ options: { site: { type: 'string' } }, allowPositionals: true })
+const { values, positionals } = parseArgs({ options: { site: { type: 'string' }, social: { type: 'boolean', default: false } }, allowPositionals: true })
 const site = values.site
 const runDir = positionals[0]
 if (!site || !runDir) {
-  console.error('Pakai: articles:check --site <kode> <folder-run>')
+  console.error('Pakai: articles:check --site <kode> [--social] <folder-run>')
   process.exit(2)
 }
 
@@ -96,7 +97,7 @@ for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
   }
   const meta = JSON.parse((await readOptional(join(dir, 'meta.json'))) ?? '{}') as { length?: 'standard' | 'short' }
   const agentNote = await readOptional(join(dir, 'agent_note.txt'))
-  const result = preInsertIssues(raw, { validCategories: spec.validPostingCategorySlugs, internalHosts, length: meta.length, agentNote })
+  const result = preInsertIssues(raw, { validCategories: spec.validPostingCategorySlugs, internalHosts, length: meta.length, agentNote, requireSocial: values.social })
   const issues = result.ok ? [] : [...result.issues]
   if (result.ok) {
     issues.push(...(await imageIssues(dir, result.payload.images, result.payload.cover)))

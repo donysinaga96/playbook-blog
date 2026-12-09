@@ -26,11 +26,12 @@ Subagent diberi **path** file-file ini dan disuruh membacanya, supaya aturan tet
 | `riset-artikel` | RISET | judul, slug, `konteks.json` | `riset.json` |
 | `penulis-artikel` | TULIS | `riset.json` + spec (tanpa web) | `payload.json`, `agent_note.txt`, `meta.json` |
 | `pemeriksa-fakta` | PERIKSA | `payload.json` + sumber (konteks bersih, tidak melihat `riset.json` alasan penulis) | `periksa.json` |
+| `penulis-caption` | CAPTION | `payload.json` (sudah lulus periksa), `docs/social-auto-post/gaya-penulisan-caption.md` | `caption.json` |
 | `ilustrator-sampul` | GAMBAR | `payload.json`, fileKey + sessionId Figma | `<slug>.webp`, `gambar.json` |
 
 Rincian tiap role (tugas, format keluaran, kesalahan yang sering terjadi) ada di `references/role-*.md`; berikan path file itu di prompt subagent.
 
-Model dan effort diatur di frontmatter tiap subagent (permintaan pemilik 6 Des 2026, untuk menekan token): riset = sonnet/medium, penulis = opus/medium, pemeriksa = sonnet/high (sengaja beda model dari penulis), ilustrator = haiku/low. Jangan menimpa model atau effort lewat parameter Agent kecuali pemilik meminta. Bahan spec per role diambil dengan `scripts/spec.py` (bukan agent-spec.json utuh) dan halaman web dibaca dengan `scripts/teks.py`.
+Model dan effort diatur di frontmatter tiap subagent (permintaan pemilik 6 Des 2026, untuk menekan token): riset = sonnet/medium, penulis = opus/medium, pemeriksa = sonnet/high (sengaja beda model dari penulis), caption = sonnet/medium, ilustrator = haiku/low. Jangan menimpa model atau effort lewat parameter Agent kecuali pemilik meminta. Bahan spec per role diambil dengan `scripts/spec.py` (bukan agent-spec.json utuh) dan halaman web dibaca dengan `scripts/teks.py`.
 
 ## Alur
 
@@ -55,10 +56,18 @@ Galat → kembalikan ke penulis bersama daftar galatnya (maks 2 putaran). Masih 
 ### 3. Periksa fakta
 Jalankan `pemeriksa-fakta` dengan konteks bersih. `lulus: false` → kirim `temuan` ke penulis untuk satu kali perbaikan → `articles:check` → periksa ulang. Masih tidak lulus → **buang** (keputusan pemilik 6 Des 2026). Ringkasan hasil periksa masuk `agent_note.txt`.
 
-### 4. Gambar (hanya artikel yang lulus langkah 3)
-Gambar dibuat setelah lulus supaya kredit AI Figma tidak terbuang untuk artikel yang dibuang. Jalankan `ilustrator-sampul`, lalu jalankan `articles:check` sekali lagi (sekarang termasuk file gambar dan rasio 16:9).
+### 4. Caption Threads (hanya artikel yang lulus langkah 3)
+Rancangan: `docs/social-auto-post/`. Jalankan `penulis-caption` (kirim 5 caption terbaru yang sudah terbit bila ada). Lalu, untuk artikel itu:
+```bash
+python3 .claude/skills/tulis-artikel/scripts/gabung-caption.py .data/article-runs/<RUN_ID>/<slug>
+pnpm --filter @framework/web articles:check --site <kode> --social "$PWD/.data/article-runs/<RUN_ID>"
+```
+Galat caption → kembalikan ke `penulis-caption` bersama daftar galatnya (maks 2 putaran). Masih gagal → artikel **tetap masuk antrian tanpa caption** (hapus field `social` dari `payload.json`) dan dilaporkan; caption bukan alasan membuang artikel yang fakta dan tulisannya lulus. Langkah ini berurutan sebelum gambar, bukan paralel, karena `gabung-caption.py` dan ilustrator sama-sama menulis `payload.json`.
 
-### 5. Tulis ke produksi
+### 5. Gambar (hanya artikel yang lulus langkah 3)
+Gambar dibuat setelah lulus supaya kredit AI Figma tidak terbuang untuk artikel yang dibuang. Jalankan `ilustrator-sampul`, lalu jalankan `articles:check` sekali lagi (sekarang termasuk file gambar dan rasio 16:9). Tambahkan `--social` bila artikel itu punya caption.
+
+### 6. Tulis ke produksi
 Per artikel, berurutan:
 1. `prod.sh urls <folder>/payload.json`: status HTTP semua URL dari VPS. 200 = lulus. 404/410/5xx atau mati = ganti sumber atau hapus klaimnya (lewat penulis), jangan dimasukkan. **403 atau tanpa respons** (mis. kemensos.go.id, indonesia.go.id menolak cek otomatis) boleh dipakai hanya bila riset (`status_url: diblokir`) dan pemeriksa fakta (`hasil: diblokir`) sama-sama berhasil membaca isinya; tulis di `agent_note` "URL berikut menolak cek otomatis tetapi isinya terbaca saat riset: …" (keputusan pemilik 6 Des 2026).
 2. `prod.sh slugs <kategori>/<slug>`: harus bukan 200.
@@ -66,8 +75,8 @@ Per artikel, berurutan:
 4. `prod.sh upsert <folder> <RUN_ID>`: menulis dengan `SET ROLE blog_agent` (hak agent ditegakkan database), `external_id` = `<RUN_ID>/<slug>`.
 5. Setelah semua: `prod.sh queue <RUN_ID>` untuk memastikan jumlah baris `READY_TO_PUBLISH` sama dengan jumlah artikel lulus.
 
-### 6. Laporan ke pemilik
-Satu tabel: judul, kategori, bentuk, jumlah kata, status (masuk antrian / dibuang + alasan singkat), catatan penting (pelurusan judul, sumber yang berbeda pendapat). Tutup dengan tautan Antrian terbit: `https://<ADMIN_HOST>/admin/<kode>/queue` (`ADMIN_HOST` dan `<kode>` dari `apps/web/scripts/sites/<kode>/skill.env` dan `DEFAULT`).
+### 7. Laporan ke pemilik
+Satu tabel: judul, kategori, bentuk, jumlah kata, caption Threads (ada / tidak + alasan), status (masuk antrian / dibuang + alasan singkat), catatan penting (pelurusan judul, sumber yang berbeda pendapat). Tutup dengan tautan Antrian terbit: `https://<ADMIN_HOST>/admin/<kode>/queue` (`ADMIN_HOST` dan `<kode>` dari `apps/web/scripts/sites/<kode>/skill.env` dan `DEFAULT`).
 
 ## Hal yang mudah salah
 - **Menulis dari ingatan.** Semua angka, tanggal, biaya, syarat, nama pejabat, nomor peraturan harus berasal dari halaman yang dibuka saat riset. Pembaca situs ini mengurus bansos, dokumen, dan CPNS; satu angka salah bisa membuat orang tertipu atau datang ke kantor dengan berkas keliru.

@@ -117,6 +117,38 @@ describe('preInsertIssues', () => {
   })
 })
 
+describe('caption sosial', () => {
+  const CAPTION = 'masih banyak yang ngira bayar pajak motor harus datang ke samsat. padahal lewat aplikasi signal bisa beres dari hp.'
+  const withCaption = (threads: string) => payload({ social: { threads } })
+
+  it('opsional: payload tanpa social lolos, caption wajar lolos', () => {
+    expect(messages(payload())).toEqual([])
+    expect(messages(withCaption(CAPTION))).toEqual([])
+  })
+
+  it('requireSocial mewajibkan caption Threads', () => {
+    expect(messages(payload(), { requireSocial: true })).toEqual(['caption Threads wajib'])
+    expect(messages(withCaption(CAPTION), { requireSocial: true })).toEqual([])
+  })
+
+  it('menolak caption terlalu panjang, ber-URL, atau ber-Markdown', () => {
+    expect(messages(withCaption('a'.repeat(401)))).toEqual(['caption 401 karakter, maks 400'])
+    expect(messages(withCaption(`${CAPTION} https://beritakonoha.id/x`))).toContain('caption tanpa URL (dipasang otomatis saat publish)')
+    expect(messages(withCaption(`${CAPTION} **penting**`))).toContain('caption wajib teks polos: ada Markdown **tebal**')
+  })
+
+  it('menolak pola klise AI', () => {
+    for (const bad of ['Yuk, simak caranya', 'Jangan sampai ketinggalan info ini', 'Tahukah kamu soal pajak?', 'Wajib baca!!', 'Klik link di bawah ini ya', '✅ syarat lengkap']) {
+      expect(messages(withCaption(bad)).some((m) => m.startsWith('pola terlarang'))).toBe(true)
+    }
+  })
+
+  it('skema menolak field social tak dikenal dan caption kosong', () => {
+    expect(messages(payload({ social: { x: 'halo' } })).length).toBeGreaterThan(0)
+    expect(messages(payload({ social: { threads: '  ' } })).length).toBeGreaterThan(0)
+  })
+})
+
 describe('countArticleWords', () => {
   it('menghitung paragraph, heading, list, quote, facts; bukan link, caption, embed', () => {
     const words = countArticleWords({

@@ -1,6 +1,6 @@
 # Rencana Implementasi Teknis: Auto-Post Threads (API Resmi)
 
-Dokumen ini merinci desain teknis dan tahapan implementasi yang terintegrasi dengan arsitektur `playbook` saat ini (Nuxt + PostgreSQL 18 + Drizzle + skill `.gemini/skills/tulis-artikel/` + VPS 2 vCPU / 4 GB RAM). Cakupan: **Threads saja**; X dikeluarkan dari rancangan.
+Dokumen ini merinci desain teknis dan tahapan implementasi yang terintegrasi dengan arsitektur `playbook` saat ini (Nuxt + PostgreSQL 18 + Drizzle + skill `.claude/skills/tulis-artikel/` + VPS 2 vCPU / 4 GB RAM). Cakupan: **Threads saja**; X dikeluarkan dari rancangan.
 
 ---
 
@@ -19,7 +19,7 @@ playbook/
 ├── apps/web/
 │   ├── server/api/admin/...              # Endpoint review/approve + halaman status antrean social
 │   └── app/pages/admin/...               # UI edit caption di queue approval & monitoring social
-├── .gemini/
+├── .claude/
 │   ├── agents/penulis-caption.md         # Subagent pembuat caption manusiawi
 │   └── skills/tulis-artikel/             # Sisipkan tahap caption setelah pemeriksa-fakta lulus
 └── services/social-worker/               # Worker one-shot terpisah dari image `app`
@@ -98,10 +98,10 @@ social: z
   .optional(),
 ```
 
-### Subagent `.gemini/agents/penulis-caption.md`
-- **Posisi di alur `tulis-artikel`:** setelah Langkah 3 (`pemeriksa-fakta` lulus), bisa paralel dengan `ilustrator-sampul`. Alasan: tidak membuang token untuk artikel yang gagal cek fakta, dan caption memakai fakta yang sudah terverifikasi.
+### Subagent `.claude/agents/penulis-caption.md`
+- **Posisi di alur `tulis-artikel`:** setelah Langkah 3 (`pemeriksa-fakta` lulus) dan **sebelum** `ilustrator-sampul`, berurutan (bukan paralel), karena penggabung caption dan ilustrator sama-sama menulis `payload.json`. Alasan: tidak membuang token untuk artikel yang gagal cek fakta, dan caption memakai fakta yang sudah terverifikasi.
 - **Masukan:** `title`, `excerpt`, `category`, `facts` dari `payload.json`; `gaya-penulisan-caption.md` (termasuk contoh tulisan pemilik); opsional 5 caption terakhir yang sudah terbit agar pola pembuka tidak monoton.
-- **Keluaran:** field `social.threads` di `payload.json`.
+- **Keluaran:** `caption.json`; skrip `gabung-caption.py` menyalinnya ke `payload.social` (LLM tidak menyunting `payload.json`). Cek: `articles:check --social`.
 - **Validasi otomatis (`pre-insert.ts` / `articles:check`):**
   - Panjang `threads <= 400`.
   - Tidak ada sintaks Markdown/HTML (`**`, `[](url)`).
@@ -151,7 +151,7 @@ Saat admin menyetujui artikel di `/admin/<kode>/queue/<id>` (`mode: 'publish'` a
 - Pemilik mengisi [gaya-penulisan-caption.md](gaya-penulisan-caption.md).
 - Uji generate 5 caption dari artikel di `.data/article-runs/` dan poles prompt sampai terasa "kamu banget".
 
-### Fase 1: Pipeline Generate Caption
+### Fase 1: Pipeline Generate Caption *(selesai di kode; menunggu contoh gaya dari pemilik)*
 - Field `social` di `payload.ts` + validasi di `pre-insert.ts`.
 - Subagent `penulis-caption` dan integrasi ke `SKILL.md` (setelah `pemeriksa-fakta` lulus).
 - Unit test skema `payload.social` dan `articles:check`.

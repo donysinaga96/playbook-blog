@@ -9,7 +9,8 @@
 //    Contoh payload di spec juga harus lolos (agent-spec.test.ts).
 //  - editorialIssues: aturan redaksi yang tidak berlaku untuk contoh pendek
 //    di spec (panjang artikel, minimal dua subjudul).
-//  - preInsertIssues: skema + keduanya + batas kolom agent_note.
+//  - socialIssues: caption sosial (opsional kecuali requireSocial).
+//  - preInsertIssues: skema + semuanya + batas kolom agent_note.
 import { embedSrc } from '../content/embed'
 import { slugify } from '../editor/slug'
 import { parseGeneratedPayload, type GeneratedPayload } from './payload'
@@ -107,6 +108,42 @@ export function countArticleWords(p: Pick<GeneratedPayload, 'body'>): number {
     .join(' ')
     .split(/\s+/)
     .filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+}
+
+/** Batas teks caption Threads tanpa URL (platform 500; sisanya untuk URL yang dipasang worker). */
+export const THREADS_CAPTION_MAX = 400
+
+// Pola "bau AI" yang dilarang docs/social-auto-post/gaya-penulisan-caption.md.
+const CAPTION_BANNED: { pattern: RegExp; what: string }[] = [
+  { pattern: /\byuk,?\s+(simak|baca|cek|intip)/i, what: '"Yuk, simak/baca..."' },
+  { pattern: /jangan sampai (ketinggalan|terlewat|salah)/i, what: '"Jangan sampai ketinggalan"' },
+  { pattern: /\btahukah kamu\b/i, what: '"Tahukah kamu?"' },
+  { pattern: /\bdi era digital\b/i, what: '"Di era digital..."' },
+  { pattern: /\bmau tahu caranya\b/i, what: '"Mau tahu caranya?"' },
+  { pattern: /\bkabar gembira\b/i, what: '"Kabar gembira"' },
+  { pattern: /\bsemoga bermanfaat\b/i, what: '"Semoga bermanfaat"' },
+  { pattern: /(klik|baca selengkapnya).{0,30}(link|tautan)/i, what: 'ajakan klik tautan' },
+  { pattern: /(!!|\?!|!\?)/, what: 'tanda baca berlebihan' },
+  { pattern: /^\s*(\p{Extended_Pictographic}\uFE0F?)\s/mu, what: 'poin berawalan emoji' },
+]
+
+/** Aturan caption sosial: panjang, teks polos, tanpa URL, tanpa frasa klise. Kosong = patuh. */
+export function socialIssues(p: GeneratedPayload, options: { required?: boolean } = {}): PreInsertIssue[] {
+  const issues: PreInsertIssue[] = []
+  const threads = p.social?.threads
+  if (!threads) {
+    if (options.required) issues.push({ path: 'social.threads', message: 'caption Threads wajib' })
+    return issues
+  }
+  const at = 'social.threads'
+  if (threads.length > THREADS_CAPTION_MAX) issues.push({ path: at, message: `caption ${threads.length} karakter, maks ${THREADS_CAPTION_MAX}` })
+  if (/https?:\/\/|www\./i.test(threads)) issues.push({ path: at, message: 'caption tanpa URL (dipasang otomatis saat publish)' })
+  const markup = MARKUP.find((m) => m.pattern.test(threads))
+  if (markup) issues.push({ path: at, message: `caption wajib teks polos: ada ${markup.what}` })
+  for (const { pattern, what } of CAPTION_BANNED) {
+    if (pattern.test(threads)) issues.push({ path: at, message: `pola terlarang di caption: ${what}` })
+  }
+  return issues
 }
 
 export interface ContractOptions {
@@ -209,6 +246,8 @@ export function editorialIssues(p: GeneratedPayload, options: EditorialOptions =
 
 export interface PreInsertOptions extends ContractOptions, EditorialOptions {
   agentNote?: string | null
+  /** Wajibkan caption sosial (dipakai setelah langkah caption di skill tulis-artikel). */
+  requireSocial?: boolean
 }
 
 export type PreInsertResult = { ok: true; payload: GeneratedPayload; words: number } | { ok: false; issues: PreInsertIssue[]; words: number | null }
@@ -219,7 +258,11 @@ export function preInsertIssues(raw: unknown, options: PreInsertOptions): PreIns
   if (!parsed.ok) {
     return { ok: false, words: null, issues: parsed.issues.map((i) => ({ path: i.path, message: i.message })) }
   }
-  const issues = [...contractIssues(parsed.payload, options), ...editorialIssues(parsed.payload, options)]
+  const issues = [
+    ...contractIssues(parsed.payload, options),
+    ...editorialIssues(parsed.payload, options),
+    ...socialIssues(parsed.payload, { required: options.requireSocial }),
+  ]
   const note = options.agentNote ?? ''
   if (note.length > AGENT_NOTE_MAX) issues.push({ path: 'agent_note', message: `agent_note ${note.length} karakter, maks ${AGENT_NOTE_MAX}` })
   const words = countArticleWords(parsed.payload)

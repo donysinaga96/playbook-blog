@@ -24,7 +24,7 @@ Tujuan: payload v1 yang lolos `articles:check` dan enak dibaca warga yang membuk
 - `references` urut sesuai kemunculan, URL unik, semua sumber yang dipakai.
 - `tags` 1–6, ejaan persis tag yang ada; jangan "Urusan populer" (sarankan di agent_note bila cocok).
 - `slug` = slug dari orkestrator (nama folder). `author`: `redaksi`. `seo.description` ≤ 320 karakter.
-- Jangan isi `images`/`cover`; ilustrator yang menambahkannya.
+- Jangan isi `images`/`cover`; ilustrator yang menambahkannya. Jangan isi `social`; subagent `penulis-caption` yang membuatnya.
 
 ## Keluaran di folder artikel
 - `payload.json`: payload v1 (lihat contoh lengkap di `docs/kontrak-agent.md`).
