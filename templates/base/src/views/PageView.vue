@@ -14,7 +14,10 @@ const PracticeArena = defineAsyncComponent(() => import('../components/practice/
     class="view view--page page"
     :class="`page--${vm.viewKey}`"
   >
-    <h1 class="page__title">
+    <h1
+      class="page__title"
+      :class="{ 'visually-hidden': vm.practice }"
+    >
       {{ vm.title }}
     </h1>
     <PracticeArena
