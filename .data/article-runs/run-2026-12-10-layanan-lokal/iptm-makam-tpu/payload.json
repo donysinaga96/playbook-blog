@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "title": "Cara Mengurus Izin Penggunaan Tanah Makam (IPTM) dan Perpanjangan Retribusi TPU Pemerintah",
+  "slug": "iptm-makam-tpu",
+  "excerpt": "Panduan IPTM dengan contoh DKI Jakarta: tempat mengajukan, berkas yang disiapkan, dan kenapa izin tetap perlu diperpanjang tiap 3 tahun meski tidak lagi dipungut biaya.",
+  "category": "perizinan",
+  "author": "redaksi",
+  "tags": [
+    "Perizinan",
+    "IPTM",
+    "TPU",
+    "Retribusi Daerah",
+    "Layanan Publik",
+    "Pemprov DKI Jakarta"
+  ],
+  "format": "STANDARD",
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Biaya",
+            "value": "Tidak dikenai biaya sejak 2024 untuk pengurusan IPTM dan penggunaan tanah makam",
+            "note": "Berlaku di DKI Jakarta sesuai Perda Nomor 1 Tahun 2024. Pemprov DKI menegaskan layanan gratis ini bagi warga ber-KTP Jakarta. Daerah lain bisa berbeda.",
+            "highlight": true
+          },
+          {
+            "label": "Daftar",
+            "value": "PTSP kelurahan setempat atau online lewat Jakevo (jakevo.jakarta.go.id)"
+          },
+          {
+            "label": "Bawa",
+            "value": "KTP-el dan KK pemohon, KTP dan KK jenazah, surat keterangan kematian, surat keterangan laporan kematian dari kelurahan, surat pengantar TPU"
+          },
+          {
+            "label": "Perpanjangan",
+            "value": "IPTM tetap wajib diperpanjang per 3 tahun"
+          },
+          {
+            "label": "Hasil",
+            "value": "IPTM dikirim ke alamat sesuai KTP ahli waris yang didaftarkan"
+          }
+        ],
+        "source": {
+          "label": "Layanan Pemakaman di Jakarta, Pemprov DKI Jakarta",
+          "url": "https://www.jakarta.go.id/page/layanan-pemakaman-di-jakarta"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Izin Penggunaan Tanah Makam (IPTM) adalah izin yang diurus ahli waris atau pihak yang bertanggung jawab atas jenazah agar bisa memakai petak di Tempat Pemakaman Umum (TPU) milik pemerintah daerah. Perlu diluruskan soal \"perpanjangan retribusi\": menurut sumber resmi Pemprov DKI Jakarta, sejak 2024 pengurusan IPTM tidak dikenai biaya berdasarkan Perda Nomor 1 Tahun 2024, dan Pemprov menegaskan layanan gratis ini bagi warga ber-KTP Jakarta, tetapi izinnya tetap wajib diperpanjang setiap 3 tahun. Panduan ini memakai DKI Jakarta sebagai contoh karena aturan pemakaman dibuat oleh tiap daerah, jadi syarat dan biaya di daerah lain bisa berbeda. Bila Anda tinggal di luar Jakarta, tanyakan ketentuan setempat ke dinas yang mengurus pemakaman, kantor TPU, atau kelurahan."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Syarat dan berkas yang disiapkan"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Pemohon WNI: scan asli KTP-el dan KK. Pemohon WNA: scan asli KITAS atau visa/paspor.",
+          "Bila dikuasakan: scan asli surat kuasa di atas kertas bermeterai sesuai peraturan yang berlaku dan KTP-el orang yang diberi kuasa.",
+          "Scan asli KTP dan KK jenazah.",
+          "Scan asli Surat Keterangan Kematian dari puskesmas atau rumah sakit.",
+          "Scan asli Surat Keterangan Laporan Kematian dari kelurahan setempat.",
+          "Surat pengantar dari TPU (asli).",
+          "IPTM terdahulu: asli untuk perpanjangan, scan asli untuk tumpangan."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah mengurus IPTM di Jakarta"
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Siapkan berkas sesuai daftar di atas, termasuk surat pengantar asli dari TPU.",
+          "Pilih jalur pengajuan: datang ke PTSP di kelurahan setempat, atau ajukan online lewat Jakevo.",
+          "Untuk jalur online, buka jakevo.jakarta.go.id, isi formulir izin penggunaan tanah makam secara elektronik, lalu unggah scan berkas.",
+          "Tunggu penerbitan IPTM. Izin dikirim ke alamat sesuai KTP ahli waris yang didaftarkan."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "IPTM baru, perpanjangan, dan tumpangan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Di Jakarta, pemakaman diatur dalam Perda Nomor 3 Tahun 2007 tentang Pemakaman, dan informasi layanannya dimuat di portal jakarta.go.id dari Dinas Pertamanan dan Hutan Kota. Menurut portal itu, pengurusan IPTM mencakup makam baru, perpanjangan, dan tumpangan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Untuk perpanjangan, lampirkan IPTM terdahulu yang asli. Untuk tumpangan, lampirkan scan asli IPTM makam yang akan ditumpang, sesuai penjelasan Jalahoaks bahwa pengguna IPTM tumpang perlu melampirkan IPTM yang akan ditumpang."
+      },
+      {
+        "type": "paragraph",
+        "text": "Perpanjangan tiap 3 tahun penting dijaga. Pemprov DKI menyebut makam tanpa IPTM yang aktif dapat ditumpang dengan jenazah lain tanpa memerlukan persetujuan ahli waris pengguna lahan sebelumnya."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Syarat bisa berbeda di loket"
+      },
+      {
+        "type": "paragraph",
+        "text": "Daftar di atas berasal dari portal jakarta.go.id. Jalahoaks Pemprov DKI menyebut versi lain untuk IPTM baru, yaitu fotokopi KTP dan KK almarhum, fotokopi sertifikat medis penyebab kematian dari rumah sakit atau puskesmas, fotokopi KTP dan KK ahli waris atau penanggung jawab jenazah, serta fotokopi keterangan atau pelaporan kematian dari kelurahan. Bila akta kematian sudah ada, menurut Jalahoaks cukup fotokopi akta kematian serta KTP dan KK ahli waris. Karena itu, pastikan lagi berkas yang diminta saat menghubungi PTSP kelurahan atau kantor TPU."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Soal biaya: IPTM dan layanan pemakaman di TPU Pemprov gratis"
+      },
+      {
+        "type": "paragraph",
+        "text": "Portal jakarta.go.id dan Jalahoaks sama-sama menyatakan pengurusan IPTM tidak dikenai biaya, sementara perpanjangan tetap dilakukan setiap tiga tahun melalui PTSP. Kompas.com juga memuat penjelasan Suku Dinas Pertamanan dan Hutan Kota Jakarta Pusat bahwa mulai 2024 warga tidak lagi wajib membayar retribusi IPTM, tetapi tetap harus mengurus izinnya melalui PTSP. Pemprov DKI menegaskan layanan gratis ini bagi warga ber-KTP Jakarta."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sejak Maret 2026, Pemprov DKI lewat Dinas Pertamanan dan Hutan Kota (Distamhut) juga menyatakan layanan pemakaman di 82 TPU disediakan tanpa biaya, mulai dari mobil jenazah, peralatan memandikan jenazah dan petugas pemulasaraan, tenda, kursi, dan pengeras suara, sampai jasa penggalian dan penutupan makam. Pada Juni 2026, Kepala Distamhut menegaskan layanan pemakaman di TPU Pemprov gratis atau Rp0 bagi warga ber-KTP Jakarta, dan seluruh biayanya ditanggung APBD. Jadi informasi Jalahoaks Agustus 2024 bahwa kendaraan jenazah dan peralatan perawatan jenazah masih dikenai retribusi di Kantor TPU sudah tidak berlaku."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Waspadai informasi tarif lama dan pesan berantai"
+      },
+      {
+        "type": "paragraph",
+        "text": "Halaman detail perizinan IPTM di situs PTSP DKI masih memuat tabel tarif sewa tanah makam per 3 tahun, yang bertentangan dengan penjelasan terbaru Pemprov. Redaksi menganggap tarif itu sudah tidak berlaku, jadi konfirmasikan dulu ke PTSP kelurahan, kantor TPU, atau call center PTSP 1500164 sebelum membayar apa pun."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jalahoaks Pemprov DKI juga pernah membantah pesan berantai cara mengurus IPTM yang beredar lewat WhatsApp. Dinas menyatakan informasi tersebut keliru dan tidak pernah merilisnya, jadi pegang informasi dari kanal resmi saja."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Cek ketersediaan petak makam"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pemprov DKI menyebut tingkat keterisian lahan pemakaman di Jakarta sudah lebih dari 95 persen, bahkan hampir 100 persen. Ketersediaan petak bisa dicek di halaman ketersediaan perpetakan pada situs distamhut.jakarta.go.id sebelum mengurus makam baru."
+      },
+      {
+        "type": "link",
+        "url": "https://www.jakarta.go.id/page/layanan-pemakaman-di-jakarta",
+        "label": "Layanan Pemakaman di Jakarta",
+        "description": "Informasi resmi Pemprov DKI soal IPTM, syarat berkas, dan pengajuan lewat PTSP kelurahan atau Jakevo."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ketentuan, syarat, dan biaya pemakaman bisa berubah dan berbeda di tiap daerah, jadi cek informasi terbaru di situs resmi pemerintah daerah atau kantor TPU setempat. Di Jakarta, layanan pemakaman di TPU Pemprov dinyatakan gratis bagi warga ber-KTP Jakarta, dan petugas resmi tidak boleh menerima uang tunai. Urus sendiri lewat loket TPU atau PTSP kelurahan tanpa perantara, dan laporkan pungutan lewat JAKI atau hotline Distamhut 0858-9000-9132 / 0816-878-889."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Layanan Pemakaman di Jakarta",
+      "url": "https://www.jakarta.go.id/page/layanan-pemakaman-di-jakarta",
+      "publisher": "Pemerintah Provinsi DKI Jakarta",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Hoaks Pesan Berantai Layanan Perizinan Penggunaan Tanah Makam di DKI Jakarta",
+      "url": "https://jalahoaks.jakarta.go.id/detail/HOAKS-PESAN-BERANTAI-LAYANAN-PERIZINAN-PENGGUNAAN-TANAH-MAKAM-DI-DKI-JAKARTA",
+      "publisher": "Jalahoaks, Pemerintah Provinsi DKI Jakarta",
+      "kind": "OTHER"
+    },
+    {
+      "title": "[KLARIFIKASI] Penjelasan Pemkot soal Penggratisan Izin Tanah Makam di Jakarta",
+      "url": "https://www.kompas.com/cekfakta/read/2024/08/21/131546082/klarifikasi-penjelasan-pemkot-soal-penggratisan-izin-tanah-makam-di",
+      "publisher": "Kompas.com",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Detail Perizinan: Izin Penggunaan Tanah Makam",
+      "url": "https://pelayanan.jakarta.go.id/site/detailperizinan/165",
+      "publisher": "DPMPTSP Provinsi DKI Jakarta",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Siaran Pers Pemprov DKI Jakarta tentang Layanan Pemakaman Gratis (5 Maret 2026)",
+      "url": "https://www.jakarta.go.id/siaran-pers/6523-SP-HMS-03-2026",
+      "publisher": "Pemerintah Provinsi DKI Jakarta",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Pemprov DKI Tegaskan Layanan Pemakaman Gratis",
+      "url": "https://www.antaranews.com/berita/5614396/pemprov-dki-tegaskan-layanan-pemakaman-gratis",
+      "publisher": "ANTARA",
+      "kind": "OTHER"
+    }
+  ],
+  "seo": {
+    "title": "Cara Mengurus IPTM Makam di TPU: Syarat, Perpanjangan 3 Tahun, dan Biaya",
+    "description": "Panduan IPTM dengan contoh DKI Jakarta: ajukan lewat PTSP kelurahan atau Jakevo, syarat berkas, perpanjangan tiap 3 tahun, dan layanan makam di TPU Pemprov gratis bagi warga ber-KTP Jakarta."
+  }
+}

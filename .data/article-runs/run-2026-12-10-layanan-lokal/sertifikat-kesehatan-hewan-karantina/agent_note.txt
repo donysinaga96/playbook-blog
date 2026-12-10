@@ -1,0 +1,16 @@
+Sumber yang dipakai (semua dari riset.json, tanpa akses web):
+1. Syarat Dan Prosedur Kirim Hewan Antar Pulau - Badan Karantina Indonesia (karantinaindonesia.go.id/berita/syarat-dan-prosedur-kirim-hewan-antar-pulau), 11 Sep 2026. Sumber lembar Intinya.
+2. Si Anabul Mau Ikut Mudik, Begini Prosedur Karantinanya - UPT Riau (karantinaindonesia.go.id/riau/berita/...), 11 Mar 2026. Alamat PTK Online, bandara/pelabuhan, rujukan Perbadan Karantina No. 5/2024.
+3. Prosedur Domestik Keluar Karantina Hewan - UPT NTT (karantinaindonesia.go.id/nusa-tenggara-timur/...). Opsi datang langsung, pemeriksaan kelengkapan dokumen, pengasingan hewan sakit, PNBP via kode billing/EDC, bentuk sertifikat elektronik/fisik. Semua diberi atribusi "halaman Balai Karantina NTT" di isi.
+4. PTK Online (ptk.karantinaindonesia.go.id) - block link.
+
+Pelurusan judul: tidak ada.
+
+Sengaja tidak ditulis (tidak ada di sumber): nominal PNBP, lama proses, tenggat pengajuan sebelum berangkat, masa berlaku Sertifikat Veteriner/Sertifikat Kesehatan Hewan, waktu uji titer, usia minimal hewan, daerah wabah rabies, aturan maskapai. Pembaca diarahkan ke kantor karantina setempat.
+Baris facts yang dihilangkan: Biaya (PNBP via kode billing/EDC hanya ada di halaman NTT, bukan di source facts; dipindah ke isi dengan atribusi). Tidak ada baris highlight.
+
+Konflik sumber: kode sertifikat. Halaman NTT menyebut KH-1; dua halaman lain tanpa kode; KH-11 hanya muncul di hasil pencarian yang belum dibuka. Artikel memakai "Sertifikat Kesehatan Hewan" dan menyebut KH-1 hanya sebagai keterangan halaman NTT. Alur ternak di halaman NTT (instalasi karantina, uji RBT/CFT/ELISA) tidak disalin sebagai syarat hewan peliharaan; disebut bahwa langkah ternak tidak otomatis berlaku.
+
+Kategori: panduan-layanan (dari riset.json). Spec.py tidak dijalankan karena Bash dibatasi untuk articles:check; kategori dan tag divalidasi lewat articles:check.
+
+Saran kurasi: cocok diberi tag Urusan populer menjelang musim mudik (Lebaran/Natal-Tahun Baru). Artikel terkait: wajib-lapor-pendatang-tamu (pindah domisili).

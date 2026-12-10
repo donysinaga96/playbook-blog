@@ -1,0 +1,105 @@
+{
+  "judul": "Cara Mengurus Izin Penggunaan Jalan Sementara untuk Hajatan atau Penempatan Material Bangunan",
+  "slug": "izin-jalan-sementara",
+  "status": "lanjut",
+  "alasan_status": "Dasar nasional (UU 22/2009 Pasal 127-130, Perkapolri 10/2012 Pasal 15-18) terbaca penuh dan memuat penerbit izin, tempat mengajukan, tenggat, dan lampiran untuk hajatan/penutupan jalan. Penempatan material bangunan tidak diatur di aturan nasional yang terbaca; hanya ada contoh daerah (Perbup Ponorogo 86/2025, Perda Sanggau 15/2017). Tata cara rinci, biaya, dan instansi untuk material bangunan bergantung daerah.",
+  "kategori": "perizinan",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Izin Keramaian", "Penggunaan Jalan", "Perizinan", "Layanan Publik", "Kepolisian"],
+  "sumber": [
+    {
+      "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2009/22TAHUN2009UU.htm",
+      "judul": "Undang-Undang Nomor 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan (teks lengkap)",
+      "penerbit": "JDIH Kementerian Keuangan (salinan UU)",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Penggunaan jalan di luar fungsinya dapat dilakukan di jalan nasional, provinsi, kabupaten/kota, dan desa", "kutipan": "Penggunaan jalan untuk penyelenggaraan kegiatan di luar fungsinya dapat dilakukan pada jalan nasional, jalan provinsi, jalan kabupaten/kota, dan jalan desa. (Pasal 127 ayat 1)"},
+        {"klaim": "Jalan kabupaten/kota dan jalan desa dapat diizinkan untuk kepentingan pribadi; jalan nasional/provinsi hanya kepentingan umum nasional", "kutipan": "Penggunaan jalan kabupaten/kota dan jalan desa sebagaimana dimaksud pada ayat (1) dapat diizinkan untuk kepentingan umum yang bersifat nasional, daerah, dan/atau kepentingan pribadi. (Pasal 127 ayat 3)"},
+        {"klaim": "Penutupan jalan hanya dapat diizinkan bila ada jalan alternatif, dan pengalihan harus diberi rambu sementara", "kutipan": "Penggunaan jalan ... yang mengakibatkan penutupan Jalan dapat diizinkan jika ada jalan alternatif. (Pasal 128 ayat 1); Pengalihan arus Lalu Lintas ke jalan alternatif ... harus dinyatakan dengan Rambu Lalu Lintas sementara. (ayat 2)"},
+        {"klaim": "Izin diberikan oleh Polri", "kutipan": "Izin penggunaan Jalan sebagaimana dimaksud dalam Pasal 127 ayat (2) dan ayat (3) diberikan oleh Kepolisian Negara Republik Indonesia. (Pasal 128 ayat 3)"},
+        {"klaim": "Pengguna jalan di luar fungsi bertanggung jawab atas akibatnya", "kutipan": "Pengguna Jalan di luar fungsi Jalan bertanggung jawab atas semua akibat yang ditimbulkan. (Pasal 129 ayat 1)"},
+        {"klaim": "Ketentuan lebih lanjut diatur peraturan Kapolri", "kutipan": "Ketentuan lebih lanjut mengenai penggunaan Jalan selain untuk kegiatan Lalu Lintas ... diatur dengan peraturan Kepala Kepolisian Negara Republik Indonesia. (Pasal 130)"},
+        {"klaim": "Ancaman pidana bagi perbuatan yang mengakibatkan kerusakan/gangguan fungsi jalan (bukan khusus soal hajatan)", "kutipan": "dipidana dengan pidana penjara paling lama 1 (satu) tahun atau denda paling banyak Rp24.000.000,00 (Pasal 274 ayat 1, untuk perbuatan yang mengakibatkan kerusakan dan/atau gangguan fungsi Jalan menurut Pasal 28 ayat 1)"}
+      ]
+    },
+    {
+      "url": "https://dishub.lampungprov.go.id/index.php/berkas/uploads/W3dOGUQ1TpgI9fdobcq6o3B1zRn1CETUNMV6WxLk.pdf",
+      "judul": "Peraturan Kapolri Nomor 10 Tahun 2012 tentang Pengaturan Lalu Lintas dalam Keadaan Tertentu dan Penggunaan Jalan Selain untuk Kegiatan Lalu Lintas (salinan di situs Dishub Prov. Lampung)",
+      "penerbit": "Polri (salinan dipublikasikan Dishub Provinsi Lampung)",
+      "tanggal_halaman": "ditetapkan 29 Februari 2012, diundangkan 8 Maret 2012",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Penggunaan jalan pribadi mencakup pesta perkawinan dan kematian", "kutipan": "Penggunaan Jalan yang bersifat pribadi sebagaimana dimaksud dalam Pasal 15 ayat (2) antara lain untuk pesta perkawinan, kematian, atau kegiatan lainnya. (Pasal 16 ayat 2)"},
+        {"klaim": "Izin diberikan Polri; permohonan tertulis ke Kapolda (jalan nasional/provinsi), Kapolres/Kapolresta (jalan kabupaten/kota), Kapolsek/Kapolsekta (jalan desa)", "kutipan": "Kapolres/Kapolresta setempat, untuk kegiatan yang menggunakan Jalan kabupaten/kota; Kapolsek/Kapolsekta untuk kegiatan yang menggunakan Jalan desa. (Pasal 17 ayat 2 huruf b dan c)"},
+        {"klaim": "Tenggat 7 hari kerja sebelum pelaksanaan", "kutipan": "Permohonan ... diajukan paling lambat 7 (tujuh) hari kerja sebelum waktu pelaksanaan dengan melampirkan persyaratan sebagai berikut (Pasal 17 ayat 3)"},
+        {"klaim": "Lampiran permohonan", "kutipan": "foto kopi KTP penyelenggara atau penanggungjawab kegiatan; waktu penyelenggaraan; jenis kegiatan; perkiraan jumlah peserta; peta lokasi kegiatan serta Jalan alternatif yang akan digunakan; dan surat rekomendasi dari ... (Pasal 17 ayat 3 huruf a-f)"},
+        {"klaim": "Rekomendasi untuk jalan kabupaten/kota dari SKPD perhubungan darat; untuk jalan desa/lingkungan dari kepala desa/lurah", "kutipan": "satuan kerja perangkat daerah kabupaten/kota yang membidangi urusan pemerintahan perhubungan darat untuk penggunaan Jalan kabupaten/kota; atau kepala desa/lurah untuk penggunaan Jalan desa atau lingkungan. (Pasal 17 ayat 3 huruf f angka 2 dan 3)"},
+        {"klaim": "Prosesi kematian boleh lisan dan tanpa batas waktu", "kutipan": "Dalam hal penggunaan Jalan untuk prosesi kematian, permohonan izin dapat diajukan secara tertulis maupun lisan ... tanpa memperhitungkan batas waktu pengajuan (Pasal 17 ayat 4)"},
+        {"klaim": "Polri menjawab dengan surat izin atau surat penolakan, dan menempatkan petugas bila dikabulkan", "kutipan": "dengan menerbitkan surat pemberian izin atau surat penolakan izin. (Pasal 18 ayat 1); wajib memberikan pengamanan dan menempatkan petugas pada ruas-ruas Jalan yang digunakan (ayat 2)"},
+        {"klaim": "Penutupan jalan perlu jalan alternatif dan rambu sementara", "kutipan": "Penggunaan Jalan ... yang mengakibatkan penutupan Jalan dapat diizinkan, jika ada Jalan alternatif. (Pasal 15 ayat 3)"}
+      ]
+    },
+    {
+      "url": "https://jdihprokum.ponorogo.go.id/upload/1099/2025perbupponorogo086.pdf",
+      "judul": "Peraturan Bupati Ponorogo Nomor 86 Tahun 2025 tentang Penggunaan Jalan Selain untuk Kegiatan Lalu Lintas",
+      "penerbit": "Pemerintah Kabupaten Ponorogo (JDIH)",
+      "tanggal_halaman": "2025-09-01",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Contoh daerah: penutupan jalan dan penumpukan material sama-sama diatur sebagai penggunaan jalan yang perlu izin", "kutipan": "Penggunaan jalan untuk pemanfaat Rumaja dan Rumija ... meliputi: a. Penutupan jalan; dan b. Penumpukan material. (Pasal 5 ayat 1)"},
+        {"klaim": "Kewajiban pemegang izin", "kutipan": "mendapatkan izin; berkewajiban memelihara dan menjaga bangunan untuk keselamatan umum dan menanggung risiko ...; berkewajiban mengembalikan keadaan Rumija dan Rumaja seperti sebelumnya. (Pasal 5 ayat 2)"},
+        {"klaim": "Di Ponorogo izin diterbitkan Polres dan wajib ada rekomendasi Dinas Perhubungan", "kutipan": "Izin ... diterbitkan oleh Polres. (Pasal 6); Untuk mendapatkan izin ... wajib mendapatkan rekomendasi dari Dinas. (Pasal 9); Dinas adalah Dinas Perhubungan Kabupaten Ponorogo (Pasal 1 angka 4)"},
+        {"klaim": "Rekomendasi dikenai tarif sesuai aturan daerah (nominal tidak disebut)", "kutipan": "Rekomendasi sebagaimana dimaksud dalam Pasal 9 dikenakan tarif sesuai dengan peraturan yang berlaku di daerah. (Pasal 10)"},
+        {"klaim": "Syarat administrasi dan teknis di Ponorogo", "kutipan": "Persyaratan administrasi ... surat permohonan; dan fotocopy Kartu Tanda Penduduk. Persyaratan teknis ... lokasi; rencana teknis; dan jadwal pelaksanaan. (Pasal 11 ayat 2-3)"},
+        {"klaim": "Tenggat dan waktu proses rekomendasi di Ponorogo", "kutipan": "Permohonan perizinan dimohonkan kepada Dinas paling lambat 7 (tujuh) hari kerja sebelum pelaksanaan. ... paling lama 5 (lima) hari kerja sejak diterimanya permohonan. (Pasal 13 ayat 1 dan 3)"},
+        {"klaim": "Pemohon boleh perorangan", "kutipan": "Permohonan izin dapat diajukan oleh a. perorangan; b. kelompok masyarakat; c. organisasi; d. badan usaha/badan hukum; dan e. Satuan Kerja Perangkat Daerah. (Pasal 8)"}
+      ]
+    },
+    {
+      "url": "https://jdih.sanggau.go.id/uploads/produkhukum/jdihsgu-t3hwdb6ar-15-ketertiban-umum.pdf",
+      "judul": "Peraturan Daerah Kabupaten Sanggau Nomor 15 Tahun 2017 tentang Ketertiban Umum",
+      "penerbit": "Pemerintah Kabupaten Sanggau (JDIH)",
+      "tanggal_halaman": "2017",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Contoh daerah: material bangunan di bahu jalan/trotoar dan tenda yang memakai bahu jalan dilarang kecuali berizin", "kutipan": "Setiap Orang atau Badan dilarang: ... meletakkan atau menempatkan barang material Bangunan di bahu Jalan dan Trotoar; ... mendirikan tenda untuk kegiatan tertentu yang menggunakan Bahu Jalan dan parit; (Pasal 10 ayat 1 huruf c dan e)"},
+        {"klaim": "Pengecualian dengan izin Bupati atau pejabat yang ditunjuk", "kutipan": "Ketentuan sebagaimana dimaksud pada ayat (1) dikecualikan bagi Orang atau Badan yang telah mendapat izin dari Bupati atau Pejabat yang ditunjuk. (Pasal 10 ayat 2)"}
+      ]
+    },
+    {
+      "url": "https://kecandran.salatiga.go.id/surat-pengantar-untuk-mengurus-surat-izin-keramaian/",
+      "judul": "Surat Pengantar Untuk Mengurus Surat Izin Keramaian - Kelurahan Kecandran, Kota Salatiga",
+      "penerbit": "Kelurahan Kecandran, Pemerintah Kota Salatiga",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Contoh kelurahan: syarat pengantar izin keramaian ke kepolisian, termasuk keterangan penutupan sebagian bahu jalan", "kutipan": "Fotocopy dan asli KTP-el 1 (satu) lembar; Surat Pengantar/Permohonan dari Ketua RT Mengetahui Ketua RW pada kolom keperluan tertulis nama kegiatan, tempat/domisili, alamat, hari, tanggal dan jam kegiatan/acara tersebut serta penutupan sementara sebagian (setengah) bahu jalan umum jika benar ditutup"}
+      ]
+    },
+    {
+      "url": "https://www.kemhan.go.id/itjen/wp-content/uploads/2018/10/pp60-2017bt.pdf",
+      "judul": "Peraturan Pemerintah Nomor 60 Tahun 2017 tentang Tata Cara Perizinan dan Pengawasan Kegiatan Keramaian Umum, Kegiatan Masyarakat Lainnya, dan Pemberitahuan Kegiatan Politik (Lembaran Negara 2017 No. 311)",
+      "penerbit": "Pemerintah RI (salinan di situs Itjen Kemhan)",
+      "tanggal_halaman": "2017-12-28",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "PP ini mengatur izin keramaian umum (keramaian, tontonan, arak-arakan di jalan umum); permohonan tertulis ke Polri 14 hari kerja sebelumnya. Tidak ditemukan pernyataan eksplisit apakah hajatan pribadi termasuk", "kutipan": "Bentuk kegiatan keramaian umum ... meliputi: a. keramaian; b. tontonan untuk umum; dan c. arak-arakan di jalan umum. (Pasal 3)"},
+        {"klaim": "Tenggat PP 60/2017", "kutipan": "mengajukan permohonan izin secara tertulis kepada Pejabat Polri Yang Berwenang ... paling lambat 14 (empat belas) hari kerja sebelum pelaksanaan kegiatan. (Pasal 6 ayat 1)"},
+        {"klaim": "Surat izin diterbitkan paling lama 4 hari kerja setelah berkas lengkap bila tidak ada masalah", "kutipan": "Pejabat Polri Yang Berwenang memberikan Surat Izin paling lama 4 (empat) hari kerja terhitung sejak permohonan diterima secara lengkap. (Pasal 9 ayat 1)"}
+      ]
+    }
+  ],
+  "konflik": [
+    "Tenggat berbeda antar aturan: Perkapolri 10/2012 Pasal 17 ayat 3 (penggunaan jalan) = 7 hari kerja; PP 60/2017 Pasal 6 ayat 1 (izin keramaian umum) = 14 hari kerja. Sumber tidak menyatakan tegas apakah hajatan pribadi tunduk pada PP 60/2017; tulis dua-duanya sebagai dasar berbeda, jangan menyatukan, dan sarankan tanya Polsek/Polres setempat.",
+    "Tidak ada aturan nasional yang terbaca untuk penempatan material bangunan di jalan; contohnya hanya dari daerah (Ponorogo, Sanggau). Di Ponorogo permohonan diajukan ke Dinas Perhubungan lalu izin terbit dari Polres; di Sanggau izin dari Bupati/pejabat. Instansi berbeda antar daerah.",
+    "Perkapolri 10/2012 dibaca dari salinan Dishub Lampung, bukan dari peraturan.go.id (diblokir proxy). Status berlaku/dicabut tidak bisa diverifikasi langsung; Perbup Ponorogo 86/2025 masih mencantumkannya dalam 'Mengingat'. Hasil pencarian menyebut peraturan.go.id memberi status 'Berlaku', tapi halaman itu tidak terbuka.",
+    "Teks UU 22/2009 dibaca dari salinan JDIH Kemenkeu tanpa tanggal; UU ini pernah diubah UU 11/2020 (Cipta Kerja), pasal 127-130 tidak diperiksa terhadap versi perubahan.",
+    "Klaim dari hasil pencarian yang TIDAK terverifikasi dan tidak boleh dipakai: batas izin pribadi 2x24 jam, 'survei bersama', izin tetangga sebagai syarat nasional, tenggat 7 hari dari Polda Malut, biaya gratis di kelurahan."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["jalan lingkungan tenda hajatan", "tumpukan pasir dan batu bata di tepi jalan", "rambu lalu lintas sementara", "petugas kepolisian lalu lintas"],
+  "catatan_untuk_penulis": "Sudut: panduan yang jujur bahwa aturan inti nasional (Polri sebagai pemberi izin) sama, tetapi rincian bergantung daerah. Urutan: (1) kapan perlu izin: penggunaan jalan di luar fungsi lalu lintas, termasuk pesta perkawinan (Perkapolri Pasal 16 ayat 2); penutupan jalan hanya bila ada jalan alternatif dan rambu sementara (UU 22/2009 Pasal 128). (2) Ke mana: Polsek untuk jalan desa, Polres untuk jalan kabupaten/kota, Polda untuk jalan nasional/provinsi (Pasal 17 ayat 2); tekankan warga cukup tahu jenis jalannya lalu tanya Polsek/kelurahan. (3) Berkas dasar menurut Perkapolri Pasal 17 ayat 3; contoh kelurahan Salatiga meminta KTP-el dan pengantar RT/RW (hanya contoh satu kota). (4) Tenggat 7 hari kerja (Perkapolri) dan catat PP 60/2017 14 hari kerja bila acara termasuk keramaian umum: sarankan ajukan lebih awal. (5) Material bangunan: tidak ada aturan nasional yang terbaca; perda ketertiban umum daerah umumnya melarang kecuali berizin (contoh Sanggau Pasal 10); Ponorogo memakai izin Polres + rekomendasi Dishub berbayar (nominal tidak disebut). Beri tahu pembaca cek perda/perbup daerahnya di JDIH. Tanggung jawab pemegang izin: Pasal 129 UU 22/2009 dan kewajiban mengembalikan kondisi jalan (Ponorogo Pasal 5). BELUM ditemukan: biaya izin Polri (tidak ada di sumber, jangan sebut gratis/berbayar), waktu proses izin Polri di Perkapolri (PP 60/2017 sebut 4 hari kerja untuk izin keramaian), formulir resmi, kontak/portal layanan Polri, durasi maksimum izin, sanksi spesifik hajatan tanpa izin. Jangan memberi nama pasal sanksi untuk hajatan. Host yang ditolak/gagal lewat proxy: peraturan.go.id (reset), jdih.bogorkab.go.id (reset), sippn.menpan.go.id (502), malut.polri.go.id (gagal tersambung), panggungrejo.pasuruankota.go.id (502), peraturan.bpk.go.id (403), keltunggulwulung.malangkota.go.id (403), kelurahan-manisrejo.madiunkota.go.id (diblokir), www.hukumonline.com (tidak diizinkan jaringan sesi)."
+}

@@ -1,0 +1,183 @@
+{
+ "judul": "Cara Mengurus Izin Tebang Pohon di Area Publik atau Pinggir Jalan Depan Rumah",
+ "slug": "izin-tebang-pohon",
+ "status": "lanjut",
+ "alasan_status": "Dua sumber resmi pemda dibaca penuh (Perwali Kota Yogyakarta 59/2025 dan Pergub DKI Jakarta 24/2021, keduanya dari situs JDIH resmi) ditambah checklist layanan PTSP Jakarta dan satu berita RRI. Dasar hukum NASIONAL yang mengatur izin tebang pohon TIDAK ditemukan; aturan ada di tingkat daerah, sehingga artikel harus menegaskan prosedur bergantung daerah dan memakai Yogyakarta dan Jakarta hanya sebagai contoh.",
+ "kategori": "perizinan",
+ "bentuk": "panduan-layanan",
+ "format": "STANDARD",
+ "length": "standard",
+ "tag_usulan": [
+  "Perizinan",
+  "Izin Tebang Pohon",
+  "Dinas Lingkungan Hidup",
+  "Layanan Publik",
+  "Ruang Terbuka Hijau"
+ ],
+ "sumber": [
+  {
+   "url": "https://jdih.jogjakota.go.id/asset/naskah/2025pw3405059.pdf",
+   "judul": "Peraturan Wali Kota Yogyakarta Nomor 59 Tahun 2025 tentang Tata Cara Pemberian Izin Penebangan Pohon dan Pemindahan Taman dan Tata Cara Pengenaan Sanksi Administratif",
+   "penerbit": "Pemerintah Kota Yogyakarta (JDIH)",
+   "tanggal_halaman": "2025 (tanggal penetapan tidak diambil)",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Izin wajib untuk menebang pohon di RTH publik dan jalur hijau",
+     "kutipan": "Setiap Orang yang akan melakukan Penebangan Pohon dan/atau Pemindahan Taman di Ruang Terbuka Hijau Publik dan Jalur Hijau wajib memiliki Izin. (Pasal 2 ayat 1)"
+    },
+    {
+     "klaim": "Pohon yang dimaksud adalah yang dikuasai Pemda",
+     "kutipan": "Pohon adalah semua tumbuhan berbatang pokok tunggal berkayu keras yang dikuasai Pemerintah Daerah. (Pasal 1 angka 1)"
+    },
+    {
+     "klaim": "Kriteria pohon yang boleh diajukan: mengganggu jalan/utilitas atau untuk jalan masuk",
+     "kutipan": "mengganggu konstruksi Jalan, fungsi Jalan, dan/atau jaringan utilitas kota; dan/atau dipergunakan untuk pembuatan Jalan masuk. (Pasal 2 ayat 2)"
+    },
+    {
+     "klaim": "Diajukan lewat DPMPTSP melalui sistem perizinan online",
+     "kutipan": "Perangkat Daerah yang menyelenggarakan urusan pemerintahan di bidang penanaman modal dan pelayanan terpadu satu pintu melalui sistem perizinan online. (Pasal 2 ayat 3)"
+    },
+    {
+     "klaim": "Daftar persyaratan (KTP, peta lokasi, foto pohon, denah, rencana peruntukan, dua surat pernyataan bermeterai, bukti penguasaan lahan, izin jalan masuk bila lebih dari 4 m)",
+     "kutipan": "a. kartu tanda penduduk; b. peta lokasi kegiatan; c. foto Pohon ...; h. bukti kepemilikan atau penguasaan lahan; dan i. Izin pembuatan Jalan masuk ... lebar lebih dari 4 (empat) meter. (Pasal 3)"
+    },
+    {
+     "klaim": "Alur: verifikasi berkas DPMPTSP, verifikasi dan peninjauan lapangan oleh dinas lingkungan hidup, rekomendasi teknis",
+     "kutipan": "Perangkat Daerah yang menyelenggarakan urusan pemerintahan di bidang lingkungan hidup melakukan peninjauan lapangan sebagai bahan pertimbangan untuk memberikan Rekomendasi Teknis (Pasal 4 huruf e)"
+    },
+    {
+     "klaim": "Izin terbit setelah pemohon mengganti tanaman; batas 10 hari kerja untuk mengunggah bukti penggantian",
+     "kutipan": "Izin dapat diterbitkan setelah Pemohon melakukan penggantian tanaman ... paling lama 10 (sepuluh) hari kerja. (Pasal 4 huruf g dan l, diringkas)"
+    },
+    {
+     "klaim": "Penggantian berupa tanaman senilai pohon yang ditebang, dinilai oleh dinas lingkungan hidup",
+     "kutipan": "penggantian berupa tanaman hias dan/atau tanaman perindang senilai Pohon yang ditebang. (Pasal 5 ayat 1)"
+    },
+    {
+     "klaim": "Izin berlaku 3 bulan; lewat itu harus mengajukan izin baru",
+     "kutipan": "Izin Penebangan Pohon dan/atau Pemindahan Taman berlaku selama 3 (tiga) bulan. (Pasal 9 ayat 1)"
+    },
+    {
+     "klaim": "Menebang tanpa izin dikenai denda",
+     "kutipan": "Setiap Orang yang melanggar ketentuan ... dikenai sanksi administratif berupa denda. (Pasal 2 ayat 4)"
+    },
+    {
+     "klaim": "Dasar hukum perwali: Perda Kota Yogyakarta 9/2023",
+     "kutipan": "melaksanakan ketentuan Pasal 39 ayat (7) Peraturan Daerah Kota Yogyakarta Nomor 9 Tahun 2023 tentang Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup"
+    }
+   ]
+  },
+  {
+   "url": "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2021PERGUB0031024.pdf",
+   "judul": "Peraturan Gubernur DKI Jakarta Nomor 24 Tahun 2021 tentang Pengelolaan dan Perlindungan Pohon",
+   "penerbit": "Pemprov DKI Jakarta (JDIH)",
+   "tanggal_halaman": "2021 (diterbitkan sekitar April 2021; kemungkinan sudah ada perubahan, tidak dicek)",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Izin penebangan adalah salah satu upaya pengendalian pohon",
+     "kutipan": "Pengendalian Pohon ... dilakukan melalui upaya sebagai berikut: a. Izin penebangan Pohon (Pasal 15 ayat 1)"
+    },
+    {
+     "klaim": "Perorangan boleh mengajukan jika pohon memenuhi salah satu kriteria",
+     "kutipan": "Pohon terkena rencana pembangunan infrastruktur dan/ atau jaringan utilitas kota; Pohon memiliki potensi membahayakan keselamatan dan kepentingan umum; dan/ atau Pohon menimbulkan potensi kerusakan fasilitas umum dan pribadi. (Pasal 16 ayat 2)"
+    },
+    {
+     "klaim": "Surat permohonan ditujukan kepada Kepala DPMPTSP",
+     "kutipan": "menyampaikan surat permohonan izin Penebangan Pohon kepada Kepala DPMPTSP (Pasal 17 huruf a)"
+    },
+    {
+     "klaim": "Syarat lampiran: fotokopi KTP, denah, foto berwarna, pernyataan kesanggupan",
+     "kutipan": "fotokopi KTP pemohon ...; gambar/denah lokasi Pohon ...; foto berwarna kondisi existing/awal Pohon; dan ... pernyataan kesanggupan untuk menindaklanjuti rekomendasi teknis yang dikeluarkan Dinas. (Pasal 18 ayat 2)"
+    },
+    {
+     "klaim": "Berkas tidak lengkap ditolak dan bisa diajukan lagi",
+     "kutipan": "Kepala DPMPTSP menolak surat permohonan izin Penebangan Pohon dan pemohon dapat mengajukan kembali permohonan ... dengan melengkapi persyaratan (Pasal 18 ayat 5)"
+    },
+    {
+     "klaim": "Dinas menurunkan tim teknis untuk survei pohon",
+     "kutipan": "Kepala Dinas menerbitkan surat tugas Tim Teknis Dinas pelaksanaan survei Pohon sejak diterimanya permohonan rekomendasi teknis dari DPMPTSP. (Pasal 19 ayat 1)"
+    },
+    {
+     "klaim": "Kewajiban mengganti pohon: lahan privat 3 pohon diameter 15-20 cm per pohon; lahan publik 10 pohon diameter minimal 20 cm per pohon",
+     "kutipan": "pemohon perorangan wajib melakukan penggantian Pohon sebanyak 3 (tiga) Pohon dan diameter 15-20 cm ... (Pasal 20 ayat 2); ... penggantian Pohon sebanyak 10 (sepuluh) Pohon dengan diameter ≥ 20 cm ... (Pasal 20 ayat 3)"
+    },
+    {
+     "klaim": "Izin terbit setelah pemohon menindaklanjuti rekomendasi teknis; berlaku satu kali",
+     "kutipan": "Pemberian izin Penebangan Pohon hanya digunakan untuk 1 (satu) kali, dengan lokasi, jumlah yang telah ditetapkan dalam surat izin Penebangan Pohon. (Pasal 28 ayat 2)"
+    },
+    {
+     "klaim": "Untuk pohon di RTH publik, penebangan dilakukan oleh Dinas atas permintaan pemegang izin, bukan oleh warga",
+     "kutipan": "untuk Pohon yang berada di RTH Publik dan Ruang Terbuka Non Hijau dilakukan oleh Dinas berdasarkan permintaan dari pemegang izin (Pasal 29 ayat 1 huruf a)"
+    },
+    {
+     "klaim": "Sanksi menebang tanpa izin di lahan publik: ganti 20 pohon diameter min. 20 cm per pohon",
+     "kutipan": "pada lahan publik, berupa penggantian Pohon sebanyak 20 (dua puluh) Pohon dengan diameter ≥ 20 cm ... untuk setiap Pohon yang ditebang tanpa izin (Pasal 46 huruf a)"
+    }
+   ]
+  },
+  {
+   "url": "https://pelayanan.jakarta.go.id/download/dok_perizinan/persyaratan_711519272677.pdf",
+   "judul": "Checklist Persyaratan Izin Penebangan Pohon Pelindung",
+   "penerbit": "Pemprov DKI Jakarta (portal pelayanan.jakarta.go.id)",
+   "tanggal_halaman": "null (tidak bertanggal; bisa usang)",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Biaya retribusi Rp0, waktu 7 hari kerja setelah hasil tim teknis bersama, berlaku 1 kali penebangan",
+     "kutipan": "7 Hari Kerja setelah hasil Tim teknis bersama | Rp.0 | 1 Kali penebangan"
+    },
+    {
+     "klaim": "Syarat di Jakarta termasuk materai Rp6.000 dan detail pohon",
+     "kutipan": "Surat permohonan yang didalamnya terdapat pernyataan kebenaran dan keabsahan dokumen & data di atas kertas bermaterai Rp 6.000"
+    },
+    {
+     "klaim": "Detail pohon yang harus dilampirkan",
+     "kutipan": "Detail pohon yang akan ditebang, dilengkapi dengan: Foto pohon; Nama pohon; Jenis pohon ...; Ukuran pohon (diameter dan tinggi); Jumlah pohon; Lokasi pohon"
+    }
+   ]
+  },
+  {
+   "url": "https://rri.co.id/jakarta/berita-lain/2121374/warga-jakarta-wajib-tahu-tebang-pohon-harus-berizin-resmi",
+   "judul": "Warga Jakarta Wajib Tahu, Tebang Pohon Harus Berizin Resmi",
+   "penerbit": "RRI (media publik)",
+   "tanggal_halaman": "2026-01-21",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Di Jakarta, pohon depan rumah/tepi jalan tidak boleh ditebang sembarangan",
+     "kutipan": "Menebang pohon di Jakarta tidak bisa dilakukan sembarangan, bahkan jika pohon itu berada di depan rumah atau dianggap mengganggu."
+    },
+    {
+     "klaim": "Pergub 24/2021 mewajibkan izin dan kajian teknis, di ruang publik maupun privat",
+     "kutipan": "Pergub DKI Jakarta Nomor 24 Tahun 2021 menegaskan setiap penebangan, baik di ruang publik maupun privat, harus melalui izin dan kajian teknis."
+    }
+   ]
+  }
+ ],
+ "konflik": [
+  "Hasil pencarian (bukan halaman sumber) menyebut permohonan di Jakarta diajukan daring lewat UP PMPTSP kelurahan; teks Pergub 24/2021 hanya menyebut Kepala DPMPTSP dan ketentuan teknis diatur Keputusan Kepala DPMPTSP. Kanal pengajuan terkini Jakarta TIDAK terverifikasi; jangan ditulis.",
+  "Checklist PTSP Jakarta tidak bertanggal dan memuat syarat tambahan (KK, materai Rp6.000, retribusi Rp0, 7 hari kerja) yang tidak ada di teks Pergub; perlakukan sebagai contoh yang bisa usang.",
+  "Perwali Yogyakarta 59/2025 (online via DPMPTSP, izin 3 bulan) berbeda dari Pergub Jakarta (izin sekali pakai, penggantian 3/10 pohon): bukti prosedur memang beda per daerah.",
+  "Perwali Yogyakarta 59/2025 mensyaratkan pemohon menebang sendiri (surat pernyataan kesanggupan melakukan sendiri), sedangkan di Jakarta pohon di RTH publik ditebang Dinas atas permintaan pemegang izin."
+ ],
+ "pelurusan": null,
+ "dasar_nasional": "TIDAK DITEMUKAN aturan nasional khusus izin tebang pohon di area publik. Permen PU 5/PRT/M/2008 (pedoman RTH perkotaan; dibuka dari distamhut.jakarta.go.id) dibaca: tidak memuat ketentuan izin penebangan. Perwali Yogyakarta mengutip UU 32/2009 (PPLH) dan UU 23/2014 hanya sebagai dasar umum, bukan aturan izin tebang. Jangan menulis klaim 'aturan nasional'.",
+ "host_ditolak_proxy_atau_gagal": [
+  "dpmptsp.cimahikota.go.id (curl kode 000, teks.py gagal; tidak terbuka)",
+  "sippn.menpan.go.id (halaman layanan Malang dan Surakarta; curl 000, teks.py gagal)",
+  "dlh.malangkota.go.id (WebFetch: ENOTFOUND, host di luar jaringan yang diizinkan sesi; teks.py: 403 Cloudflare)",
+  "dlh.probolinggokota.go.id (403 Cloudflare)",
+  "dlh.slemankab.go.id (403 'Just a moment' challenge)",
+  "peraturan.bpk.go.id (403)",
+  "pasal.id (403)"
+ ],
+ "kata_kunci_gambar": [
+  "pohon perindang tepi jalan",
+  "petugas pemangkasan pohon",
+  "jalur hijau kota",
+  "loket pelayanan terpadu"
+ ],
+ "catatan_untuk_penulis": "Sudut: panduan umum 'pohon di lahan publik/pinggir jalan tidak boleh ditebang sendiri; izin diurus ke pemda'. WAJIB tegaskan bahwa aturan dan prosedur ditetapkan tiap daerah (perda/perwali/pergub) dan tidak ada standar nasional yang ditemukan; sebut Yogyakarta (2025) dan Jakarta (2021) sebagai CONTOH, jangan digeneralisasi (mis. izin 3 bulan, 3/10 pohon pengganti, Rp0, 7 hari kerja hanya berlaku di daerah tersebut). Pola yang ada di kedua sumber resmi: ajukan ke DPMPTSP/PTSP, bukan langsung ke dinas; berkas (KTP, foto pohon, denah/peta lokasi, surat pernyataan); survei lapangan dinas lingkungan hidup/kehutanan; rekomendasi teknis; kewajiban pohon/tanaman pengganti; izin terbit; menebang tanpa izin kena sanksi. Pohon di lahan pribadi vs publik diperlakukan beda (Jakarta). Saran akhir: cek DLH/DPMPTSP setempat. Belum ditemukan: biaya/tenggat di Yogyakarta, kanal pengajuan terbaru Jakarta, aturan jalan nasional/provinsi, aturan daerah pembaca. Ambiguitas kategori: 'perizinan' dipilih (aturan routing 4, izin diurus warga) meski jenis izin tidak tercantum eksplisit; alternatifnya panduan-layanan."
+}

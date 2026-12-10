@@ -1,0 +1,27 @@
+Penulis (izin-jalan-sementara), ditulis hanya dari riset.json tanpa akses web.
+
+Sumber yang dipakai:
+- Perkapolri 10/2012 (salinan Dishub Lampung): dishub.lampungprov.go.id/.../W3dOGUQ1...pdf. Sumber lembar Intinya.
+- UU 22/2009 LLAJ (salinan JDIH Kemenkeu): jdih.kemenkeu.go.id/api/download/fulltext/2009/22TAHUN2009UU.htm
+- Kelurahan Kecandran, Salatiga, surat pengantar izin keramaian: kecandran.salatiga.go.id/surat-pengantar-...
+- PP 60/2017 (salinan Itjen Kemhan): kemhan.go.id/itjen/.../pp60-2017bt.pdf
+- Perbup Ponorogo 86/2025: jdihprokum.ponorogo.go.id/upload/1099/2025perbupponorogo086.pdf
+- Perda Sanggau 15/2017 Ketertiban Umum: jdih.sanggau.go.id/uploads/produkhukum/...15-ketertiban-umum.pdf
+
+Pelurusan judul: tidak ada. Pembuka menegaskan izin dari Polri dengan rekomendasi lurah/kades atau dinas perhubungan, dan rincian bergantung daerah. Material bangunan disajikan hanya sebagai contoh daerah (Ponorogo, Sanggau), bukan aturan nasional.
+
+Konflik sumber:
+- Tenggat: Perkapolri 10/2012 Pasal 17(3) 7 hari kerja vs PP 60/2017 Pasal 6(1) 14 hari kerja (keramaian umum). Tidak jelas apakah hajatan pribadi masuk PP 60/2017. Ditulis keduanya di bagian tersendiri, pembaca disarankan bertanya ke Polsek/Polres dan mengajukan lebih awal. Sengaja TIDAK dimasukkan ke lembar Intinya agar tidak terbaca sebagai satu fakta pasti (dan baris facts harus terbaca di satu halaman sumber).
+- Status berlaku Perkapolri 10/2012 tidak bisa diverifikasi langsung di peraturan.go.id (Perbup Ponorogo 2025 masih merujuknya). UU 22/2009 dibaca dari salinan tanpa tanggal; perubahan oleh UU 11/2020 tidak dicek untuk Pasal 127-130.
+
+Sengaja dihilangkan (sesuai arahan orkestrator / tidak ada di sumber):
+- Biaya: tidak ada biaya izin Polri di sumber; tarif rekomendasi Dishub Ponorogo (Perbup Pasal 10, nominal tidak disebut) juga tidak ditulis. Penutup hanya menyebut "bila ada biaya resmi, bayar lewat kanal resmi".
+- Formulir resmi, kontak/portal layanan Polri, durasi maksimum izin: tidak ada di sumber.
+- Sanksi: Pasal 274 UU 22/2009 tidak ditulis karena bukan khusus hajatan.
+- Klaim pencarian tak terverifikasi (2x24 jam, survei bersama, izin tetangga, gratis di kelurahan) tidak dipakai.
+- Tidak ada block link karena tidak ada portal layanan resmi di riset; semua sumber ada di references.
+
+Saran kurasi:
+- Tag "Urusan populer" cocok (hajatan dan renovasi rumah urusan umum warga); tambahkan bila redaksi setuju.
+- Artikel terkait: slf-rumah-tinggal (renovasi/bangunan rumah).
+- Tag baru kemungkinan: Penggunaan Jalan, Izin Keramaian, Kepolisian (dibuat saat approve bila belum ada).

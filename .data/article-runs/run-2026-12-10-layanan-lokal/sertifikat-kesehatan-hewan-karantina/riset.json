@@ -1,0 +1,71 @@
+{
+  "judul": "Cara Mengurus Sertifikat Kesehatan Hewan dan Izin Karantina untuk Membawa Hewan Peliharaan Antar Pulau",
+  "slug": "sertifikat-kesehatan-hewan-karantina",
+  "status": "lanjut",
+  "alasan_status": "Tiga halaman resmi karantinaindonesia.go.id terbaca penuh dan menjawab inti judul (alur, dokumen, sertifikat, syarat HPR). Biaya, masa proses, dan syarat khusus per daerah tidak terbaca dari sumber yang dibuka; jangan ditulis angkanya.",
+  "kategori": "panduan-layanan",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Karantina Hewan", "Barantin", "Panduan", "Layanan Publik"],
+  "sumber": [
+    {
+      "url": "https://karantinaindonesia.go.id/berita/syarat-dan-prosedur-kirim-hewan-antar-pulau",
+      "judul": "Syarat Dan Prosedur Kirim Hewan Antar Pulau",
+      "penerbit": "Badan Karantina Indonesia",
+      "tanggal_halaman": "2026-09-11",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Setiap pengiriman hewan wajib dilaporkan ke petugas karantina dan memenuhi persyaratan kesehatan", "kutipan": "setiap pengiriman hewan wajib melaporkan pengiriman kepada petugas karantina serta memenuhi seluruh persyaratan kesehatan yang ditetapkan."},
+        {"klaim": "Alasan: status penyakit antarpulau beragam; tujuan mencegah penyebaran penyakit antar pulau/area", "kutipan": "status penyakit antarpulau di Indonesia bisa jadi sangat beragam."},
+        {"klaim": "Pengirim melapor lewat PTK Online (registrasi dan permohonan)", "kutipan": "Pengirim (pemilik/ kuasanya) melaporkan rencana pengeluaran hewan melalui Permohonan Tindakan Karantina Online (registrasi dan permohonan di Daftar PTK Online )."},
+        {"klaim": "Dokumen utama: Sertifikat Veteriner dari otoritas veteriner provinsi atau kabupaten/kota asal", "kutipan": "Sertifikat Veteriner dari otoritas veteriner Provinsi atau Kabupaten/Kota daerah asal"},
+        {"klaim": "Hewan diserahkan ke pejabat karantina di tempat pengeluaran yang ditetapkan", "kutipan": "Melaporkan dan menyerahkan hewan kepada pejabat karantina hewan di tempat pengeluaran yang ditetapkan, untuk keperluan tindakan karantina"},
+        {"klaim": "Sertifikat Kesehatan Hewan terbit bila hewan memenuhi syarat dan bebas HPHK", "kutipan": "Jika setelah tindakan karantina, hewan memenuhi persyaratan dan bebas hama penyakit hewan karantina (HPHK) maka diterbitkan Sertifikat Kesehatan Hewan"},
+        {"klaim": "Kucing/anjing (HPR) wajib buku vaksin dan hasil uji titer protektif antibodi rabies", "kutipan": "Jika termasuk Hewan Pembawa Rabies (HPR) seperti kucing, anjing dan lainnya maka harus dilengkapi dengan buku vaksin dan hasil uji titer protektif antibody rabies"},
+        {"klaim": "Hewan dikirim bersama sertifikat karantina; di tujuan wajib lapor ke petugas karantina tempat pemasukan", "kutipan": "Saat tiba di daerah tujuan, wajib dilaporkan kembali ke petugas karantina di tempat pemasukan, guna memastikan hewan dan sertifikat karantinanya sesuai."},
+        {"klaim": "Dokumen tambahan untuk satwa liar/langka dan sejenisnya", "kutipan": "antara lain jika termasuk satwa liar atau satwa langka, sumber daya genetik, agensia hayati, jenis asing invasif, dan produk rekayasa genetik"},
+        {"klaim": "Kanal konsultasi", "kutipan": "email ppid.barantin@gmail.com atau melalui Whatsapp Center 08111920336"}
+      ]
+    },
+    {
+      "url": "https://karantinaindonesia.go.id/riau/berita/si-anabul-mau-ikut-mudik-begini-prosedur-karantinanya",
+      "judul": "Si Anabul Mau Ikut Mudik, Begini Prosedur Karantinanya",
+      "penerbit": "Badan Karantina Indonesia (UPT Riau)",
+      "tanggal_halaman": "2026-03-11",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Persyaratan antar pulau untuk anjing/kucing (HPR)", "kutipan": "HPR harus dilengkapi buku vaksin dan hasil uji titer protektif antibodi rabies, serta Sertifikat Veteriner dari Otoritas Veteriner Provinsi atau Kabupaten/Kota daerah asal."},
+        {"klaim": "Alamat PTK Online", "kutipan": "melaporkan rencana pengeluaran hewan melalui Permohonan Tindakan Karantina (PTK Online) melaui ( https://ptk.karantinaindonesia.go.id/ )"},
+        {"klaim": "Hewan diserahkan ke petugas di tempat pengeluaran dan pemasukan (bandara/pelabuhan)", "kutipan": "melaporkan dan menyerahkan hewan yang akan dibawa mudik kepada petugas karantina di tempat pengeluaran dan tempat pemasukan yang ditetapkan (seperti bandara atau pelabuhan)"},
+        {"klaim": "Lapor di daerah tujuan", "kutipan": "Jangan lupa untuk melaporkan ke petugas karantina saat tiba di daerah tujuan"},
+        {"klaim": "Rujukan peraturan", "kutipan": "Peraturan Badan Karantina Indonesia Nomor 5 Tahun 2024 tentang Tindakan Karantina Terhadap Barang Bawaan"}
+      ]
+    },
+    {
+      "url": "https://karantinaindonesia.go.id/nusa-tenggara-timur/prosedur-domestik-keluar-karantina-hewan",
+      "judul": "Prosedur Domestik Keluar Karantina Hewan (Balai Karantina NTT)",
+      "penerbit": "Badan Karantina Indonesia (UPT Nusa Tenggara Timur)",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Permohonan bisa online atau datang ke kantor karantina", "kutipan": "Pengguna jasa mengajukan permohonan tindakan karantina secara online melalui PTK Online atau datang langsung ke Kantor Karantina."},
+        {"klaim": "Dokumen awal", "kutipan": "Data pemohon; Sertifikat Veteriner dari instansi yang berwenang; Dokumen pendukung lainnya sesuai peraturan yang berlaku."},
+        {"klaim": "Petugas memeriksa kelengkapan dokumen; bila kurang, diminta melengkapi", "kutipan": "Apabila dokumen belum lengkap atau tidak sesuai, pemohon akan diminta untuk melengkapinya terlebih dahulu."},
+        {"klaim": "Ada pemeriksaan fisik/kesehatan hewan; hewan sakit diasingkan dan diamati", "kutipan": "Apabila ditemukan hewan yang tidak sehat atau menunjukkan gejala penyakit, akan dilakukan tindakan pengasingan dan pengamatan sesuai prosedur karantina."},
+        {"klaim": "Sertifikat yang terbit disebut KH-1, bisa elektronik dan/atau fisik (uraian untuk hewan ternak/umum di balai NTT)", "kutipan": "petugas melakukan tindakan pembebasan dan menerbitkan Sertifikat Kesehatan Hewan (KH-1) . Sertifikat dapat diterbitkan dalam bentuk: Dokumen elektronik; dan/atau Dokumen fisik."},
+        {"klaim": "PNBP dibayar lewat kode billing atau EDC; sertifikat diserahkan setelah pembayaran", "kutipan": "Pembayaran dilakukan secara elektronik melalui: Kode billing; atau Mesin EDC."},
+        {"klaim": "Sertifikat diserahkan setelah pemeriksaan dan pembayaran selesai", "kutipan": "Setelah seluruh proses pemeriksaan dan pembayaran selesai, Sertifikat Kesehatan Hewan (KH-1) diserahkan kepada pengguna jasa"},
+        {"klaim": "Hewan ternak wajib masuk instalasi karantina (halaman ini mencontohkan ternak; RBT/CFT/ELISA diuraikan untuk ternak)", "kutipan": "Hewan ternak yang akan dikirim wajib masuk ke Instalasi Karantina Hewan atau tempat lain yang telah ditetapkan untuk menjalani tindakan karantina."}
+      ]
+    }
+  ],
+  "konflik": [
+    "Penomoran sertifikat: halaman NTT menyebut Sertifikat Kesehatan Hewan KH-1; dua halaman lain hanya menyebut 'Sertifikat Kesehatan Hewan' tanpa nomor. Hasil pencarian (belum dibuka, jangan dipakai) menyebut KH-11 di sumber lain. Tulis 'Sertifikat Kesehatan Hewan' dan sebut KH-1 hanya sebagai keterangan dari halaman karantina NTT.",
+    "Halaman NTT menguraikan alur untuk hewan umum/ternak (RBT, instalasi karantina). Jangan menyalin langkah itu sebagai syarat anjing/kucing peliharaan.",
+    "Tidak ada sumber terbuka yang memuat nominal PNBP, lama proses, atau batas waktu lapor sebelum berangkat. Rincian bisa berbeda per balai/daerah."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["kucing dalam kandang pengangkut", "pemeriksaan hewan oleh dokter hewan", "petugas karantina bandara"],
+  "catatan_untuk_penulis": "Sudut: panduan langkah untuk pemilik kucing/anjing (dan hewan lain) yang pindah/mudik antar pulau. Urutan: (1) pahami kewajibannya: wajib lapor ke karantina; (2) siapkan Sertifikat Veteriner dari otoritas veteriner provinsi/kab-kota asal, plus buku vaksin dan hasil uji titer protektif antibodi rabies untuk anjing/kucing/HPR; (3) ajukan PTK Online di ptk.karantinaindonesia.go.id (halaman NTT: bisa juga datang langsung ke kantor karantina); (4) serahkan hewan ke petugas di bandara/pelabuhan pengeluaran; (5) bila memenuhi syarat dan bebas HPHK terbit Sertifikat Kesehatan Hewan; PNBP dibayar via kode billing/EDC (menurut halaman NTT); (6) hewan berangkat bersama sertifikat; lapor lagi di tempat pemasukan. Kontak: ppid.barantin@gmail.com, WhatsApp 08111920336. BELUM ADA di sumber, jangan ditulis: nominal biaya, lama proses, tenggat pengajuan, masa berlaku sertifikat/sertifikat veteriner, usia minimal hewan, daftar daerah wabah rabies, maskapai. Arahkan pembaca mengecek ke balai karantina setempat untuk tarif dan syarat daerah asal/tujuan. Halaman utama bertanggal 11 September 2026; halaman Riau 11 Maret 2026."
+}

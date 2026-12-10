@@ -1,0 +1,28 @@
+{
+  "judul": "Cara Menggunakan Fitur Sanggah di Aplikasi Cek Bansos",
+  "slug": "sanggah-cek-bansos",
+  "status": "sumber_tidak_cukup",
+  "alasan_status": "Riset diulang 2026-12-10 setelah allowlist diperluas, hasilnya sama: tidak ada halaman resmi yang isinya terbaca. kemensos.go.id (2 halaman berita Usul-Sanggah) membalas HTTP 403 dari server asal lewat teks.py dan WebFetch. pejuangmuda.kemensos.go.id, www.kominfo.go.id, dan dinsos.banjarmasinkota.go.id ditolak proxy (connect_rejected 403). indonesia.go.id mengembalikan 0 karakter. cekbansos.kemensos.go.id terbaca di percobaan sebelumnya tetapi tanpa kata 'sanggah'. Percobaan curl dengan User-Agent browser ditolak oleh pengaman sesi, jadi tidak dijalankan dan tidak dicari jalan lain. Ringkasan hasil WebSearch memuat gambaran alur (akun terverifikasi, ikon pada penerima, alasan, pernyataan, kirim; masuk ke dashboard SIKS-NG Dinsos), tetapi itu bukan halaman yang dibuka sehingga tidak dicatat sebagai fakta.",
+  "kategori": "bantuan-sosial",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Bansos", "Cek Bansos", "Kemensos", "DTSEN"],
+  "sumber": [],
+  "sumber_gagal": [
+    {"url": "https://kemensos.go.id/uke/sekretariat-jenderal/tingkatkan-ketepatan-sasaran-bantuan-kemensos-aktivasi-fitur-usul-dan-sanggah-di-aplikasi-cek-bansos", "status_url": "gagal (HTTP 403 dari teks.py dan WebFetch)"},
+    {"url": "https://kemensos.go.id/index.php/berita-terkini/menteri-sosial/kebijakan-kemensos-aktifkan-fitur-usul-sanggah-di-situs-cek-bansos-sejalan-langkah-kpk", "status_url": "gagal (HTTP 403)"},
+    {"url": "https://pejuangmuda.kemensos.go.id/berita-acara/31/menu-usul-sanggah-di-aplikasi-cek-bansos", "status_url": "gagal (proxy connect_rejected 403)"},
+    {"url": "https://www.kominfo.go.id/content/detail/44164/aplikasi-cek-bansos-inovasi-kementerian-sosial-yang-libatkan-masyarakat-untuk-pengelolaan-bansos-tepat-sasaran/0/artikel_gpr", "status_url": "gagal (proxy connect_rejected 403)"},
+    {"url": "https://dinsos.banjarmasinkota.go.id/2023/01/yuk-cek-menu-usul-dan-sanggah-di.html", "status_url": "gagal (proxy connect_rejected 403)"},
+    {"url": "https://dinsos.banjarmasinkota.go.id/2023/01/aplikasi-cek-bansos-menu-usul-dan.html", "status_url": "gagal (proxy connect_rejected 403)"},
+    {"url": "https://indonesia.go.id/layanan/kependudukan/ekonomi/mengecek-sendiri-apakah-terdaftar-sebagai-penerima-bansos", "status_url": "gagal (0 karakter di teks.py)"},
+    {"url": "https://cekbansos.kemensos.go.id", "status_url": "ok tetapi tanpa fakta (tidak ada kata 'sanggah'; kemungkinan dimuat dinamis)"}
+  ],
+  "konflik": [
+    "Nama menu dan alur mungkin berubah sejak 2021-2023 (peralihan DTKS ke DTSEN); belum diverifikasi karena tidak ada halaman resmi yang terbaca."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["aplikasi Cek Bansos di ponsel", "bantuan sosial Kemensos", "warga memeriksa ponsel"],
+  "catatan_untuk_penulis": "JANGAN menulis artikel ini dari riset.json ini: tidak ada fakta terverifikasi. Agar riset bisa diulang, perlu akses baca ke halaman kemensos.go.id (kini 403 dari server asal, bukan dari proxy) dan host yang ditolak proxy: pejuangmuda.kemensos.go.id, www.kominfo.go.id, dinsos.banjarmasinkota.go.id. Yang harus dipastikan dari sumber resmi: syarat akun, nama menu terkini, langkah per layar, bukti yang diminta, alur tindak lanjut verifikasi, biaya."
+}

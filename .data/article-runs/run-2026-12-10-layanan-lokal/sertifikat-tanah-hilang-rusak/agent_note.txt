@@ -1,0 +1,16 @@
+Sumber yang dipakai (semua dari riset.json, status ok):
+1. Sertipikat Tanah Hilang? Berikut Panduan Cara Mengurusnya - atrbpn.go.id/berita/sertipikat-tanah-hilang-... (Jun 2026). Sumber block facts dan langkah.
+2. Sertipikat Elektronik, Solusi Dokumen Kepemilikan Tanah Lebih Aman dari Risiko Bencana - atrbpn.go.id/berita/sertipikat-elektronik-solusi-... (Mar 2025). Syarat sertipikat rusak dan hilang.
+3. Sertipikat Elektronik Diterapkan Bertahap, Sertipikat Tanah Lama Tetap Berlaku - atrbpn.go.id/berita/sertipikat-elektronik-diterapkan-... (Jul 2025). Sertipikat fisik tetap berlaku, tanpa sanksi.
+
+Pelurusan judul: tidak ada. Artikel memakai ejaan "sertifikat" sesuai judul dan menyebut sekali bahwa dokumen resmi menulis "sertipikat".
+
+Baris facts yang sengaja dihilangkan: Biaya dan Lama proses (tidak ada di sumber resmi yang terbuka). Semua baris facts terbaca di laman sumber 1.
+
+Sengaja TIDAK ditulis (tidak terverifikasi): biaya (Rp50.000/Rp350.000), lama proses (19/40 hari kerja), masa keberatan 30 hari, Pasal 59 PP 24/1997, pengumuman di surat kabar harian, aplikasi Sentuh Tanahku, tempat pengambilan sumpah. Pembaca diarahkan bertanya ke Kantor Pertanahan. Nomor WhatsApp ATR/BPN 0811-1068-0000 juga tidak ditulis karena tidak ada kutipannya di riset.json.
+
+Konflik sumber: daftar syarat berbeda tipis antarhalaman (2026: KTP, KK, bukti PBB; 2025: sertipikat asli, surat kuasa, akta badan hukum). Keduanya ditulis dengan atribusi dan catatan bahwa daftar tidak lengkap.
+
+Nama Menteri ditulis "Menteri ATR/BPN Nusron" sesuai kutipan (sumber hanya menyebut "Menteri Nusron").
+
+Saran kurasi: cocok diberi tag "Urusan populer" (keputusan kurator). Artikel terkait: pecah-sertifikat-waris (run yang sama).

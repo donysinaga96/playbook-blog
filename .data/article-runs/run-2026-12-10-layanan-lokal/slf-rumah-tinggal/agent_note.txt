@@ -1,0 +1,17 @@
+Sumber yang dipakai:
+- Panduan Penggunaan Aplikasi SIMBG untuk Pemohon versi 3.2 (Kementerian PU, Nov 2024): simbg.pu.go.id/api/upload/v1/get-file-public/juknis/...pemohon.pdf. Satu-satunya sumber fakta.
+- SIMBG beranda: simbg.pu.go.id (hanya tautan layanan, tanpa fakta).
+- Tidak dipakai (gagal dibuka saat riset): perizinan.pu.go.id/portal/SIMBG.html, sahabat.pu.go.id konsultasi UU Bangunan Gedung.
+
+Pelurusan judul: tidak ada.
+
+Sengaja dihilangkan (tidak ada sumber yang dibuka):
+- Daftar dokumen rinci jalur eksisting, nominal retribusi, lama proses, syarat/pengecualian rumah sederhana, dasar hukum (pasal). Pembaca diarahkan ke dinas teknis pemda setempat, layar unggah SIMBG, dan Kalkulator Retribusi SIMBG.
+- Angka 10 tahun (masa berlaku versi konsultan/perda lama), 60 hari (perpanjangan), 28 hari kerja (lama proses): tidak ditulis. Masa berlaku memakai 20 tahun hunian tunggal/deret dengan atribusi ke panduan SIMBG.
+- Nama dinas tertentu (PUPR/PMPTSP) tidak disebut; artikel memakai istilah panduan "Dinas Teknis".
+- Facts: tidak ada baris Tenggat atau Lama proses karena tidak bersumber. Baris Biaya hanya menyatakan ada tahap retribusi tanpa nominal + kalkulator.
+- Hanya 3 skenario dari panduan yang punya kutipan di riset.json (bukan 6), jadi hanya 3 yang ditulis.
+
+Catatan: dokumen as built drawing, surat pernyataan penyedia jasa, dan surat pernyataan pemilik hanya ditulis untuk jalur bangunan baru. Langkah bernomor mengikuti alur SLF eksisting di panduan; artikel memberi catatan bahwa tampilan SIMBG bisa berubah. Spec site (spec.py) tidak dijalankan karena Bash dibatasi untuk articles:check; struktur mengikuti role-tulis.md dan kontrak-agent.md.
+
+Saran kurasi: cocok diberi tag Urusan populer; artikel terkait: PBG/IMB, sertifikat tanah. Featured: opsional.

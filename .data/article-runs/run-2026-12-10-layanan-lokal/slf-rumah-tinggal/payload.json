@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "title": "Cara Mengurus SLF (Sertifikat Laik Fungsi) untuk Bangunan Rumah Tinggal Pribadi",
+  "slug": "slf-rumah-tinggal",
+  "excerpt": "Panduan langkah demi langkah mengajukan SLF rumah tinggal lewat SIMBG, dari membuat akun Pemohon sampai mengunduh SK SLF.",
+  "category": "perizinan",
+  "author": "redaksi",
+  "tags": ["Perizinan", "SLF", "SIMBG", "PBG"],
+  "format": "STANDARD",
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Biaya",
+            "value": "Ada tahap pembayaran retribusi; nominalnya tidak tercantum di panduan",
+            "note": "Perkiraan bisa dihitung lewat Kalkulator Retribusi di situs SIMBG",
+            "highlight": true
+          },
+          { "label": "Penerbit", "value": "Pemerintah Daerah" },
+          { "label": "Tempat mengajukan", "value": "Aplikasi SIMBG, simbg.pu.go.id" },
+          { "label": "Jalur rumah baru", "value": "SLF bangunan gedung baru, berdasarkan hasil inspeksi oleh penilik" },
+          { "label": "Jalur rumah lama", "value": "SLF bangunan gedung eksisting, berdasarkan hasil pengkajian teknis" },
+          { "label": "Masa berlaku", "value": "20 tahun untuk bangunan fungsi hunian tunggal dan deret" }
+        ],
+        "source": {
+          "label": "Panduan Penggunaan Aplikasi SIMBG untuk Pemohon (versi 3.2)",
+          "url": "https://simbg.pu.go.id/api/upload/v1/get-file-public/juknis/2024_12_05_12_13_07.792826_pemohon.pdf/"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "SLF untuk rumah tinggal pribadi diajukan secara daring lewat SIMBG, aplikasi Kementerian Pekerjaan Umum, lalu diterbitkan oleh Pemerintah Daerah. Ada dua jalur: SLF bangunan baru untuk rumah yang baru selesai dibangun, dan SLF bangunan eksisting untuk rumah yang sudah lama berdiri. Menurut panduan SIMBG versi November 2024, SLF untuk hunian tunggal berlaku 20 tahun."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Apa itu SLF"
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan SIMBG mendefinisikan SLF sebagai sertifikat yang diberikan oleh Pemerintah Daerah untuk menyatakan kelaikan fungsi bangunan gedung sebelum dapat dimanfaatkan. Jadi, SLF menjadi tanda bahwa rumah Anda dinyatakan laik untuk dipakai."
+      },
+      {
+        "type": "paragraph",
+        "text": "SLF diurus di SIMBG, yang juga melayani Persetujuan Bangunan Gedung (PBG), Surat Bukti Kepemilikan Bangunan Gedung (SBKBG), Rencana Teknis Pembongkaran (RTB), dan pendataan bangunan gedung. Karena itu, satu akun SIMBG bisa dipakai untuk beberapa urusan bangunan."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Tentukan jalur: rumah baru atau rumah yang sudah berdiri"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Rumah yang baru selesai dibangun"
+      },
+      {
+        "type": "paragraph",
+        "text": "Untuk bangunan baru, SLF diterbitkan berdasarkan hasil inspeksi oleh penilik. Di aplikasi, pemohon mengunggah jadwal konstruksi saat status permohonan “Menunggu Jadwal Konstruksi”, lalu mengunggah dokumen akhir saat status “Menunggu Kelengkapan Dokumen Akhir”."
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan menyebut beberapa dokumen persyaratan untuk jalur ini:"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Gambar terbangun (as built drawing)",
+          "Surat pernyataan laik fungsi dari penyedia jasa",
+          "Surat pernyataan kelaikan fungsi dari pemilik kepada Dinas Teknis"
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Rumah yang sudah lama berdiri"
+      },
+      {
+        "type": "paragraph",
+        "text": "Untuk bangunan eksisting, SLF diterbitkan berdasarkan hasil pengkajian teknis. Tahapannya adalah pemeriksaan kelaikan fungsi bangunan gedung, lalu penerbitan surat pernyataan pemenuhan standar teknis."
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan SIMBG memberi arahan untuk beberapa situasi yang sering dialami pemilik rumah:"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Rumah sudah berdiri tetapi belum punya izin: ajukan permohonan SLF eksisting untuk mendapatkan PBG dan SLF.",
+          "SLF sudah habis masa berlakunya dan rumah punya IMB: ajukan permohonan SLF eksisting, lalu pilih “Sudah memiliki PBG/IMB”.",
+          "Rumah sedang dibangun, sudah punya PBG, tetapi SLF belum diproses: laporkan status pembangunan kepada Dinas Teknis agar SLF dapat diproses. Panduan menyarankan pembangunan tidak dilanjutkan sampai pemeriksaan dilakukan."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah mengajukan SLF di SIMBG"
+      },
+      {
+        "type": "paragraph",
+        "text": "Langkah berikut mengikuti alur permohonan SLF eksisting dalam panduan SIMBG. Tampilan aplikasi bisa berubah setelah panduan ini terbit, jadi ikuti petunjuk di layar bila ada yang berbeda."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Buka SIMBG di simbg.pu.go.id dan pilih daftar sebagai “Pemohon”.",
+          "Masukkan e-mail, kata sandi, dan konfirmasi kata sandi, lalu buka e-mail verifikasi yang dikirim. Bila e-mail belum masuk, klik tombol “Kirim Ulang”.",
+          "Masuk ke akun, pilih permohonan SLF, lalu jawab pertanyaan di formulir awal.",
+          "Isi formulir data tanah dan bangunan.",
+          "Unggah dokumen teknis yang diminta di layar unggah.",
+          "Simpan permohonan. Permohonan yang tersimpan tampil di daftar permohonan dengan status “Draf”.",
+          "Ajukan permohonan. Statusnya akan berubah menjadi “Verifikasi Kelengkapan Dokumen”."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Pertanyaan di formulir awal"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Kepemilikan bangunan. Bila memilih “Badan Hukum/Badan Usaha”, Anda akan diarahkan ke oss.go.id. Untuk rumah pribadi, pilih kepemilikan perorangan.",
+          "Status izin: sudah memiliki PBG atau IMB. Bila memilih IMB, Anda diminta memasukkan nomor IMB.",
+          "Fungsi dan sub fungsi bangunan. Untuk rumah, pilih sub fungsi sebagai tempat tinggal.",
+          "Alamat pemilik perorangan, diisi sesuai data pada tanda pengenal."
+        ]
+      },
+      {
+        "type": "link",
+        "url": "https://simbg.pu.go.id/",
+        "label": "Buka SIMBG (Kementerian PU)",
+        "description": "Pendaftaran akun Pemohon, pengajuan SLF, dan Kalkulator Retribusi"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Memantau status permohonan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Setelah diajukan, pantau permohonan di daftar permohonan akun SIMBG Anda. Beberapa status yang perlu Anda tindak lanjuti:"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Verifikasi Kelengkapan Dokumen: berkas sedang diperiksa.",
+          "Perbaikan dokumen: buka permohonan, perbaiki dokumen yang diminta, lalu kirim lagi. Statusnya kembali menjadi “Verifikasi kelengkapan dokumen”.",
+          "Menunggu pembayaran retribusi: bayar retribusi, lalu unggah bukti bayar di permohonan tersebut.",
+          "Retribusi tidak sesuai: buka permohonan dan tindak lanjuti sesuai petunjuk di layar.",
+          "SLF Terbit: SK SLF dapat diunduh atau dicetak dari SIMBG."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Biaya, dokumen lengkap, dan lama proses"
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan SIMBG memuat tahap pembayaran retribusi, tetapi tidak mencantumkan nominalnya. Perkiraan retribusi bisa Anda hitung sendiri lewat halaman Perhitungan Retribusi (Kalkulator Retribusi) di situs SIMBG dengan melengkapi data bangunan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Daftar dokumen lengkap untuk jalur eksisting dan lama proses juga tidak dirinci di panduan. Sebelum mengajukan, tanyakan hal ini ke dinas teknis di pemerintah daerah tempat rumah Anda berada, atau periksa petunjuk di layar unggah SIMBG."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Masa berlaku SLF rumah tinggal"
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan SIMBG menyebut SLF berlaku 20 tahun untuk bangunan gedung fungsi hunian tunggal dan deret, serta 5 tahun untuk bangunan gedung fungsi lainnya. Bila SLF rumah Anda sudah habis dan rumah memiliki IMB atau PBG, ajukan lagi lewat jalur SLF eksisting dengan pilihan “Sudah memiliki PBG/IMB”."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Hal yang perlu diingat"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ketentuan dan tampilan SIMBG bisa berubah, jadi selalu cek informasi terbaru di situs SIMBG atau dinas teknis pemerintah daerah setempat. Bayar retribusi hanya lewat kanal resmi yang ditunjukkan dalam permohonan Anda. Urus sendiri akun dan permohonan Anda, dan jangan menyerahkannya lewat perantara atau calo."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Panduan Penggunaan Aplikasi SIMBG untuk Pemohon (versi 3.2)",
+      "url": "https://simbg.pu.go.id/api/upload/v1/get-file-public/juknis/2024_12_05_12_13_07.792826_pemohon.pdf/",
+      "publisher": "Kementerian Pekerjaan Umum",
+      "kind": "OTHER"
+    },
+    {
+      "title": "SIMBG - beranda",
+      "url": "https://simbg.pu.go.id/",
+      "publisher": "Kementerian Pekerjaan Umum",
+      "kind": "OTHER"
+    }
+  ],
+  "seo": {
+    "title": "Cara Mengurus SLF Rumah Tinggal Pribadi lewat SIMBG",
+    "description": "Cara mengajukan SLF rumah tinggal di SIMBG: jalur bangunan baru atau eksisting, membuat akun Pemohon, mengisi formulir, memantau status sampai SLF terbit, dan masa berlaku 20 tahun untuk hunian tunggal."
+  }
+}

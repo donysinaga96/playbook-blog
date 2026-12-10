@@ -1,0 +1,46 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.10",
+      "klaim": "Berita itu menyebut ketentuan tersebut merujuk pada Surat Edaran Sekda DKI Nomor SE/14/2026 terkait Idulfitri 1447 H dan pendataan pendatang pascalebaran.",
+      "masalah": "Beritajakarta.id (2 April 2026) menyebut SE Sekda SE/14/2026 berjudul 'Imbauan Menjaga Keamanan, Ketenteraman, dan Ketertiban Umum selama Idulfitri 1447 H/2026 M'. Frasa 'pendataan pendatang pascalebaran' adalah nama program Dukcapil di berita, bukan isi/judul SE. Pembaca bisa mengira SE itu khusus soal pendataan pendatang. Kewajiban 1x24 jam bagi 'setiap pendatang' juga disampaikan Kadis Dukcapil dengan rujukan SE imbauan musiman, berbeda cakupannya dengan Pergub 22/2022.",
+      "saran": "Ganti menjadi: '... merujuk pada Surat Edaran Sekda DKI Nomor SE/14/2026 tentang Imbauan Menjaga Keamanan, Ketenteraman, dan Ketertiban Umum selama Idulfitri 1447 H/2026 M. Pernyataan ini disampaikan Kepala Dinas Dukcapil DKI dalam konteks program pendataan pendatang pascalebaran.' (sumber: https://m.beritajakarta.id/read/151727/dukcapil-dki-jemput-bola-data-pendatang-pascalebaran)"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.11",
+      "klaim": "Warga Jakarta dapat bertanya lewat layanan WA Jawara 0812-120-120-31 atau call center 1500-031.",
+      "masalah": "Nomor cocok dengan sumber, tetapi sumber menyebutnya sebagai kanal informasi bagi 'pendatang baru' (bersama akses layanan Dukcapil gratis dan akun @dukcapiljakarta), bukan 'warga Jakarta' umum.",
+      "saran": "Ganti 'Warga Jakarta' menjadi 'Pendatang baru' (sumber: URL beritajakarta.id yang sama)."
+    }
+  ],
+  "verifikasi_khusus_pergub_22_2022": {
+    "sumber": "https://jdih.jakarta.go.id/link/download-fulltext/4924 (PDF 10 halaman, salinan; ditetapkan 28 April 2022, diundangkan 17 Mei 2022, BD 2022 Nomor 51012)",
+    "pasal_13_ayat_2": "Cocok. Bunyi asli: 'Setiap Penduduk RT/RW yang menetap dan tidak tercatat dalam Kartu Keluarga pada RT atau RW setempat wajib menyampaikan laporan kepada Pengurus RT atau Pengurus RW.' Parafrasa artikel setia pada isi.",
+    "pasal_13_ayat_3": "Cocok kata per kata. Bunyi asli: 'Orang yang bertamu untuk bermalam/menginap wajib memberitahukan kepada Ketua RT setempat dalam waktu paling lambat 1 x 24 jam.' Kutipan dan cite di artikel persis.",
+    "pasal_42": "Cocok. Bunyi asli: 'Pada saat Peraturan Gubernur ini mulai berlaku Peraturan Gubernur Nomor 171 Tahun 2016 tentang Pedoman Rukun Tetangga dan Rukun Warga dicabut dan dinyatakan tidak berlaku.' Pasal 43: berlaku sejak diundangkan.",
+    "status_terkini": "Tidak ditemukan perubahan/pencabutan Pergub 22/2022. Uji materiil di MA (2025MA003118 P/HUM/2024) atas Pasal 28 ayat (3) juncto Pasal 42 ditolak (amar: Menolak permohonan), jadi Pasal 42 tetap berlaku. Pasal 13 tidak termasuk objek gugatan."
+  },
+  "pencocokan_sumber_lain": {
+    "dukcapil_2022": "Cocok: KK saja untuk pindah dalam kab/kota; SKP hanya antarkab/kota atau antarprovinsi dari Dinas Dukcapil asal; pengecualian belum terdata perlu pengantar RT/RW untuk NIK pertama; rujukan Perpres 96/2018 dan Permendagri 108/2019; tanggal 8 Januari 2022; Dirjen Zudan.",
+    "dukcapil_ikd_2026": "Cocok: syarat integrasi KTP-el dan KK dengan akun IKD; menu Pelayanan, Surat Keterangan Pindah Individu; alamat tujuan lengkap; SKPWNI dikirim otomatis lewat tautan resmi SIAK Online ke surel jika disetujui petugas (berita 3 September 2026).",
+    "lumajang": "Cocok dengan teks Perda 09/2007 (ditetapkan 3 Mei 2007): Pasal 2, 3 (lapor ke Kades/Lurah melalui RT/RW disertai alasan), Pasal 4 (hotel dkk wajib lapor setiap hari), Pasal 13 (kurungan paling lama 6 bulan atau denda paling banyak Rp50.000.000 untuk pelanggaran Pasal 2, 4, 6). Catatan status perda yang tidak dipastikan sudah jujur di artikel.",
+    "beritajakarta": "Tanggal 2 April 2026, 1x24 jam, DataWarga, nomor WA Jawara dan call center cocok (lihat dua temuan ringan di atas)."
+  },
+  "pemeriksaan_lain": {
+    "clickbait": "Judul netral; paragraf pembuka meluruskan bahwa kewajiban lapor ke RT diatur daerah dan tidak ada di aturan nasional yang dibaca penulis.",
+    "facts": "Ketiga baris facts ada di sumber Dukcapil Januari 2022.",
+    "penutup_wajib": "Ada (ketentuan bisa berubah, cek situs Dukcapil dan kelurahan/desa, kanal resmi)."
+  },
+  "sumber_dibuka": [
+    { "url": "https://dukcapil.kemendagri.go.id/ikdnasional/read/catat-pindah-penduduk-tidak-perlu-pengantar-rtrw-atau-desakelurahan", "hasil": "ok" },
+    { "url": "https://dukcapil.kemendagri.go.id/blog/read/pindah-domisili-kini-tak-perlu-surat-pengantar-rt-rw-cukup-lewat-aplikasi-ikd", "hasil": "ok" },
+    { "url": "https://jdih.jakarta.go.id/link/download-fulltext/4924", "hasil": "ok" },
+    { "url": "https://m.beritajakarta.id/read/151727/dukcapil-dki-jemput-bola-data-pendatang-pascalebaran", "hasil": "ok" },
+    { "url": "https://jdih.lumajangkab.go.id/file/Perda_No__9_2007_tentang_Wajib_Lapor_Tamu_Pendatang_Lebih_1_x_24_Jam_dalam_Wilayah_Kabupaten_Lumajang.pdf", "hasil": "ok" },
+    { "url": "https://jdih.jakarta.go.id/putusanDirectory/2025MA003118 P-HUM-2024 Tahun 2025.pdf", "hasil": "ok" }
+  ],
+  "ringkasan": "Semua klaim berat cocok dengan sumber; kutipan Pasal 13 ayat (3) persis dan Pasal 13 ayat (2) serta Pasal 42 Pergub 22/2022 terverifikasi pada teks resmi JDIH. Dua temuan ringan: deskripsi SE/14/2026 perlu disesuaikan dengan judul aslinya, dan kanal WA Jawara/1500-031 ditujukan untuk pendatang baru."
+}

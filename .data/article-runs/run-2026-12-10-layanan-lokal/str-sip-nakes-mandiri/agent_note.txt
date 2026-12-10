@@ -1,0 +1,23 @@
+Penulis: ditulis hanya dari riset.json (tanpa akses web).
+
+Sumber yang dipakai (urut references):
+1. FAQ Konsil Kesehatan Indonesia - kki.go.id/faq (alur STR di SATUSEHAT SDMK, berkas, biaya berbayar/Rp0, janji layanan 14 hari kerja, helpdesk). Sumber lembar Intinya.
+2. SE Menkes HK.02.01/MENKES/6/2024 (PDF di skp.kemkes.go.id) - kewajiban SIP, penerbit SIP (Dinkes/DPMPTSP kab/kota), berkas SIP per jenis permohonan, SKP.
+3. Rilis Kemenkes 17 Jan 2024 "Tata Cara Penyelenggaraan Perizinan..." - SIP diterbitkan pemkab/pemkot.
+4. Rilis Kemenkes 1 Agt 2024 "Dokter Tetap Bisa Praktik di Tiga Tempat" - satu SIP untuk satu tempat praktik (Pasal 682 ayat 2 PP 28/2024).
+5. Rilis Kemenkes 1 Feb 2024 "SIP ... Bisa Digunakan Sampai Masa Berlaku Habis" - STR seumur hidup, kutipan dr. Syahril.
+
+Pelurusan judul: tidak ada. Catatan: sumber tidak mendefinisikan "tenaga kesehatan mandiri"; artikel memakai ketentuan umum STR/SIP tanpa membahas registrasi tempat praktik mandiri.
+
+Konflik/klaim diragukan:
+- Janji layanan STR ditulis 14 hari kerja (kutipan langsung FAQ KKI), bukan 15.
+- SE 6/2024 berlaku "sebelum ditetapkannya PP" pelaksana Pasal 266 UU 17/2023; PP 28/2024 sudah terbit. Teks PP 28/2024 dan Permenkes 13/2025 tidak terbuka saat riset, jadi belum terverifikasi apakah syarat SIP dalam SE masih berlaku utuh di 2026. Artikel menyebut ini dan menyarankan cek ke Dinkes/DPMPTSP kab/kota.
+- Kriteria kelompok STR seumur hidup yang mendapat SIP 5 tahun (lulus < 5 tahun sebelum UU) hanya ada di ringkasan peneliti, bukan kutipan; artikel menulisnya umum ("kelompok yang memenuhi kriteria di SE"). Masa berlaku SIP perpanjangan (5 tahun) juga tidak ada di kutipan, jadi tidak ditulis.
+
+Sengaja dihilangkan (tidak ada di sumber atau diminta orkestrator): nominal biaya STR berbayar, biaya SIP, portal/formulir SIP tiap daerah, registrasi tempat praktik mandiri, tenggat SKP, batas tiga tempat praktik (konflik peraturan lama vs Permenkes 13/2025 yang tidak dibuka).
+
+Baris facts yang dihilangkan: baris SIP (penerbit, berkas) tidak dimasukkan karena source facts = kki.go.id/faq dan SIP tidak dibahas di halaman itu; dipindah ke isi artikel. Baris "Tenggat" tidak ada di sumber. Baris "Bawa" diganti "Berkas" umum karena berkas STR berbeda per jenis pengajuan.
+
+Tautan: satusehat.kemkes.go.id/sdmk dan kki.go.id/registrasi hanya ditulis sebagai teks (muncul di kutipan FAQ KKI, tetapi tidak tercatat sebagai halaman yang dibuka), tidak dijadikan block link/references.
+
+Saran kurasi: tag "Urusan populer" cocok bila redaksi menilai relevan bagi nakes. Kategori perizinan (alternatif panduan-layanan). Artikel terkait: artikel perizinan lain di run ini (mis. SLF rumah tinggal) bila ada yang serumpun.

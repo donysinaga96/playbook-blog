@@ -1,0 +1,59 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "title; body.blocks.10 (heading \"Langkah mengurus izin karantina\")",
+      "klaim": "\"Sertifikat Kesehatan Hewan dan Izin Karantina\" / \"Langkah mengurus izin karantina\"",
+      "masalah": "Tidak ada sumber yang memakai istilah \"izin karantina\" atau menyebutnya dokumen terpisah. Yang ada adalah Permohonan Tindakan Karantina (PTK) dan Sertifikat Kesehatan Hewan yang diterbitkan petugas setelah tindakan karantina. Judul bisa menyiratkan dua dokumen yang diurus sendiri. Paragraf pembuka sudah menjelaskan alurnya, jadi tidak menyesatkan berat.",
+      "saran": "Ganti \"izin karantina\" dengan \"permohonan tindakan karantina (PTK)\" di judul dan heading, atau tambahkan satu kalimat bahwa SKH diterbitkan petugas setelah hewan lolos tindakan karantina (sumber: https://karantinaindonesia.go.id/berita/syarat-dan-prosedur-kirim-hewan-antar-pulau)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.6",
+      "klaim": "\"Dokumen utama untuk semua hewan adalah Sertifikat Veteriner\"",
+      "masalah": "Sumber pusat menulis Sertifikat Veteriner sebagai salah satu dokumen yang dipersyaratkan (\"antara lain\"), dengan syarat tambahan sesuai jenis hewan. Frasa \"untuk semua hewan\" sedikit lebih kuat dari sumber.",
+      "saran": "Ganti menjadi \"Dokumen utama yang disebut sumber adalah Sertifikat Veteriner...\" atau \"Salah satu dokumen utama...\"."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.4",
+      "klaim": "\"Untuk hewan yang dibawa sebagai barang bawaan, halaman ... Riau merujuk Peraturan Badan Karantina Indonesia Nomor 5 Tahun 2024 ...\"",
+      "masalah": "Nomor dan judul peraturan cocok dengan bagian \"Referensi\" di halaman Riau. Halaman itu hanya mencantumkannya sebagai referensi dan tidak menyebut cakupannya secara eksplisit. Kalimat \"untuk hewan yang dibawa sebagai barang bawaan\" adalah tafsiran dari judul peraturan.",
+      "saran": "Sederhanakan menjadi \"Halaman ... Riau mencantumkan Peraturan Badan Karantina Indonesia Nomor 5 Tahun 2024 tentang Tindakan Karantina Terhadap Barang Bawaan sebagai referensi.\" (sumber: https://karantinaindonesia.go.id/riau/berita/si-anabul-mau-ikut-mudik-begini-prosedur-karantinanya)"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.23 (penutup)",
+      "klaim": "\"Urus sendiri permohonan Anda dan jangan lewat perantara atau calo.\"",
+      "masalah": "Bertentangan ringan dengan blok sebelumnya (blocks.11) dan sumber pusat yang menyatakan permohonan boleh diajukan pemilik atau kuasanya. \"Urus sendiri\" bisa terbaca melarang kuasa yang sah. Larangan calo itu sendiri tidak ada di sumber, tetapi itu nasihat umum yang wajar.",
+      "saran": "Ganti menjadi \"Ajukan permohonan sendiri atau lewat kuasa yang sah, dan jangan memakai calo atau perantara yang meminta bayaran di luar PNBP resmi.\""
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.11-12, 15-16, 18-19",
+      "klaim": "Langkah dan PNBP diambil dari halaman NTT; \"Langkah khusus ternak itu tidak otomatis berlaku untuk kucing atau anjing\"",
+      "masalah": "Halaman NTT adalah prosedur umum \"domestik keluar\" dengan contoh ternak (RBT, instalasi karantina wajib bagi ternak). Artikel sudah menyebut atribusi ke NTT dan memberi peringatan, jadi ini bukan temuan berat. Pembaca perlu tahu bahwa urutan pembayaran PNBP, penerbitan KH-1, dan bentuk dokumen mengikuti satu UPT, sedangkan UPT lain bisa berbeda. Kalimat \"tidak otomatis berlaku untuk kucing atau anjing\" adalah kehati-hatian penulis, bukan klaim sumber.",
+      "saran": "Opsional: tambahkan frasa \"di UPT lain urutannya bisa berbeda\" pada paragraf biaya."
+    }
+  ],
+  "sumber_dibuka": [
+    {
+      "url": "https://karantinaindonesia.go.id/berita/syarat-dan-prosedur-kirim-hewan-antar-pulau",
+      "hasil": "ok"
+    },
+    {
+      "url": "https://karantinaindonesia.go.id/riau/berita/si-anabul-mau-ikut-mudik-begini-prosedur-karantinanya",
+      "hasil": "ok"
+    },
+    {
+      "url": "https://karantinaindonesia.go.id/nusa-tenggara-timur/prosedur-domestik-keluar-karantina-hewan",
+      "hasil": "ok"
+    },
+    {
+      "url": "https://ptk.karantinaindonesia.go.id/",
+      "hasil": "ok"
+    }
+  ],
+  "ringkasan": "Semua klaim faktual (daftar dokumen, alur PTK Online, penerbitan SKH, lapor di tujuan, PNBP lewat kode billing/EDC, KH-1, kontak WhatsApp 08111920336 dan e-mail ppid.barantin@gmail.com, Peraturan Badan Karantina Indonesia No. 5 Tahun 2024) cocok dengan tiga halaman Badan Karantina Indonesia yang bertanggal 2026. Tidak ada temuan berat. Ada lima catatan ringan: istilah \"izin karantina\" di judul tidak dipakai sumber, \"untuk semua hewan\", tafsiran cakupan peraturan, \"urus sendiri\" yang bertentangan dengan boleh lewat kuasa, dan atribusi halaman NTT. Catatan verifikasi: WebFetch gagal me-resolve host karantinaindonesia.go.id, jadi semua sumber dibuka dengan curl/teks.py (HTTP 200). Halaman ptk.karantinaindonesia.go.id adalah aplikasi JavaScript (judul \"PTK Online\"), sehingga isinya tidak bisa diverifikasi lebih jauh dan hanya dicocokkan lewat tautan di halaman sumber 1 dan 2."
+}

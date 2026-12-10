@@ -1,0 +1,58 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.7 dan body.blocks.13 (langkah 4)",
+      "klaim": "Jalan nasional atau provinsi: Kapolda; serahkan ke Polsek, Polres, atau Polda sesuai status jalan (dalam konteks hajatan)",
+      "masalah": "Perkapolri 10/2012 Pasal 15 ayat 1 dan 2 serta UU 22/2009 Pasal 127 ayat 2-3: jalan nasional dan provinsi hanya dapat diizinkan untuk kepentingan umum yang bersifat nasional. Kepentingan pribadi (hajatan) hanya untuk jalan kabupaten/kota dan jalan desa. Artikel sendiri menyebut ini di blocks.3, tetapi daftar tujuan pengajuan dan langkah 4 bisa terbaca seolah hajatan di jalan nasional/provinsi bisa diajukan ke Kapolda.",
+      "saran": "Tambahkan catatan di blocks.6/7 bahwa jalan nasional dan provinsi pada dasarnya hanya untuk kepentingan umum bersifat nasional, jadi hajatan pribadi umumnya di jalan desa atau kabupaten/kota (sumber: Perkapolri 10/2012 Pasal 15, https://dishub.lampungprov.go.id/index.php/berkas/uploads/W3dOGUQ1TpgI9fdobcq6o3B1zRn1CETUNMV6WxLk.pdf)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.0 (facts, Penutupan jalan) dan body.blocks.4",
+      "klaim": "Penutupan jalan hanya dapat diizinkan bila ada jalan alternatif / izin hanya dapat diberikan jika ada jalan alternatif",
+      "masalah": "Perkapolri 10/2012 Pasal 15 ayat 3 dan UU 22/2009 Pasal 128 ayat 1 berbunyi 'dapat diizinkan, jika ada jalan alternatif'. Kata 'hanya' adalah tafsiran penulis; maknanya sejalan tetapi tidak persis.",
+      "saran": "Ganti menjadi 'Penutupan jalan dapat diizinkan jika ada jalan alternatif' atau 'baru dapat diizinkan bila ada jalan alternatif'."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.18",
+      "klaim": "PP 60/2017 menyebut surat izin diberikan paling lama 4 hari kerja sejak permohonan diterima lengkap",
+      "masalah": "PP 60/2017 Pasal 9 ayat 1 memberi batas 4 hari kerja hanya bila hasil koordinasi dengan instansi terkait tidak ada permasalahan. Bila ada permasalahan, permohonan ditolak dengan alasan (ayat 4). Tanpa syarat ini pembaca bisa mengira izin pasti terbit dalam 4 hari kerja. Blocks.17 juga tidak menyebut bahwa kewajiban izin PP 60/2017 berlaku bagi kegiatan yang dapat membahayakan keamanan umum (Pasal 5).",
+      "saran": "Tambahkan 'bila hasil koordinasi dengan instansi terkait tidak menemukan masalah' setelah 4 hari kerja (sumber: https://www.kemhan.go.id/itjen/wp-content/uploads/2018/10/pp60-2017bt.pdf, Pasal 5 dan 9)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.23",
+      "klaim": "rekomendasi diproses paling lama 5 hari kerja sejak permohonan diterima",
+      "masalah": "Perbup Ponorogo 86/2025 Pasal 13 ayat 3 membatasi 5 hari kerja untuk hasil evaluasi dan peninjauan lapangan sejak permohonan diterima. Surat rekomendasi diterbitkan Kepala Dinas setelah hasil itu (ayat 4) tanpa batas waktu tersendiri. Pasal 10 juga menyebut rekomendasi dikenakan tarif sesuai peraturan daerah, yang tidak disebut di artikel.",
+      "saran": "Ganti menjadi 'evaluasi dan peninjauan lapangan oleh Dinas diselesaikan paling lama 5 hari kerja sejak permohonan diterima, lalu Kepala Dinas menerbitkan surat rekomendasi'. Pertimbangkan menambah 'rekomendasi dikenakan tarif sesuai aturan daerah' (sumber: https://jdihprokum.ponorogo.go.id/upload/1099/2025perbupponorogo086.pdf)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.11",
+      "klaim": "Contoh syarat Kelurahan Kecandran (KTP-el, surat pengantar RT/RW)",
+      "masalah": "Halaman sumber berjudul 'Pengantar untuk mengurus surat izin keramaian' (persyaratan pengantar izin keramaian ke kepolisian), bukan khusus izin penggunaan jalan. Isi yang dikutip cocok dengan sumber, tetapi artikel tidak menyebut bahwa itu pengantar izin keramaian.",
+      "saran": "Tulis 'syarat surat pengantar izin keramaian ke kepolisian' agar konteksnya jelas (sumber: https://kecandran.salatiga.go.id/surat-pengantar-untuk-mengurus-surat-izin-keramaian/)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.17",
+      "klaim": "Tenggat izin keramaian umum hanya merujuk PP 60/2017",
+      "masalah": "Pencarian web menunjukkan ada Peraturan Polri Nomor 7 Tahun 2023 tentang teknis perizinan, pengawasan, dan tindakan kepolisian pada kegiatan keramaian umum, yang lebih baru dan melaksanakan PP 60/2017. Isinya belum bisa saya baca (peraturan.bpk.go.id diblokir Cloudflare, peraturan.go.id gagal, hukumonline tidak bisa dijangkau dari sesi ini), jadi tidak bisa dipastikan apakah ada angka yang berbeda. Tidak ada bukti PP 60/2017 dicabut.",
+      "saran": "Penulis sebaiknya membuka Perpol 7/2023 (https://peraturan.bpk.go.id/Details/326714/peraturan-polri-no-7-tahun-2023) dan memastikan tenggat 14 hari kerja dan 4 hari kerja tidak berubah, atau cukup menambah kalimat bahwa aturan teknis Polri bisa berbeda sehingga pembaca tetap perlu bertanya ke Polsek/Polres."
+    }
+  ],
+  "sumber_dibuka": [
+    { "url": "https://dishub.lampungprov.go.id/index.php/berkas/uploads/W3dOGUQ1TpgI9fdobcq6o3B1zRn1CETUNMV6WxLk.pdf", "hasil": "ok" },
+    { "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2009/22TAHUN2009UU.htm", "hasil": "ok" },
+    { "url": "https://kecandran.salatiga.go.id/surat-pengantar-untuk-mengurus-surat-izin-keramaian/", "hasil": "ok" },
+    { "url": "https://www.kemhan.go.id/itjen/wp-content/uploads/2018/10/pp60-2017bt.pdf", "hasil": "ok" },
+    { "url": "https://jdihprokum.ponorogo.go.id/upload/1099/2025perbupponorogo086.pdf", "hasil": "ok" },
+    { "url": "https://jdih.sanggau.go.id/uploads/produkhukum/jdihsgu-t3hwdb6ar-15-ketertiban-umum.pdf", "hasil": "ok" },
+    { "url": "https://peraturan.bpk.go.id/Details/326714/peraturan-polri-no-7-tahun-2023", "hasil": "diblokir" },
+    { "url": "https://www.hukumonline.com/berita/a/tata-cara-dan-syarat-izin-keramaian-lt63622c62c004f/?page=all", "hasil": "gagal" }
+  ],
+  "ringkasan": "Seluruh klaim fakta (pasal, pejabat tujuan, berkas, tenggat 7 dan 14 hari kerja, contoh Ponorogo dan Sanggau, tanggung jawab pengguna jalan) cocok dengan keenam sumber di references, semua URL terbuka, dan penutup wajib serta pelurusan keraguan (hajatan vs keramaian umum, material tanpa aturan nasional) sudah ada. Hanya ada lima temuan ringan: batasan jalan nasional/provinsi untuk kepentingan pribadi, kata 'hanya' pada jalan alternatif, syarat batas 4 hari kerja PP 60/2017, nuansa 5 hari kerja Ponorogo, serta Perpol 7/2023 yang belum bisa diverifikasi."
+}

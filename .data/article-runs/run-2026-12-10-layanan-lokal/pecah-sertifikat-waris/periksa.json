@@ -1,0 +1,38 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.26",
+      "klaim": "Menurut ATR/BPN, biaya peralihan waris antara lain BPHTB, biaya pembuatan akta waris, biaya layanan di Kantor Pertanahan termasuk PNBP, serta pajak lain.",
+      "masalah": "Sumber (artikel balik nama orang tua ke anak, 20 April 2026) menulis 'biaya pembuatan akta hibah atau waris' untuk proses balik nama secara umum, bukan khusus waris. Isi tetap didukung, hanya cakupannya sedikit dipersempit.",
+      "saran": "Opsional: ubah menjadi 'biaya balik nama dari orang tua ke anak (hibah maupun waris)' atau 'biaya pembuatan akta hibah atau waris'."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.19",
+      "klaim": "Daftar syarat alih waris (Batang) tanpa SPPT/PBB",
+      "masalah": "Sumber Batang juga menyebut fotokopi SPPT dan PBB tahun berjalan. Daftar sudah diberi label 'sebagian syarat' dan ada ajakan cek ke Kantor Pertanahan, jadi tidak menyesatkan.",
+      "saran": "Opsional: tambahkan butir 'Fotokopi SPPT dan PBB tahun berjalan' agar selaras dengan sumber."
+    }
+  ],
+  "sumber_dibuka": [
+    {
+      "url": "https://www.atrbpn.go.id/berita/kenali-prosedur-dan-syarat-pemecahan-bidang-tanah",
+      "hasil": "ok"
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/bingung-soal-proses-dan-biaya-balik-nama-sertipikat-orang-tua-ke-anak-simak-penjelasan-berikut",
+      "hasil": "ok"
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/panduan-mengurus-alih-waris-pada-sertipikat-tanah-agar-hak-atas-tanah-tetap-terlindungi",
+      "hasil": "ok"
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/sedang-mengurus-urusan-pertanahan-cari-tahu-biayanya-di-sini",
+      "hasil": "ok"
+    }
+  ],
+  "ringkasan": "Semua klaim (berkas pemecahan dan waris, langkah, Pasal 42 ayat 3 Permen 16/2021, PP 24/1997, PP 128/2015, rumus biaya peralihan, menu Sentuh Tanahku, kutipan petugas Batang kata per kata, perbedaan akta kematian antarsumber) cocok dengan keempat sumber ATR/BPN (Feb-Jul 2026). Tidak ada temuan berat; dua temuan ringan opsional. Penutup wajib dan pelurusan batas informasi (urutan balik nama vs pemecahan, tarif pemecahan) sudah ada."
+}

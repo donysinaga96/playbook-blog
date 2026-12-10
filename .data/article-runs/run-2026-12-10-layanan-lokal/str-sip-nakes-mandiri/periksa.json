@@ -1,0 +1,55 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(list numbered 'Langkah mengajukan STR di SATUSEHAT SDMK')",
+      "klaim": "Langkah 3-4: 'Pilih menu Registrasi e-STR Tenaga Kesehatan ... Registrasi Baru, Pembaruan, Alih Profesi, Naik Level, Turun Level, atau RPL'",
+      "masalah": "Di FAQ KKI (https://kki.go.id/faq) alur ini khusus untuk Tenaga Kesehatan. Tenaga Medis (dokter/dokter gigi) memakai alur lain ('Registrasi STR Baru', internsip/non-internsip). Artikel tidak menyebut pembatasan ini, dan juga melewati langkah 'Akses ke Sistem' setelah akun tertaut. Pembaca dokter bisa mencari menu yang tidak ada.",
+      "saran": "Tambahkan keterangan di judul bagian atau kalimat pembuka daftar: 'alur untuk tenaga kesehatan; tenaga medis (dokter/dokter gigi) memakai menu Registrasi STR Baru dan berbeda sedikit'. Tambahkan 'klik Akses ke Sistem' setelah Tautkan Akun (sumber: https://kki.go.id/faq)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(list numbered langkah STR, butir 1)",
+      "klaim": "Buat akun di satusehat.kemkes.go.id/sdmk dan lengkapi semua data pada menu Profil Saya.",
+      "masalah": "FAQ KKI hanya menyebut 'pastikan Anda memiliki akun SATUSEHAT SDMK, lengkapi semua data pada Profil Saya'. Langkah 'membuat akun' tidak dirinci di FAQ.",
+      "saran": "Ubah menjadi 'Pastikan Anda memiliki akun SATUSEHAT SDMK (satusehat.kemkes.go.id/sdmk) dan lengkapi semua data pada menu Profil Saya.'"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(list bullet 'Syarat dan berkas yang disiapkan', butir 4)",
+      "klaim": "Data rekening bank: nama bank, nama rekening, dan nomor rekening.",
+      "masalah": "Di FAQ rekening disebut sebagai data pendukung pembaruan STR seumur hidup, dan 'nomor rekening atas nama pemohon' untuk naik/turun level dan alih profesi. Butir ditulis seolah berlaku untuk semua jenis pengajuan (termasuk STR gratis tertentu seperti PPDS yang daftarnya tidak memuat rekening).",
+      "saran": "Tulis 'Untuk pembaruan, naik/turun level, dan alih profesi: data rekening ...' atau tambahkan 'bila diminta sesuai jenis pengajuan'."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(list bullet 'SIP pertama kali', butir 2)",
+      "klaim": "Pemegang STR seumur hidup: SE menetapkan SIP berlaku 5 tahun untuk kelompok yang memenuhi kriteria di SE.",
+      "masalah": "Tidak salah, tetapi kriterianya tidak disebut padahal ada di SE butir 3.e-f: lulus kurang dari 5 tahun sebelum UU 17/2023 diundangkan; berkas STR dan surat keterangan tempat praktik. Pembaca tidak bisa menilai apakah termasuk kelompok ini tanpa membuka SE.",
+      "saran": "Tulis: 'Pemegang STR seumur hidup yang lulus kurang dari 5 tahun sebelum UU 17/2023 diundangkan: lampirkan STR dan surat keterangan tempat praktik; SIP berlaku 5 tahun (SE butir 3.e-f).'"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(paragraph penutup)",
+      "klaim": "Anda tidak perlu membayar perantara untuk mengurus STR atau SIP.",
+      "masalah": "Pernyataan ini bukan kutipan dari sumber mana pun di references. Bernada nasihat, tidak keliru, tetapi tidak didukung eksplisit.",
+      "saran": "Ganti menjadi anjuran netral: 'Ajukan sendiri lewat kanal resmi dan bayar hanya tagihan resmi yang muncul di sistem atau dari dinas.' Atau tetap pakai dan anggap opini redaksi."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "excerpt; body.blocks.1 (paragraf pembuka)",
+      "klaim": "'STR diurus sekali' (excerpt); 'SIP diajukan ke Dinas Kesehatan atau DPMPTSP' (pembuka, tanpa kualifikasi)",
+      "masalah": "'Sekali' menyiratkan STR tidak pernah diurus lagi, padahal naik/turun level, alih profesi, dan perbaikan data tetap perlu pengajuan baru (sumber: FAQ KKI). Pembuka menyatakan jalur SIP sebagai fakta berlaku, sedangkan SE hanya berlaku sebelum PP pelaksana Pasal 266 (sudah dikualifikasi di bagian 'Catatan', tetapi tidak di pembuka). Tidak ada sumber resmi lebih baru yang saya temukan yang bertentangan dengan SE.",
+      "saran": "Excerpt: 'STR umumnya berlaku seumur hidup dan diurus lewat SATUSEHAT SDMK...'. Pembuka: tambahkan 'menurut SE Menkes 6/2024' sebelum klaim jalur SIP."
+    }
+  ],
+  "sumber_dibuka": [
+    { "url": "https://kki.go.id/faq", "hasil": "ok (WebFetch gagal DNS; terbuka lewat teks.py/curl)" },
+    { "url": "https://skp.kemkes.go.id/SE%20No.%20HK.02.01-MENKES-6-2024%20ttg%20Perizinan%20Bagi%20Tenaga%20Medis%20dan%20Tenaga%20Kesehatan%20Pasca%20Terbitnya%20UU%20No.%2017%20Th%202023%20ttg%20Kesehatan.pdf", "hasil": "ok (PDF, dibaca penuh lewat pdftotext)" },
+    { "url": "https://kemkes.go.id/id/tata-cara-penyelenggaraan-perizinan-tenaga-medis-dan-tenaga-kesehatan-dalam-uu-no-17-tahun-2023", "hasil": "ok (rilis 17 Januari 2024)" },
+    { "url": "https://kemkes.go.id/eng/dokter-tetap-bisa-praktik-di-tiga-tempat-ini-syaratnya", "hasil": "ok (rilis 1 Agustus 2024; memuat Pasal 682 ayat (2) PP 28/2024)" },
+    { "url": "https://www.kemkes.go.id/id/surat-izin-praktik-tenaga-medis-dan-tenaga-kesehatan-bisa-digunakan-sampai-masa-berlaku-habis", "hasil": "ok (rilis 1 Februari 2024; kutipan dr. Syahril cocok kata per kata)" }
+  ],
+  "ringkasan": "Semua klaim berangka dan berkas (15 Oktober 2026, 14 hari kerja, daftar STR berbayar/Rp0, syarat foto, langkah pembaruan seumur hidup, helpdesk, berkas SIP pertama/perpanjangan/ke-2 dan ke-3, Pasal 682 ayat (2) PP 28/2024, tanggal SE 12 Januari 2024) cocok dengan sumber; kutipan dr. Syahril persis dan penutup wajib ada. Tidak ada temuan berat; ada 6 temuan ringan (alur STR khusus tenaga kesehatan, langkah buat akun, rekening, kriteria SIP 5 tahun, kalimat 'perantara', kata 'sekali'). Keterbatasan: tidak ada sumber resmi lebih baru soal SIP pasca-PP 28/2024 yang ditemukan, dan artikel sudah jujur menandai ketidakpastian itu."
+}

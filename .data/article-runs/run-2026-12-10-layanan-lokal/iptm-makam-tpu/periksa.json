@@ -1,0 +1,48 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "references.4.title",
+      "klaim": "Judul referensi: \"Siaran Pers Pemprov DKI Jakarta tentang Layanan Pemakaman Gratis (5 Maret 2026)\"",
+      "masalah": "Bukan judul asli. Halaman siaran pers berjudul \"Ringankan Beban Warga, Pemprov DKI Sediakan Layanan Pemakaman Gratis di 82 TPU\" (Kamis, 05 Maret 2026 14:21, Dinas Kominfotik Pemprov DKI Jakarta). URL dan tanggal benar.",
+      "saran": "Ganti title menjadi \"Ringankan Beban Warga, Pemprov DKI Sediakan Layanan Pemakaman Gratis di 82 TPU\" (sumber: https://www.jakarta.go.id/siaran-pers/6523-SP-HMS-03-2026)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.12 (paragraf biaya, kalimat \"Sejak Maret 2026\")",
+      "klaim": "\"Sejak Maret 2026, Pemprov DKI ... menyatakan layanan pemakaman di 82 TPU disediakan tanpa biaya\"",
+      "masalah": "Siaran pers 5 Maret 2026 menyatakan Distamhut \"menegaskan komitmennya\" dan \"menyediakan\" layanan gratis; tidak menyebut kebijakan baru berlaku mulai Maret 2026. \"Sejak\" bisa terbaca sebagai tanggal mulai berlaku. Pernyataannya sendiri (dinyatakan pada Maret 2026) didukung sumber.",
+      "saran": "Ubah menjadi \"Dalam siaran pers 5 Maret 2026, Pemprov DKI ... menyatakan ...\" atau \"Pada Maret 2026\"."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.0 (facts, note Biaya)",
+      "klaim": "Note: \"Pemprov DKI menegaskan layanan gratis ini bagi warga ber-KTP Jakarta.\" dengan source.url jakarta.go.id/page/layanan-pemakaman-di-jakarta",
+      "masalah": "Halaman jakarta.go.id tidak memuat batasan ber-KTP Jakarta. Batasan itu ada di ANTARA 19 Juni 2026 (untuk layanan pemakaman di TPU Pemprov), sedangkan siaran pers Maret 2026 hanya menyebut \"warga Jakarta\". Isi kalimatnya benar, tetapi atribusi blok facts menunjuk ke sumber yang tidak memuatnya.",
+      "saran": "Tambahkan \"(ANTARA, 19 Juni 2026)\" pada note atau pindahkan kalimat itu ke paragraf yang merujuk ANTARA (sumber: https://www.antaranews.com/berita/5614396/pemprov-dki-tegaskan-layanan-pemakaman-gratis)."
+    }
+  ],
+  "klaim_terverifikasi": [
+    "Layanan pemakaman di TPU Pemprov DKI gratis atau Rp0 bagi warga ber-KTP Jakarta; seluruh biaya (retribusi, penggalian, tenda, kursi) ditanggung APBD; disampaikan Kepala Distamhut M Fajar Sauri, Jumat 19 Juni 2026 (ANTARA, dibuka langsung)",
+    "Siaran pers 5 Maret 2026: layanan gratis di 82 TPU; IPTM baru/perpanjangan/tumpang Rp0; mobil jenazah, peralatan memandikan dan petugas pemulasaraan, tenda 3x3 m, kursi, pengeras suara, jasa penggalian dan penutupan makam tanpa biaya (dibuka langsung)",
+    "Petugas resmi Distamhut tidak diperbolehkan menerima uang tunai dalam bentuk apa pun (ANTARA 19 Juni 2026); siaran pers mengimbau tidak memberi tip atau imbalan apa pun ke petugas termasuk PJLP",
+    "Hotline pengaduan Distamhut 0816-878-889 atau 0858-9000-9132 dan aplikasi JAKI (fitur Laporan Warga): cocok dengan ANTARA. Siaran pers menyebut 0858-9000-9132 sebagai Hotline Pelayanan Pertamanan dan Pemakaman untuk laporan pungli, dan 0816878889 juga untuk mobil jenazah. Tidak bertentangan",
+    "Saran mengurus sendiri lewat loket resmi TPU dan PTSP kelurahan tanpa perantara didukung ANTARA 19 Juni 2026",
+    "Jakevo (jakevo.jakarta.go.id) untuk IPTM daring: cocok dengan jakarta.go.id dan siaran pers (siaran pers juga menyebut JAKI; artikel tidak menyebutnya untuk IPTM, tidak salah)",
+    "jakarta.go.id: Perda 1/2024, IPTM tidak dikenai biaya sejak 2024, perpanjangan per 3 tahun, tumpang tanpa persetujuan ahli waris bila tanpa IPTM aktif, delapan berkas, IPTM dikirim ke alamat sesuai KTP ahli waris, Perda 3/2007, keterisian di atas 95 persen, tautan ketersediaan perpetakan",
+    "Jalahoaks (12 Agustus 2024): empat syarat IPTM baru, IPTM tumpang melampirkan IPTM yang ditumpang, tanpa biaya tetapi perpanjangan tiap tiga tahun lewat PTSP, retribusi kendaraan jenazah dan peralatan saat itu masih ada (kini digantikan sumber 2026), pesan berantai WhatsApp dibantah",
+    "Kompas 21 Agustus 2024: penjelasan Kasudin Pertamanan dan Hutan Kota Jakarta Pusat bahwa mulai 2024 tidak ada retribusi IPTM tetapi tetap harus mengurus izin lewat PTSP",
+    "pelayanan.jakarta.go.id/site/detailperizinan/165 masih memuat tarif sewa per 3 tahun dan call center 1500164",
+    "Pelurusan judul (\"perpanjangan retribusi\") ada di paragraf pembuka; penutup wajib (ketentuan bisa berubah, kanal resmi, berbeda tiap daerah) ada; URL block link sama dengan references[0]"
+  ],
+  "sumber_dibuka": [
+    { "url": "https://www.jakarta.go.id/siaran-pers/6523-SP-HMS-03-2026", "hasil": "ok (WebFetch gagal DNS, dibuka lewat curl)" },
+    { "url": "https://www.antaranews.com/berita/5614396/pemprov-dki-tegaskan-layanan-pemakaman-gratis", "hasil": "ok (curl)" },
+    { "url": "https://www.jakarta.go.id/page/layanan-pemakaman-di-jakarta", "hasil": "ok (curl)" },
+    { "url": "https://jalahoaks.jakarta.go.id/detail/HOAKS-PESAN-BERANTAI-LAYANAN-PERIZINAN-PENGGUNAAN-TANAH-MAKAM-DI-DKI-JAKARTA", "hasil": "ok (curl)" },
+    { "url": "https://www.kompas.com/cekfakta/read/2024/08/21/131546082/klarifikasi-penjelasan-pemkot-soal-penggratisan-izin-tanah-makam-di", "hasil": "ok (curl)" },
+    { "url": "https://pelayanan.jakarta.go.id/site/detailperizinan/165", "hasil": "ok (curl)" }
+  ],
+  "ringkasan": "Lulus: tidak ada temuan berat. Klaim gratis bagi warga ber-KTP Jakarta, larangan petugas menerima uang tunai, hotline 0858-9000-9132 / 0816-878-889, dan JAKI cocok dengan ANTARA 19 Juni 2026 dan siaran pers 5 Maret 2026 yang dibuka langsung. Tiga temuan ringan: judul referensi siaran pers bukan judul aslinya (aslinya \"Ringankan Beban Warga, Pemprov DKI Sediakan Layanan Pemakaman Gratis di 82 TPU\"), kata \"Sejak Maret 2026\" bisa terbaca sebagai tanggal mulai berlaku, dan note facts menyebut ber-KTP Jakarta padahal sumbernya ANTARA, bukan halaman jakarta.go.id."
+}

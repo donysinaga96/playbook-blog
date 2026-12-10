@@ -1,0 +1,32 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.0 (facts, baris Hasil) dan body.blocks.1",
+      "klaim": "Sertifikat pengganti punya kekuatan hukum yang sama; sertifikat lama yang hilang otomatis tidak berlaku",
+      "masalah": "Sumber (ATR/BPN, 2 Juni 2026) menyebut hal ini bersyarat: 'Jika seluruh proses berjalan lancar dan tidak ditemukan masalah hukum'. Artikel menulisnya tanpa syarat di paragraf pembuka dan di facts, sehingga bisa terbaca sebagai hasil pasti. Bagian 'Kedudukan sertifikat pengganti' juga tidak memuat syarat itu.",
+      "saran": "Tambahkan 'bila seluruh proses berjalan lancar dan tidak ditemukan masalah hukum' pada kalimat hasil (sumber: https://www.atrbpn.go.id/berita/sertipikat-tanah-hilang-berikut-panduan-cara-mengurusnya)"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(daftar numbered 'Langkah mengurus sertifikat pengganti') butir 4-5",
+      "klaim": "Urutan: pemeriksaan data dan pencocokan buku tanah, lalu pengumuman kehilangan",
+      "masalah": "Sumber hanya menyebut pengumuman sebagai bagian dari proses ('juga melibatkan pengumuman') dan tidak menegaskan urutannya terhadap pemeriksaan data. Urutan 4 lalu 5 adalah susunan penulis. Empat butir pertama (lapor polisi, siapkan dokumen, ajukan, periksa) memang berurutan di sumber.",
+      "saran": "Beri catatan bahwa urutan butir 4-6 mengikuti susunan narasi ATR/BPN dan bisa berbeda di Kantah, atau lunakkan menjadi 'proses juga mencakup tahap pengumuman'."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(paragraf pembuka 'Syarat sertifikat hilang')",
+      "klaim": "Persyaratan sertifikat hilang seperti penggantian sertifikat rusak, ditambah dua dokumen",
+      "masalah": "Sesuai sumber, tetapi daftar rusak memuat 'Sertifikat asli' yang tidak mungkin dibawa untuk sertifikat hilang. Pembaca bisa bingung. Sumber sendiri tidak merinci pengecualian ini.",
+      "saran": "Tambahkan klarifikasi singkat bahwa butir 'sertifikat asli' tidak berlaku untuk sertifikat yang hilang, dan sarankan konfirmasi ke loket."
+    }
+  ],
+  "sumber_dibuka": [
+    { "url": "https://www.atrbpn.go.id/berita/sertipikat-tanah-hilang-berikut-panduan-cara-mengurusnya", "hasil": "ok" },
+    { "url": "https://www.atrbpn.go.id/berita/sertipikat-elektronik-solusi-dokumen-kepemilikan-tanah-lebih-aman-dari-risiko-bencana", "hasil": "ok" },
+    { "url": "https://www.atrbpn.go.id/berita/sertipikat-elektronik-diterapkan-bertahap-sertipikat-tanah-lama-tetap-berlaku", "hasil": "ok" }
+  ],
+  "ringkasan": "Semua klaim fakta (berkas rusak dan hilang, langkah, pengumuman, kekuatan hukum sertifikat pengganti, sertifikat lama tetap berlaku tanpa sanksi, tanggal Maret 2025 dan Juni 2026, facts, URL link) cocok dengan tiga laman ATR/BPN. Artikel tidak mencantumkan biaya, lama proses, atau masa pengumuman, dan ini benar karena sumber memang tidak memuatnya. Penutup wajib ada. Hanya ada tiga temuan ringan: syarat 'bila proses lancar dan tidak ada masalah hukum' tidak ikut ditulis, urutan butir 4-5 adalah susunan penulis, dan butir 'sertifikat asli' tidak berlaku untuk sertifikat hilang."
+}

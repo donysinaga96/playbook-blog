@@ -1,0 +1,3 @@
+CATATAN: konteks produksi TIDAK tersedia (SSH ke VPS tidak bisa di sesi ini). Duplikasi tidak dicek ke DB;
+pemilik menyatakan 10 judul ini pasti belum ada di DB. Pakai validPostingCategorySlugs dari spec sebagai daftar kategori.
+Tag: pakai ejaan umum, jangan "Urusan populer".

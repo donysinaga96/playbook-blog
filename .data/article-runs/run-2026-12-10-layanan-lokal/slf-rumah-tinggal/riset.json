@@ -1,0 +1,137 @@
+{
+  "judul": "Cara Mengurus SLF (Sertifikat Laik Fungsi) untuk Bangunan Rumah Tinggal Pribadi",
+  "slug": "slf-rumah-tinggal",
+  "status": "lanjut",
+  "alasan_status": "Satu sumber resmi Kementerian PU (Panduan Penggunaan Aplikasi SIMBG untuk Pemohon, versi 3.2, November 2024) berhasil dibuka dan dibaca penuh (PDF 179 halaman, teks diekstrak dengan pdftotext). Cukup untuk alur, jenis permohonan, status permohonan, dan masa berlaku. TIDAK cukup untuk daftar dokumen rinci, nominal retribusi, dan lama proses; bagian itu harus ditulis sebagai 'cek ke dinas daerah / kalkulator SIMBG', bukan angka.",
+  "kategori": "perizinan",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Perizinan", "SLF", "SIMBG", "PBG"],
+  "sumber": [
+    {
+      "url": "https://simbg.pu.go.id/api/upload/v1/get-file-public/juknis/2024_12_05_12_13_07.792826_pemohon.pdf/",
+      "judul": "Panduan Penggunaan Aplikasi SIMBG untuk Pemohon (versi 3.2)",
+      "penerbit": "Kementerian Pekerjaan Umum (Ditjen Cipta Karya) via simbg.pu.go.id",
+      "tanggal_halaman": "2024-11 (kata pengantar bertanggal Jakarta, November 2024; nama file bertanda 2024_12_05)",
+      "status_url": "ok",
+      "fakta": [
+        {
+          "klaim": "Definisi SLF dan penerbitnya (pemerintah daerah)",
+          "kutipan": "Sertifikat Laik Fungsi Bangunan Gedung yang selanjutnya disingkat SLF adalah sertifikat yang diberikan oleh Pemerintah Daerah untuk menyatakan kelaikan fungsi Bangunan Gedung sebelum dapat dimanfaatkan."
+        },
+        {
+          "klaim": "SLF diurus lewat SIMBG; SIMBG juga melayani PBG, SBKBG, RTB",
+          "kutipan": "Layanan yang disediakan pada SIMBG meliputi penerbitan Persetujuan Bangunan Gedung (PBG), penerbitan Sertifikat Laik Fungsi (SLF), penerbitan Surat Bukti Kepemilikan Bangunan Gedung (SBKBG), Rencana Teknis Pembongkaran (RTB), dan pendataan bangunan gedung."
+        },
+        {
+          "klaim": "Dua jalur SLF: bangunan baru (inspeksi penilik) dan eksisting (pengkajian teknis)",
+          "kutipan": "SLF bangunan gedung baru berdasarkan hasil inspeksi oleh penilik ... SLF bangunan gedung eksisting berdasarkan hasil pengkajian teknis"
+        },
+        {
+          "klaim": "Dokumen untuk SLF bangunan baru: as built drawing, surat pernyataan laik fungsi dari penyedia jasa, surat pernyataan kelaikan fungsi dari pemilik kepada Dinas Teknis",
+          "kutipan": "Dokumen persyaratan gambar terbangun (as built drawing) / Surat pernyataan laik fungsi dari penyedia jasa / Surat pernyataan kelaikan fungsi dari pemilik kepada Dinas Teknis"
+        },
+        {
+          "klaim": "Tahapan SLF eksisting: pemeriksaan kelaikan fungsi, lalu surat pernyataan pemenuhan standar teknis",
+          "kutipan": "Pemeriksaan kelaikan fungsi bangunan gedung / Penerbitan surat pernyataan pemenuhan standar teknis"
+        },
+        {
+          "klaim": "Masa berlaku SLF: 20 tahun untuk hunian tunggal/deret, 5 tahun untuk fungsi lainnya (hasil ekstraksi PDF berbentuk dua kolom; angka dan keterangan berdampingan)",
+          "kutipan": "Masa Berlaku SLF: 20 TAHUN untuk bangunan gedung fungsi hunian deret dan tunggal | 5 TAHUN untuk bangunan gedung fungsi lainnya"
+        },
+        {
+          "klaim": "Bangunan sudah berdiri tanpa izin: ajukan SLF eksisting untuk mendapat PBG dan SLF sekaligus",
+          "kutipan": "Bangunan saya telah berdiri sejak 2010 namun belum memiliki izin. ... Ajukan permohonan SLF eksisting untuk mendapatkan PBG dan SLF."
+        },
+        {
+          "klaim": "SLF kedaluwarsa dan IMB/PBG ada: ajukan SLF eksisting, pilih 'Sudah memiliki PBG/IMB'",
+          "kutipan": "Bangunan saya memiliki SLF yang telah habis masa berlaku beserta dengan IMB. ... Ajukan permohonan SLF eksisting, pilih ‘Sudah memiliki PBG/IMB’."
+        },
+        {
+          "klaim": "Sedang membangun, sudah punya PBG, tapi SLF belum diproses: lapor ke Dinas Teknis; dinas periksa lapangan; sebaiknya pembangunan tidak dilanjutkan sampai diperiksa",
+          "kutipan": "Anda perlu melaporkan status pembangunan anda kepada Dinas Teknis agar SLF dapat diproses. ... Pembangunan sebaiknya tidak dilanjutkan sampai pemeriksaan dilakukan."
+        },
+        {
+          "klaim": "Daftar akun SIMBG sebagai Pemohon, dengan e-mail dan kata sandi, lalu verifikasi e-mail",
+          "kutipan": "Pilih daftar sebagai “Pemohon” / Masukkan e-mail, kata sandi dan konfirmasi kata sandi ... Jika sudah menerima e-mail verifikasi ... Klik tombol “Kirim Ulang” jika tidak menerima e-mail verifikasi"
+        },
+        {
+          "klaim": "Alamat situs SIMBG",
+          "kutipan": "Akses SIMBG melalui tautan berikut: http://simbg.pu.go.id"
+        },
+        {
+          "klaim": "Alur SLF eksisting di aplikasi: formulir (typeform) pertanyaan, formulir tanah/bangunan, unggah dokumen teknis, simpan sebagai Draf, ajukan",
+          "kutipan": "Permohonan yang telah disimpan akan tampil di daftar permohonan dengan status “Draf” ... Status permohonan telah berubah menjadi “Verifikasi Kelengkapan Dokumen”"
+        },
+        {
+          "klaim": "Typeform SLF eksisting menanyakan kepemilikan; badan hukum/usaha diarahkan ke OSS (jadi untuk rumah pribadi pilih perorangan)",
+          "kutipan": "Apabila memilih \"Badan Hukum/Badan Usaha\" maka akan diarahkan memproses melalui oss.go.id"
+        },
+        {
+          "klaim": "Typeform menanyakan sudah punya PBG atau IMB; bila IMB, diminta nomor IMB",
+          "kutipan": "Pilih sudah memiliki PBG atau IMB ... Apabila memilih sudah memiliki IMB akan diarahkan untuk masukkan nomor IMB"
+        },
+        {
+          "klaim": "Typeform menanyakan fungsi dan sub fungsi bangunan (ada sub fungsi tempat tinggal)",
+          "kutipan": "Pilih kategori fungsi bangunan ... Sub fungsi sebagai tempat tinggal"
+        },
+        {
+          "klaim": "Typeform menanyakan alamat sesuai tanda pengenal untuk pemilik perorangan",
+          "kutipan": "isi alamat sesuai data pada tanda pengenal"
+        },
+        {
+          "klaim": "Perbaikan dokumen bila ditolak verifikator, status berubah",
+          "kutipan": "Klik pada permohonan dengan status “Perbaikan dokumen” ... Status permohonan kembali menjadi “Verifikasi kelengkapan dokumen”"
+        },
+        {
+          "klaim": "Ada tahap pembayaran retribusi dengan status sendiri; bukti bayar diunggah; bisa ditandai tidak sesuai",
+          "kutipan": "Klik pada permohonan dengan status “Menunggu pembayaran retribusi” ... Klik pada permohonan dengan status “Retribusi tidak sesuai”"
+        },
+        {
+          "klaim": "Perkiraan retribusi dapat dihitung lewat Kalkulator Retribusi di situs SIMBG (tanpa nominal pasti di panduan)",
+          "kutipan": "Pemohon akan diarahkan ke halaman “Perhitungan Retribusi” ... Lengkapi data untuk mengajukan perkiraan retribusi"
+        },
+        {
+          "klaim": "Setelah selesai, status 'SLF Terbit' dan SK SLF dapat diunduh/dicetak dari SIMBG",
+          "kutipan": "Klik pada permohonan dengan status “SLF Terbit” ... Klik jika ingin mengunduh atau mencetak dokumen"
+        },
+        {
+          "klaim": "Alur SLF bangunan baru: pemohon mengunggah jadwal konstruksi lalu dokumen akhir (status 'Menunggu Jadwal Konstruksi', 'Menunggu Kelengkapan Dokumen Akhir')",
+          "kutipan": "Klik pada permohonan dengan status “Menunggu Jadwal Konstruksi” ... Klik pada permohonan dengan status “Menunggu Kelengkapan Dokumen Akhir”"
+        }
+      ]
+    },
+    {
+      "url": "https://simbg.pu.go.id/",
+      "judul": "SIMBG - beranda",
+      "penerbit": "Kementerian Pekerjaan Umum",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": []
+    },
+    {
+      "url": "https://perizinan.pu.go.id/portal/SIMBG.html",
+      "judul": "SLF - portal PU",
+      "penerbit": "Kementerian PU",
+      "tanggal_halaman": null,
+      "status_url": "gagal",
+      "fakta": []
+    },
+    {
+      "url": "https://sahabat.pu.go.id/post/id/layanan-kami/konsultasi-perizinan/konsultasi-uu-bangunan-gedung-dan-simbg",
+      "judul": "Konsultasi UU Bangunan Gedung dan SIMBG",
+      "penerbit": "Kementerian PU",
+      "tanggal_halaman": null,
+      "status_url": "gagal",
+      "fakta": []
+    }
+  ],
+  "konflik": [
+    "Masa berlaku: panduan resmi PU (Nov 2024) menyebut 20 tahun untuk hunian tunggal/deret. Cuplikan pencarian (tidak dibuka, jangan dipakai) menyebut satu artikel konsultan 10 tahun dan sejumlah perda/perwali lama yang menyatakan rumah sederhana tidak dibatasi masa berlaku; itu aturan daerah/lama dan tidak diverifikasi. Pakai 20 tahun dengan atribusi ke panduan SIMBG.",
+    "Cuplikan pencarian menyebut 'perpanjangan diajukan 60 hari sebelum berakhir' dan 'proses 28 hari kerja'; keduanya dari peraturan lama/ sumber yang tidak dibuka. JANGAN ditulis."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["rumah tinggal", "dokumen perizinan bangunan", "petugas dinas pekerjaan umum", "laptop mengisi formulir online"],
+  "catatan_untuk_penulis": "Sudut: panduan untuk pemilik rumah. Urutan: (1) apa itu SLF dan penerbitnya (pemda); (2) tentukan situasi: rumah baru selesai dibangun (jalur bangunan baru) vs rumah lama / IMB lama / tanpa izin (jalur eksisting) memakai 6 skenario di panduan; (3) buat akun Pemohon di simbg.pu.go.id + verifikasi e-mail; (4) pilih SLF, jawab formulir (kepemilikan perorangan, punya PBG/IMB atau belum, fungsi tempat tinggal), isi data tanah/bangunan, unggah dokumen teknis, simpan Draf, ajukan; (5) pantau status: Verifikasi Kelengkapan Dokumen, Perbaikan dokumen, Menunggu pembayaran retribusi, SLF Terbit; (6) unduh SK SLF; (7) masa berlaku 20 tahun hunian tunggal. BELUM ADA sumbernya, tulis sebagai 'tanyakan ke Dinas PUPR/PMPTSP setempat atau pakai Kalkulator Retribusi SIMBG' dan jangan beri angka: daftar dokumen rinci per jalur (panduan hanya memperlihatkan layar unggah, daftar ada di gambar), nominal retribusi (ditetapkan daerah), lama proses, syarat SLF untuk rumah sederhana/pengecualian, dasar hukum pasal. Dokumen as built drawing, surat pernyataan laik fungsi penyedia jasa, dan surat pernyataan pemilik hanya terbukti untuk jalur bangunan baru. Jangan menyebut nama Dinas tertentu untuk Konoha/daerah mana pun tanpa sumber. Panduan dibuat Nov 2024; beri catatan bahwa tampilan SIMBG bisa berubah."
+}

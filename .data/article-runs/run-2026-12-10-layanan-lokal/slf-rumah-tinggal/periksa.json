@@ -1,0 +1,54 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.4",
+      "klaim": "Karena itu, satu akun SIMBG bisa dipakai untuk beberapa urusan bangunan (PBG, SBKBG, RTB, pendataan).",
+      "masalah": "Daftar layanan SIMBG ada di kata pengantar panduan, tetapi 'satu akun untuk beberapa urusan' hanya terdukung untuk PBG dan SLF (bagian Skenario Akun Pemohon dan daftar isi). Panduan Pemohon tidak memuat alur SBKBG, RTB, atau pendataan lewat akun Pemohon. Kalimat 'Karena itu' adalah kesimpulan penulis.",
+      "saran": "Persempit menjadi 'akun Pemohon yang sama dipakai untuk permohonan PBG dan SLF', atau hapus kalimat kesimpulan dan biarkan daftar layanan saja (sumber: panduan SIMBG versi 3.2, kata pengantar dan Skenario Akun Pemohon)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(daftar langkah numbered) dan blok 'Pertanyaan di formulir awal'",
+      "klaim": "Langkah 3 sampai 7 dan daftar pertanyaan formulir awal sebagai alur permohonan SLF eksisting.",
+      "masalah": "Alur di panduan bercabang. Formulir awal juga menanyakan intensitas pemanfaatan ruang, bukti kepemilikan tanah, kondisi bangunan 'Sudah Berdiri', dan umur bangunan (lebih dari/kurang dari 5 tahun). Bila memilih 'belum memiliki PBG', alur berlanjut ke tahap lain (langkah 16B dst.) yang tidak diuraikan. Pembaca rumah tanpa izin (bullet 'belum punya izin') bisa mengira langkahnya persis sama. Daftar tidak diklaim lengkap, tetapi bisa kurang jelas.",
+      "saran": "Tambahkan satu kalimat bahwa pertanyaan di formulir bisa lebih banyak dan bercabang, dan bahwa jalur 'belum memiliki PBG' punya tahap tambahan yang mengikuti petunjuk di layar (sumber: panduan SIMBG versi 3.2, bagian Pengisian Typeform, langkah 3 dan 16B)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks (paragraf Masa berlaku SLF rumah tinggal)",
+      "klaim": "Bila SLF rumah Anda sudah habis dan rumah memiliki IMB atau PBG, ajukan lagi lewat jalur SLF eksisting.",
+      "masalah": "Skenario di panduan (Kondisi 4) hanya menyebut SLF habis berlaku 'beserta dengan IMB'. Opsi 'Sudah memiliki PBG/IMB' memang ada di aplikasi, tetapi panduan tidak secara eksplisit membahas SLF habis untuk rumah ber-PBG.",
+      "saran": "Samakan dengan sumber: 'rumah memiliki IMB' lalu pilih 'Sudah memiliki PBG/IMB', atau tambahkan 'tanyakan ke dinas teknis bila rumah Anda sudah ber-PBG' (sumber: panduan SIMBG versi 3.2, Skenario Kondisi 4)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks (bagian Memantau status dan Hal yang perlu diingat)",
+      "klaim": "Menunggu pembayaran retribusi: bayar retribusi, lalu unggah bukti bayar. Bayar retribusi hanya lewat kanal resmi yang ditunjukkan dalam permohonan Anda.",
+      "masalah": "Panduan hanya menunjukkan klik pada status tersebut, melihat data SKRD, dan mengunggah dokumen (teks eksplisit 'unggah bukti pembayaran' hanya pada status 'Retribusi tidak sesuai'). Cara/kanal pembayaran tidak dijelaskan, jadi frasa 'kanal resmi yang ditunjukkan dalam permohonan' adalah anjuran penulis, bukan isi panduan. Wajar secara kehati-hatian, tidak menyesatkan.",
+      "saran": "Pertahankan sebagai imbauan, atau ubah menjadi 'lihat data SKRD di permohonan, bayar sesuai petunjuk dinas teknis, lalu unggah dokumen bukti' (sumber: panduan SIMBG versi 3.2, Pembayaran Retribusi SLF Eksisting)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks (blok link) dan blok facts 'Biaya'",
+      "klaim": "Situs SIMBG memiliki halaman Perhitungan Retribusi (Kalkulator Retribusi) untuk memperkirakan retribusi.",
+      "masalah": "Terdukung oleh panduan (Nov 2024), tetapi beranda simbg.pu.go.id berupa aplikasi yang dirender di sisi klien (Nuxt), sehingga keberadaan menu itu di situs hidup saat ini tidak bisa dikonfirmasi lewat pengambilan HTML. Pada pengambilan pertama, satu salinan berkas beranda berisi halaman Dukcapil Kemendagri, bukan SIMBG, yang tampaknya galat saluran. Dua pengambilan ulang mengembalikan shell SIMBG yang benar.",
+      "saran": "Tidak perlu diubah. Redaksi bisa mengecek menu 'Perhitungan Retribusi' di browser sebelum terbit."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks (seluruh artikel)",
+      "klaim": "Seluruh isi bertumpu pada satu sumber: Panduan SIMBG versi 3.2 (November 2024).",
+      "masalah": "Sumber berumur sekitar 13 bulan pada tanggal pemeriksaan (10 Des 2026). Pencarian tidak menemukan sumber resmi lebih baru yang bertentangan (masa berlaku 20 tahun/5 tahun, nama status, dan alur sesuai). Namun regulasi dasar (PP 16/2021) tidak dibuka langsung, dan salinan sosialisasi PP 28/2025 di dpb.unpad.ac.id diblokir (HTTP 403), sehingga kemungkinan perubahan aturan 2025-2026 belum dapat disingkirkan sepenuhnya. Artikel sudah menyebut 'versi November 2024' dan menutup dengan imbauan cek ketentuan terbaru, sehingga tidak menyesatkan.",
+      "saran": "Pertahankan atribusi 'versi November 2024'. Bila ada waktu, konfirmasi masa berlaku SLF di teks PP 16/2021 atau perubahannya di JDIH."
+    }
+  ],
+  "sumber_dibuka": [
+    { "url": "https://simbg.pu.go.id/api/upload/v1/get-file-public/juknis/2024_12_05_12_13_07.792826_pemohon.pdf/", "hasil": "ok" },
+    { "url": "https://simbg.pu.go.id/", "hasil": "ok" },
+    { "url": "https://dpb.unpad.ac.id/wp-content/uploads/2026/06/Sosialisasi-PP-28-Tahun-2025-Penyelenggaraan-Bangunan-Gedung-PBG-SLF-sesuai-PP-16-2021-PP-28-2025.pdf", "hasil": "diblokir" },
+    { "url": "https://jdih.kemenkoinfra.go.id/cfind/source/files/permenpkp/2025pmpkp009.pdf", "hasil": "diblokir" }
+  ],
+  "ringkasan": "Semua klaim faktual (masa berlaku 20/5 tahun, definisi SLF, dua jalur, dokumen SLF baru, skenario, nama status, langkah pendaftaran dan pengajuan, oss.go.id untuk badan usaha, tidak ada nominal biaya) cocok dengan Panduan SIMBG versi 3.2 (November 2024). Tidak ada temuan berat; ada lima temuan ringan (kesimpulan 'satu akun untuk beberapa urusan', alur bercabang yang belum diuraikan, IMB/PBG pada SLF habis, anjuran kanal pembayaran, dan sumber tunggal berumur sekitar 13 bulan). Penutup wajib untuk kategori layanan sudah ada."
+}

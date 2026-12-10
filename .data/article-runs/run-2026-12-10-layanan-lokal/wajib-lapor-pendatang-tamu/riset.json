@@ -1,0 +1,84 @@
+{
+  "judul": "Aturan dan Cara Lapor Diri Pendatang Baru serta Tamu Menginap (Wajib Lapor) di RT/RW",
+  "slug": "wajib-lapor-pendatang-tamu",
+  "status": "lanjut",
+  "alasan_status": "Riset ulang setelah dukcapil.kemendagri.go.id dibuka. Bagian pendatang baru/pindah datang terjawab sumber resmi nasional (Dukcapil Kemendagri). Bagian tamu menginap 1x24 jam TIDAK punya sumber nasional; hanya ada aturan daerah (Pergub DKI 171/2016, Perda Kab. Lumajang 9/2007) yang terbaca langsung. Artikel harus menyatakan itu aturan daerah dan menyuruh pembaca cek aturan setempat.",
+  "kategori": "surat-pribadi",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Administrasi Kependudukan", "Layanan Publik", "Surat Pindah", "Wajib Lapor", "RT/RW"],
+  "sumber": [
+    {
+      "url": "https://dukcapil.kemendagri.go.id/ikdnasional/read/catat-pindah-penduduk-tidak-perlu-pengantar-rtrw-atau-desakelurahan",
+      "judul": "Catat! Pindah Penduduk Tidak Perlu Pengantar RT/RW atau Desa/Kelurahan",
+      "penerbit": "Ditjen Dukcapil Kemendagri",
+      "tanggal_halaman": "2022-01-08",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Syarat keterangan RT/RW atau Desa/Kelurahan untuk pindah domisili sudah dihapus, dengan dasar Perpres 96/2018 dan Permendagri 108/2019 (pernyataan Dirjen Dukcapil)", "kutipan": "keterangan RT/RW hingga Desa/Kelurahan sudah dihapuskan mengacu pada Peraturan Presiden (Perpres) 96 Tahun 2018, dan Peraturan Menteri Dalam Negeri (Permendagri) 108 Tahun 2019." },
+        { "klaim": "Pindah dalam satu kabupaten/kota cukup menunjukkan KK", "kutipan": "Pindah penduduk dalam satu Kabupaten/Kota, cukup menunjukan Kartu Keluarga (KK) saja. Tidak perlu pengantar apapun." },
+        { "klaim": "SKP hanya untuk pindah antarkabupaten/kota atau antarprovinsi, dari Dinas Dukcapil asal", "kutipan": "Hanya penduduk yang melakukan perpindahan antar Kabupaten/Kota atau antar Provinsi yang akan dibekali SKP oleh Dinas Dukcapil asal untuk diberikan ke daerah tujuan." },
+        { "klaim": "Pengantar RT/RW masih diperlukan bila penduduk belum punya data/NIK", "kutipan": "Kecuali penduduk tersebut belum terdata dalam database, maka perlu pengantar RT/RW untuk membuat NIK pertama kali" },
+        { "klaim": "Dirjen mengancam sanksi bagi Kepala Dinas Dukcapil yang masih meminta pengantar RT/RW", "kutipan": "kalau ada Kepala Dinas Dukcapil yang masih meminta pengantar dari RT/RW sampai ke Desa/Kelurahan akan saya beri sanksi tegas" }
+      ]
+    },
+    {
+      "url": "https://dukcapil.kemendagri.go.id/blog/read/pindah-domisili-kini-tak-perlu-surat-pengantar-rt-rw-cukup-lewat-aplikasi-ikd",
+      "judul": "Pindah Domisili Kini Tak Perlu Surat Pengantar RT/RW, Cukup Lewat Aplikasi IKD",
+      "penerbit": "Ditjen Dukcapil Kemendagri",
+      "tanggal_halaman": "2026-09-03",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Pindah domisili tidak perlu surat pengantar RT/RW dan bisa lewat aplikasi IKD", "kutipan": "Warga yang hendak pindah alamat tidak perlu lagi meminta surat pengantar dari RT/RW, apalagi datang langsung ke kantor Dinas Dukcapil di daerah asal." },
+        { "klaim": "Syarat layanan pindah via IKD", "kutipan": "syarat utama layanan ini adalah data KTP elektronik (KTP-el) dan Kartu Keluarga (KK) pemohon sudah terintegrasi dengan akun IKD." },
+        { "klaim": "Langkah pengajuan SKPWNI lewat IKD", "kutipan": "pemohon tinggal membuka menu \"Pelayanan\" pada aplikasi IKD, lalu memilih opsi \"Surat Keterangan Pindah Individu\". Selanjutnya, pemohon mengisi alamat tujuan baru secara lengkap dan detail, kemudian mengirimkan permohonan tersebut secara daring." },
+        { "klaim": "Hasil: SKPWNI dikirim ke surel setelah disetujui petugas, dicetak sendiri di kertas A4 80 gram", "kutipan": "Jika permohonan disetujui petugas, dokumen SKPWNI akan otomatis dikirim melalui tautan resmi dari Sistem Informasi Administrasi Kependudukan (SIAK) Online ke alamat surel pemohon." }
+      ]
+    },
+    {
+      "url": "https://m.beritajakarta.id/read/151727/dukcapil-dki-jemput-bola-data-pendatang-pascalebaran",
+      "judul": "Dukcapil DKI Jemput Bola Data Pendatang Pascalebaran",
+      "penerbit": "Beritajakarta.id (portal berita resmi Pemprov DKI Jakarta)",
+      "tanggal_halaman": "2026-04-02",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "DKI Jakarta: pendatang (sementara maupun menetap) wajib lapor ke pengurus RT/RW paling lambat 1x24 jam sejak tiba", "kutipan": "Setiap pendatang, baik yang tinggal sementara maupun menetap, wajib melapor kepada pengurus RT/RW paling lambat 1x24 jam sejak tiba di Jakarta." },
+        { "klaim": "Rujukan yang disebut halaman ini adalah SE Sekda DKI untuk Idulfitri 2026, bukan peraturan nasional", "kutipan": "Ketentuan ini merujuk pada Surat Edaran Sekretaris Daerah Nomor SE/14/2026 tentang Imbauan Menjaga Keamanan, Ketenteraman, dan Ketertiban Umum selama Idulfitri 1447 H/2026 M." },
+        { "klaim": "Aplikasi DataWarga untuk pengurus RT/RW mencatat pendatang (DKI)", "kutipan": "Dukcapil menyediakan aplikasi DataWarga yang dapat dimanfaatkan pengurus RT/RW dalam mencatat pendatang di wilayah masing-masing." },
+        { "klaim": "Kontak layanan Dukcapil DKI", "kutipan": "layanan WA Jawara 0812-120-120-31, atau call center 1500-031" }
+      ]
+    },
+    {
+      "url": "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2016PERGUB0031171.pdf",
+      "judul": "Peraturan Gubernur Provinsi DKI Jakarta Nomor 171 Tahun 2016 tentang Pedoman Rukun Tetangga dan Rukun Warga",
+      "penerbit": "JDIH Provinsi DKI Jakarta",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Pasal 17 ayat (2) Pergub DKI 171/2016: tamu menginap diberitahukan ke Ketua RT dalam 1x24 jam (aturan daerah DKI)", "kutipan": "Setiap Penduduk RT/RW yang menetap dan tidak tercatat dalam KK pada RT/RW setempat, wajib lapor serta untuk tamu yang bermalam/menginap diberitahukan oleh warga/tuan rumah kepada Ketua RT setempat dalam waktu 1 x 24 jam." }
+      ]
+    },
+    {
+      "url": "https://jdih.lumajangkab.go.id/file/Perda_No__9_2007_tentang_Wajib_Lapor_Tamu_Pendatang_Lebih_1_x_24_Jam_dalam_Wilayah_Kabupaten_Lumajang.pdf",
+      "judul": "Perda Kabupaten Lumajang Nomor 9 Tahun 2007 tentang Wajib Lapor Tamu/Pendatang Lebih 1 x 24 Jam",
+      "penerbit": "JDIH Kabupaten Lumajang",
+      "tanggal_halaman": "2007-05-03",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Contoh perda yang mengatur tamu lebih dari 1x24 jam; berlaku hanya di Kab. Lumajang dan untuk tamu yang tinggal tetap di luar kabupaten", "kutipan": "Setiap Tamu/Pendatang baik Warga Negara Indonesia dan Warga Negara Asing yang bertempat tinggal tetap di luar Kabupaten Lumajang yang datang atau berkunjung untuk jangka waktu terbatas lebih dari 1 x 24 Jam dalam wilayah Kabupaten Lumajang dikenakan ketentuan Wajib Lapor Tamu/Pendatang ." },
+        { "klaim": "Pelaporan lewat RT/RW ke Kepala Desa/Lurah, disertai alasan kedatangan", "kutipan": "disampaikan kepada Kepala Desa/Lurah melalui RT/RW/Lingkungan setempat disertai dengan alasan kedatangan di Kabupaten Lumajang ." },
+        { "klaim": "Pemilik hotel/penginapan wajib lapor tiap hari", "kutipan": "Bagi Pemilik Hotel, Losmen, Penginapan, dan atau sejenisnya, wajib melaporkan kedatangan Tamu/Pendatang yang menginap untuk jangka waktu terbatas dalam wilayah Kabupaten Lumajang setiap hari." },
+        { "klaim": "Ada sanksi pidana di perda Lumajang (jangan digeneralisasi ke daerah lain)", "kutipan": "Pelanggaran terhadap ketentuan pasal 2, pasal 4 dan pasal 6 dalam Peraturan Daerah ini diancam pidana kurungan paling lama 6 (enam) bulan atau denda sebanyak-banyaknya Rp. 50.000.000,00" }
+      ]
+    }
+  ],
+  "konflik": [
+    "Dasar hukum aturan DKI berbeda antarsumber: Beritajakarta (2 Apr 2026) merujuk SE Sekda DKI SE/14/2026 yang khusus imbauan Idulfitri 1447 H; cuplikan pencarian menyebut Pergub DKI 22/2022 Pasal 13 ayat (3) sebagai dasar, tetapi teks Pergub 22/2022 TIDAK berhasil dibuka (peraturan.bpk.go.id 403). Yang terbaca langsung hanya Pergub 171/2016 Pasal 17 ayat (2). Apakah Pergub 171/2016 masih berlaku atau sudah digantikan Pergub 22/2022 tidak terverifikasi; jangan menyebut Pergub 22/2022 sebagai fakta.",
+    "Pengantar RT/RW: Dukcapil Kemendagri (2022, 2026) menyatakan tidak perlu untuk pindah penduduk; sebagian situs Dukcapil daerah dilaporkan masih mencantumkannya (dari cuplikan, tidak dibuka). Bedakan: pengantar RT/RW untuk urus pindah di Dukcapil (tidak diperlukan) vs. kewajiban melapor kepada RT/RW atas kedatangan (aturan daerah, mis. DKI).",
+    "Sumber Dukcapil 2022 adalah pernyataan Dirjen saat itu; halaman 2026 mengonfirmasi arah yang sama tetapi tidak menyebut nomor peraturan."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["buku tamu RT", "pengurus RT warga", "kartu keluarga", "aplikasi IKD ponsel"],
+  "catatan_untuk_penulis": "TIDAK ADA sumber nasional resmi yang terbaca yang mewajibkan tamu menginap lapor 1x24 jam ke RT. Yang terverifikasi hanya aturan daerah: Pergub DKI 171/2016 Pasal 17(2) dan Perda Kab. Lumajang 9/2007 (isinya berbeda: DKI lewat tuan rumah ke Ketua RT; Lumajang untuk tamu dari luar kabupaten lebih dari 1x24 jam, lapor ke Kades/Lurah lewat RT/RW, ada pidana). Tulis tegas bahwa aturan tamu bergantung daerah dan pembaca perlu menanyakan ke RT/kelurahan/Dukcapil setempat. Jangan menyebut sanksi, formulir, atau batas waktu untuk daerah lain. Jangan menyebut Permendagri 18/2018 sebagai dasar (hanya cuplikan pencarian/hukumonline, tidak terbuka). Jangan menyebut Pergub DKI 22/2022 atau Perda Surabaya 4/2026 (tidak terbuka). Urutan usulan: (1) pendatang baru yang pindah resmi: tidak perlu pengantar RT/RW untuk urus pindah; dalam satu kab/kota cukup KK, antar kab/kota/provinsi pakai SKP/SKPWNI dari Dukcapil asal, bisa via IKD (syarat KTP-el dan KK terintegrasi IKD; menu Pelayanan > Surat Keterangan Pindah Individu); belum punya NIK tetap perlu pengantar RT/RW; (2) lapor ke RT/RW atas kedatangan: contoh DKI 1x24 jam, daerah lain bisa berbeda; (3) tamu menginap: aturan daerah, contoh DKI dan Lumajang. Belum ditemukan sumber resmi untuk: bentuk laporan di RT (formulir/buku tamu), SKDS/domisili sementara (hanya disebut sekilas di berita Pegadungan yang tidak dipakai), kos/kontrakan nasional, sanksi DKI. Biaya: tidak ada sumber yang terbaca soal biaya lapor ke RT; jangan ditulis."
+}

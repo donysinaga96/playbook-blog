@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "title": "Cara Memecah Sertifikat Tanah untuk Pembagian Waris Keluarga",
+  "slug": "pecah-sertifikat-waris",
+  "excerpt": "Berkas yang perlu disiapkan, alur di Kantor Pertanahan, dan bedanya pemecahan bidang tanah dengan balik nama ke ahli waris.",
+  "category": "panduan-layanan",
+  "author": "redaksi",
+  "tags": [
+    "Sertifikat Tanah",
+    "ATR/BPN",
+    "Waris",
+    "Pemecahan Sertifikat"
+  ],
+  "format": "STANDARD",
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Biaya",
+            "value": "Cek simulasi biaya di aplikasi Sentuh Tanahku, menu Layanan > Info Layanan > Pemecahan",
+            "highlight": true
+          },
+          {
+            "label": "Layanan",
+            "value": "Pemecahan bidang tanah, diajukan atas permohonan pemegang hak"
+          },
+          {
+            "label": "Berkas tambahan tanah warisan",
+            "value": "Surat keterangan waris atau akta waris, serta surat kematian pemilik sebelumnya"
+          },
+          {
+            "label": "Proses",
+            "value": "Kantor Pertanahan mengukur ulang dan menyusun peta bidang tanah baru sesuai rencana pemecahan"
+          },
+          {
+            "label": "Hasil",
+            "value": "Setiap bidang baru mendapat surat ukur, buku tanah, dan sertipikat baru; sertipikat induk tidak berlaku lagi"
+          },
+          {
+            "label": "Dasar hukum",
+            "value": "Peraturan Pemerintah Nomor 24 Tahun 1997 tentang Pendaftaran Tanah"
+          }
+        ],
+        "source": {
+          "label": "Kementerian ATR/BPN: Kenali Prosedur dan Syarat Pemecahan Bidang Tanah",
+          "url": "https://www.atrbpn.go.id/berita/kenali-prosedur-dan-syarat-pemecahan-bidang-tanah"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Agar setiap ahli waris memegang sertifikat sendiri, satu bidang tanah warisan perlu dipecah lewat permohonan pemecahan bidang tanah ke Kantor Pertanahan. Selain berkas pemecahan yang umum, tanah warisan wajib dilampiri surat keterangan waris atau akta waris, serta surat kematian pemilik sebelumnya. Kantor Pertanahan lalu mengukur ulang, dan setiap bidang baru mendapat sertifikat sendiri, sedangkan sertifikat induk tidak berlaku lagi."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Apa itu pemecahan sertifikat tanah"
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Kementerian ATR/BPN, pemecahan bidang tanah adalah proses membagi bidang tanah yang memiliki satu sertipikat menjadi beberapa bagian, dan masing-masing bagian nantinya memiliki sertipikat sendiri. ATR/BPN menulis istilah ini sebagai sertipikat. Pembagian warisan disebut sebagai salah satu kebutuhan umum pemecahan, selain penjualan sebagian tanah dan pengembangan kawasan perumahan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pemecahan dilakukan atas permohonan pemegang hak, sesuai Peraturan Pemerintah Nomor 24 Tahun 1997 tentang Pendaftaran Tanah. Bidang baru hasil pemecahan punya status hukum yang tetap sama seperti bidang tanah asalnya. Setiap bidang baru dibuatkan surat ukur, buku tanah, dan sertipikat baru."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Pastikan jalurnya waris, bukan hibah"
+      },
+      {
+        "type": "paragraph",
+        "text": "ATR/BPN membedakan dua jalur peralihan dari orang tua ke anak. Hibah dilakukan saat orang tua masih hidup, sedangkan waris berlaku ketika orang tua telah meninggal dunia. Balik nama juga tidak terjadi secara otomatis walaupun hubungan keluarganya sudah jelas."
+      },
+      {
+        "type": "paragraph",
+        "text": "Liputan ATR/BPN dari Kabupaten Batang menyoroti tanah yang sudah diwariskan hanya dengan janji antarkeluarga, tetapi sertipikatnya tidak dialihwariskan. Jadi, pembagian tanah di dalam keluarga tetap perlu dicatat lewat Kantor Pertanahan."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Dokumen untuk memecah sertifikat tanah warisan"
+      },
+      {
+        "type": "paragraph",
+        "text": "ATR/BPN menyebut berkas pemecahan bidang tanah berikut, ditambah dua dokumen khusus untuk tanah warisan."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Sertifikat tanah asli",
+          "Fotokopi KTP dan kartu keluarga (KK) pemilik",
+          "Surat permohonan pemecahan",
+          "SPPT PBB tahun terakhir beserta bukti pelunasannya",
+          "Khusus tanah warisan: surat keterangan waris atau akta waris",
+          "Khusus tanah warisan: surat kematian pemilik sebelumnya"
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah memecah sertifikat untuk pembagian waris"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sebelum mulai, pastikan peralihannya memang waris, yaitu pemilik tanah sudah meninggal dunia. Urutan berikut disusun dari keterangan ATR/BPN. Apakah balik nama ke ahli waris harus selesai lebih dulu belum dijelaskan di sumber yang kami baca."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Siapkan berkas pemecahan beserta surat keterangan waris atau akta waris dan surat kematian pemilik sebelumnya.",
+          "Ajukan permohonan pemecahan ke Kantor Pertanahan.",
+          "Kantor Pertanahan melakukan pengukuran ulang dan menyusun peta bidang tanah baru sesuai rencana pemecahan.",
+          "Sertifikat baru untuk tiap bidang diterbitkan setelah seluruh proses administrasi dan pengukuran selesai. Sertifikat induk dinyatakan tidak berlaku lagi."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ada pengecualian yang perlu diketahui. Menurut Peraturan Menteri ATR/Kepala BPN Nomor 16 Tahun 2021 Pasal 42 ayat (3), pemecahan bidang tanah tidak diperbolehkan untuk tanah ulayat masyarakat hukum adat yang terdaftar atas nama perorangan."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Balik nama ke ahli waris adalah layanan tersendiri"
+      },
+      {
+        "type": "paragraph",
+        "text": "Selain pemecahan, ATR/BPN punya layanan alih waris, yaitu mencatat perpindahan hak dari pemilik yang meninggal kepada ahli warisnya. Kewajiban pendaftarannya diatur dalam PP Nomor 24 Tahun 1997, sedangkan tata cara teknis dan kelengkapan dokumennya dijabarkan dalam Peraturan Menteri ATR/BPN Nomor 16 Tahun 2021."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Syarat alih waris"
+      },
+      {
+        "type": "paragraph",
+        "text": "Daftar berikut merangkum sebagian syarat yang disebut Kantor Pertanahan Kabupaten Batang di laman ATR/BPN. Daftar lengkapnya tetap perlu dicek ke Kantor Pertanahan setempat."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Formulir permohonan yang sudah diisi dan ditandatangani pemohon atau kuasanya di atas meterai cukup",
+          "Surat kuasa, bila pengurusan dikuasakan",
+          "Fotokopi identitas pemohon atau para ahli waris (KTP, KK) dan kuasa bila dikuasakan, yang dicocokkan dengan aslinya oleh petugas loket",
+          "Sertifikat tanah asli",
+          "Surat keterangan waris sesuai peraturan perundang-undangan",
+          "Akta wasiat notariil, bila ada",
+          "Bukti pajak: SSB (BPHTB), serta bukti SSP/PPh untuk perolehan tanah lebih dari Rp60 juta",
+          "Bukti bayar uang pemasukan, pada saat pendaftaran hak"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Daftar dari Batang itu tidak menyebut akta kematian, sementara penjelasan ATR/BPN tentang balik nama orang tua ke anak mencantumkan akta kematian bersama sertifikat asli dan surat keterangan waris. Siapkan akta kematian sejak awal, lalu pastikan daftar final ke Kantor Pertanahan setempat."
+      },
+      {
+        "type": "quote",
+        "text": "Kalau surat keterangan waris biasanya di sini menyediakan formatnya, tapi beberapa desa juga menyediakan dan bisa sekaligus dimintakan pengesahannya.",
+        "cite": "Petugas Kantor Pertanahan Kabupaten Batang, dikutip laman ATR/BPN"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Alur alih waris"
+      },
+      {
+        "type": "paragraph",
+        "text": "Setelah dokumen lengkap, ajukan permohonan peralihan hak di Kantor Pertanahan sesuai lokasi tanah. Petugas meneliti data yuridis dan fisik tanah, lalu mencatat perubahan pemegang hak dalam buku tanah. Tahap akhirnya adalah penerbitan sertifikat baru atas nama ahli waris, baik secara bersama maupun berdasarkan kesepakatan keluarga."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bila sertifikat masih dalam bentuk analog, Kantor Pertanahan lebih dulu melakukan alih media menjadi Sertipikat Elektronik."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Komponen dan cara menghitung biaya"
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut ATR/BPN, biaya peralihan waris antara lain Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB), biaya pembuatan akta waris, biaya layanan di Kantor Pertanahan termasuk PNBP, serta pajak lain sesuai kondisi objek tanah. Besarannya bisa berbeda di setiap daerah."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tarif layanan pertanahan diatur dalam PP Nomor 128 Tahun 2015 tentang jenis dan tarif PNBP di Kementerian ATR/BPN. Untuk peralihan hak, biayanya dihitung dengan rumus nilai tanah per meter persegi dikalikan luas tanah, lalu dibagi 1.000. Nilai tanah yang dipakai adalah nilai yang dikeluarkan Kantor Pertanahan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Sumber ATR/BPN yang kami baca memberi rumus itu sebagai contoh untuk peralihan hak. Tarif pemecahan tidak dijelaskan di sana, jadi cek simulasinya di aplikasi Sentuh Tanahku (menu Layanan, lalu Info Layanan, lalu Pemecahan) atau tanyakan ke Kantor Pertanahan."
+      },
+      {
+        "type": "paragraph",
+        "text": "ATR/BPN juga mengingatkan bahwa biaya bisa membengkak bila pengurusan ditunda. Penyebabnya antara lain Nilai Jual Objek Pajak (NJOP) yang meningkat, denda keterlambatan, dan dokumen lama yang belum diperbarui."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Yang perlu ditanyakan ke Kantor Pertanahan setempat"
+      },
+      {
+        "type": "paragraph",
+        "text": "Beberapa hal penting belum dijelaskan di laman resmi yang kami baca. Tanyakan langsung ke Kantor Pertanahan tempat tanah berada sebelum mengurus."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Apakah balik nama ke ahli waris harus selesai dulu sebelum pemecahan, atau keduanya bisa diajukan bersamaan",
+          "Perkiraan lama proses pemecahan dan alih waris",
+          "Besaran biaya pemecahan dan pengukuran untuk tanah Anda",
+          "Besaran BPHTB waris di daerah Anda dan ada tidaknya keringanan",
+          "Daftar dokumen final, termasuk perlu tidaknya akta kematian"
+        ]
+      },
+      {
+        "type": "link",
+        "url": "https://www.atrbpn.go.id/berita/kenali-prosedur-dan-syarat-pemecahan-bidang-tanah",
+        "label": "Baca: Kenali Prosedur dan Syarat Pemecahan Bidang Tanah",
+        "description": "Penjelasan resmi Kementerian ATR/BPN"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ketentuan syarat dan biaya bisa berubah, jadi selalu cek informasi terbaru di sumber resmi ATR/BPN atau Kantor Pertanahan. Bayar biaya hanya lewat kanal resmi, dan jangan mengurus lewat perantara yang tidak jelas."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Kenali Prosedur dan Syarat Pemecahan Bidang Tanah",
+      "url": "https://www.atrbpn.go.id/berita/kenali-prosedur-dan-syarat-pemecahan-bidang-tanah",
+      "publisher": "Kementerian ATR/BPN"
+    },
+    {
+      "title": "Bingung Soal Proses dan Biaya Balik Nama Sertipikat Orang Tua ke Anak? Simak Penjelasan Berikut",
+      "url": "https://www.atrbpn.go.id/berita/bingung-soal-proses-dan-biaya-balik-nama-sertipikat-orang-tua-ke-anak-simak-penjelasan-berikut",
+      "publisher": "Kementerian ATR/BPN"
+    },
+    {
+      "title": "Panduan Mengurus Alih Waris pada Sertipikat Tanah agar Hak Atas Tanah Tetap Terlindungi",
+      "url": "https://www.atrbpn.go.id/berita/panduan-mengurus-alih-waris-pada-sertipikat-tanah-agar-hak-atas-tanah-tetap-terlindungi",
+      "publisher": "Kementerian ATR/BPN"
+    },
+    {
+      "title": "Sedang Mengurus Urusan Pertanahan? Cari Tahu Biayanya di Sini",
+      "url": "https://www.atrbpn.go.id/berita/sedang-mengurus-urusan-pertanahan-cari-tahu-biayanya-di-sini",
+      "publisher": "Kementerian ATR/BPN"
+    }
+  ],
+  "seo": {
+    "title": "Cara Memecah Sertifikat Tanah untuk Pembagian Waris Keluarga",
+    "description": "Panduan memecah sertifikat tanah warisan di Kantor Pertanahan: dokumen yang disiapkan, langkah pengukuran ulang, beda pemecahan dan balik nama ke ahli waris, serta cara mengecek biaya di Sentuh Tanahku."
+  }
+}

@@ -1,0 +1,31 @@
+Sumber yang dipakai (semua dari riset.json, tanpa akses web):
+- Perwali Kota Yogyakarta 59/2025 (jdih.jogjakota.go.id/asset/naskah/2025pw3405059.pdf)
+- Pergub DKI Jakarta 24/2021 (jdih.jakarta.go.id/.../2021PERGUB0031024.pdf)
+- Checklist Persyaratan Izin Penebangan Pohon Pelindung, PTSP Jakarta (pelayanan.jakarta.go.id/.../persyaratan_711519272677.pdf), tidak bertanggal
+- RRI, "Warga Jakarta Wajib Tahu, Tebang Pohon Harus Berizin Resmi" (21 Jan 2026)
+
+Pelurusan judul: tidak ada. Artikel menegaskan bahwa aturan ditetapkan tiap daerah, dalam sumber yang dibaca tidak ditemukan aturan nasional khusus izin tebang pohon, dan Yogyakarta/Jakarta hanya contoh.
+
+Blok facts tidak dipakai: tidak ada satu sumber yang memuat biaya/tenggat yang berlaku umum; angka per daerah berbeda sehingga ringkasan facts berisiko digeneralisasi.
+
+Sengaja dihilangkan:
+- Biaya dan lama proses di Yogyakarta (tidak ditemukan di sumber).
+- Batas 10 hari kerja mengunggah bukti penggantian tanaman di Yogyakarta (kutipan di riset diringkas, dan orkestrator meminta tenggat Yogyakarta tidak ditulis).
+- KK sebagai syarat di checklist Jakarta (hanya disebut di catatan konflik, tanpa kutipan).
+- Ketentuan Yogyakarta bahwa pemohon menebang sendiri (hanya di catatan konflik riset, tanpa kutipan pasal).
+- Aturan jalan nasional/provinsi dan aturan daerah lain (tidak ditemukan; host beberapa pemda gagal dibuka saat riset).
+
+Konflik sumber: checklist PTSP Jakarta (Rp0, 7 hari kerja, materai Rp6.000) tidak ada di teks Pergub dan tidak bertanggal; ditulis sebagai contoh yang bisa usang. Pergub 24/2021 mungkin sudah diubah (tidak dicek); disebut di artikel.
+
+Saran kurasi: cocok untuk tag "Urusan populer" (pertanyaan warga sehari-hari). Artikel terkait: slf-rumah-tinggal (perizinan bangunan).
+
+Revisi setelah periksa.json (tanpa web; fakta tambahan dari kutipan pemeriksa):
+- Waktu proses Jakarta: kedua angka ditulis dengan atribusi (checklist tidak bertanggal 7 hari kerja; RRI 21 Jan 2026 mengutip pelayanan.jakarta.go.id maksimal 18 hari kerja setelah kajian teknis), pembaca diarahkan bertanya ke PTSP.
+- Meterai: nominal Rp6.000 ditandai usang, tarif sekarang Rp10.000 (rujukan pajak.go.id/id/bea-meterai ditambahkan ke references).
+- Jalur Jakarta: paragraf baru menurut RRI (pengajuan daring lewat UP PMPTSP Kelurahan di Jakevo, syarat tambahan KTP-el dan NPWP pribadi) plus arahan cek kanal resmi; kalimat Pergub ditandai sebagai "teks Pergub".
+- Aturan nasional: dilunakkan jadi "dalam sumber yang kami baca, tidak ditemukan".
+- Pohon pengganti Jakarta: "perorangan" hanya untuk lahan privat (Pasal 20 ayat 2); lahan publik untuk pemohon umum (ayat 3).
+
+Revisi kecil (periksa.json):
+- Rujukan Bea Meterai (references.4) diganti dari pajak.go.id/id/bea-meterai (404) ke https://www.pajak.go.id/en/regulations/a1kAnSZEel; teks artikel tidak diubah.
+- Blok 15: masa berlaku izin Yogyakarta ditulis "bila dalam 3 bulan itu penebangan belum dilakukan, ajukan izin baru" (Perwali 59/2025 Pasal 9 ayat 2).

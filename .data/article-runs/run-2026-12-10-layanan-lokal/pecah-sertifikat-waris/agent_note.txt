@@ -1,0 +1,28 @@
+Sumber yang dipakai (semua dari riset.json, tanpa akses web oleh penulis):
+1. ATR/BPN, Kenali Prosedur dan Syarat Pemecahan Bidang Tanah (atrbpn.go.id/berita/kenali-prosedur-dan-syarat-pemecahan-bidang-tanah) - definisi, berkas, berkas tambahan waris, alur ukur ulang, pengecualian tanah ulayat, Sentuh Tanahku. Sumber lembar Intinya.
+2. ATR/BPN, Bingung Soal Proses dan Biaya Balik Nama Sertipikat Orang Tua ke Anak (atrbpn.go.id/berita/bingung-soal-proses-...) - hibah vs waris, balik nama tidak otomatis, komponen biaya, akta kematian, biaya membengkak bila ditunda.
+3. ATR/BPN, Panduan Mengurus Alih Waris pada Sertipikat Tanah (liputan Kantah Kab. Batang) - syarat dan alur alih waris, kutipan petugas, alih media ke Sertipikat Elektronik, rumus tarif.
+4. ATR/BPN, Sedang Mengurus Urusan Pertanahan? Cari Tahu Biayanya di Sini - PP 128/2015, rumus biaya peralihan hak.
+
+Pelurusan judul: tidak ada.
+
+Sengaja TIDAK ditulis sebagai fakta (belum ada di sumber; pembaca diarahkan bertanya ke Kantor Pertanahan setempat di bagian khusus):
+- Urutan balik nama waris vs pemecahan, atau bisa tidaknya diajukan bersamaan.
+- Lama proses.
+- Nominal biaya pemecahan/pengukuran. Rumus /1000 ditulis sebagai contoh sumber untuk peralihan hak; artikel tidak lagi mengklaim rumus itu tidak berlaku untuk pemecahan, hanya menyebut tarif pemecahan tidak dijelaskan sumber. Tarif Rp50.000 dari riset lama tidak dipakai.
+- Besaran BPHTB waris dan keringanannya (BPHTB hanya disebut sebagai komponen biaya dan bukti SSB dalam daftar dokumen).
+- Peran notaris/PPAT dalam waris; persetujuan semua ahli waris.
+- Klaim "salah menentukan hibah/waris bisa mengulang dari awal" tidak ditulis karena kutipan di riset tidak memuatnya.
+
+Facts: tidak ada baris lama proses atau nominal biaya. Baris Biaya diisi arahan simulasi Sentuh Tanahku (tertulis di halaman sumber 1). "Tempat: sesuai lokasi tanah" tidak dipakai di facts karena frasa itu dari sumber 3 (alih waris), bukan halaman pemecahan.
+
+Konflik sumber: daftar syarat Batang tidak menyebut akta kematian, sumber 2 menyebutnya; artikel menyarankan menyiapkan akta kematian dan konfirmasi ke Kantah. Butir 7-8 Batang (BPHTB tumpang tindih) digabung menjadi satu butir bukti pajak tanpa penomoran sumber.
+
+Catatan proses: spec.py tidak dijalankan karena Bash dibatasi untuk articles:check; penulisan mengikuti role-tulis.md dan kontrak-agent.md. konteks.txt tidak memuat daftar tag; tag diambil dari usulan riset (tanpa "Layanan Publik").
+
+Saran kurasi: cocok untuk tag Urusan populer. Artikel terkait: balik nama sertifikat, sertifikat elektronik, BPHTB.
+
+Revisi setelah periksa.json:
+- Berat 1: klaim "rumus bukan untuk pemecahan" dihapus, diganti kalimat sesuai saran pemeriksa.
+- Berat 2: ditambahkan butir "bukti bayar uang pemasukan, pada saat pendaftaran hak" (ada di kutipan riset.json sumber Batang). Fotokopi SPPT/PBB tahun berjalan TIDAK ditambahkan karena tidak ada kutipannya di riset.json untuk alih waris (hanya SPPT PBB tahun terakhir di berkas pemecahan); sebagai gantinya pengantar diubah menjadi "merangkum sebagian syarat" dan pembaca diarahkan mengecek daftar lengkap ke Kantor Pertanahan. Bila redaksi ingin butir SPPT/PBB, riset perlu menambahkan kutipannya.
+- Ringan: kalimat "ejaan resmi" diganti "ATR/BPN menulis istilah ini sebagai sertipikat"; atribusi Batang diubah jadi "Liputan ATR/BPN dari Kabupaten Batang"; butir 1 langkah (pastikan waris) dipindah ke paragraf persiapan sebelum daftar bernomor, plus catatan bahwa urutan balik nama vs pemecahan belum dijelaskan sumber.

@@ -1,0 +1,29 @@
+Ditulis hanya dari riset.json, tanpa akses web.
+
+Sumber yang dipakai:
+- Dukcapil Kemendagri, "Catat! Pindah Penduduk Tidak Perlu Pengantar RT/RW atau Desa/Kelurahan" (2022), dukcapil.kemendagri.go.id/ikdnasional/read/catat-pindah-penduduk-... (sumber facts)
+- Dukcapil Kemendagri, "Pindah Domisili Kini Tak Perlu Surat Pengantar RT/RW, Cukup Lewat Aplikasi IKD" (3 Sep 2026), dukcapil.kemendagri.go.id/blog/read/pindah-domisili-...
+- Pergub DKI 22/2022 tentang RT dan RW, Pasal 13 ayat (2) dan (3) serta Pasal 42, jdih.jakarta.go.id/link/download-fulltext/4924 (kutipan dari periksa.json, hasil pembacaan sumber primer oleh pemeriksa fakta; tidak ada di riset.json)
+- Beritajakarta.id, "Dukcapil DKI Jemput Bola Data Pendatang Pascalebaran" (2 Apr 2026)
+- Perda Kab. Lumajang 9/2007, jdih.lumajangkab.go.id (PDF)
+
+Pelurusan/framing: judul menyiratkan ada aturan umum wajib lapor ke RT/RW. Artikel menyatakan bahwa aturan tamu menginap 1x24 jam adalah aturan daerah (DKI dan Lumajang, isinya berbeda), tidak ditemukan aturan nasional yang terbaca, dan pembaca diminta mengecek ke RT/kelurahan/Dukcapil setempat. Dibedakan juga: pengantar RT/RW untuk urus pindah (tidak perlu, kecuali belum punya NIK) vs. lapor kedatangan ke RT (aturan daerah).
+
+Revisi setelah periksa.json:
+- Contoh DKI diganti dari Pergub 171/2016 (dicabut oleh Pergub 22/2022 Pasal 42) ke Pergub 22/2022 Pasal 13 ayat (2) dan (3); quote, tautan, label, dan references.2 ikut diganti. Pergub 171 disebut hanya sebagai aturan lama yang sudah dicabut. Kalimat "belum dapat memastikan" dihapus.
+- Perbandingan DKI vs Lumajang diperbaiki: di DKI kini orang yang bertamu menginap yang wajib memberi tahu Ketua RT (bukan tuan rumah).
+- Berita Beritajakarta kini disertai dasar yang disebut berita itu: SE Sekda DKI SE/14/2026 terkait Idulfitri 1447 H dan pendataan pendatang pascalebaran.
+- Lumajang: ditambah catatan bahwa perda 2007 ini belum terkonfirmasi statusnya; arahkan konfirmasi ke kantor desa/kelurahan atau Satpol PP Lumajang. Pengecualian Pasal 8 dan aturan kos/kontrak Pasal 6 tetap tidak ditulis.
+- Kalimat "tidak perlu membayar perantara" diganti "Pengajuan surat pindah bisa dilakukan sendiri lewat aplikasi IKD".
+- Label sumber facts diberi keterangan "(Januari 2022)".
+
+Sengaja tidak dipakai/dihilangkan:
+- Permendagri 18/2018, Perda Surabaya 4/2026: tidak terbuka, tidak disebut.
+- Facts: baris Biaya, Bawa (selain KK), Lama, dan Tenggat dihilangkan. Tidak ada sumber soal biaya lapor RT/urus pindah; tenggat 1x24 jam hanya aturan daerah dan berasal dari halaman lain, jadi tidak dimasukkan ke facts.
+- Detail cetak SKPWNI di kertas A4 80 gram tidak ditulis: ada di klaim riset tetapi tidak ada di kutipan.
+- Bentuk laporan di RT (formulir/buku tamu), SKDS/domisili sementara, aturan kos/kontrakan, sanksi DKI: tidak ada sumber, tidak ditulis.
+- Pernyataan Dirjen soal sanksi bagi Kadis Dukcapil yang masih meminta pengantar tidak dimasukkan (pernyataan 2022, tidak perlu bagi pembaca).
+
+Konflik sumber: sebagian situs Dukcapil daerah dilaporkan masih mencantumkan pengantar RT/RW (hanya cuplikan, tidak dibuka); artikel mengikuti Dukcapil Kemendagri. Halaman Dukcapil 2026 tidak menyebut nomor peraturan; dasar Perpres 96/2018 dan Permendagri 108/2019 diatribusikan ke pernyataan Dirjen 2022.
+
+Saran kurasi: cocok untuk tag Urusan populer (topik warga sehari-hari, ditambahkan admin bila setuju). Artikel terkait: surat pindah/SKPWNI, aktivasi IKD, KK/KTP-el.

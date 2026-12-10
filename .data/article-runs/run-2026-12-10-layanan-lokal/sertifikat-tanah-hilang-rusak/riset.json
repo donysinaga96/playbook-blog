@@ -1,0 +1,59 @@
+{
+  "judul": "Cara Mengurus Sertifikat Tanah yang Hilang atau Rusak di Kantor Pertanahan (BPN)",
+  "slug": "sertifikat-tanah-hilang-rusak",
+  "status": "lanjut",
+  "alasan_status": "Dua halaman resmi www.atrbpn.go.id terbuka dan menjawab inti judul (syarat sertipikat rusak vs hilang, urutan langkah, tempat mengajukan, tahap pengumuman). Biaya, lama proses, dan masa keberatan TIDAK terverifikasi dari sumber resmi yang bisa dibuka (host layanan dan kantah daerah diblokir proxy), jadi artikel harus ditulis tanpa angka-angka itu.",
+  "kategori": "panduan-layanan",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Sertifikat Tanah", "BPN", "Kantor Pertanahan", "Layanan Publik", "Panduan"],
+  "sumber": [
+    {
+      "url": "https://www.atrbpn.go.id/berita/sertipikat-tanah-hilang-berikut-panduan-cara-mengurusnya",
+      "judul": "Sertipikat Tanah Hilang? Berikut Panduan Cara Mengurusnya",
+      "penerbit": "Kementerian ATR/BPN (Biro Humas dan Protokol)",
+      "tanggal_halaman": "2026-06-02",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Sertipikat hilang diganti lewat mekanisme sertipikat pengganti", "kutipan": "Sertipikat tanah yang hilang dapat diterbitkan kembali melalui mekanisme penerbitan sertipikat pengganti sesuai prosedur yang berlaku di Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional (ATR/BPN)." },
+        { "klaim": "Langkah pertama: lapor polisi; surat kehilangan jadi syarat", "kutipan": "Langkah pertama yang harus dilakukan pemilik tanah adalah membuat laporan kehilangan di kantor kepolisian setempat. Surat kehilangan tersebut nantinya menjadi salah satu syarat dalam pengajuan penerbitan sertipikat pengganti." },
+        { "klaim": "Dokumen pendukung yang disebut", "kutipan": "pemilik perlu menyiapkan dokumen pendukung, seperti fotokopi kartu tanda penduduk (KTP), kartu keluarga (KK), bukti pembayaran Pajak Bumi dan Bangunan (PBB), serta dokumen lain yang berkaitan dengan tanah tersebut jika masih tersedia." },
+        { "klaim": "Diajukan ke kantor pertanahan sesuai lokasi tanah; petugas mencocokkan dengan buku tanah", "kutipan": "permohonan kemudian diajukan ke Kantor Pertanahan (Kantah) atau BPN sesuai lokasi tanah berada. Petugas akan melakukan pemeriksaan data dan mencocokkan dengan buku tanah yang tersimpan di arsip negara" },
+        { "klaim": "Ada pengumuman kehilangan (jangka waktu tidak disebut angka)", "kutipan": "proses penggantian sertipikat juga melibatkan pengumuman kehilangan di media atau papan pengumuman resmi dalam jangka waktu tertentu. Tahapan ini dilakukan untuk memastikan tidak ada pihak lain yang mengajukan keberatan atau sengketa atas tanah tersebut." },
+        { "klaim": "Sertipikat pengganti sama kuat; yang lama tidak berlaku", "kutipan": "Kementerian ATR/BPN akan menerbitkan sertipikat pengganti yang memiliki kekuatan hukum sama dengan sertipikat sebelumnya. “Sertipikat lama yang hilang otomatis dinyatakan tidak berlaku,”" },
+        { "klaim": "Imbauan beralih ke sertipikat elektronik sebagai pencegahan", "kutipan": "masyarakat juga didorong untuk melakukan alih media ke sertipikat elektronik." }
+      ]
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/sertipikat-elektronik-solusi-dokumen-kepemilikan-tanah-lebih-aman-dari-risiko-bencana",
+      "judul": "Sertipikat Elektronik, Solusi Dokumen Kepemilikan Tanah Lebih Aman dari Risiko Bencana",
+      "penerbit": "Kementerian ATR/BPN (Biro Hubungan Masyarakat)",
+      "tanggal_halaman": "2025-03-09",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Sertipikat rusak (analog): datang ke Kantah setempat untuk permohonan penggantian", "kutipan": "Apabila sertipikat yang terkena banjir dan rusak masih dalam bentuk analog, Menteri Nusron mengimbau masyarakat untuk segera datang ke Kantor Pertanahan (Kantah) setempat untuk mengajukan permohonan penggantian sertipikat yang rusak." },
+        { "klaim": "Syarat sertipikat rusak (disebut 'beberapa di antaranya')", "kutipan": "Surat Kuasa apabila dikuasakan; fotokopi identitas pemohon (KTP dan KK) serta kuasa apabila dikuasakan, yang telah dicocokkan dengan aslinya oleh petugas loket; fotokopi Akta Pendirian dan pengesahan badan hukum yang telah dicocokkan dengan aslinya oleh petugas loket, bagi badan hukum; dan sertipikat asli." },
+        { "klaim": "Sertipikat hilang: syarat sama dengan rusak ditambah surat pernyataan di bawah sumpah dan surat tanda lapor polisi", "kutipan": "Lain halnya dengan sertipikat yang hilang. Masyarakat dapat membawa persyaratan seperti penggantian sertipikat rusak, namun ditambahkan dengan Surat Pernyataan di bawah sumpah oleh pemegang hak atau yang menghilangkan; dan surat tanda lapor kehilangan dari kepolisian setempat." }
+      ]
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/sertipikat-elektronik-diterapkan-bertahap-sertipikat-tanah-lama-tetap-berlaku",
+      "judul": "Sertipikat Elektronik Diterapkan Bertahap, Sertipikat Tanah Lama Tetap Berlaku",
+      "penerbit": "Kementerian ATR/BPN",
+      "tanggal_halaman": "2025-07-10",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Sertipikat fisik lama tetap sah; alih media tidak dikenai sanksi bila tidak dilakukan", "kutipan": "Sertipikat tanah yang ada tetap berlaku, bahkan masyarakat tidak akan dikenai sanksi jika tidak melakukan alih media." }
+      ]
+    }
+  ],
+  "konflik": [
+    "Syarat dokumen berbeda tipis antarhalaman resmi: halaman 2026 menyebut bukti bayar PBB dan KK; halaman 2025 menyebut sertipikat asli (untuk rusak), surat kuasa, dan akta badan hukum. Keduanya hanya menyebut 'beberapa di antaranya'/'seperti', jadi daftar tidak lengkap dan bisa berbeda antarkantor.",
+    "Hasil pencarian (bukan sumber, tidak dibuka sebagai halaman resmi) menyebut biaya Rp50.000 atau Rp350.000 dan waktu 19 atau 40 hari kerja; saling berbeda dan tidak terverifikasi. Jangan dipakai.",
+    "Masa keberatan 30 hari (Pasal 59 PP 24/1997) dan pengumuman di surat kabar harian hanya dari ringkasan pencarian; salinan PP di jdih.atrbpn.go.id diblokir proxy, jadi tidak terverifikasi. Jangan dipakai."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["sertifikat tanah", "kantor pertanahan", "dokumen kepemilikan tanah", "loket pelayanan pertanahan"],
+  "catatan_untuk_penulis": "Tulis hanya yang ada di fakta di atas. Urutan: (1) bedakan rusak (masih utuh, bawa sertipikat asli ke Kantah setempat) vs hilang; (2) hilang: lapor polisi dulu, siapkan surat pernyataan di bawah sumpah dan surat tanda lapor, fotokopi KTP/KK, bukti PBB; (3) ajukan ke Kantah sesuai lokasi tanah; petugas cek ke buku tanah; (4) ada pengumuman kehilangan, jangka waktunya tidak disebut sumber; (5) terbit sertipikat pengganti, yang lama tidak berlaku. Penutup: sertipikat elektronik sebagai pencegahan, tapi sertipikat fisik lama tetap sah dan alih media tanpa sanksi. BELUM ADA sumber terverifikasi untuk: biaya, lama proses (hari kerja), masa keberatan 30 hari, pasal PP 24/1997, aplikasi Sentuh Tanahku untuk cek syarat/tarif, dan tempat pengambilan sumpah rinci. Tulis jujur bahwa biaya dan lama proses belum bisa dipastikan dan pembaca perlu menanyakan ke Kantah setempat atau kontak resmi ATR/BPN (WhatsApp 0811-1068-0000, chat only, tertera di halaman). Kategori panduan-layanan dipilih karena sertipikat tanah tidak masuk cakupan surat-pribadi (aturan 3) maupun perizinan (aturan 4). Duplikasi tidak dicek ke DB (produksi tidak terjangkau)."
+}

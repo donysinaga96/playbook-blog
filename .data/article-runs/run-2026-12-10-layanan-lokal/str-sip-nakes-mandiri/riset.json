@@ -1,0 +1,209 @@
+{
+ "judul": "Cara Mengurus Surat Tanda Registrasi (STR) dan Surat Izin Praktik (SIP) bagi Tenaga Kesehatan Mandiri",
+ "slug": "str-sip-nakes-mandiri",
+ "status": "lanjut",
+ "alasan_status": "Sumber resmi kini terbaca: FAQ KKI (alur dan syarat STR via SATUSEHAT SDMK, biaya, janji layanan), SE Menkes HK.02.01/MENKES/6/2024 (syarat dan penerbit SIP), dua rilis Kemenkes. Cakupan terbatas: prosedur teknis SIP di tiap kabupaten/kota, biaya SIP, dan registrasi tempat praktik mandiri TIDAK ditemukan di sumber yang bisa dibuka.",
+ "kategori": "perizinan",
+ "bentuk": "panduan-layanan",
+ "format": "STANDARD",
+ "length": "standard",
+ "tag_usulan": [
+  "STR",
+  "SIP",
+  "Tenaga Kesehatan",
+  "Perizinan",
+  "SATUSEHAT SDMK"
+ ],
+ "sumber": [
+  {
+   "url": "https://kki.go.id/faq",
+   "judul": "FAQ Konsil Kesehatan Indonesia (Surat Tanda Registrasi)",
+   "penerbit": "Konsil Kesehatan Indonesia",
+   "tanggal_halaman": null,
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Mulai 15 Oktober 2026 registrasi STR hanya lewat SATUSEHAT SDMK; WNA lewat kki.go.id/registrasi",
+     "kutipan": "Mulai 15 Oktober 2026 , proses registrasi tenaga medis dan tenaga kesehatan hanya dapat dilakukan melalui SATUSEHAT SDMK . Alamat Web https://satusehat.kemkes.go.id/sdmk"
+    },
+    {
+     "klaim": "Jenis pengajuan yang lewat SATUSEHAT SDMK",
+     "kutipan": "pengajuan pembaharuan STR, pengajuan STR pertama kali (termasuk STR internsip & selesai internsip), STR dalam masa Pendidikan (PPDS/PPDGS), Peningkatan Kompetensi/kualifikasi tambahan/naik level, Adaptasi bagi WNI Lulusan Luar Negeri"
+    },
+    {
+     "klaim": "Alamat web untuk WNA",
+     "kutipan": "Alamat web https://kki.go.id/registrasi/ untuk Warga Negara Asing"
+    },
+    {
+     "klaim": "Langkah pembaruan STR lama ke STR seumur hidup",
+     "kutipan": "Pastikan Anda sudah memiliki STR lama vokasi/profesi terbitan Konsil. Pastikan Anda memiliki akun satusehat SDMK, lengkapi semua data Pada Profil saya."
+    },
+    {
+     "klaim": "Urutan klik pembaruan seumur hidup",
+     "kutipan": "Login aplikasi satusehat.kemkes.go.id/sdmk Buat profil dan klaim STR Upload pas foto berlatar belakang merah Lengkapi data pendukung berupa nama bank, nama rekening dan nomor rekening Pilih menu \"Pembaharuan STR Seumur Hidup\" Klik \"Cek Data\". Pastikan data yang muncul pada tampilan sudah sesuai. Klik \"Ajukan STR\""
+    },
+    {
+     "klaim": "Langkah pengajuan STR tenaga kesehatan: tautkan akun lalu pilih menu e-STR",
+     "kutipan": "Login ke platform SATUSEHAT SDMK menggunakan akun SATUSEHAT SDMK yang telah dimiliki. Pilih menu Tautan Akun, kemudian pilih layanan Registrasi. Klik Tautkan Akun, centang persetujuan akses, kemudian lakukan konfirmasi."
+    },
+    {
+     "klaim": "Menu dan jenis pengajuan STR tenaga kesehatan",
+     "kutipan": "Pilih menu Registrasi e-STR Tenaga Kesehatan. Pilih profesi Tenaga Kesehatan yang akan diregistrasikan. Pilih jenis pengajuan sesuai kebutuhan, yaitu Registrasi Baru, Pembaruan, Alih Profesi, Naik Level, Turun Level, atau RPL."
+    },
+    {
+     "klaim": "Data ijazah harus cocok dengan PDDikti",
+     "kutipan": "Pastikan data pada ijazah sesuai dengan data yang tercatat pada PDDikti karena sistem registrasi STR telah terintegrasi dengan PDDikti."
+    },
+    {
+     "klaim": "Selesai pengajuan lalu pantau status",
+     "kutipan": "Pantau status pengajuan secara berkala melalui aplikasi SATUSEHAT SDMK dan periksa notifikasi melalui email untuk mengetahui perkembangan proses registrasi STR."
+    },
+    {
+     "klaim": "Biaya STR: berbayar vs gratis",
+     "kutipan": "STR berbayar: STR pertama kali, STR Adaptasi, STR bagi WNA sesuai PP No 64 Tahun 2019 STR yang tidak berbayar atau STR 0 Rupiah: pembaharuan STR lama menjadi STR Seumur Hidup (termasuk bagi dr/drg yang selesai melaksanakan internship), STR Pendidikan (PPDS/PPDGS), STR kualifikasi tambahan (spesialis, subspesialis, fellowship), STR naik level/ turun level, STR alih profesi dan STR Perbaikan Data"
+    },
+    {
+     "klaim": "Janji layanan STR",
+     "kutipan": "STR akan di proses sesuai dengan janji layanan yang berlaku, yaitu maksimal 14 hari kerja setelah berkas dinyatakan lengkap dan pembayaran diterima."
+    },
+    {
+     "klaim": "Syarat berkas naik/turun level (contoh format foto, ukuran file)",
+     "kutipan": "Pas foto formal terbaru ukuran 3x4 cm, latar belakang merah, wajah terlihat jelas, tanpa penutup wajah dan tanpa kacamata, kemeja putih polos, jilbab putih polos (bagi yang berjilbab) (format *.jpeg dengan ukuran maksimal 200Kb)"
+    },
+    {
+     "klaim": "Syarat alih profesi tenaga kesehatan memuat STR lama PDF maks 1 MB dan surat pernyataan bermaterai",
+     "kutipan": "STR lama (format *.pdf dengan ukuran maksimal 1MB). Surat pernyataan alih profesi dari tenaga kesehatan yang bersangkutan, ditandatangani diatas materai yang berlaku Nomor rekening atas nama pemohon"
+    },
+    {
+     "klaim": "Bila muncul 'Gagal Tautkan'",
+     "kutipan": "Pastikan data identitas pada akun SATUSEHAT SDMK telah sesuai dengan data kependudukan (NIK, nama lengkap, ttl)."
+    },
+    {
+     "klaim": "Kontak helpdesk",
+     "kutipan": "hubungi helpdesk melalui email helpdesk.ditjennakes@kemkes.go.id"
+    }
+   ]
+  },
+  {
+   "url": "https://skp.kemkes.go.id/SE%20No.%20HK.02.01-MENKES-6-2024%20ttg%20Perizinan%20Bagi%20Tenaga%20Medis%20dan%20Tenaga%20Kesehatan%20Pasca%20Terbitnya%20UU%20No.%2017%20Th%202023%20ttg%20Kesehatan.pdf",
+   "judul": "Surat Edaran Menkes HK.02.01/MENKES/6/2024 tentang Penyelenggaraan Perizinan bagi Tenaga Medis dan Tenaga Kesehatan Pasca Terbitnya UU 17/2023 (ditetapkan 12 Januari 2024; salinan jdih.kemkes.go.id)",
+   "penerbit": "Kementerian Kesehatan RI",
+   "tanggal_halaman": "2024-01-12",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Setiap nakes wajib punya SIP",
+     "kutipan": "setiap Tenaga Medis dan Tenaga Kesehatan yang akan memberikan pelayanan kesehatan wajib memiliki Surat Izin Praktik (SIP)."
+    },
+    {
+     "klaim": "SIP diajukan ke dinas kesehatan kab/kota atau DPMPTSP kab/kota tempat praktik",
+     "kutipan": "dapat mengajukan permohonan penerbitan SIP kepada Kepala Dinas Kesehatan Kabupaten/Kota atau Kepala Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu Daerah Kabupaten/Kota tempat Tenaga Medis dan Tenaga Kesehatan menjalankan praktiknya."
+    },
+    {
+     "klaim": "SIP pertama dengan STR yang terbit dan masih berlaku sebelum UU 17/2023: berkas dan masa berlaku",
+     "kutipan": "melampirkan: 1) STR; dan 2) surat keterangan tempat praktik. ... menerbitkan SIP yang masa berlakunya sesuai dengan masa berlaku STR tersebut."
+    },
+    {
+     "klaim": "SIP pertama dengan STR seumur hidup (lulus < 5 tahun sebelum UU diundangkan): berlaku 5 tahun",
+     "kutipan": "menerbitkan SIP yang berlaku selama 5 (lima) tahun."
+    },
+    {
+     "klaim": "STR seumur hidup tapi tidak pernah praktik > 5 tahun: tambah bukti pemenuhan kompetensi",
+     "kutipan": "melampirkan: 1) STR; 2) surat keterangan tempat praktik; dan 3) bukti pemenuhan kompetensi."
+    },
+    {
+     "klaim": "Perpanjangan SIP: berkas dan masa berlaku 5 tahun",
+     "kutipan": "akan mengajukan permohonan perpanjangan SIP sebagaimana dimaksud huruf a, melampirkan: 1) STR; 2) surat keterangan tempat praktik; dan 3) bukti kecukupan Satuan Kredit Profesi (SKP)."
+    },
+    {
+     "klaim": "Surat pernyataan kecukupan SKP wajib menyertai bukti SKP",
+     "kutipan": "Tenaga Medis dan Tenaga Kesehatan membuat surat penyataan yang menyatakan sudah cukup SKP dan bertanggung jawab apabila dikemudian hari terbukti penyataan tidak benar, bersedia dilakukan pencabutan SIP (format surat pernyataan terlampir)."
+    },
+    {
+     "klaim": "SIP ke-2/ke-3: berkas",
+     "kutipan": "akan mengajukan permohonan penerbitan SIP ke-2 dan/atau SIP ke-3, melampirkan: 1) STR; 2) SIP ke-1 dan/atau SIP ke-2; dan 3) surat keterangan tempat praktik."
+    },
+    {
+     "klaim": "Proses boleh lewat sistem terintegrasi SISDMK",
+     "kutipan": "Proses penerbitan SIP dapat dilakukan dengan memanfaatkan sistem informasi yang terintegrasi dengan Sistem Informasi Sumber Daya Manusia Kesehatan milik Kementerian Kesehatan"
+    },
+    {
+     "klaim": "Jumlah SKP dapat dicek di skp.kemkes.go.id; dinas verifikasi jumlah SIP aktif lewat sisdmk",
+     "kutipan": "Jumlah kecukupan SKP dapat diakses oleh Tenaga Medis dan Tenaga Kesehatan, Kepala Dinas Kesehatan Kabupaten/Kota, dan/atau Kepala Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu Daerah Kabupaten/Kota melalui portal skp.kemkes.go.id."
+    },
+    {
+     "klaim": "SE ini bersifat sementara menunggu PP (perlu dicek terhadap PP 28/2024)",
+     "kutipan": "Sebelum ditetapkannya Peraturan Pemerintah sebagai pelaksanaan Pasal 266 Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan, penyelenggaraan perizinan Tenaga Medis dan Tenaga Kesehatan yang diterbitkan Pemerintah Daerah Kabupaten/Kota dilakukan sebagai berikut:"
+    }
+   ]
+  },
+  {
+   "url": "https://kemkes.go.id/id/tata-cara-penyelenggaraan-perizinan-tenaga-medis-dan-tenaga-kesehatan-dalam-uu-no-17-tahun-2023",
+   "judul": "Tata Cara Penyelenggaraan Perizinan Tenaga Medis dan Tenaga Kesehatan dalam UU No 17 Tahun 2023",
+   "penerbit": "Kementerian Kesehatan RI (Biro Komunikasi dan Pelayanan Publik)",
+   "tanggal_halaman": "2024-01-17",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Rilis resmi merangkum isi SE 6/2024 (kewajiban SIP, penerbit kab/kota)",
+     "kutipan": "Setiap tenaga medis dan tenaga kesehatan wajib memiliki Surat Izin Praktik (SIP) untuk menjamin mutu pelayanan kesehatan dan keselamatan masyarakat penerima pelayanan kesehatan."
+    },
+    {
+     "klaim": "Penerbitan SIP oleh pemkab/pemkot",
+     "kutipan": "Penyelenggaraan perizinan tenaga medis dan tenaga kesehatan diterbitkan pemerintah kabupaten/kota"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kemkes.go.id/id/surat-izin-praktik-tenaga-medis-dan-tenaga-kesehatan-bisa-digunakan-sampai-masa-berlaku-habis",
+   "judul": "Surat Izin Praktik Tenaga Medis dan Tenaga Kesehatan Bisa Digunakan Sampai Masa Berlaku Habis",
+   "penerbit": "Kementerian Kesehatan RI (Biro Komunikasi dan Pelayanan Publik)",
+   "tanggal_halaman": "2024-02-01",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Definisi STR dan STR kini seumur hidup",
+     "kutipan": "STR atau Surat Tanda Registrasi merupakan bukti tertulis yang diberikan oleh pemerintah kepada tenaga kesehatan yang telah memiliki sertifikat kompetensi. Awalnya, STR berlaku selama lima tahun dan dapat diperpanjang setiap lima tahun. Namun, UU Kesehatan yang baru mengubah masa berlaku STR menjadi seumur hidup."
+    },
+    {
+     "klaim": "Definisi SIP",
+     "kutipan": "SIP merupakan bukti tertulis yang diberikan oleh pemerintah kepada tenaga kesehatan dalam menjalankan praktik"
+    },
+    {
+     "klaim": "SIP lama tidak perlu diperbarui sebelum habis masa berlaku",
+     "kutipan": "“Jadi meskipun STR sudah berlaku seumur hidup, tidak perlu langsung memperbaharui SIP, kecuali masa berlakunya sudah berakhir,” tegas dr. Syahril."
+    }
+   ]
+  },
+  {
+   "url": "https://kemkes.go.id/eng/dokter-tetap-bisa-praktik-di-tiga-tempat-ini-syaratnya",
+   "judul": "Dokter Tetap Bisa Praktik di Tiga Tempat, Ini Syaratnya!",
+   "penerbit": "Kementerian Kesehatan RI (Biro Komunikasi dan Pelayanan Publik)",
+   "tanggal_halaman": "2024-08-01",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Satu SIP untuk satu tempat praktik (PP 28/2024 Pasal 682 ayat 2)",
+     "kutipan": "Pasal 682 ayat (2) PP tersebut menyatakan bahwa satu SIP hanya berlaku untuk satu tempat praktik."
+    },
+    {
+     "klaim": "Dokter/dokter gigi maks. tiga tempat, perlu SIP per tempat",
+     "kutipan": "Boleh praktik di tiga tempat, tapi, ya, satu SIP berlaku di satu tempat praktik. Artinya kalau praktik di tiga tempat, SIP-nya harus punya tiga"
+    }
+   ]
+  }
+ ],
+ "konflik": [
+  "Janji layanan STR: FAQ KKI (kki.go.id/faq) menyebut maksimal 14 hari kerja setelah berkas lengkap dan pembayaran diterima. Catatan riset lama menyebut 15 hari kerja dari cuplikan pencarian; yang berlaku untuk artikel hanya 14 hari kerja (kutipan langsung).",
+  "SE Menkes 6/2024 menyatakan berlaku 'Sebelum ditetapkannya Peraturan Pemerintah' pelaksana Pasal 266 UU 17/2023. PP 28/2024 sudah terbit (rilis Kemenkes 1 Agustus 2024), tetapi teks pasal PP 28/2024 dan Permenkes 13/2025 tentang SIP tidak bisa dibuka (peraturan.bpk.go.id 403, pgds.kemkes.go.id 403). Belum diverifikasi apakah syarat SIP di SE 6/2024 masih berlaku utuh di 2026; penulis wajib menyebut ini dan menyarankan pembaca mengecek ke dinas kesehatan/DPMPTSP setempat.",
+  "Rilis Kemenkes 'Dokter Tetap Bisa Praktik di Tiga Tempat' (2024) menyebut batas tiga tempat 'masih mengikuti ketentuan di peraturan lama'; cuplikan pencarian menyebut Permenkes 13/2025 mengatur SIP maks. tiga tempat, tetapi tidak dibuka, jadi jangan dipakai."
+ ],
+ "pelurusan": null,
+ "kata_kunci_gambar": [
+  "tenaga kesehatan",
+  "praktik mandiri perawat",
+  "dokumen perizinan",
+  "aplikasi SATUSEHAT SDMK"
+ ],
+ "catatan_untuk_penulis": "Sudut: panduan dua tahap. (1) STR lewat SATUSEHAT SDMK (wajib hanya lewat sini sejak 15 Oktober 2026 per FAQ KKI; WNA lewat kki.go.id/registrasi), urutan langkah dari FAQ KKI, biaya: STR pertama kali berbayar, pembaruan ke seumur hidup Rp0; nominal biaya STR berbayar TIDAK ada di sumber, jangan sebut angka. Janji layanan 14 hari kerja. (2) SIP diajukan ke dinas kesehatan kab/kota atau DPMPTSP kab/kota tempat praktik; berkas dan masa berlaku per kasus dari SE 6/2024 (pertama kali: STR + surat keterangan tempat praktik; perpanjangan: + bukti kecukupan SKP + surat pernyataan SKP). BELUM ditemukan di sumber yang terbuka: biaya SIP, formulir/portal SIP tiap daerah, definisi 'tenaga kesehatan mandiri' atau registrasi tempat praktik mandiri (juknis registrasifasyankes.kemkes.go.id tidak terbuka), teks PP 28/2024 dan Permenkes 13/2025, tenggat SKP terkini. Jangan menulis hal-hal itu; tulis jujur bahwa persyaratan teknis dan biaya SIP bisa berbeda per daerah dan harus dicek ke dinas setempat. Tulis juga bahwa SE 6/2024 adalah aturan peralihan (lihat konflik). Cakupan STR di FAQ KKI mencakup tenaga medis dan tenaga kesehatan; syarat berkas per jenis pengajuan bervariasi, jangan digeneralisasi. Kategori perizinan (aturan routing 4); SIP adalah izin yang diurus individu, bukan NIB/OSS, alternatif panduan-layanan bila redaksi menilai kurang pas. Tag: pakai ejaan umum."
+}

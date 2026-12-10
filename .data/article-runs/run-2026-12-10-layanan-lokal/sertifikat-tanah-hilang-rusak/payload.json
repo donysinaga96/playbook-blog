@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "title": "Cara Mengurus Sertifikat Tanah yang Hilang atau Rusak di Kantor Pertanahan (BPN)",
+  "slug": "sertifikat-tanah-hilang-rusak",
+  "excerpt": "Syarat berkas untuk sertifikat rusak dan hilang, urutan langkah di Kantor Pertanahan, dan hal yang perlu ditanyakan langsung ke loket sebelum mengajukan.",
+  "category": "panduan-layanan",
+  "author": "redaksi",
+  "tags": ["Sertifikat Tanah", "BPN", "Kantor Pertanahan", "Layanan Publik"],
+  "format": "STANDARD",
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          { "label": "Tempat mengajukan", "value": "Kantor Pertanahan (Kantah) sesuai lokasi tanah berada" },
+          { "label": "Langkah pertama bila hilang", "value": "Membuat laporan kehilangan di kantor kepolisian setempat", "note": "Surat kehilangan menjadi salah satu syarat permohonan" },
+          { "label": "Dokumen pendukung", "value": "Fotokopi KTP, KK, bukti pembayaran PBB, serta dokumen lain terkait tanah bila masih ada" },
+          { "label": "Pemeriksaan", "value": "Petugas mencocokkan data dengan buku tanah yang tersimpan di arsip negara" },
+          { "label": "Pengumuman", "value": "Pengumuman kehilangan di media atau papan pengumuman resmi dalam jangka waktu tertentu" },
+          { "label": "Hasil", "value": "Sertifikat pengganti dengan kekuatan hukum sama; sertifikat lama yang hilang otomatis tidak berlaku" }
+        ],
+        "source": {
+          "label": "Sertipikat Tanah Hilang? Berikut Panduan Cara Mengurusnya (ATR/BPN)",
+          "url": "https://www.atrbpn.go.id/berita/sertipikat-tanah-hilang-berikut-panduan-cara-mengurusnya"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Sertifikat tanah yang hilang atau rusak bisa diganti dengan sertifikat pengganti lewat Kantor Pertanahan (Kantah) sesuai lokasi tanah. Untuk sertifikat rusak, pemilik membawa sertifikat asli beserta berkas identitas. Untuk sertifikat hilang, pemilik lebih dulu membuat laporan kehilangan di kepolisian dan menyiapkan surat pernyataan di bawah sumpah. Sertifikat pengganti punya kekuatan hukum yang sama dengan sertifikat sebelumnya."
+      },
+      {
+        "type": "paragraph",
+        "text": "Panduan ini disusun dari laman resmi Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional (ATR/BPN). Dalam dokumen resmi, kata sertifikat ditulis sertipikat."
+      },
+      { "type": "heading", "level": 2, "text": "Bedakan dulu: rusak atau hilang" },
+      {
+        "type": "paragraph",
+        "text": "ATR/BPN membedakan syarat penggantian sertifikat yang rusak dan yang hilang. Sertifikat rusak, misalnya karena terkena banjir, masih bisa dibawa ke kantor sebagai bagian dari berkas. Sertifikat hilang tidak bisa ditunjukkan, sehingga ada dokumen tambahan yang harus disiapkan."
+      },
+      { "type": "heading", "level": 3, "text": "Syarat sertifikat rusak" },
+      {
+        "type": "paragraph",
+        "text": "Dalam laman ATR/BPN tentang sertipikat elektronik dan risiko bencana (Maret 2025), Menteri ATR/BPN Nusron mengimbau pemilik sertifikat analog yang rusak agar segera datang ke Kantah setempat untuk mengajukan permohonan penggantian. Laman itu menyebut beberapa persyaratannya sebagai berikut."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Sertifikat asli",
+          "Fotokopi identitas pemohon (KTP dan KK) yang telah dicocokkan dengan aslinya oleh petugas loket",
+          "Surat kuasa dan fotokopi identitas penerima kuasa, bila pengurusan dikuasakan",
+          "Fotokopi akta pendirian dan pengesahan badan hukum yang telah dicocokkan dengan aslinya oleh petugas loket, bila pemohonnya badan hukum"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Laman tersebut menyebut daftar ini sebagai beberapa di antaranya, jadi kantor bisa saja meminta berkas lain. Tanyakan daftar lengkapnya di loket Kantah sebelum datang membawa berkas."
+      },
+      { "type": "heading", "level": 3, "text": "Syarat sertifikat hilang" },
+      {
+        "type": "paragraph",
+        "text": "Untuk sertifikat hilang, laman yang sama menyebut persyaratannya seperti penggantian sertifikat rusak, ditambah dua dokumen berikut."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Surat pernyataan di bawah sumpah oleh pemegang hak atau orang yang menghilangkan sertifikat",
+          "Surat tanda lapor kehilangan dari kepolisian setempat"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Laman ATR/BPN tentang panduan sertipikat hilang (Juni 2026) juga menyebut dokumen pendukung seperti fotokopi KTP, KK, bukti pembayaran Pajak Bumi dan Bangunan (PBB), serta dokumen lain yang berkaitan dengan tanah tersebut bila masih tersedia. Kumpulkan dokumen ini sejak awal agar tidak bolak-balik ke kantor."
+      },
+      { "type": "heading", "level": 2, "text": "Langkah mengurus sertifikat pengganti" },
+      {
+        "type": "paragraph",
+        "text": "Urutan berikut dirangkum dari panduan ATR/BPN untuk sertifikat hilang. Untuk sertifikat rusak, langkah lapor polisi tidak termasuk dalam syarat yang disebut ATR/BPN."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Bila sertifikat hilang, buat laporan kehilangan di kantor kepolisian setempat. Surat kehilangan ini menjadi salah satu syarat permohonan.",
+          "Siapkan berkas sesuai kondisi sertifikat, rusak atau hilang, seperti daftar di atas.",
+          "Ajukan permohonan ke Kantor Pertanahan sesuai lokasi tanah berada.",
+          "Petugas memeriksa data dan mencocokkannya dengan buku tanah yang tersimpan di arsip negara.",
+          "Ikuti tahap pengumuman kehilangan di media atau papan pengumuman resmi dalam jangka waktu tertentu.",
+          "ATR/BPN menerbitkan sertifikat pengganti."
+        ]
+      },
+      { "type": "heading", "level": 3, "text": "Tentang pengumuman kehilangan" },
+      {
+        "type": "paragraph",
+        "text": "Menurut ATR/BPN, tahap pengumuman dilakukan untuk memastikan tidak ada pihak lain yang mengajukan keberatan atau sengketa atas tanah tersebut. Laman resmi itu tidak menyebut berapa lama masa pengumumannya. Tanyakan ke petugas Kantah berapa lama tahap ini berjalan untuk permohonan Anda dan di mana pengumuman dimuat."
+      },
+      { "type": "heading", "level": 2, "text": "Kedudukan sertifikat pengganti dan sertifikat lama" },
+      {
+        "type": "paragraph",
+        "text": "ATR/BPN menyatakan sertifikat pengganti memiliki kekuatan hukum yang sama dengan sertifikat sebelumnya. Sertifikat lama yang hilang otomatis dinyatakan tidak berlaku. Simpan sertifikat pengganti di tempat yang aman dan buat salinannya untuk arsip pribadi."
+      },
+      { "type": "heading", "level": 2, "text": "Biaya dan lama proses: tanyakan ke Kantah" },
+      {
+        "type": "paragraph",
+        "text": "Laman resmi ATR/BPN yang menjadi sumber panduan ini tidak menyebut biaya penggantian sertifikat maupun lama prosesnya. Karena itu, kami tidak mencantumkan angka di sini. Tanyakan biaya, lama proses, dan masa pengumuman langsung ke loket Kantor Pertanahan sesuai lokasi tanah sebelum mengajukan permohonan."
+      },
+      { "type": "heading", "level": 2, "text": "Pertimbangkan sertifikat elektronik" },
+      {
+        "type": "paragraph",
+        "text": "Dalam panduan sertipikat hilang, ATR/BPN juga mendorong masyarakat melakukan alih media ke sertifikat elektronik. Laman ATR/BPN lain menyebut sertifikat elektronik sebagai solusi dokumen kepemilikan tanah yang lebih aman dari risiko bencana."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bagi yang masih memegang sertifikat fisik, tidak perlu khawatir. ATR/BPN menyatakan sertifikat tanah yang ada tetap berlaku, dan masyarakat tidak dikenai sanksi bila tidak melakukan alih media."
+      },
+      { "type": "heading", "level": 2, "text": "Sebelum berangkat ke Kantor Pertanahan" },
+      {
+        "type": "paragraph",
+        "text": "Ketentuan dan persyaratan bisa berubah sewaktu-waktu. Cek informasi terbaru di laman resmi ATR/BPN atau langsung di Kantor Pertanahan setempat. Bayar biaya hanya lewat kanal resmi kantor, dan jangan mengurus lewat perantara yang menjanjikan proses cepat."
+      },
+      {
+        "type": "link",
+        "url": "https://www.atrbpn.go.id/berita/sertipikat-tanah-hilang-berikut-panduan-cara-mengurusnya",
+        "label": "Baca panduan resmi ATR/BPN: Sertipikat Tanah Hilang",
+        "description": "Laman Kementerian ATR/BPN tentang cara mengurus sertipikat pengganti"
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Sertipikat Tanah Hilang? Berikut Panduan Cara Mengurusnya",
+      "url": "https://www.atrbpn.go.id/berita/sertipikat-tanah-hilang-berikut-panduan-cara-mengurusnya",
+      "publisher": "Kementerian ATR/BPN"
+    },
+    {
+      "title": "Sertipikat Elektronik, Solusi Dokumen Kepemilikan Tanah Lebih Aman dari Risiko Bencana",
+      "url": "https://www.atrbpn.go.id/berita/sertipikat-elektronik-solusi-dokumen-kepemilikan-tanah-lebih-aman-dari-risiko-bencana",
+      "publisher": "Kementerian ATR/BPN"
+    },
+    {
+      "title": "Sertipikat Elektronik Diterapkan Bertahap, Sertipikat Tanah Lama Tetap Berlaku",
+      "url": "https://www.atrbpn.go.id/berita/sertipikat-elektronik-diterapkan-bertahap-sertipikat-tanah-lama-tetap-berlaku",
+      "publisher": "Kementerian ATR/BPN"
+    }
+  ],
+  "seo": {
+    "title": "Cara Mengurus Sertifikat Tanah Hilang atau Rusak di BPN",
+    "description": "Panduan mengganti sertifikat tanah yang hilang atau rusak di Kantor Pertanahan: syarat berkas, laporan kehilangan ke polisi, pemeriksaan buku tanah, pengumuman, dan terbitnya sertifikat pengganti."
+  }
+}

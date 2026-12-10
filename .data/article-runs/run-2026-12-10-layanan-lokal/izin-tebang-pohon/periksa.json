@@ -1,0 +1,37 @@
+{
+  "lulus": false,
+  "temuan": [
+    {
+      "berat": "berat",
+      "lokasi": "references.4",
+      "klaim": "Referensi 'Bea Meterai' (DJP) dengan URL https://pajak.go.id/id/bea-meterai, dipakai untuk klaim 'tarif meterai sekarang Rp10.000' (body.blocks, daftar checklist Jakarta).",
+      "masalah": "URL tidak bisa dibuka: pajak.go.id/id/bea-meterai, www.pajak.go.id/id/bea-meterai, pajak.go.id/bea-meterai, dan pajak.go.id/id/bea-meterai-0 semuanya mengembalikan HTTP 404 (situs DJP sudah didesain ulang), baik lewat WebFetch maupun curl. Angkanya sendiri benar dan terdukung di halaman DJP lain: UU 10/2020 Pasal 5 'tarif tetap sebesar Rp10.000,00'.",
+      "saran": "Ganti url referensi menjadi https://www.pajak.go.id/en/regulations/a1kAnSZEel (halaman DJP berjudul 'BEA METERAI', memuat Pasal 5 UU 10/2020; dibuka 200 pada 2026-12-10). Sesuaikan title/publisher bila perlu (mis. 'Undang-Undang Nomor 10 Tahun 2020 tentang Bea Meterai, Pasal 5'). Teks artikel tidak perlu diubah."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.15",
+      "klaim": "Izin berlaku selama 3 bulan. Bila lewat dari itu, Anda harus mengajukan izin baru.",
+      "masalah": "Perwali 59/2025 Pasal 9 ayat (2): izin baru perlu diajukan bila dalam 3 bulan pemilik izin tidak melakukan penebangan. Kalimat artikel benar secara praktis tetapi kurang tepat: yang menentukan adalah penebangan dilakukan dalam masa 3 bulan.",
+      "saran": "Ganti menjadi: 'Izin berlaku selama 3 bulan. Bila dalam jangka waktu itu penebangan belum dilakukan, Anda harus mengajukan izin baru.' (sumber: Perwali 59/2025 Pasal 9)"
+    }
+  ],
+  "terverifikasi": [
+    "RRI 21 Jan 2026 (rri.co.id/jakarta/.../2121374): memuat 'maksimal 18 hari kerja setelah hasil kajian teknis', UP PMPTSP Kelurahan, pengajuan daring lewat Jakevo.jakarta.go.id, KTP-el dan NPWP pribadi untuk perorangan, retribusi Rp0, izin untuk satu kali penebangan; mengutip laman pelayanan.jakarta.go.id (diakses 30 Jan 2026). Kalimat 'Pergub 24/2021 menegaskan setiap penebangan, baik di ruang publik maupun privat, harus melalui izin dan kajian teknis' persis ada. Semua sesuai dengan yang ditulis artikel.",
+    "Checklist pelayanan.jakarta.go.id (PDF 4 hlm, tidak bertanggal): 7 hari kerja setelah hasil tim teknis bersama, Rp0, 1 kali penebangan, meterai Rp6.000, detail pohon (foto, nama, jenis, ukuran diameter dan tinggi, jumlah, lokasi). Sesuai artikel; pembedaan dari berita RRI (18 hari kerja) ditulis jelas.",
+    "Meterai Rp10.000: terdukung di https://www.pajak.go.id/en/regulations/a1kAnSZEel (UU 10/2020 Pasal 5, tarif tetap Rp10.000,00). Tidak ditemukan perubahan tarif; PER-11/PJ/2026 masih menyebut Rp10.000.",
+    "Perwali Yogyakarta 59/2025 (ditetapkan dan diundangkan 14 Nov 2025; mencabut Perwali 38/2010; melaksanakan Perda 9/2023 Pasal 39 ayat 7): Pasal 1 butir 1 definisi pohon, Pasal 2 (izin wajib di RTH Publik dan Jalur Hijau, kriteria 'dan/atau', diajukan via DPMPTSP sistem perizinan online, sanksi denda), Pasal 3 (8 berkas, termasuk dua surat pernyataan bermeterai dan izin jalan masuk lebar lebih dari 4 m), Pasal 4 (alur), Pasal 5 (tanaman hias/perindang senilai pohon, nilai dinilai dinas lingkungan hidup), Pasal 9 (3 bulan). Semua cocok dengan artikel.",
+    "Pergub DKI 24/2021 Pasal 16 ayat 2 (tiga kriteria, dan/atau), Pasal 17 huruf a dan Pasal 18 (surat ke Kepala DPMPTSP; 4 lampiran; berkas tidak lengkap ditolak dan boleh diajukan lagi), Pasal 19 ayat 1 (surat tugas survei), Pasal 20 ayat 2 (perorangan lahan privat: 3 pohon diameter 15-20 cm per pohon) dan ayat 3 (lahan publik: 10 pohon diameter minimal 20 cm per pohon), Pasal 28 ayat 2 (izin 1 kali), Pasal 29 ayat 1 huruf a (RTH publik ditebang oleh Dinas atas permintaan pemegang izin), Pasal 46 huruf a (sanksi lahan publik: 20 pohon diameter minimal 20 cm per pohon). Semua cocok dengan artikel. Tidak ditemukan peraturan yang mengubah/mencabut Pergub 24/2021; artikel sudah memberi catatan hati-hati.",
+    "Tiga URL block link/referensi lain (JDIH Yogyakarta, JDIH Jakarta, pelayanan.jakarta.go.id) dan URL RRI semuanya terbuka (HTTP 200).",
+    "Penutup wajib (ketentuan bisa berubah, cek kanal resmi, bayar hanya lewat kanal resmi, tanpa calo) ada. Judul tidak clickbait dan paragraf pembuka sudah meluruskan bahwa aturan berbeda tiap daerah."
+  ],
+  "sumber_dibuka": [
+    { "url": "https://rri.co.id/jakarta/berita-lain/2121374/warga-jakarta-wajib-tahu-tebang-pohon-harus-berizin-resmi", "hasil": "ok" },
+    { "url": "https://jdih.jogjakota.go.id/asset/naskah/2025pw3405059.pdf", "hasil": "ok" },
+    { "url": "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2021PERGUB0031024.pdf", "hasil": "ok" },
+    { "url": "https://pelayanan.jakarta.go.id/download/dok_perizinan/persyaratan_711519272677.pdf", "hasil": "ok" },
+    { "url": "https://pajak.go.id/id/bea-meterai", "hasil": "gagal" },
+    { "url": "https://www.pajak.go.id/en/regulations/a1kAnSZEel", "hasil": "ok" }
+  ],
+  "ringkasan": "Semua klaim fakta (RRI 21 Jan 2026 dengan maks 18 hari kerja, Jakevo/UP PMPTSP Kelurahan, KTP-el dan NPWP; meterai Rp10.000; Perwali Yogyakarta 59/2025; Pergub DKI 24/2021 Pasal 20 ayat 3 dan sanksi Pasal 46) cocok dengan sumber. Tidak lulus karena satu temuan berat: URL referensi pajak.go.id/id/bea-meterai kini 404, perlu diganti ke https://www.pajak.go.id/en/regulations/a1kAnSZEel; satu temuan ringan soal redaksi masa berlaku izin Yogyakarta."
+}

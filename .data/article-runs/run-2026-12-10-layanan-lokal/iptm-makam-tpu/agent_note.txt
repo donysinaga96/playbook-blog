@@ -1,0 +1,28 @@
+Sumber yang dipakai:
+- Layanan Pemakaman di Jakarta (Pemprov DKI, 6 Des 2024): jakarta.go.id/page/layanan-pemakaman-di-jakarta. Sumber utama dan sumber facts.
+- Jalahoaks Pemprov DKI (12 Agu 2024): jalahoaks.jakarta.go.id/detail/HOAKS-PESAN-BERANTAI-...-TANAH-MAKAM-... (bantahan pesan berantai, syarat versi fotokopi, IPTM tumpang, retribusi kendaraan/peralatan jenazah di Kantor TPU).
+- Kompas.com Cek Fakta (21 Agu 2024): kompas.com/cekfakta/read/2024/08/21/131546082/... (penjelasan Sudin Pertamanan dan Hutan Kota Jakarta Pusat).
+- Siaran pers Pemprov DKI (5 Mar 2026): jakarta.go.id/siaran-pers/6523-SP-HMS-03-2026 (layanan pemakaman di 82 TPU tanpa biaya). Ditambahkan saat revisi.
+- ANTARA (19 Jun 2026): antaranews.com/berita/5614396/... (gratis/Rp0 bagi warga ber-KTP Jakarta, ditanggung APBD, petugas tidak boleh terima uang tunai). Ditambahkan saat revisi.
+- PTSP DKI detail perizinan 165: pelayanan.jakarta.go.id/site/detailperizinan/165 (hanya call center 1500164 dan penyebutan bahwa halaman masih memuat tarif lama; angka tarif TIDAK ditulis).
+
+Pelurusan judul (dipertahankan sesuai pemilik): judul memakai frasa "perpanjangan retribusi". Paragraf pembuka meluruskan: menurut sumber resmi DKI, sejak 2024 pengurusan IPTM tidak dikenai biaya (Perda 1/2024), tetapi izin tetap wajib diperpanjang tiap 3 tahun. Klaim lama bahwa retribusi kendaraan/peralatan jenazah masih dipungut di Kantor TPU (Jalahoaks 2024) sudah dihapus dan ditandai tidak berlaku (lihat revisi di bawah). Artikel memakai DKI sebagai contoh dan menyatakan daerah lain bisa berbeda.
+
+Konflik sumber:
+- Biaya: halaman PTSP masih memuat tabel tarif sewa per 3 tahun dan alur SKRD; bertentangan dengan jakarta.go.id, Jalahoaks, Kompas. Ditulis sebagai info yang kemungkinan usang, tanpa angka; pembaca diminta konfirmasi ke PTSP kelurahan/TPU/1500164.
+- Syarat: daftar jakarta.go.id (scan asli) dipakai sebagai utama; versi Jalahoaks (fotokopi, sertifikat medis) disebut sebagai versi lain. Syarat tambahan PTSP (NPWP, surat permohonan bermeterai) tidak ditulis karena tidak ada kutipannya di riset.json.
+- Istilah: dipakai "Izin Penggunaan Tanah Makam (IPTM)" (jakarta.go.id menulis "ITPM"). Nama dinas: "Dinas Pertamanan dan Hutan Kota" (Jalahoaks menulis "Dinas Pertamanan dan Kehutanan").
+
+Sengaja dihilangkan (tidak bersumber atau diminta orkestrator):
+- Facts: baris Lama (durasi proses) dan Tenggat (tidak ada tanggal/batas; masa perpanjangan 3 tahun ditulis sebagai baris "Perpanjangan" tanpa highlight).
+- Pasal Perda 1/2024, sanksi telat perpanjang, tarif retribusi kendaraan jenazah, aturan daerah lain.
+- Klaim "sebagian besar TPU hanya melayani sistem tumpang" (tidak ada kutipannya; hanya angka keterisian >95% hampir 100% yang ditulis).
+- jakevo.jakarta.go.id dan distamhut.jakarta.go.id/ketersediaan-perpetakan hanya disebut sebagai teks, bukan block link, karena tidak dibuka langsung saat riset.
+
+Saran kurasi: cocok untuk tag "Urusan populer" (urusan warga saat duka). Artikel terkait: pecah-sertifikat-waris, sertifikat-tanah-hilang-rusak, wajib-lapor-pendatang-tamu.
+
+Revisi setelah periksa.json (2026-12-10):
+- Blok 12 dan 14: heading jadi "Soal biaya: IPTM dan layanan pemakaman di TPU Pemprov gratis"; paragraf retribusi kendaraan/peralatan jenazah diganti dengan isi siaran pers Maret 2026 dan ANTARA Juni 2026, info Jalahoaks 2024 ditandai tidak berlaku.
+- Blok 21: anjuran bayar retribusi di Kantor TPU dihapus; diganti: layanan gratis bagi warga ber-KTP Jakarta, petugas tidak boleh menerima uang tunai, lapor lewat JAKI atau hotline Distamhut. Nomor hotline diambil dari saran pemeriksa (sumber ANTARA), tidak ada di riset.json.
+- Ringan: syarat KTP Jakarta di facts note, paragraf pembuka, blok 13, dan seo.description; syarat keempat Jalahoaks (keterangan/pelaporan kematian dari kelurahan, atau cukup akta kematian + KTP/KK ahli waris) ditambahkan; "infografis" jadi "pesan berantai"; siaran pers 2026 dan ANTARA ditambahkan ke references.
+- Fakta 2026 berasal dari parafrase pemeriksa di periksa.json, bukan kutipan verbatim di riset.json. Judul reference siaran pers ditulis deskriptif karena judul aslinya tidak tercantum.
