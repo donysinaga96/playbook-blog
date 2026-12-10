@@ -74,4 +74,5 @@ Satu tabel: judul, kategori, bentuk, jumlah kata, status (masuk antrian / dibuan
 - **Judul clickbait dari pemilik** dipertahankan, tetapi faktanya diluruskan di paragraf pembuka dan dicatat di `agent_note`.
 - **Gambar tanpa label AI** atau berisi orang nyata, logo instansi, lambang negara, atau teks: ditolak (lihat `references/role-gambar.md`).
 - **Tag**: pakai ejaan persis tag yang sudah ada (`konteks.txt`); jangan pakai "Urusan populer" (sarankan di `agent_note`).
+- Sesi cloud (Claude app/web): hook `.claude/hooks/cloud-setup.sh` memasang SSH key dari env `VPS_SSH_KEY_B64` saat sesi mulai. Bila `prod.sh` gagal SSH, cek env itu dan akses jaringan environment, lalu laporkan; jangan menulis ke produksi lewat jalur lain.
 - Jaringan lokal punya proxy TLS yang memblokir domain site; semua cek ke `SITE_HOST` (lihat `skill.env` site) lewat `prod.sh` (dari VPS).
