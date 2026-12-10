@@ -34,18 +34,18 @@
 }
 
 /* Warna karakter: garis/aksen (--pc) dan teks tebal di atas putih (--pc-ink, ≥ 7:1). */
-.tpl .practice--komodo,
-.tpl .pg--komodo,
-.tpl .practice-card--komodo { --pc: #4f8a3c; --pc-ink: #2c5320; }
-.tpl .practice--owl,
-.tpl .pg--owl,
-.tpl .practice-card--owl { --pc: #8b5e3c; --pc-ink: #55361f; }
-.tpl .practice--orangutan,
-.tpl .pg--orangutan,
-.tpl .practice-card--orangutan { --pc: #c8641e; --pc-ink: #7d340b; }
-.tpl .practice--anoa,
-.tpl .pg--anoa,
-.tpl .practice-card--anoa { --pc: #5b5e6e; --pc-ink: #2f313a; }
+.tpl .practice--bima,
+.tpl .pg--bima,
+.tpl .practice-card--bima { --pc: #4f8a3c; --pc-ink: #2c5320; }
+.tpl .practice--sena,
+.tpl .pg--sena,
+.tpl .practice-card--sena { --pc: #8b5e3c; --pc-ink: #55361f; }
+.tpl .practice--tegar,
+.tpl .pg--tegar,
+.tpl .practice-card--tegar { --pc: #0f766e; --pc-ink: #134e4a; }
+.tpl .practice--rani,
+.tpl .pg--rani,
+.tpl .practice-card--rani { --pc: #5b5e6e; --pc-ink: #2f313a; }
 
 .tpl .practice__title {
   margin: 0 0 0.5rem;
@@ -291,7 +291,7 @@
 .tpl .practice-card__avatar .gc {
   width: 100%;
   height: 100%;
-  transform: translateY(6%) scale(1.15);
+  transform: translateY(44%) scale(1.7);
 }
 
 .tpl .practice-card__code {
@@ -504,7 +504,7 @@
 }
 
 .tpl .gc__shadow {
-  fill: color-mix(in srgb, #000 18%, transparent);
+  fill: color-mix(in srgb, #000 22%, transparent);
   transform-box: fill-box;
   transform-origin: center;
   animation: gc-shadow 2.6s ease-in-out infinite;
@@ -514,72 +514,40 @@
   animation: gc-bob 2.6s ease-in-out infinite;
 }
 
-.tpl .gc__head {
+.tpl .gc__body {
   transform-box: view-box;
-  transform-origin: 60px 90px;
+  transform-origin: 60px 126px;
   transition: transform 300ms ease;
 }
 
-.tpl .gc__eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: gc-blink 4.6s infinite;
+/* Pose: gambar senang hanya tampil saat mood happy. */
+.tpl .gc__pose--happy,
+.tpl .gc--happy .gc__pose--idle {
+  opacity: 0;
 }
 
-.tpl .gc__pupils {
-  transition: transform 300ms ease;
+.tpl .gc--happy .gc__pose--happy {
+  opacity: 1;
 }
 
-.tpl .gc__arm {
-  transform-box: fill-box;
-}
-
-.tpl .gc__arm--r {
-  transform-origin: 20% 15%;
-}
-
-.tpl .gc__arm--l {
-  transform-origin: 80% 15%;
-}
-
-.tpl .gc__talk {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: gc-talk 160ms ease-in-out infinite alternate;
-}
-
-.tpl .gc__blush,
 .tpl .gc__fx {
   opacity: 0;
   transition: opacity 200ms ease;
 }
 
-.tpl .gc__brow {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 200ms ease;
+/* Bicara: badan berdenyut pelan selama balon ucapan diketik */
+.tpl .gc--talking .gc__body {
+  animation: gc-talk 320ms ease-in-out infinite alternate;
 }
 
-/* Melambai */
-.tpl .gc--wave .gc__arm--r {
-  animation: gc-wave 900ms ease-in-out infinite;
+/* Melambai: bergoyang menyapa */
+.tpl .gc--wave .gc__body {
+  animation: gc-sway 1.2s ease-in-out infinite;
 }
 
-/* Senang: melompat, kedua tangan terangkat, pipi merona, bintang */
+/* Senang: pose senang, melompat, bintang */
 .tpl .gc--happy .gc__rig {
   animation: gc-hop 520ms ease-in-out infinite alternate;
-}
-
-.tpl .gc--happy .gc__arm--r {
-  transform: rotate(-120deg);
-}
-
-.tpl .gc--happy .gc__arm--l {
-  transform: rotate(120deg);
-}
-
-.tpl .gc--happy .gc__blush {
-  opacity: 0.55;
 }
 
 .tpl .gc--happy .gc__fx--spark {
@@ -595,29 +563,21 @@
 .tpl .gc--happy .gc__fx--spark path:nth-child(2) { animation-delay: 300ms; }
 .tpl .gc--happy .gc__fx--spark path:nth-child(3) { animation-delay: 600ms; }
 
-/* Sedih: kepala menunduk, alis turun, setetes keringat */
-.tpl .gc--sad .gc__head {
+/* Sedih: badan menunduk dan meredup, setetes keringat */
+.tpl .gc--sad .gc__body {
   transform: rotate(-5deg) translateY(3px);
+  filter: saturate(0.7) brightness(0.95);
 }
-
-.tpl .gc--sad .gc__brow--l { transform: rotate(-18deg); }
-.tpl .gc--sad .gc__brow--r { transform: rotate(18deg); }
 
 .tpl .gc--sad .gc__fx--drop {
   opacity: 1;
   animation: gc-drip 1.6s ease-in infinite;
 }
 
-/* Berpikir: kepala miring, mata melirik ke atas, gelembung pikiran */
-.tpl .gc--think .gc__head {
-  transform: rotate(6deg);
+/* Berpikir: badan miring, gelembung pikiran */
+.tpl .gc--think .gc__body {
+  transform: rotate(5deg);
 }
-
-.tpl .gc--think .gc__pupils {
-  transform: translate(1.5px, -2.5px);
-}
-
-.tpl .gc--think .gc__brow--r { transform: translateY(-2px) rotate(-10deg); }
 
 .tpl .gc--think .gc__fx--think {
   opacity: 1;
@@ -640,19 +600,14 @@
   50% { transform: scaleX(0.9); }
 }
 
-@keyframes gc-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
-}
-
 @keyframes gc-talk {
-  from { transform: scaleY(0.35); }
-  to { transform: scaleY(1); }
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.02, 0.975); }
 }
 
-@keyframes gc-wave {
-  0%, 100% { transform: rotate(-100deg); }
-  50% { transform: rotate(-150deg); }
+@keyframes gc-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
 }
 
 @keyframes gc-hop {

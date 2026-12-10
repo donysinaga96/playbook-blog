@@ -11,7 +11,7 @@ function seeded(seed = 7) {
   }
 }
 
-const guide = { name: 'P', role: 'R', character: 'owl', greeting: 'g', briefing: ['b'], correct: ['c1', 'c2'], wrong: ['w'], finishPass: 'p', finishFail: 'f' } satisfies PracticeGuideView
+const guide = { name: 'P', role: 'R', character: 'sena', greeting: 'g', briefing: ['b'], correct: ['c1', 'c2'], wrong: ['w'], finishPass: 'p', finishFail: 'f' } satisfies PracticeGuideView
 
 const set: PracticeSetView = {
   key: 'twk',

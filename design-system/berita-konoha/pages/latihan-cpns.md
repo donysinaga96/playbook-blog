@@ -24,9 +24,11 @@ Aturan halaman ini menimpa [MASTER.md](../MASTER.md). Disusun 8 Des 2026 atas pe
 
 | Tes | Pemandu | Karakter | Warna garis / teks |
 |---|---|---|---|
-| TWK | Pak Komo | komodo, syal merah putih | `#4f8a3c` / `#2c5320` |
-| TIU | Prof. Uhu | burung hantu berkacamata | `#8b5e3c` / `#55361f` |
-| TKP | Mbak Utan | orangutan, slayer kuning | `#c8641e` / `#7d340b` |
-| SKB | Bang Noa | anoa, kartu identitas pegawai | `#5b5e6e` / `#2f313a` |
+| TWK | Kak Bima | ninja chibi rambut cokelat jabrik, syal merah putih | `#4f8a3c` / `#2c5320` |
+| TIU | Prof. Sena | ninja chibi berkacamata, sanggul, gulungan catatan | `#8b5e3c` / `#55361f` |
+| TKP | Mas Tegar | ninja chibi jabrik hitam, slayer kuning, senyum lebar | `#0f766e` / `#134e4a` |
+| SKB | Mbak Rani | ninja chibi rambut lurus berponi, kartu identitas pegawai | `#5b5e6e` / `#2f313a` |
+
+Sejak 10 Des 2026 pemandu berupa ninja chibi orisinal bergaya 3D (sebelumnya hewan SVG). Gambar dari pemilik proyek dipotong per karakter menjadi WebP transparan dengan dua pose (biasa, senang) di `templates/base/src/components/practice/guides/`. Ekspresi lain dibentuk gerak dan efek: sedih = menunduk + tetes, berpikir = miring + gelembung, melambai = bergoyang, bicara = berdenyut. Pose baru (mis. sedih) cukup ditambah sebagai file `<karakter>-<pose>.webp` 258x369 dengan latar transparan. Semua memakai ikat kepala dengan pelat berlambang bintang empat sudut milik Berita Konoha. Jangan meniru tokoh anime mana pun (bentuk rambut, warna baju, lambang desa): tokoh berhak cipta tidak boleh dipakai di site yang beriklan.
 
 Di HP (< 1000 px) pemandu menempel di atas soal agar petunjuk dan reaksinya selalu terlihat; di desktop menempel di kolom kiri.

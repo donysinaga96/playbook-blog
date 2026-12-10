@@ -33,8 +33,9 @@ tes. Batasan dari kode yang sudah ada:
    batas, jumlah soal per sesi), di-bundle lewat `nitro.serverAssets`. Soal
    masuk lewat `pnpm practice:import` (di VPS: `tools practice:import`), yang
    memvalidasi file utuh dan aman diulang menurut id soal.
-3. **Pemandu di base.** Empat karakter SVG buatan sendiri (`komodo`, `owl`,
-   `orangutan`, `anoa`) dengan ekspresi (`idle`, `wave`, `happy`, `sad`,
+3. **Pemandu di base.** Empat karakter ninja chibi orisinal bergaya 3D
+   (`bima`, `sena`, `tegar`, `rani`: WebP transparan dua pose dibungkus SVG;
+   sampai 10 Des 2026 hewan SVG `komodo`, `owl`, `orangutan`, `anoa`) dengan ekspresi (`idle`, `wave`, `happy`, `sad`,
    `think`) dan mulut bicara selama balon ucapan diketik. Nama, peran, dan
    kalimat pemandu berasal dari bank soal, jadi site lain bisa memakai karakter
    yang sama dengan nama dan nada sendiri. Animasi CSS, mati bila

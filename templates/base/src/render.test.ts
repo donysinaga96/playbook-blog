@@ -237,7 +237,7 @@ describe('template base: view', () => {
   })
 
   it('halaman practice (ADR-014): menu arena + kartu per set dengan pemandunya, teks di-escape; halaman biasa tanpa arena', async () => {
-    const guide = { name: 'Pak <Uji>', role: 'Pemandu', character: 'komodo' as const, greeting: 'Halo <b>', briefing: ['a'], correct: ['b'], wrong: ['c'], finishPass: 'd', finishFail: 'e' }
+    const guide = { name: 'Pak <Uji>', role: 'Pemandu', character: 'bima' as const, greeting: 'Halo <b>', briefing: ['a'], correct: ['b'], wrong: ['c'], finishPass: 'd', finishFail: 'e' }
     const practice = {
       title: 'Arena <Uji>',
       intro: 'Pengantar',
@@ -250,7 +250,7 @@ describe('template base: view', () => {
     expect(html).toContain('Arena &lt;Uji&gt;')
     expect(html).toContain('Latihan dengan Pak &lt;Uji&gt;')
     expect(html).toContain('1 soal · 5 menit · Benar 5, salah 0')
-    expect(html).toContain('gc--komodo')
+    expect(html).toContain('gc--bima')
     expect(html).toContain('<a href="https://example.go.id" target="_blank" rel="noopener noreferrer">Sumber</a>')
     expect(html).not.toContain('<b>')
     // Isi halaman tetap dirender di bawah arena.

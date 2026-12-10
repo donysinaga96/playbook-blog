@@ -260,7 +260,7 @@ export interface PageView {
 }
 
 /** Karakter pemandu yang digambar base (SVG beranimasi). */
-export type PracticeCharacter = 'komodo' | 'owl' | 'orangutan' | 'anoa'
+export type PracticeCharacter = 'bima' | 'sena' | 'tegar' | 'rani'
 
 /**
  * Cara menilai satu set: 'right-wrong' = satu jawaban benar bernilai

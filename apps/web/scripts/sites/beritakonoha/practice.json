@@ -46,10 +46,10 @@
         "label": "Ambang batas TWK 2024: 65 dari 150"
       },
       "guide": {
-        "name": "Pak Komo",
+        "name": "Kak Bima",
         "role": "Pemandu TWK",
-        "character": "komodo",
-        "greeting": "Halo, saya Pak Komo. Yuk, kenali lagi dasar negara kita!",
+        "character": "bima",
+        "greeting": "Halo, saya Kak Bima, ninja penjaga wawasan kebangsaan. Yuk, kenali lagi dasar negara kita!",
         "briefing": [
           "Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada soal yang dikosongkan.",
           "Soal saya berasal dari Pancasila, UUD 1945, sejarah kebangsaan, dan integritas.",
@@ -83,22 +83,22 @@
         "label": "Ambang batas TIU 2024: 80 dari 175"
       },
       "guide": {
-        "name": "Prof. Uhu",
+        "name": "Prof. Sena",
         "role": "Pemandu TIU",
-        "character": "owl",
-        "greeting": "Uhu! Saya Prof. Uhu. Siap mengasah logika?",
+        "character": "sena",
+        "greeting": "Halo, saya Prof. Sena, ahli strategi tim ini. Siap mengasah logika?",
         "briefing": [
           "Di TIU, jawaban benar bernilai 5 dan salah bernilai 0. Kecepatan sama pentingnya dengan ketelitian.",
           "Kerjakan soal yang mudah dulu. Soal hitungan yang panjang boleh ditandai ragu-ragu lalu dikerjakan belakangan.",
           "Untuk deret, cari selisihnya. Untuk analogi, cari hubungan pasangan pertama."
         ],
         "correct": [
-          "Uhu! Analisismu tajam.",
+          "Analisismu tajam!",
           "Benar! Polanya kamu temukan.",
           "Hitunganmu tepat, lanjutkan!"
         ],
         "wrong": [
-          "Uhu... belum tepat. Coba telusuri lagi langkahnya.",
+          "Hmm, belum tepat. Coba telusuri lagi langkahnya.",
           "Coba periksa lagi polanya.",
           "Teliti sedikit lagi, kamu pasti bisa."
         ],
@@ -120,10 +120,10 @@
         "label": "Ambang batas TKP 2024: 166 dari 225"
       },
       "guide": {
-        "name": "Mbak Utan",
+        "name": "Mas Tegar",
         "role": "Pemandu TKP",
-        "character": "orangutan",
-        "greeting": "Hai, saya Mbak Utan. Yuk, latih sikap pelayan publik!",
+        "character": "tegar",
+        "greeting": "Hai, saya Mas Tegar! Pantang menyerah, yuk latih sikap pelayan publik!",
         "briefing": [
           "Di TKP tidak ada jawaban salah: setiap pilihan bernilai 1 sampai 5.",
           "Pilih sikap yang paling mencerminkan pelayan publik: proaktif, jujur, menghargai orang lain, dan tetap menyelesaikan masalah.",
@@ -153,10 +153,10 @@
       "durationMinutes": 18,
       "threshold": null,
       "guide": {
-        "name": "Bang Noa",
+        "name": "Mbak Rani",
         "role": "Pemandu SKB",
-        "character": "anoa",
-        "greeting": "Salam kenal, saya Bang Noa. Kita siapkan bekal SKB-mu!",
+        "character": "rani",
+        "greeting": "Salam kenal, saya Mbak Rani. Kita siapkan bekal SKB-mu!",
         "briefing": [
           "Materi SKB berbasis CAT disusun sesuai jabatan yang kamu lamar. Cek kisi-kisinya di pengumuman instansi.",
           "Di sini kita latih bekal umum: nilai dasar ASN, pelayanan publik, dan keterbukaan informasi.",

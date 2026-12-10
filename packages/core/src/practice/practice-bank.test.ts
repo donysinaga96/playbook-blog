@@ -11,7 +11,7 @@ const SITES_DIR = fileURLToPath(new URL('../../../../apps/web/scripts/sites/', i
 const guide = {
   name: 'Pemandu',
   role: 'Pemandu uji',
-  character: 'owl',
+  character: 'sena',
   greeting: 'Halo',
   briefing: ['Aturan'],
   correct: ['Benar'],

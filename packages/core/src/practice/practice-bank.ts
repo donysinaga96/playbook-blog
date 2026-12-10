@@ -20,7 +20,7 @@ export const SITE_PRACTICE_FILE = 'practice.json'
 /** viewKey halaman yang menampilkan arena latihan. */
 export const PRACTICE_VIEW_KEY = 'practice'
 
-const CHARACTERS = ['komodo', 'owl', 'orangutan', 'anoa'] as const satisfies readonly PracticeCharacter[]
+const CHARACTERS = ['bima', 'sena', 'tegar', 'rani'] as const satisfies readonly PracticeCharacter[]
 const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const
 const text = z.string().trim().min(1)
 
