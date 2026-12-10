@@ -193,27 +193,25 @@
         "notes": "Artikel PUBLISHED tampil otomatis lewat section beranda (site.homeLayout)."
       },
       {
-        "menuLabel": "Berita",
-        "itemType": "CATEGORY",
-        "categorySlug": "berita",
-        "href": "/category/berita",
-        "hasSubmenu": true,
-        "submenus": [
-          { "menuLabel": "Politik Nasional", "itemType": "CATEGORY", "categorySlug": "politik-nasional", "parentCategorySlug": "berita", "href": "/category/politik-nasional", "canAgentPostHereDirectly": true, "articleUrlPattern": "/politik-nasional/<slug>" },
-          { "menuLabel": "Politik Daerah", "itemType": "CATEGORY", "categorySlug": "politik-daerah", "parentCategorySlug": "berita", "href": "/category/politik-daerah", "canAgentPostHereDirectly": true, "articleUrlPattern": "/politik-daerah/<slug>" }
-        ],
-        "canAgentPostHereDirectly": true,
-        "articleUrlPattern": "/berita/<slug>",
-        "notes": "Halaman /category/berita menampilkan artikel kategori berita beserta subkategorinya, 10 per halaman (?page=N)."
+        "menuLabel": "Latihan CPNS",
+        "itemType": "PAGE",
+        "pageSlug": "latihan-cpns",
+        "pageTitle": "Latihan Ujian CPNS",
+        "href": "/p/latihan-cpns",
+        "hasSubmenu": false,
+        "canAgentPostHereDirectly": false,
+        "whyNotDirectPostingTarget": "Item ini menunjuk halaman statis (tabel pages), bukan kategori. blog_agent tidak punya akses ke pages, dan category 'latihan-cpns' ditolak saat approval (kategori tidak ada).",
+        "linksInsidePage": ["https://sscasn.bkn.go.id", "https://www.bkn.go.id", "https://www.menpan.go.id"],
+        "agentRoutingAction": "Permintaan untuk menu Latihan CPNS (latihan soal TWK/TIU/TKP, simulasi CAT, kisi-kisi SKD) WAJIB ditulis sebagai artikel dengan category 'cpns' dan tag 'Latihan CPNS'. Bila halaman /p/latihan-cpns perlu menautkan artikel itu, tulis permintaannya beserta URL artikel di agent_note; hanya admin yang bisa mengubah halaman."
       },
       {
-        "menuLabel": "Bantuan Sosial",
+        "menuLabel": "CPNS",
         "itemType": "CATEGORY",
-        "categorySlug": "bantuan-sosial",
-        "href": "/category/bantuan-sosial",
+        "categorySlug": "cpns",
+        "href": "/category/cpns",
         "hasSubmenu": false,
         "canAgentPostHereDirectly": true,
-        "articleUrlPattern": "/bantuan-sosial/<slug>"
+        "articleUrlPattern": "/cpns/<slug>"
       },
       {
         "menuLabel": "Panduan Layanan",
@@ -230,25 +228,27 @@
         "notes": "Halaman /category/panduan-layanan menampilkan artikel kategori panduan-layanan beserta subkategorinya."
       },
       {
-        "menuLabel": "CPNS",
+        "menuLabel": "Bantuan Sosial",
         "itemType": "CATEGORY",
-        "categorySlug": "cpns",
-        "href": "/category/cpns",
+        "categorySlug": "bantuan-sosial",
+        "href": "/category/bantuan-sosial",
         "hasSubmenu": false,
         "canAgentPostHereDirectly": true,
-        "articleUrlPattern": "/cpns/<slug>"
+        "articleUrlPattern": "/bantuan-sosial/<slug>"
       },
       {
-        "menuLabel": "Latihan CPNS",
-        "itemType": "PAGE",
-        "pageSlug": "latihan-cpns",
-        "pageTitle": "Latihan Ujian CPNS",
-        "href": "/p/latihan-cpns",
-        "hasSubmenu": false,
-        "canAgentPostHereDirectly": false,
-        "whyNotDirectPostingTarget": "Item ini menunjuk halaman statis (tabel pages), bukan kategori. blog_agent tidak punya akses ke pages, dan category 'latihan-cpns' ditolak saat approval (kategori tidak ada).",
-        "linksInsidePage": ["https://sscasn.bkn.go.id", "https://www.bkn.go.id", "https://www.menpan.go.id"],
-        "agentRoutingAction": "Permintaan untuk menu Latihan CPNS (latihan soal TWK/TIU/TKP, simulasi CAT, kisi-kisi SKD) WAJIB ditulis sebagai artikel dengan category 'cpns' dan tag 'Latihan CPNS'. Bila halaman /p/latihan-cpns perlu menautkan artikel itu, tulis permintaannya beserta URL artikel di agent_note; hanya admin yang bisa mengubah halaman."
+        "menuLabel": "Berita",
+        "itemType": "CATEGORY",
+        "categorySlug": "berita",
+        "href": "/category/berita",
+        "hasSubmenu": true,
+        "submenus": [
+          { "menuLabel": "Politik Nasional", "itemType": "CATEGORY", "categorySlug": "politik-nasional", "parentCategorySlug": "berita", "href": "/category/politik-nasional", "canAgentPostHereDirectly": true, "articleUrlPattern": "/politik-nasional/<slug>" },
+          { "menuLabel": "Politik Daerah", "itemType": "CATEGORY", "categorySlug": "politik-daerah", "parentCategorySlug": "berita", "href": "/category/politik-daerah", "canAgentPostHereDirectly": true, "articleUrlPattern": "/politik-daerah/<slug>" }
+        ],
+        "canAgentPostHereDirectly": true,
+        "articleUrlPattern": "/berita/<slug>",
+        "notes": "Halaman /category/berita menampilkan artikel kategori berita beserta subkategorinya, 10 per halaman (?page=N)."
       }
     ],
     "footerMenu": [
