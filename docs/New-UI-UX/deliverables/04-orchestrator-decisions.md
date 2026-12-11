@@ -106,3 +106,13 @@ Pemilik proyek: "setuju semua default, lanjut Fase 2". **Hard Gate lulus.**
 | P7 | Perbaikan a11y bersama di `templates/base`; screenshot diff ditunjukkan ke pemilik sebelum merge |
 | P8–P9 | Tidak di Fase 2 |
 | P10 | Guard `multisite-names` mengecualikan `.claude/` (`docs/` sudah dikecualikan) |
+
+## Ronde 5 — Fase 2 (2026-12-11)
+
+| # | Keputusan |
+|---|---|
+| D5.1 | P7 tetap untuk ketiga site (pemilik memilih "B" setelah dijelaskan). Daftar isi: baris 44 px hanya `pointer: coarse` (pemilik). |
+| D5.2 | Konversi wordmark lewat `opentype.js` di luar repo diizinkan pemilik; selesai di M3. |
+| D5.3 | Gerbang S4 lulus: lembar 7 state (`screenshots/m4/aset-bust-7-state.png`) dan tangga ikon 16–512 diperiksa Orkestrator. `welcoming` (mata tertutup tersenyum) diterima; di ≤ 48 px ikon memakai wajah `idle`. Slot maskot boleh dipasang mulai M5. |
+| D5.4 | Wordmark header: ekspor varian berwarna tetap (kop putih: tinta + ".id" abu; latar gelap: putih + ".id" kuning) sebagai berkas `<img>` terpisah, bukan `currentColor`/`v-html`. Dikerjakan di M5. |
+| D5.5 | Tinggi footer HP > 60% layar: ditunda ke M9, opsi diajukan ke pemilik. |
