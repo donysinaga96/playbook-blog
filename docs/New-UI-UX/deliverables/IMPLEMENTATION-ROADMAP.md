@@ -381,3 +381,9 @@ Ambang: CSS publik Dapur ≤ 23.775 + 4.096 = **27.871 B gzip** (T8). HTML diuku
 
 ### 13.4 Menjalankan rekonsiliasi (e), oleh pemilik/Orkestrator di VPS
 Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR_STOP=1 -f - < rekonsiliasi-tema.sql > rekonsiliasi.txt`. Seluruh query berada dalam transaksi `READ ONLY`. Sudah diuji di database dev. Bandingkan dengan `agent-spec.json` (`site.template`, `site.homeLayout`, `menusAndClickableMap`) dan `practice.json`.
+
+### Hasil penutupan M0 (2026-12-11, Orkestrator)
+
+- **(b)** MR !3, pipeline 3184209403 (`1665c93`): `check`, `db`, `build` hijau.
+- **(e)** Rekonsiliasi `site_themes` produksi (baca-saja): `news` 1.0.0, `ornament = ticket`, header/footer, halaman, kategori cocok dengan `agent-spec.json`. Satu selisih: section "Tata cara mengurus" menunjuk kategori `tata-cara` yang tidak ada; atas perintah pemilik diganti di produksi menjadi "Panduan layanan" / `panduan-layanan` (cadangan di `~/playbook-backups/site_themes-layouts-beritakonoha-2026-12-11.json`). Heading produksi masih Plus Jakarta Sans (berubah di M3/M10).
+- **Semua gerbang M0 terpenuhi.**
