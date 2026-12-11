@@ -8,6 +8,7 @@
 //
 // Riwayat versi:
 //   1.0.0  rilis pertama
+//          (M5) beranda: layout bawaan netral (kotak cari + Urusan cepat, sorotan, terbaru)
 import baseManifest, { baseOptionsSchema } from '@framework/template-base/manifest'
 import { defineManifest, z } from '@framework/template-kit'
 
@@ -40,6 +41,15 @@ export default defineManifest({
       weight: { heading: '700' },
       radius: { card: '2px' },
     },
+  },
+  // Bawaan netral. Susunan khas site (panduan pilihan, band latihan, rubrik
+  // berpasangan) ada di site_themes.layouts, bukan di kode template.
+  defaultLayouts: {
+    home: [
+      { type: 'search-box' },
+      { type: 'hero', props: { source: 'featured', limit: 1 } },
+      { type: 'latest-grid', props: { limit: 6 } },
+    ],
   },
   options: {
     schema: civicOptionsSchema,

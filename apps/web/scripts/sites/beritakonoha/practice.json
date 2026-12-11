@@ -32,6 +32,12 @@
     "label": "Kementerian PANRB (KepmenPANRB Nomor 321 Tahun 2024)",
     "url": "https://www.menpan.go.id"
   },
+  "promote": {
+    "href": "/p/latihan-cpns",
+    "label": "Uji pemahaman Anda: pilih jenis tes, lalu berlatih bersama pemandu. Ini latihan, bukan ujian resmi.",
+    "cta": "Mulai latihan",
+    "eyebrow": "Akademi"
+  },
   "sets": [
     {
       "key": "twk",

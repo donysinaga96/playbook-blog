@@ -1,0 +1,664 @@
+/*
+ * Beranda civic: pembuka, kotak cari + Urusan cepat, sorotan, ledger, band
+ * latihan, rubrik berpasangan. Semua selector di bawah .cv-home atau kelas cv-*
+ * (selalu di dalam .tpl-civic). Mobile dulu; 1000 px ke atas dua kolom.
+ */
+
+/* Beranda mulai tepat di bawah header: jarak atas milik pembuka. */
+.tpl-civic .layout__main:has(> .cv-home) {
+  padding-block-start: 0;
+}
+
+.tpl-civic .cv-home .section {
+  margin-block-start: var(--cv-s-6);
+}
+
+/* ---------- Pembuka: band kertas, tanpa 100vw (tidak menambah gulir) ---- */
+
+.tpl-civic .cv-opening {
+  display: grid;
+  gap: 0;
+  padding-block: var(--cv-s-5) var(--cv-s-5);
+  background: var(--cv-paper);
+  box-shadow: 0 0 0 100vmax var(--cv-paper);
+  clip-path: inset(0 -100vmax);
+}
+
+.tpl-civic .cv-opening__name {
+  margin: 0 0 6px;
+  font: 700 var(--cv-t-small) / 1.3 var(--f-body);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-opening__dek {
+  margin: 10px 0 0;
+  font: 700 var(--cv-t-dek) / 1.15 var(--f-heading);
+  color: var(--cv-primary);
+  text-wrap: balance;
+}
+
+.tpl-civic .cv-opening .cv-ask {
+  margin-block-start: var(--cv-s-4);
+}
+
+.tpl-civic .cv-opening__greeting {
+  margin-block: var(--cv-s-4) 0;
+}
+
+/* ---------- Kotak cari ---------------------------------------------- */
+
+.tpl-civic .cv-ask__title {
+  margin: 0 0 var(--cv-s-2);
+  font: 700 var(--cv-t-ui) / 1.4 var(--f-body);
+}
+
+.tpl-civic .cv-ask__title label {
+  display: block;
+}
+
+.tpl-civic .cv-ask__form {
+  display: flex;
+  align-items: stretch;
+}
+
+.tpl-civic .cv-ask__form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0 var(--cv-s-3);
+  border: 2px solid var(--cv-control);
+  border-right: 0;
+  border-radius: var(--cv-r-1) 0 0 var(--cv-r-1);
+  background: var(--cv-sheet);
+  color: var(--cv-ink);
+  font: 400 var(--cv-t-ui) / 1.3 var(--f-body);
+}
+
+.tpl-civic .cv-ask__form input:focus {
+  border-color: var(--cv-primary);
+}
+
+.tpl-civic .cv-ask__form button {
+  min-width: 5rem;
+  min-height: 3.25rem;
+  padding: 0 var(--cv-s-4);
+  border: 2px solid var(--cv-primary);
+  border-radius: 0 var(--cv-r-1) var(--cv-r-1) 0;
+  background: var(--cv-primary);
+  color: var(--cv-on-primary);
+  font: 700 var(--cv-t-ui) / 1 var(--f-body);
+  cursor: pointer;
+}
+
+.tpl-civic .cv-ask__form button:active {
+  background: var(--cv-ink);
+}
+
+.tpl-civic .cv-ask__hint {
+  margin: var(--cv-s-2) 0 0;
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+}
+
+/* ---------- Urusan cepat: tab stabilo ------------------------------- */
+
+.tpl-civic .cv-doors {
+  margin-block-start: var(--cv-s-3);
+}
+
+.tpl-civic .cv-doors__label {
+  margin: 0 0 var(--cv-s-2);
+  font: 700 var(--cv-t-small) / 1.3 var(--f-body);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-doors__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cv-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tinggi pintu dalam satu baris sama walau salah satu labelnya dua baris. */
+.tpl-civic .cv-doors__item {
+  display: grid;
+}
+
+.tpl-civic .cv-doors__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cv-s-2);
+  min-block-size: 3.25rem;
+  padding: 0.25rem var(--cv-s-3) 0.25rem calc(6px + var(--cv-s-3));
+  border-bottom: 2px solid var(--cv-control);
+  border-radius: var(--cv-r-1);
+  background: var(--cv-sheet);
+  color: var(--cv-ink);
+  font: 700 var(--cv-t-ui) / 1.25 var(--f-body);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .cv-doors__link::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 6px;
+  background: var(--cv-mark);
+  transform-origin: left;
+  transition: transform var(--cv-dur-micro) var(--cv-ease-out);
+}
+
+.tpl-civic .cv-doors__link::after {
+  content: '›';
+  flex: none;
+  color: var(--cv-primary);
+}
+
+.tpl-civic .cv-doors__link:active {
+  background: var(--cv-paper);
+}
+
+@media (hover: hover) {
+  .tpl-civic .cv-doors__link:hover::before {
+    transform: scaleX(1.67);
+  }
+}
+
+/* ---------- Judul section (batang stabilo di kiri) ------------------- */
+
+.tpl-civic .cv-home .section__head,
+.tpl-civic .cv-strip__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cv-s-3);
+  margin: 0 0 var(--cv-s-3);
+}
+
+.tpl-civic .cv-home .section-title,
+.tpl-civic .cv-home .section__head .section__title,
+.tpl-civic .cv-latest__title,
+.tpl-civic .cv-strip__title {
+  margin: 0;
+  padding-inline-start: var(--cv-s-3);
+  border-inline-start: 6px solid var(--cv-mark);
+  font: 700 var(--cv-t-h2) / 1.2 var(--f-heading);
+}
+
+.tpl-civic .cv-home .section-title a,
+.tpl-civic .cv-latest__title a,
+.tpl-civic .cv-strip__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Judul bertautan: area ketuk 44 px tanpa mengubah tata letak. */
+.tpl-civic .cv-home .section-title a,
+.tpl-civic .cv-latest__title a,
+.tpl-civic .cv-strip__title a {
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 8px;
+}
+
+.tpl-civic .cv-home .section__more {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cv-tap);
+  font-weight: 700;
+}
+
+/* ---------- Sorotan dan lead ----------------------------------------- */
+
+.tpl-civic .cv-lead__media {
+  display: block;
+}
+
+.tpl-civic .cv-lead__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic .cv-lead__body {
+  margin-block-start: var(--cv-s-3);
+}
+
+.tpl-civic .cv-lead--plain .cv-lead__body {
+  margin-block-start: 0;
+}
+
+.tpl-civic .cv-lead__category,
+.tpl-civic .cv-lead__date {
+  margin: 0;
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-lead__category {
+  font-weight: 700;
+}
+
+.tpl-civic .cv-lead__title {
+  margin: var(--cv-s-1) 0 var(--cv-s-2);
+  font: 700 var(--cv-t-h2) / 1.2 var(--f-heading);
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .cv-lead__title a {
+  display: inline-block;
+  margin-block: -6px;
+  padding-block: 6px;
+  color: var(--cv-ink);
+  text-decoration: none;
+}
+
+.tpl-civic .cv-lead__excerpt {
+  margin: 0 0 var(--cv-s-2);
+  font-size: var(--cv-t-ui);
+}
+
+.tpl-civic .cv-lead__fact {
+  margin: 0 0 var(--cv-s-2);
+  font-size: var(--cv-t-small);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .tpl-civic .cv-lead__title a:hover,
+  .tpl-civic .cv-row__link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+/* ---------- Ledger ---------------------------------------------------- */
+
+.tpl-civic .cv-ledger {
+  border-block-start: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .cv-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--cv-s-3);
+  padding-block: var(--cv-s-3);
+  border-block-end: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .cv-row:active {
+  background: var(--cv-paper);
+}
+
+.tpl-civic .cv-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--cv-s-2);
+  margin: 0;
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.tpl-civic .cv-row__category {
+  font-weight: 700;
+}
+
+.tpl-civic .cv-row__title {
+  margin: 2px 0 0;
+  font: 700 var(--cv-t-title) / 1.3 var(--f-heading);
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .cv-row__link {
+  color: var(--cv-ink);
+  text-decoration: none;
+}
+
+/* Seluruh baris bisa diketuk; cincin fokus melingkari baris. */
+.tpl-civic .cv-row__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tpl-civic .cv-row__link:focus-visible {
+  outline: none;
+}
+
+.tpl-civic .cv-row__link:focus-visible::after {
+  outline: 3px solid var(--cv-focus);
+  outline-offset: -3px;
+}
+
+.tpl-civic .cv-row__fact {
+  margin: var(--cv-s-1) 0 0;
+  font-size: var(--cv-t-small);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-row__thumb {
+  inline-size: 5.5rem;
+}
+
+.tpl-civic .cv-row__thumb img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic .cv-row--dense {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--cv-s-2);
+}
+
+.tpl-civic .cv-row--dense .cv-row__title {
+  font-size: var(--cv-t-ui);
+}
+
+/* ---------- Panduan pilihan (guide-list base, rupa ledger) ----------- */
+
+.tpl-civic .cv-home .guide-list {
+  border-block-start: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .cv-home .guide-list__item + .guide-list__item {
+  border-top-color: var(--cv-hairline);
+}
+
+.tpl-civic .cv-home .guide-list__title {
+  color: var(--cv-ink);
+  font-size: var(--cv-t-title);
+}
+
+.tpl-civic .cv-home .guide-list__category {
+  color: var(--cv-ink-soft);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-home .guide-list__fact {
+  padding: 0 0.15em;
+  border-radius: 0;
+  background: linear-gradient(transparent 55%, var(--cv-mark) 55% 92%, transparent 92%);
+  color: var(--cv-ink);
+}
+
+/* ---------- Band latihan (satu-satunya band biru tua) ---------------- */
+
+.tpl-civic .cv-academy {
+  padding-block: var(--cv-s-6);
+  background: var(--cv-primary);
+  box-shadow: 0 0 0 100vmax var(--cv-primary);
+  clip-path: inset(0 -100vmax);
+  color: var(--cv-on-primary);
+}
+
+.tpl-civic .cv-academy :focus-visible {
+  outline-color: var(--cv-mark);
+}
+
+.tpl-civic .cv-academy a {
+  color: inherit;
+}
+
+.tpl-civic .cv-academy__inner {
+  display: grid;
+  gap: var(--cv-s-5);
+}
+
+.tpl-civic .cv-academy__eyebrow {
+  margin: 0;
+  font: 700 var(--cv-t-small) / 1.3 var(--f-body);
+  color: var(--cv-mark);
+}
+
+.tpl-civic .cv-academy__title {
+  margin: var(--cv-s-1) 0 var(--cv-s-2);
+  font: 700 var(--cv-t-h2) / 1.2 var(--f-heading);
+}
+
+.tpl-civic .cv-academy__lead {
+  margin: 0 0 var(--cv-s-4);
+  font-size: var(--cv-t-ui);
+}
+
+.tpl-civic .cv-academy a.cv-academy__cta {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3.25rem;
+  padding-inline: var(--cv-s-5);
+  border-radius: var(--cv-r-1);
+  background: var(--cv-mark);
+  color: var(--cv-on-mark);
+  font: 700 var(--cv-t-ui) / 1.2 var(--f-body);
+  text-decoration: none;
+}
+
+.tpl-civic .cv-academy a.cv-academy__cta:active {
+  background: var(--cv-paper);
+}
+
+.tpl-civic .cv-academy__guides {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cv-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-civic .cv-academy__guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: var(--cv-t-small);
+  line-height: 1.3;
+}
+
+.tpl-civic .cv-academy__guide img {
+  display: block;
+  inline-size: 3.5rem;
+  block-size: auto;
+  margin-block-end: var(--cv-s-1);
+  border-block-end: 3px solid var(--cv-mark);
+}
+
+.tpl-civic .cv-academy__guide-name {
+  font-weight: 700;
+}
+
+.tpl-civic .cv-academy__guide-set {
+  color: var(--cv-mark);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-academy__reads {
+  margin-block-start: var(--cv-s-5);
+  padding-block-start: var(--cv-s-3);
+  border-block-start: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.tpl-civic .cv-academy__reads-title {
+  margin: 0;
+  font-size: var(--cv-t-small);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-academy__reads ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-civic .cv-academy__reads li a,
+.tpl-civic .cv-academy__more {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--cv-tap);
+  font-weight: 700;
+}
+
+/* ---------- Rubrik berpasangan --------------------------------------- */
+
+.tpl-civic .cv-pair {
+  display: grid;
+  gap: var(--cv-s-6);
+  margin-block-start: var(--cv-s-6);
+}
+
+.tpl-civic .cv-pair > .section {
+  margin-block-start: 0;
+}
+
+.tpl-civic .cv-strip .cv-ledger {
+  margin-block-start: var(--cv-s-3);
+}
+
+.tpl-civic .cv-strip__more {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--cv-tap);
+  color: var(--cv-primary);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-strip--compact .cv-strip__head {
+  margin-block-end: 0;
+}
+
+/* ---------- Indeks ---------------------------------------------------- */
+
+.tpl-civic .cv-archive .home__archive-link {
+  border-color: var(--cv-primary);
+  border-radius: var(--cv-r-1);
+  color: var(--cv-primary);
+}
+
+.tpl-civic .cv-archive .home__archive-hint {
+  color: var(--cv-ink-soft);
+}
+
+/* ---------- Layar >= 1000 px ------------------------------------------ */
+
+@media (min-width: 62.5rem) {
+  .tpl-civic .cv-home .section {
+    margin-block-start: var(--cv-s-7);
+  }
+
+  .tpl-civic .cv-opening {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      'head greeting'
+      'panel greeting';
+    column-gap: var(--cv-s-7);
+    align-items: start;
+    padding-block: var(--cv-s-6);
+  }
+
+  .tpl-civic .cv-opening__head {
+    grid-area: head;
+  }
+
+  .tpl-civic .cv-opening__panel {
+    grid-area: panel;
+  }
+
+  .tpl-civic .cv-opening__greeting {
+    grid-area: greeting;
+    align-self: end;
+    margin: 0;
+  }
+
+  .tpl-civic .cv-doors__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tpl-civic .cv-spot .cv-lead:not(.cv-lead--plain) {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--cv-s-6);
+    align-items: center;
+  }
+
+  .tpl-civic .cv-spot .cv-lead__body {
+    margin-block-start: 0;
+  }
+
+  .tpl-civic .cv-spot .cv-lead__title {
+    font-size: var(--cv-t-h1);
+  }
+
+  .tpl-civic .cv-latest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    gap: var(--cv-s-6);
+    align-items: start;
+  }
+
+  /* Ledger dengan kolom tanggal: tanggal dan rubrik, judul, gambar. */
+  .tpl-civic .cv-latest .cv-row {
+    grid-template-columns: 8rem minmax(0, 1fr) 8rem;
+    /* Judul dan keyFact tetap rapat walau gambar lebih tinggi dari teksnya. */
+    grid-template-rows: auto 1fr;
+    column-gap: var(--cv-s-4);
+  }
+
+  .tpl-civic .cv-latest .cv-row__main {
+    display: contents;
+  }
+
+  .tpl-civic .cv-latest .cv-row__meta {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    flex-direction: column-reverse;
+  }
+
+  .tpl-civic .cv-latest .cv-row__title {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .tpl-civic .cv-latest .cv-row__fact {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .tpl-civic .cv-latest .cv-row__thumb {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    inline-size: 8rem;
+  }
+
+  .tpl-civic .cv-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cv-s-7);
+    align-items: start;
+  }
+
+  .tpl-civic .cv-academy__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--cv-s-7);
+    align-items: center;
+  }
+
+  .tpl-civic .cv-academy__guide img {
+    inline-size: 6rem;
+  }
+
+  .tpl-civic .cv-academy__guide {
+    font-size: var(--cv-t-ui);
+  }
+}

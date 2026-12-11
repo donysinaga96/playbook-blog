@@ -1,0 +1,12 @@
+{
+  "$comment": "Layout beranda BeritaKonoha untuk template civic (FINAL-DESIGN-SPEC 7.1, P6: tanpa strip Panduan Layanan). Isi kolom site_themes.layouts untuk baris civic. Hanya berkas; diterapkan oleh beranda-civic.sql di M10, bukan dari laptop.",
+  "home": [
+    { "type": "search-box", "props": { "title": "Mau mengurus apa hari ini?" } },
+    { "type": "hero", "props": { "source": "featured", "limit": 1 } },
+    { "type": "guide-list", "props": { "title": "Panduan pilihan redaksi", "tagSlug": "urusan-populer", "limit": 5 } },
+    { "type": "practice-callout", "props": { "title": "Latihan soal CPNS", "categorySlug": "cpns" } },
+    { "type": "latest-grid", "props": { "title": "Terbaru", "limit": 6 } },
+    { "type": "category-strip", "props": { "title": "Bantuan sosial", "categorySlug": "bantuan-sosial", "limit": 4 } },
+    { "type": "category-strip", "props": { "title": "Berita", "categorySlug": "berita", "limit": 5 } }
+  ]
+}

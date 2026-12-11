@@ -140,6 +140,17 @@ export interface BrandView {
   themeColor: string | null
   /** Ada manifest: tautan <link rel="manifest">. */
   manifestHref: string | null
+  /**
+   * Wordmark nama site sebagai gambar berwarna tetap (bukan currentColor):
+   * `ink` untuk kop putih, `light` untuk latar gelap. Tidak ada = pakai teks nama site.
+   */
+  wordmark?: { ink: BrandImageView; light: BrandImageView } | null
+}
+
+export interface BrandImageView {
+  src: string
+  width: number
+  height: number
 }
 
 /** Posisi slot iklan yang dikenal template base. */
@@ -248,6 +259,24 @@ export interface HomeView {
    * lewat indeks (semua artikel per hari).
    */
   archive: LinkView & { hint: string }
+  /**
+   * Ajakan latihan soal untuk section `practice-callout` (ringkasan dari
+   * practice.json, tanpa soal). Tidak ada = site tanpa latihan; section dilewati.
+   */
+  practice?: PracticePromoView
+}
+
+/** Ringkasan arena latihan untuk ajakan di halaman lain (beranda). */
+export interface PracticePromoView {
+  /** Halaman arena (alamat dari data site). */
+  href: string
+  /** Kalimat ajakan singkat. */
+  label: string
+  /** Teks tombol. */
+  cta: string
+  /** Label kecil di atas judul band (mis. nama program); tidak ada = tanpa label. */
+  eyebrow?: string
+  sets: { key: string; code: string; title: string; guide: { name: string; character: PracticeCharacter } }[]
 }
 
 /** Indeks: semua artikel terbit, terbaru dulu, dikelompokkan per hari (zona waktu site). */

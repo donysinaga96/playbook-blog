@@ -4,7 +4,7 @@
 //
 // Berkas gambar tidak disimpan di database: skrip site:brand menyalinnya ke
 // storage media di <kode>/brand/<berkas>, dan URL-nya dibentuk dari nama berkas.
-import type { BrandIconView, BrandView, ImageView, MascotPlacement, MascotView, MascotWebState } from '@framework/template-kit'
+import type { BrandIconView, BrandImageView, BrandView, ImageView, MascotPlacement, MascotView, MascotWebState } from '@framework/template-kit'
 import { z } from 'zod'
 
 /** Nama file konfigurasi brand di folder site. */
@@ -45,12 +45,16 @@ const iconsSchema = z.strictObject({
   iconMaskable512: file.optional(),
 })
 
+/** Wordmark berwarna tetap: varian kop putih (`ink`) dan latar gelap (`light`), dimuat lewat <img>. */
+const wordmarkSchema = z.strictObject({ ink: bustSchema, light: bustSchema })
+
 const brandSchema = z.strictObject({
   version: z.literal(1),
   shortName: text.max(40).optional(),
   themeColor: color.optional(),
   backgroundColor: color.optional(),
   icons: iconsSchema.default({}),
+  wordmark: wordmarkSchema.optional(),
   mascot: mascotSchema.nullable().optional(),
 })
 
@@ -123,6 +127,10 @@ export function buildMascotView(config: BrandConfig, siteCode: string): MascotVi
   }
 }
 
+function wordmarkImage(siteCode: string, entry: { file: string, width: number, height: number }): BrandImageView {
+  return { src: brandFileUrl(siteCode, entry.file), width: entry.width, height: entry.height }
+}
+
 /** Ikon dan warna untuk <head>; manifestHref selalu ada karena route manifest hidup untuk site ber-brand. */
 export function buildBrandView(config: BrandConfig, siteCode: string): BrandView {
   const { icons } = config
@@ -132,6 +140,7 @@ export function buildBrandView(config: BrandConfig, siteCode: string): BrandView
     appleTouch: pngIcon(siteCode, icons.appleTouch, 180),
     themeColor: config.themeColor ?? null,
     manifestHref: '/manifest.webmanifest',
+    wordmark: config.wordmark ? { ink: wordmarkImage(siteCode, config.wordmark.ink), light: wordmarkImage(siteCode, config.wordmark.light) } : null,
   }
 }
 
@@ -163,5 +172,6 @@ export function buildWebManifest(config: BrandConfig, site: BrandSite, locale = 
 export function brandFileNames(config: BrandConfig): string[] {
   const names = new Set<string>(Object.values(config.icons).filter((name): name is string => Boolean(name)))
   for (const entry of Object.values(config.mascot?.bust ?? {})) if (entry) names.add(entry.file)
+  if (config.wordmark) for (const entry of Object.values(config.wordmark)) names.add(entry.file)
   return [...names].sort()
 }

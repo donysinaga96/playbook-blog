@@ -16,7 +16,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import sharp from 'sharp'
-import { ASSET_VERSION, EXPORT_STATES, buildBust, bustFileName, checkBust, gzipSize, parseSheet } from './lib/mascot-export'
+import { ASSET_VERSION, EXPORT_STATES, buildBust, buildWordmark, bustFileName, checkBust, checkWordmark, gzipSize, parseSheet, wordmarkFileName, type WordmarkColors } from './lib/mascot-export'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../../..')
@@ -28,7 +28,9 @@ if (!values.site || !/^[a-z0-9-]+$/.test(values.site)) {
 }
 const defaultOut = join(here, 'sites', values.site, 'brand')
 const spec = JSON.parse(readFileSync(join(defaultOut, 'export.json'), 'utf8')) as {
-  master: string, sheet: string, icon: string, glyph: string, idPrefix: string, wordmark: string, ink: string, paper: string
+  master: string, sheet: string, icon: string, glyph: string, idPrefix: string, wordmark: string, ink: string, paper: string,
+  /** Varian wordmark berwarna tetap (D5.4): x awal akhiran dan warna per varian. */
+  wordmarkVariants: { suffixFromX: number, ink: WordmarkColors, light: WordmarkColors }
 }
 const master = join(root, spec.master)
 const out = values.out ? resolve(values.out) : defaultOut
@@ -81,6 +83,15 @@ for (const state of EXPORT_STATES) {
 const glyph = read(spec.glyph)
 writeText(`glyph.${ASSET_VERSION}.svg`, glyph)
 writeText(`favicon.${ASSET_VERSION}.svg`, glyph)
+
+// 2b. Wordmark berwarna tetap untuk <img> (D5.4): kop putih (tinta + akhiran abu)
+// dan latar gelap (putih + akhiran kuning). Master currentColor tidak dipakai di <img>.
+for (const variant of ['ink', 'light'] as const) {
+  const svg = buildWordmark(readFileSync(join(defaultOut, spec.wordmark), 'utf8'), spec.wordmarkVariants.suffixFromX, spec.wordmarkVariants[variant])
+  for (const problem of checkWordmark(svg)) fail(`${wordmarkFileName(variant)}: ${problem}`)
+  writeText(wordmarkFileName(variant), svg)
+  report.push(`${wordmarkFileName(variant)} ${gzipSize(svg)} B gzip`)
+}
 
 // 3. Ikon PNG: wajah di ubin untuk 48 px ke atas, glif untuk favicon 16/32.
 const face = Buffer.from(read(spec.icon))

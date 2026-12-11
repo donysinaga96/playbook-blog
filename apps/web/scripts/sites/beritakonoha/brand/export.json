@@ -6,5 +6,16 @@
   "idPrefix": "a",
   "wordmark": "wordmark.v1.svg",
   "ink": "#0e2f56",
-  "paper": "#fff7e4"
+  "paper": "#fff7e4",
+  "wordmarkVariants": {
+    "suffixFromX": 617,
+    "ink": {
+      "main": "#0e2f56",
+      "suffix": "#5b6270"
+    },
+    "light": {
+      "main": "#ffffff",
+      "suffix": "#ffc93c"
+    }
+  }
 }

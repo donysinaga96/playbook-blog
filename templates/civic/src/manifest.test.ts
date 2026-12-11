@@ -13,13 +13,17 @@ describe('template civic', () => {
     expect(civic).toMatchObject({ key: 'civic', version: '1.0.0', lineage: ['civic', 'base'], menuLocations: ['header', 'footer', 'shortcuts'] })
     expect(civic.sections).toBe(base.sections)
     expect(civic.tokens.schema).toBe(base.tokens.schema)
-    expect(civic.defaultLayouts).toEqual(base.defaultLayouts)
+    // Layout beranda bawaan netral milik civic; halaman lain mewarisi base.
+    expect(civic.defaultLayouts.home.map((item) => item.type)).toEqual(['search-box', 'hero', 'latest-grid'])
     expect(civic.tokens).toBe(civicManifest.tokens)
   })
 
-  it('layout sendiri; semua view masih dari base', () => {
+  it('layout sendiri; hanya view home yang ditimpa, sisanya dari base', () => {
     expect(civic.layout).not.toBe(base.layout)
-    for (const name of VIEW_NAMES) expect(civic.views[name]).toBe(base.views[name])
+    for (const name of VIEW_NAMES) {
+      if (name === 'home') expect(civic.views[name]).not.toBe(base.views[name])
+      else expect(civic.views[name]).toBe(base.views[name])
+    }
   })
 
   it('section practice-callout: tanpa kategori tidak mengambil artikel, dengan kategori 3 terbaru', () => {

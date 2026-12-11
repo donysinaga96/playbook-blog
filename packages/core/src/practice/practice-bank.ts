@@ -11,7 +11,7 @@
 //
 // File ditolak utuh bila ada yang salah bentuk: soal latihan yang kuncinya
 // keliru lebih merugikan pembaca daripada halaman tanpa latihan.
-import type { PracticeCharacter, PracticeQuestionView, PracticeView } from '@framework/template-kit'
+import type { PracticeCharacter, PracticePromoView, PracticeQuestionView, PracticeView } from '@framework/template-kit'
 import { z } from 'zod'
 
 /** Nama file konfigurasi latihan di folder site. */
@@ -64,6 +64,14 @@ const setSchema = z.strictObject({
   guide: guideSchema,
 })
 
+/** Ajakan latihan di halaman lain (beranda): alamat arena internal dan teks dari data site. */
+const promoteSchema = z.strictObject({
+  href: z.string().regex(/^\/(?!\/)[^\s]*$/, 'href alamat internal yang diawali satu "/"'),
+  label: text.max(120),
+  cta: text.max(40),
+  eyebrow: text.max(30).optional(),
+})
+
 const configSchema = z.strictObject({
   $comment: z.string().optional(),
   version: text,
@@ -72,6 +80,7 @@ const configSchema = z.strictObject({
   intro: text,
   facts: z.array(z.strictObject({ label: text, value: text })).default([]),
   source: z.strictObject({ label: text, url: z.url({ protocol: /^https$/ }) }).nullable().default(null),
+  promote: promoteSchema.optional(),
   sets: z.array(setSchema).min(1),
 }).superRefine((config, ctx) => {
   const setKeys = new Set<string>()
@@ -189,4 +198,20 @@ export function buildPracticeView(config: PracticeConfig, rows: ReadonlyMap<stri
   })
   if (sets.length === 0) return null
   return { title: config.title, intro: config.intro, facts: config.facts, source: config.source, sets }
+}
+
+/**
+ * Ringkasan untuk ajakan latihan di beranda: tanpa soal, jadi tanpa kueri DB.
+ * null bila konfigurasi tidak punya `promote`.
+ */
+export function buildPracticePromo(config: PracticeConfig): PracticePromoView | null {
+  const { promote } = config
+  if (!promote) return null
+  return {
+    href: promote.href,
+    label: promote.label,
+    cta: promote.cta,
+    ...(promote.eyebrow ? { eyebrow: promote.eyebrow } : {}),
+    sets: config.sets.map((set) => ({ key: set.key, code: set.code, title: set.title, guide: { name: set.guide.name, character: set.guide.character } })),
+  }
 }

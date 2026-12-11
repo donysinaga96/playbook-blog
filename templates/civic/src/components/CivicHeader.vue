@@ -6,7 +6,8 @@
     - >= 1000 px: kotak cari terbuka di bar, rubrik dengan submenu <details>.
   Cari memakai <details> (jalan tanpa JavaScript). Menu membuka laci <dialog>
   setelah hidrasi; sebelum itu (atau tanpa JS) tautan mengarah ke menu footer.
-  Nama site sementara berupa teks; versi gambar wordmark menyusul.
+  Nama site = gambar wordmark berwarna tetap (<img>, tanpa v-html dan tanpa
+  currentColor) bila site punya data wordmark; tanpa itu, teks nama site.
 -->
 <script setup lang="ts">
 import type { ChromeView, MenuItemView } from '@framework/template-kit'
@@ -86,7 +87,19 @@ onBeforeUnmount(() => list.value?.removeEventListener('scroll', measure))
         rel="home"
       >
         <BrandGlyph class="cv-brand__glyph" />
-        <span class="cv-brand__name">{{ chrome.site.name }}</span>
+        <img
+          v-if="chrome.brand?.wordmark"
+          class="cv-brand__wordmark"
+          :src="chrome.brand.wordmark.ink.src"
+          :width="chrome.brand.wordmark.ink.width"
+          :height="chrome.brand.wordmark.ink.height"
+          :alt="chrome.site.name"
+          decoding="async"
+        >
+        <span
+          v-else
+          class="cv-brand__name"
+        >{{ chrome.site.name }}</span>
       </a>
       <form
         class="cv-header__search"

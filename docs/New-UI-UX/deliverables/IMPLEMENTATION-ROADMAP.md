@@ -430,3 +430,18 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - **Site ber-brand (basis data uji sekali pakai):** manifest 200 `application/manifest+json`, enam tag `<head>` brand muncul, berkas brand terlayani lewat `/media` (CSP sandbox, nosniff) dan 404 dari domain site lain; halaman tidak memuat `<img>` maskot (slot belum dipasang), data maskot hanya ada di payload hidrasi.
 - **Bukti untuk S4 (Orkestrator merender ekspor):** `screenshots/m4/aset-bust-7-state.png`, `aset-tangga-ikon.png`, `aset-og-default.png`. Catatan Gate S12(b): state `welcoming` menggambar mata tertutup tersenyum; bila terbaca "mengantuk" di 48 px, pakai `idle` untuk sapaan beranda (ganti kunci di `brand.json`, bukan kode).
 - **Tidak dikerjakan / tidak terpenuhi:** wordmark gambar di header (`wordmark.v1.svg` memakai `currentColor`, yang menjadi hitam bila dimuat lewat `<img>`, dan ".id" abu butuh path terpisah; header tetap teks nama site); JSON-LD `Organization`/`publisher.logo` (C-23, bukan cakupan M4); OG belum diunggah (aksi pemilik, M10); aset belum disalin ke media produksi; pipeline CI belum dijalankan (belum di-push).
+
+---
+
+## 18. Hasil Milestone 5 (2026-12-11)
+
+- **Dikerjakan:** `HomeView` civic (h1 kecil + garis ganda + dek `copy.homeDek`, kotak cari berlabel + Urusan cepat dari menu `shortcuts`, sapaan maskot A5 setelah Urusan cepat, sorotan, panduan pilihan, band latihan, Terbaru ber-ledger, rubrik berpasangan, indeks); `practice.promote` (opsional di `practice.json`, divalidasi core) + `HomeView.practice` tanpa soal dan tanpa kueri DB; `defaultLayouts.home` civic netral; varian wordmark berwarna tetap (D5.4) dipakai header dan footer lewat `<img>`; kalimat maskot `home` diubah agar menunjuk "kotak cari di atas".
+- **Layout produksi (hanya berkas):** `apps/web/scripts/sites/beritakonoha/beranda-civic.layout.json` + `beranda-civic.sql` (bawaan uji coba/ROLLBACK; `-v apply=1`; membuat/memperbarui baris `civic` tidak aktif, tidak menyentuh `news`). Diuji di database lokal sekali pakai (uji coba, terapkan, ulang, dan jalur insert). Belum dijalankan di VPS.
+- **Layar pertama (D3.10):** 320x568: h1, dek, kotak cari, dan keenam pintu terlihat penuh (pintu terbawah 559 px dari 568). 360x640: pintu terbawah 538 px. Peringkasan 2 baris + "Semua urusan" **tidak diperlukan** dan tidak dibuat.
+- **Browser (320x568, 360x640, 768, 1280):** 1 h1, tanpa overflow horizontal, tanpa gambar rusak, tanpa galat konsol, 1 maskot, tanpa animasi. Maskot statis (A5, D1.14); animasi masuk `view()` dibuat di M6 bersama slot di bawah lipatan.
+- **CLS tidak 0:** 0,004-0,031 dari pergantian huruf web (SS3 700 tidak di-preload; gambar tidak menyumbang). Masuk M9 (preload atau `size-adjust`).
+- **Belum seperti blueprint:** judul sorotan HP tidak "menggantung" dan gambar tidak full-bleed; skor latihan `localStorage` tidak ditampilkan (UX 3.2); Urusan cepat 4 kolom baru mulai 1000 px.
+- **Pengukuran:** `vitest run` penuh 917 lulus, 1 dilewati; `pnpm typecheck` lulus; `pnpm lint` hanya gagal di `.github/modernize/` (§13.1); smoke (tekno, kuliner, civic) dan gate paralel lulus lokal. CSS publik **115.051 B / 24.076 B gzip, tidak berubah** (ambang 27.871 B); chunk civic 23.761 B / 4.719 B gzip.
+- **Dapur/Tekno:** dibanding `screenshots/m2`, beda hanya daftar isi Dapur 1280 (sudah dari M3); selisih gambar lazy pada tangkapan artikel adalah waktu muat.
+- **Screenshot:** `screenshots/m5/` (data contoh sintetis dari `make-fixtures.mjs`; gambar sampul gradasi, bukan foto). Pipeline CI belum dijalankan (belum di-push).
+

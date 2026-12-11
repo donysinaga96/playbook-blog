@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { SITE_PRACTICE_FILE, buildPracticeView, parsePracticeConfig, parsePracticeQuestions, type PracticeQuestionInput, type PracticeQuestionRow } from './practice-bank'
+import { SITE_PRACTICE_FILE, buildPracticePromo, buildPracticeView, parsePracticeConfig, parsePracticeQuestions, type PracticeQuestionInput, type PracticeQuestionRow } from './practice-bank'
 
 const SITES_DIR = fileURLToPath(new URL('../../../../apps/web/scripts/sites/', import.meta.url))
 
@@ -61,6 +61,25 @@ describe('konfigurasi latihan', () => {
     expect(configIssues(config([{ ...setA, guide: { ...guide, character: 'naga' } }]))).toContain('character')
     expect(() => parsePracticeConfig(config([setA]), 'lain')).toThrow('untuk site uji, bukan lain')
     expect(configIssues({ ...config([setA]), extra: true })).toContain('extra')
+  })
+})
+
+describe('ajakan latihan (promote)', () => {
+  const promote = { href: '/p/latihan', label: 'Uji pemahamanmu', cta: 'Mulai latihan' }
+
+  it('tanpa promote = null; dengan promote = ringkasan set tanpa soal', () => {
+    expect(buildPracticePromo(parsePracticeConfig(config([setA]), 'uji'))).toBeNull()
+    const promo = buildPracticePromo(parsePracticeConfig({ ...config([setA, setB]), promote }, 'uji'))
+    expect(promo).toEqual({
+      ...promote,
+      sets: [setA, setB].map((s) => ({ key: s.key, code: s.code, title: s.title, guide: { name: guide.name, character: guide.character } })),
+    })
+  })
+
+  it('menolak alamat luar atau relatif-protokol', () => {
+    for (const href of ['https://contoh.id/x', '//contoh.id', 'latihan', '/ada spasi']) {
+      expect(configIssues({ ...config([setA]), promote: { ...promote, href } }), href).toContain('promote.href')
+    }
   })
 })
 

@@ -31,7 +31,17 @@ const hasNav = computed(() => footer.value.length > 0 || shortcuts.value.length 
       <div class="cv-footer__about">
         <p class="cv-footer__name">
           <BrandGlyph class="cv-footer__glyph" />
-          <span>{{ chrome.site.name }}</span>
+          <img
+            v-if="chrome.brand?.wordmark"
+            class="cv-footer__wordmark"
+            :src="chrome.brand.wordmark.light.src"
+            :width="chrome.brand.wordmark.light.width"
+            :height="chrome.brand.wordmark.light.height"
+            :alt="chrome.site.name"
+            loading="lazy"
+            decoding="async"
+          >
+          <span v-else>{{ chrome.site.name }}</span>
         </p>
         <p
           v-if="chrome.site.tagline"

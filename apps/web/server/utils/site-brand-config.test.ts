@@ -70,7 +70,20 @@ describe('view dari brand.json', () => {
       appleTouch: { href: '/media/uji/brand/a.png', width: 180, height: 180, type: 'image/png' },
       themeColor: '#0e2f56',
       manifestHref: '/manifest.webmanifest',
+      wordmark: null,
     })
+  })
+
+  it('wordmark: dua varian berwarna tetap lewat URL media; ikut daftar berkas; berkas asing ditolak', () => {
+    const wordmark = { ink: { file: 'w-ink.svg', width: 723, height: 74 }, light: { file: 'w-light.svg', width: 723, height: 74 } }
+    const withWordmark = parseBrandConfig({ ...base, wordmark }, 'uji')
+    expect(buildBrandView(withWordmark, 'uji').wordmark).toEqual({
+      ink: { src: '/media/uji/brand/w-ink.svg', width: 723, height: 74 },
+      light: { src: '/media/uji/brand/w-light.svg', width: 723, height: 74 },
+    })
+    expect(brandFileNames(withWordmark)).toEqual(['w-ink.svg', 'w-light.svg'])
+    expect(() => parseBrandConfig({ ...base, wordmark: { ink: wordmark.ink } }, 'uji')).toThrow(/wordmark\.light/)
+    expect(() => parseBrandConfig({ ...base, wordmark: { ...wordmark, ink: { ...wordmark.ink, file: '../x.svg' } } }, 'uji')).toThrow(/wordmark\.ink\.file/)
   })
 
   it('manifest: 192, 512, maskable 512; nama dan warna dari data', () => {
@@ -93,6 +106,13 @@ describe('brand.json BeritaKonoha', () => {
     expect(Object.keys(view?.bust ?? {}).sort()).toEqual([...MASCOT_STATES].sort())
     expect(Object.keys(view?.lines ?? {}).sort()).toEqual([...MASCOT_PLACEMENTS].sort())
     for (const line of Object.values(view?.lines ?? {})) expect(line).not.toMatch(/selamat (pagi|siang|sore|malam)|nanti saya/i)
+  })
+
+  it('wordmark dua varian tanpa currentColor (jalan <img>, bukan teks)', () => {
+    const view = buildBrandView(config, 'beritakonoha')
+    expect(view.wordmark?.ink.src).toBe('/media/beritakonoha/brand/wordmark-ink.v1.svg')
+    expect(view.wordmark?.light.src).toBe('/media/beritakonoha/brand/wordmark-light.v1.svg')
+    for (const name of ['wordmark-ink.v1.svg', 'wordmark-light.v1.svg']) expect(readFileSync(new URL(`brand/${name}`, dir), 'utf8')).not.toMatch(/currentColor/i)
   })
 
   it('semua berkas yang dirujuk ada, dan kategori serius tidak tumpang tindih dengan tanpa maskot', () => {

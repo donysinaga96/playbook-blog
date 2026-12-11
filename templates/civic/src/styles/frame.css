@@ -55,6 +55,13 @@
   white-space: nowrap;
 }
 
+.tpl-civic .cv-brand__wordmark {
+  display: block;
+  flex: none;
+  inline-size: auto;
+  block-size: 1.05rem;
+}
+
 .tpl-civic .cv-header__tools {
   display: flex;
   flex: none;
@@ -448,6 +455,12 @@
   height: 32px;
 }
 
+.tpl-civic .cv-footer__wordmark {
+  display: block;
+  inline-size: auto;
+  block-size: 1.3rem;
+}
+
 .tpl-civic .cv-footer__tagline {
   margin: var(--cv-s-2) 0 0;
   font-size: var(--cv-t-small);
@@ -517,6 +530,10 @@
 
   .tpl-civic .cv-brand__name {
     font-size: 1.75rem;
+  }
+
+  .tpl-civic .cv-brand__wordmark {
+    block-size: 1.34rem;
   }
 
   .tpl-civic .cv-header__search {

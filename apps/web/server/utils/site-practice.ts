@@ -3,7 +3,7 @@
 // soal dari tabel practice_questions. Halaman ber-viewKey 'practice' mendapat
 // vm.practice berisi satu sesi soal acak per jenis tes; tanpa file, tanpa
 // soal, atau konfigurasi tidak sah = halaman biasa (dicatat ke log).
-import { PRACTICE_VIEW_KEY, SITE_PRACTICE_FILE, buildPracticeView, createPracticeRepository, parsePracticeConfig, type PracticeConfig } from '@framework/core'
+import { PRACTICE_VIEW_KEY, SITE_PRACTICE_FILE, buildPracticeView, buildPracticePromo, createPracticeRepository, parsePracticeConfig, type PracticeConfig } from '@framework/core'
 import type { PageViewModel } from '@framework/template-kit'
 import { useDatabase } from './database'
 import { log } from './log'
@@ -32,10 +32,23 @@ function loadConfig(siteCode: string): Promise<PracticeConfig | null> {
   return pending
 }
 
-/** Isi vm.practice bila halaman memakai viewKey 'practice'. */
+/**
+ * Isi vm.practice: arena penuh untuk halaman ber-viewKey 'practice'; ajakan
+ * ringkas (tanpa soal, tanpa kueri DB) untuk beranda bila practice.json punya `promote`.
+ */
 export async function attachPractice(vm: PageViewModel, site: { id: string, code: string }, requestId?: string): Promise<void> {
-  if (vm.view !== 'page' || vm.viewKey !== PRACTICE_VIEW_KEY) return
   const context = { id: requestId, site: site.code }
+  if (vm.view === 'home') {
+    try {
+      const promo = await loadConfig(site.code).then((config) => (config ? buildPracticePromo(config) : null))
+      if (promo) vm.practice = promo
+    } catch (error) {
+      cache.delete(site.code)
+      log('error', 'practice promo failed', { ...context, error: error instanceof Error ? error.message : String(error) })
+    }
+    return
+  }
+  if (vm.view !== 'page' || vm.viewKey !== PRACTICE_VIEW_KEY) return
   try {
     const config = await loadConfig(site.code)
     if (!config) return log('warn', 'practice config missing', context)

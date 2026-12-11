@@ -132,3 +132,62 @@ export function checkBust(svg: string): string[] {
 }
 
 export const bustFileName = (state: string) => `bust-${state}.${ASSET_VERSION}.svg`
+
+// ---------------------------------------------------------------------------
+// Wordmark berwarna tetap (D5.4). Master `wordmark.v1.svg` satu path
+// `currentColor`; varian untuk <img> tidak bisa memakai currentColor (hitam bila
+// dimuat sebagai gambar) dan akhiran ".id" berwarna lain, jadi path master
+// dipisah per subpath menurut posisi x: subpath yang mulai di x >= suffixFromX
+// = akhiran. Tidak ada huruf yang digambar ulang atau digeser.
+// ---------------------------------------------------------------------------
+
+export interface WordmarkColors {
+  /** Warna bagian nama. */
+  main: string
+  /** Warna akhiran. */
+  suffix: string
+}
+
+/** Nama berkas varian wordmark: `wordmark-<varian>.<versi>.svg`. */
+export function wordmarkFileName(variant: string): string {
+  return `wordmark-${variant}.${ASSET_VERSION}.svg`
+}
+
+/** Memecah atribut d menjadi subpath (setiap "M" membuka satu subpath). */
+function subpaths(d: string): string[] {
+  return d.match(/M[^M]*/g) ?? []
+}
+
+function minX(subpath: string): number {
+  // Perintah master: M L Q (mutlak), pasangan x y; angka genap = x.
+  const numbers = (subpath.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
+  let min = Infinity
+  for (let i = 0; i < numbers.length; i += 2) min = Math.min(min, numbers[i] ?? Infinity)
+  return min
+}
+
+/** Wordmark master -> SVG dengan dua path berwarna tetap (nama, akhiran). */
+export function buildWordmark(master: string, suffixFromX: number, colors: WordmarkColors): string {
+  const header = /<svg\b[^>]*>/.exec(master)?.[0]
+  const d = /<path\b[^>]*\bd="([^"]+)"/.exec(master)?.[1]
+  const title = /<title>([^<]+)<\/title>/.exec(master)?.[1]
+  if (!header || !d || !title) throw new Error('wordmark master: tidak ada <svg>, <title>, atau <path d>')
+  if (!/^#[0-9a-fA-F]{6}$/.test(colors.main) || !/^#[0-9a-fA-F]{6}$/.test(colors.suffix)) throw new Error('warna wordmark harus #rrggbb')
+  const parts = subpaths(d)
+  const main = parts.filter((part) => minX(part) < suffixFromX).join('')
+  const suffix = parts.filter((part) => minX(part) >= suffixFromX).join('')
+  if (!main || !suffix) throw new Error(`wordmark master: pemisah x=${suffixFromX} tidak membagi huruf`)
+  const open = header.replace(/\s+role="[^"]*"/, '')
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${open.replace('<svg', '<svg role="img"')}\n  <title>${title}</title>\n  <path fill="${colors.main}" d="${main}"/>\n  <path fill="${colors.suffix}" d="${suffix}"/>\n</svg>\n`
+}
+
+/** Pemeriksaan varian: dua path berwarna tetap, tanpa currentColor, teks, atau skrip. */
+export function checkWordmark(svg: string): string[] {
+  const problems: string[] = []
+  if (/currentColor/i.test(svg)) problems.push('memuat currentColor')
+  if (/<text\b|<script\b|<image\b|<style\b/i.test(svg)) problems.push('memuat <text>/<script>/<image>/<style>')
+  if ((svg.match(/<path\b/g) ?? []).length !== 2) problems.push('harus tepat dua <path> (nama, akhiran)')
+  if (!/viewBox="[^"]+"/.test(svg)) problems.push('tanpa viewBox')
+  if (gzipSize(svg) > 4 * 1024) problems.push('gzip melebihi 4 KB')
+  return problems
+}

@@ -12,4 +12,7 @@ export default defineTemplate({
   manifest,
   extends: base,
   layout: () => import('./CivicLayout.vue'),
+  views: {
+    home: () => import('./views/HomeView.vue'),
+  },
 })
