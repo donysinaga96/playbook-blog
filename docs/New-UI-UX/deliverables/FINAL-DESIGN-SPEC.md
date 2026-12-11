@@ -44,6 +44,8 @@
 
 ## 2. Keputusan yang meminta persetujuan pemilik (Hard Gate)
 
+> **DISETUJUI pemilik 2026-12-11: semua default P1–P10** (`04-orchestrator-decisions.md` Ronde 4). Perbaikan D2.13 tetap wajib sebelum aset Bu Galuh dikunci.
+
 Dokumen ini ditulis dengan **default** di kolom kanan. Pemilik cukup menyetujui atau mengganti.
 
 | # | Keputusan | Default di spesifikasi ini |
@@ -240,7 +242,7 @@ Kanonik Mascot R2.1 §2–§3, dengan:
 - **Proporsi terukur ±2,9 kepala** (badan penuh; diukur Critic di render) — angka "2,47–2,56" batal (S5). D1.13 diamandemen oleh D2.14 dengan syarat S3.
 - Gaya: vektor datar bervolume, garis warna lokal, 2 tingkat bayangan; tangan mitten (selaras mentor). Kontur luar boleh tetap gelap; keselarasan dengan mentor dicapai lewat palet, tangan, bingkai, dan **pemisahan penempatan** (S3), bukan proporsi.
 - Larangan IP (Mascot §2.2 + §3.5): tanpa ikat kepala/pelat dahi, tanda dahi, pirang, kuncir dua, haori hijau, rompi berkantong gulungan, topi kerucut, aksara Jepang, simbol daun/spiral; tabung tidak dibesarkan menjadi senjata/alat pemanggil; rambut tetap gelap dominan (tidak beruban penuh).
-- **Brief 3D turunan (masa depan, m12/S6), sisi ditulis relatif penonton sesuai render `a-galuh-bust.png`:** "…dark hair swept back with a side part, **a low side bun on the viewer's left (her right)**, **a single silver sweep running from the part toward the bun** (no streaks at the temples); **bamboo scroll tube carried diagonally on the back, its capped end rising toward the viewer's upper right**…" — sisa brief Mascot §3.6 tetap. Arah cahaya untuk turunan 3D: kiri atas (selaras mentor, m13); aset vektor sekarang tidak diubah.
+- **Brief 3D turunan (masa depan, m12/S6), sisi ditulis relatif penonton sesuai render `a-galuh-bust.png`:** "…dark hair swept back with a side part, **a low side bun on the viewer's left (her right)**, **two tapered silver strands rooted at the front hairline beside the part, combed back and fading into dark hair before the side of the head; plain dark bun with a diagonal navy tie (no silver on the bun, nothing at the temples)** (no streaks at the temples); **bamboo scroll tube carried diagonally on the back, its capped end rising toward the viewer's upper right**…" — sisa brief Mascot §3.6 tetap. Arah cahaya untuk turunan 3D: kiri atas (selaras mentor, m13); aset vektor sekarang tidak diubah.
 - Nama tokoh dicek di PDKI (kelas 9/16/41) sebelum avatar medsos diganti (S6).
 
 ### 9.3 Personality bible

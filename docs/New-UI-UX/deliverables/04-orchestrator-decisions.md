@@ -91,3 +91,18 @@ Item bertanda **[P]** tetap diajukan ke pemilik di Hard Gate dengan *default* di
 | D3.9 | K9 — tag/penulis/arsip | Cukup CSS civic atas markup base. Diterima. |
 | D3.10 | K10 — layar pertama | Diukur di M5. Bila < 4 pintu muat di 320×568, Urusan cepat di < 360 px menjadi 2 baris (4 pintu) + tautan "Semua urusan". |
 | D3.11 | Nomor ADR | ADR baru = **015** (`templates/civic`) dan **016** (jalur aset maskot `brand.json` + `<img>`), karena 013 dipakai MR !2 yang ditahan. |
+
+## Ronde 4 — Persetujuan pemilik di Hard Gate (2026-12-11)
+
+Pemilik proyek: "setuju semua default, lanjut Fase 2". **Hard Gate lulus.**
+
+| # | Keputusan final |
+|---|---|
+| P1 | Maskot **A · Bu Galuh** (D2.13: uban pelipis diperbaiki sebelum aset dikunci) |
+| P2 | Zilla Slab 700 (cadangan PJS 800) |
+| P3 | Dek: "Urusan warga, dijelaskan sampai tuntas." |
+| P4–P5 | Label dan urutan menu tidak berubah |
+| P6 | Strip "Panduan Layanan" dihapus dari beranda |
+| P7 | Perbaikan a11y bersama di `templates/base`; screenshot diff ditunjukkan ke pemilik sebelum merge |
+| P8–P9 | Tidak di Fase 2 |
+| P10 | Guard `multisite-names` mengecualikan `.claude/` (`docs/` sudah dikecualikan) |
