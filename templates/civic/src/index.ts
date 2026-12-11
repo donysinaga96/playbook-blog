@@ -15,5 +15,8 @@ export default defineTemplate({
   views: {
     home: () => import('./views/HomeView.vue'),
     article: () => import('./views/ArticleView.vue'),
+    category: () => import('./views/CategoryView.vue'),
+    search: () => import('./views/SearchView.vue'),
+    'not-found': () => import('./views/NotFoundView.vue'),
   },
 })

@@ -11,7 +11,9 @@ import MascotFigure from './MascotFigure.vue'
 withDefaults(defineProps<{
   entry: MascotSlot | null
   loading?: 'lazy' | 'eager'
-}>(), { loading: 'lazy' })
+  /** Gelar lore di bawah nama; hanya untuk halaman Tentang. */
+  lore?: boolean
+}>(), { loading: 'lazy', lore: false })
 </script>
 
 <template>
@@ -27,6 +29,12 @@ withDefaults(defineProps<{
     <div class="cv-board">
       <p class="cv-board__name">
         {{ entry.name }}
+      </p>
+      <p
+        v-if="lore && entry.lore"
+        class="cv-board__lore"
+      >
+        {{ entry.lore }}
       </p>
       <p class="cv-board__line">
         {{ entry.line }}

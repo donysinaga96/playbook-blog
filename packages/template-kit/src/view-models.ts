@@ -120,6 +120,8 @@ export interface MascotView {
   seriousCategories: string[]
   /** Slug rubrik tanpa maskot sama sekali. */
   noMascotCategories: string[]
+  /** Alamat halaman Tentang yang memuat potret maskot; tidak ada = tanpa potret. */
+  aboutHref?: string | null
 }
 
 export interface BrandIconView {
@@ -413,6 +415,8 @@ export interface CategoryView {
   children: LinkView[]
   articles: ArticleCardView[]
   pagination: PaginationView
+  /** Ajakan latihan soal bila rubrik (atau induknya) terdaftar di data site; tidak ada = tanpa ajakan. */
+  practice?: PracticePromoView
 }
 
 export interface TagView {

@@ -18,10 +18,10 @@ describe('template civic', () => {
     expect(civic.tokens).toBe(civicManifest.tokens)
   })
 
-  it('layout sendiri; view home dan article ditimpa, sisanya dari base', () => {
+  it('layout sendiri; view home, article, category, search, not-found ditimpa, sisanya dari base', () => {
     expect(civic.layout).not.toBe(base.layout)
     for (const name of VIEW_NAMES) {
-      if (name === 'home' || name === 'article') expect(civic.views[name]).not.toBe(base.views[name])
+      if (['home', 'article', 'category', 'search', 'not-found'].includes(name)) expect(civic.views[name]).not.toBe(base.views[name])
       else expect(civic.views[name]).toBe(base.views[name])
     }
   })

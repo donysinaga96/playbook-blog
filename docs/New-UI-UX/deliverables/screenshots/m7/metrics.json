@@ -1,0 +1,296 @@
+{
+ "404.320": {
+  "headings": "122",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-surprised.v1.svg@96"
+  ],
+  "small": [],
+  "status": 404,
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "kategori.320": {
+  "headings": "1233333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "kategori-latihan.320": {
+  "headings": "123333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "kategori-induk.320": {
+  "headings": "12333333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "tag.320": {
+  "headings": "133333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "penulis.320": {
+  "headings": "13333333333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "arsip.320": {
+  "headings": "122222222",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "cari.320": {
+  "headings": "12333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "cari-kosong.320": {
+  "headings": "1222",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-confused.v1.svg@96"
+  ],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "tentang.320": {
+  "headings": "12",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-idle.v1.svg@96"
+  ],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "404.360": {
+  "headings": "122",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-surprised.v1.svg@96"
+  ],
+  "small": [],
+  "status": 404,
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "kategori.360": {
+  "headings": "1233333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "kategori-latihan.360": {
+  "headings": "123333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "kategori-induk.360": {
+  "headings": "12333333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "tag.360": {
+  "headings": "133333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "penulis.360": {
+  "headings": "13333333333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "arsip.360": {
+  "headings": "122222222",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "cari.360": {
+  "headings": "12333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "cari-kosong.360": {
+  "headings": "1222",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-confused.v1.svg@96"
+  ],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "tentang.360": {
+  "headings": "12",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-idle.v1.svg@96"
+  ],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "404.1280": {
+  "headings": "122",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-surprised.v1.svg@144"
+  ],
+  "small": [],
+  "status": 404,
+  "errors": [
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "kategori.1280": {
+  "headings": "1233333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "kategori-latihan.1280": {
+  "headings": "123333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "kategori-induk.1280": {
+  "headings": "12333333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "tag.1280": {
+  "headings": "133333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "penulis.1280": {
+  "headings": "13333333333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "arsip.1280": {
+  "headings": "122222222",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "cari.1280": {
+  "headings": "12333",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "cari-kosong.1280": {
+  "headings": "1222",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-confused.v1.svg@144"
+  ],
+  "small": [],
+  "status": 200,
+  "errors": []
+ },
+ "tentang.1280": {
+  "headings": "12",
+  "overflow": false,
+  "broken": 0,
+  "mascot": [
+   "bust-idle.v1.svg@144"
+  ],
+  "small": [],
+  "status": 200,
+  "errors": []
+ }
+}

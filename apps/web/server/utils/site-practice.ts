@@ -37,18 +37,22 @@ const slugOf = ({ href }: { href: string }): string => href.replace(/[?#].*$/, '
 /**
  * Isi vm.practice: arena penuh untuk halaman ber-viewKey 'practice'; ajakan
  * ringkas (tanpa soal, tanpa kueri DB) untuk beranda bila practice.json punya
- * `promote`, dan untuk artikel yang rubrik atau tagnya terdaftar di sana.
+ * `promote`, untuk artikel yang rubrik atau tagnya terdaftar di sana, dan untuk
+ * halaman rubrik yang terdaftar.
  */
 export async function attachPractice(vm: PageViewModel, site: { id: string, code: string }, requestId?: string): Promise<void> {
   const context = { id: requestId, site: site.code }
-  if (vm.view === 'home' || vm.view === 'article') {
+  if (vm.view === 'home' || vm.view === 'article' || vm.view === 'category') {
     try {
       const config = await loadConfig(site.code)
       if (!config) return
       // Artikel: rubrik beserta induknya (breadcrumb tanpa beranda dan judul) dan tag.
+      // Rubrik: breadcrumb tanpa beranda sudah berisi induk dan rubrik itu sendiri.
       const promo = vm.view === 'home'
         ? buildPracticePromo(config)
-        : buildArticlePracticePromo(config, [...vm.breadcrumb.slice(1, -1), vm.category].map(slugOf), vm.tags.map(slugOf))
+        : vm.view === 'category'
+          ? buildArticlePracticePromo(config, vm.breadcrumb.slice(1).map(slugOf), [])
+          : buildArticlePracticePromo(config, [...vm.breadcrumb.slice(1, -1), vm.category].map(slugOf), vm.tags.map(slugOf))
       if (promo) vm.practice = promo
     } catch (error) {
       cache.delete(site.code)

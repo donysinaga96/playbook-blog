@@ -9,6 +9,7 @@
 // Riwayat versi:
 //   1.0.0  rilis pertama
 //          (M5) beranda: layout bawaan netral (kotak cari + Urusan cepat, sorotan, terbaru)
+//          (M7) view kategori, cari, 404; potret maskot di halaman Tentang
 import baseManifest, { baseOptionsSchema } from '@framework/template-base/manifest'
 import { defineManifest, z } from '@framework/template-kit'
 

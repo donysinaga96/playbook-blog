@@ -1,0 +1,343 @@
+/*
+ * Daftar civic (M7): kategori (tab map), cari, 404, potret Tentang, serta
+ * tag, penulis, arsip, dan halaman statis yang tetap memakai markup base.
+ * Ledger (.cv-row) dan kotak cari (.cv-ask__form) dari home.css.
+ */
+
+.tpl-civic .cv-list__title,
+.tpl-civic .view--tag .listing__title,
+.tpl-civic .view--author .listing__title,
+.tpl-civic .view--archive .listing__title {
+  margin: 0 0 var(--cv-s-3);
+  font: 700 var(--cv-t-h1) / 1.2 var(--f-heading);
+  color: var(--cv-primary);
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .cv-list__lead {
+  max-inline-size: var(--cv-measure);
+  margin: var(--cv-s-3) 0;
+  font-size: var(--cv-t-lead);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-list__heading {
+  margin: var(--cv-s-6) 0 var(--cv-s-3);
+  padding-inline-start: var(--cv-s-3);
+  border-inline-start: 6px solid var(--cv-mark);
+  font: 700 var(--cv-t-h2) / 1.25 var(--f-heading);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tab map: h1 kategori ------------------------------------- */
+
+.tpl-civic .cv-folder {
+  display: flex;
+  border-block-end: 3px solid var(--cv-primary);
+}
+
+/* Potongan miring hanya memakan ruang padding kanan, bukan teks. */
+.tpl-civic .cv-folder__tab {
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--cv-s-2) var(--cv-s-6) var(--cv-s-2) var(--cv-s-4);
+  background: var(--cv-primary);
+  color: var(--cv-on-primary);
+  font: 700 var(--cv-t-h1) / 1.2 var(--f-heading);
+  overflow-wrap: anywhere;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Subkategori dan rubrik: tautan ≥ 44 px ------------------- */
+
+.tpl-civic .cv-list__children,
+.tpl-civic .cv-explore ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cv-s-2);
+  margin: var(--cv-s-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-civic .cv-list__children a,
+.tpl-civic .cv-explore a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cv-tap);
+  padding-inline: var(--cv-s-3);
+  border: 1px solid var(--cv-control);
+  border-radius: var(--cv-r-1);
+  color: var(--cv-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tpl-civic .cv-explore__title,
+.tpl-civic .cv-list h2.cv-doors__label {
+  margin: var(--cv-s-5) 0 var(--cv-s-2);
+  font: 700 var(--cv-t-h3) / 1.3 var(--f-heading);
+  color: var(--cv-ink);
+}
+
+/* ---------- Kartu ajakan latihan ------------------------------------- */
+
+.tpl-civic .cv-drill {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cv-s-3);
+  max-inline-size: var(--cv-measure);
+  margin-block: var(--cv-s-4);
+  padding: var(--cv-s-3);
+  border: 1px solid var(--cv-hairline);
+  border-block-start: 3px solid var(--cv-primary);
+  background: var(--cv-paper);
+}
+
+.tpl-civic .cv-drill__guide {
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: auto;
+}
+
+.tpl-civic .cv-drill__text {
+  min-inline-size: 0;
+}
+
+.tpl-civic .cv-drill__name {
+  margin: 0;
+  font-size: var(--cv-t-small);
+  font-weight: 700;
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-drill__line {
+  margin: 0 0 var(--cv-s-2);
+}
+
+.tpl-civic .cv-drill__cta {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cv-tap);
+  padding-inline: var(--cv-s-4);
+  border-radius: var(--cv-r-1);
+  background: var(--cv-primary);
+  color: var(--cv-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- Paginasi: "Halaman X dari Y" di HP ----------------------- */
+
+.tpl-civic .cv-pagination {
+  justify-content: space-between;
+}
+
+.tpl-civic .cv-pagination__of {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tpl-civic .cv-pagination .pagination__pages {
+  display: none;
+}
+
+.tpl-civic.tpl .pagination__current {
+  background: var(--cv-primary);
+  color: var(--cv-on-primary);
+}
+
+@media (min-width: 48rem) {
+  .tpl-civic .cv-pagination {
+    justify-content: flex-start;
+  }
+
+  .tpl-civic .cv-pagination__of {
+    display: none;
+  }
+
+  .tpl-civic .cv-pagination .pagination__pages {
+    display: flex;
+  }
+}
+
+/* ---------- Cari dan 404 --------------------------------------------- */
+
+.tpl-civic .cv-find {
+  max-inline-size: var(--cv-measure);
+}
+
+.tpl-civic .cv-find__label {
+  display: block;
+  margin-block-end: var(--cv-s-1);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-results__summary {
+  margin: var(--cv-s-4) 0 var(--cv-s-2);
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .cv-results .cv-ledger {
+  margin-block-start: var(--cv-s-3);
+}
+
+.tpl-civic .cv-lost__home a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cv-tap);
+  font-weight: 700;
+}
+
+/* Maskot ukuran besar (bust 96 / 144): cari kosong, 404, Tentang. */
+.tpl-civic .cv-speech--large {
+  max-inline-size: var(--cv-measure);
+}
+
+.tpl-civic .cv-speech--large .cv-mascot {
+  inline-size: 6rem;
+}
+
+.tpl-civic .cv-board__lore {
+  margin: 0 0 var(--cv-s-1);
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+}
+
+/* ---------- Potret di halaman Tentang -------------------------------- */
+
+.tpl-civic .cv-about {
+  margin-block-start: var(--cv-s-6);
+}
+
+.tpl-civic .cv-about__note {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (min-width: 62.5rem) {
+  .tpl-civic .cv-speech--large .cv-mascot {
+    inline-size: 9rem;
+  }
+
+  /* 404: kotak cari dan jalan keluar di kiri, maskot di kolom kanan. */
+  .tpl-civic .cv-lost--mascot {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--cv-s-6);
+    align-items: start;
+  }
+
+  .tpl-civic .cv-lost--mascot .cv-lost__head,
+  .tpl-civic .cv-lost--mascot .cv-lost__ways {
+    grid-column: 1;
+  }
+
+  .tpl-civic .cv-lost__mascot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-block-start: 0;
+  }
+}
+
+/* ---------- Tag, penulis, arsip: markup base bergaya ledger ---------- */
+
+.tpl-civic.tpl .listing__header {
+  margin-block-end: var(--cv-s-4);
+}
+
+.tpl-civic .listing__kicker {
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .listing .article-list {
+  display: block;
+  border-block-start: 3px solid var(--cv-primary);
+}
+
+.tpl-civic .listing .article-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  padding-block: var(--cv-s-3);
+  border-block-end: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .listing .article-card__body {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.tpl-civic .listing .article-card__media {
+  grid-area: 1 / 2;
+  inline-size: 4.5rem;
+  margin-inline-start: var(--cv-s-3);
+}
+
+.tpl-civic .listing .article-card__media img {
+  inline-size: 100%;
+  block-size: auto;
+  /* Menimpa rasio 16/9 dari atribut style SmartImage. */
+  aspect-ratio: 1 !important;
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic .listing .article-card__title {
+  margin: 2px 0 0;
+  font: 700 var(--cv-t-title) / 1.3 var(--f-heading);
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .listing .article-card__excerpt {
+  display: none;
+}
+
+.tpl-civic .listing .article-card__meta {
+  margin: var(--cv-s-1) 0 0;
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+}
+
+@media (min-width: 62.5rem) {
+  .tpl-civic .listing .article-card__media {
+    inline-size: 8rem;
+  }
+}
+
+.tpl-civic .archive__date {
+  border-block-end-color: var(--cv-primary);
+  font-family: var(--f-heading);
+}
+
+.tpl-civic .archive__item {
+  border-block-end-color: var(--cv-hairline);
+}
+
+/* ---------- Halaman statis (arena latihan tidak disentuh) ------------ */
+
+.tpl-civic .view--page:not(.page--practice) {
+  max-inline-size: var(--cv-measure);
+  margin-inline: auto;
+}
+
+.tpl-civic .view--page:not(.page--practice)::before {
+  content: '';
+  display: block;
+  height: 7px;
+  margin-block-end: var(--cv-s-3);
+  background:
+    linear-gradient(var(--cv-primary) 0 0) top / 100% 3px no-repeat,
+    linear-gradient(var(--cv-primary) 0 0) bottom / 100% 1px no-repeat;
+}
+
+.tpl-civic .view--page:not(.page--practice) .page__title {
+  font: 700 var(--cv-t-h1) / 1.2 var(--f-heading);
+  color: var(--cv-primary);
+}
+
+.tpl-civic .cv-about {
+  max-inline-size: var(--cv-measure);
+  margin-inline: auto;
+}

@@ -10,7 +10,9 @@ import { useId } from 'vue'
 withDefaults(defineProps<{
   items: MenuItemView[]
   label?: string
-}>(), { label: 'Urusan cepat' })
+  /** Label sebagai h2 (halaman cari kosong dan 404). */
+  heading?: boolean
+}>(), { label: 'Urusan cepat', heading: false })
 
 const labelId = useId()
 
@@ -25,12 +27,13 @@ function rel(item: MenuItemView): string | undefined {
     class="cv-doors"
     :aria-labelledby="labelId"
   >
-    <p
+    <component
+      :is="heading ? 'h2' : 'p'"
       :id="labelId"
       class="cv-doors__label"
     >
       {{ label }}
-    </p>
+    </component>
     <ul class="cv-doors__list">
       <li
         v-for="(item, index) in items"

@@ -40,6 +40,7 @@
       "arenaBelow": "Belum di atas ambang latihan. Pelajari topik di bawah, lalu coba lagi."
     },
     "seriousCategories": ["bantuan-sosial"],
-    "noMascotCategories": ["berita", "politik-nasional", "politik-daerah"]
+    "noMascotCategories": ["berita", "politik-nasional", "politik-daerah"],
+    "aboutPage": "/p/tentang-kami"
   }
 }

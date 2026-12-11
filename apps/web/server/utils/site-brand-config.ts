@@ -33,6 +33,8 @@ const mascotSchema = z.strictObject({
   lines: z.partialRecord(z.enum(MASCOT_PLACEMENTS), text.max(MAX_LINE_LENGTH)),
   seriousCategories: z.array(slug).default([]),
   noMascotCategories: z.array(slug).default([]),
+  /** Alamat internal halaman Tentang yang memuat potret maskot. */
+  aboutPage: z.string().max(200).regex(/^\/(?!\/)\S+$/, 'alamat internal diawali /').optional(),
 })
 
 const iconsSchema = z.strictObject({
@@ -124,6 +126,7 @@ export function buildMascotView(config: BrandConfig, siteCode: string): MascotVi
     lines,
     seriousCategories: [...mascot.seriousCategories],
     noMascotCategories: [...mascot.noMascotCategories],
+    aboutHref: mascot.aboutPage ?? null,
   }
 }
 

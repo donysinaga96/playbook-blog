@@ -10,6 +10,7 @@ import type { BaseOptions } from '@framework/template-base/manifest'
 import { CHROME_KEY, OPTIONS_KEY } from '@framework/template-base/chrome'
 import type { ChromeView } from '@framework/template-kit'
 import { provide, toRef } from 'vue'
+import AboutMascot from './components/AboutMascot.vue'
 import CivicFooter from './components/CivicFooter.vue'
 import CivicHeader from './components/CivicHeader.vue'
 import type { CivicOptions } from './manifest'
@@ -36,6 +37,10 @@ provide(OPTIONS_KEY, toRef(props, 'options'))
       class="layout__main container"
     >
       <slot />
+      <AboutMascot
+        :chrome="chrome"
+        :options="(options as Partial<CivicOptions>)"
+      />
     </main>
     <CivicFooter
       :chrome="chrome"

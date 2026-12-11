@@ -456,3 +456,14 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - **Tidak dikerjakan:** domain ditulis di daftar sumber (komponen base dipakai apa adanya); iklan 300x600 di kolom kanan (tidak ada posisi iklannya); tautan dalam `#set-…` ke arena (M8); kartu ajakan di kategori CPNS (M7); `renderingRules` di `agent-spec.json` (M10). Pada 320x568 tepi atas Intinya 608 px (di bawah lipatan).
 - **Untuk M10:** `beranda-civic.sql` kini juga mengisi `copy.editorialHref`.
 - **Screenshot:** `screenshots/m6/` (data contoh sintetis, `make-fixtures.py`; gambar sampul gradasi). Pipeline CI belum dijalankan (belum di-push).
+
+---
+
+## 20. Hasil Milestone 7 (2026-12-11)
+
+- **Dikerjakan:** view civic `category` (h1 tab map, subkategori 44 px, ledger, "Halaman X dari Y" di HP), `search` (tanpa total; kosong = papan maskot `confused` + Urusan cepat + rubrik), `not-found` (tanpa path mentah; maskot `surprised`); kartu ajakan latihan di rubrik yang terdaftar (`CategoryView.practice`, tanpa kueri DB); potret `idle` di halaman Tentang lewat `mascot.aboutPage` di `brand.json` -> `MascotView.aboutHref`, dirender `CivicLayout` (view `page` tidak ditimpa); tag, penulis, arsip, dan halaman statis cukup CSS civic (D3.9). D2.10 tidak dikerjakan.
+- **Pengukuran:** `vitest run` penuh 934 lulus, 1 dilewati; `pnpm typecheck` dan `eslint templates tests apps packages` bersih; smoke (tekno, kuliner, konoha/civic) dan gate paralel lulus lokal. CSS publik tetap **115.051 B / 24.076 B gzip** (hash berkas sama; ambang 27.871 B); chunk civic 39.996 B / 7.043 B gzip.
+- **Browser (320, 360, 1280):** tanpa overflow horizontal, tanpa gambar rusak, target ketuk terukur >= 44 px, satu maskot hanya di cari kosong, 404, dan Tentang. Galat konsol hanya status 404 halaman 404 itu sendiri.
+- **Tidak terpenuhi:** tag dan penulis masih loncat h1 -> h3 (markup base tidak diubah agar situs lain 0 diff); tag tanpa breadcrumb dan arsip tanpa gaya paginasi HP "X dari Y" (base); 404 tanpa daftar "Terbaru" (`NotFoundView` tidak membawa artikel); cari tanpa total dan kategori tanpa sorotan (D3.1, sengaja); `PageView.updatedAt` tidak ada.
+- **Untuk M10:** halaman Tentang harus beralamat `/p/tentang-kami`; penafian footer di `beranda-civic.sql` masih "Situs ini bukan situs pemerintah." (spesifikasi menyebut nama situs).
+- **Screenshot:** `screenshots/m7/` (data contoh sintetis; gambar sampul gradasi). Pipeline CI belum dijalankan (belum di-push).
