@@ -1,0 +1,628 @@
+/* Artikel civic (FINAL-DESIGN-SPEC 7.2). */
+
+/* ---------- Kerangka --------------------------------------------------- */
+
+.tpl-civic .cv-article {
+  max-width: var(--cv-measure);
+  margin-inline: auto;
+  font-size: var(--cv-t-body);
+}
+
+.tpl-civic .cv-article__body {
+  min-width: 0;
+}
+
+.tpl-civic .cv-article .breadcrumb {
+  font-size: var(--cv-t-small);
+}
+
+.tpl-civic .cv-article .breadcrumb li + li::before {
+  content: '\203a';
+}
+
+.tpl-civic .cv-article .article__title {
+  margin: 0 0 var(--cv-s-3);
+  font: 700 var(--cv-t-h1) / 1.15 var(--f-heading);
+}
+
+.tpl-civic .cv-article .article__excerpt {
+  margin: 0 0 var(--cv-s-3);
+  font-size: var(--cv-t-lead);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--cv-s-3);
+  margin-bottom: var(--cv-s-4);
+  font-size: var(--cv-t-small);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-meta__author {
+  padding-block: 0.25rem;
+  font-weight: 700;
+}
+
+.tpl-civic .cv-sharenow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cv-tap);
+  margin-inline-start: auto;
+  padding-inline: var(--cv-s-4);
+  border: 2px solid var(--cv-control);
+  border-radius: var(--cv-r-1);
+  color: var(--cv-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tpl-civic .cv-meta .cv-meta__rail {
+  display: none;
+}
+
+/* ---------- Intinya ---------------------------------------------------- */
+
+.tpl-civic .cv-article .facts {
+  border: 1px solid var(--cv-primary);
+}
+
+/* Judul Intinya juga h2 di dalam .prose: batalkan gaya judul bagian. */
+.tpl-civic .cv-article .facts .facts__title {
+  margin: 0;
+  border-top: 0;
+  padding: var(--cv-s-3) var(--cv-s-3) 0;
+  background: var(--cv-sheet);
+  color: var(--cv-ink);
+  font: 700 var(--cv-t-h3) / 1.25 var(--f-heading);
+}
+
+/* Garis ganda di bawah kepala. */
+.tpl-civic .cv-article .facts .facts__title::after {
+  content: '';
+  display: block;
+  height: 7px;
+  margin-top: var(--cv-s-2);
+  background:
+    linear-gradient(var(--cv-primary) 0 0) top / 100% 3px no-repeat,
+    linear-gradient(var(--cv-primary) 0 0) bottom / 100% 1px no-repeat;
+}
+
+.tpl-civic .cv-article .facts__list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tpl-civic .cv-article .facts__list dt {
+  padding-bottom: 0;
+  background: none;
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-article .facts__list dd {
+  padding-top: 0.125rem;
+  border-top: 0;
+}
+
+.tpl-civic .cv-article .facts mark {
+  padding-inline: 0.15em;
+  border-radius: 0;
+  background: linear-gradient(transparent 55%, var(--cv-mark) 55% 92%, transparent 92%);
+  color: inherit;
+}
+
+.tpl-civic .cv-article .facts__source {
+  margin: 0;
+  padding: var(--cv-s-3);
+  border-top: 1px solid var(--cv-hairline);
+  background: var(--cv-paper);
+}
+
+/* ---------- Gambar dan isi --------------------------------------------- */
+
+@media (max-width: 37.4375rem) {
+  .tpl-civic .cv-article .article__image,
+  .tpl-civic .cv-article .prose__figure {
+    margin-inline: calc(-1 * var(--cv-gutter));
+  }
+
+  .tpl-civic .cv-article .article__image img,
+  .tpl-civic .cv-article .prose__figure img {
+    border-radius: 0;
+  }
+
+  .tpl-civic .cv-article figcaption {
+    padding-inline: var(--cv-gutter);
+  }
+}
+
+.tpl-civic .cv-article .prose h2 {
+  margin-top: var(--cv-s-6);
+  padding-top: var(--cv-s-3);
+  border-top: 3px solid var(--cv-primary);
+  font: 700 var(--cv-t-h2) / 1.2 var(--f-heading);
+}
+
+.tpl-civic .cv-article .prose h3 {
+  font: 700 var(--cv-t-h3) / 1.25 var(--f-heading);
+}
+
+.tpl-civic .cv-article .prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--cv-s-4);
+  border-inline-start: 3px solid var(--cv-mark);
+  box-shadow: inset 1px 0 0 var(--cv-ink);
+}
+
+.tpl-civic .cv-article .prose blockquote p {
+  font: 700 1.375rem / 1.35 var(--f-heading);
+}
+
+/* Daftar bernomor = langkah berkarcis (karcis kuning bertakik). */
+.tpl-civic .cv-article .prose ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: cv-step;
+}
+
+.tpl-civic .cv-article .prose ol > li {
+  position: relative;
+  min-height: 2rem;
+  padding: 0.125rem 0 var(--cv-s-3) 3.25rem;
+  counter-increment: cv-step;
+}
+
+.tpl-civic .cv-article .prose ol > li + li {
+  padding-top: var(--cv-s-3);
+  border-top: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .cv-article .prose ol > li::before {
+  content: counter(cv-step);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2rem;
+  background:
+    radial-gradient(circle at 0 50%, transparent 5px, var(--cv-mark) 5.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 5px, var(--cv-mark) 5.5px) right / 51% 100% no-repeat;
+  color: var(--cv-on-mark);
+  font-weight: 700;
+}
+
+.tpl-civic .cv-article .prose ol > li + li::before {
+  inset-block-start: var(--cv-s-3);
+}
+
+/* Lompatan ke bagian tidak tertutup bilah 44 px (WCAG 2.4.11). */
+.tpl-civic .cv-article h2,
+.tpl-civic .cv-article h3,
+.tpl-civic .cv-article h4,
+.tpl-civic .cv-article a,
+.tpl-civic .cv-article button,
+.tpl-civic .cv-article summary,
+.tpl-civic .cv-article input {
+  scroll-margin-top: 3.25rem;
+}
+
+/* ---------- Daftar isi ------------------------------------------------- */
+
+.tpl-civic .cv-toc {
+  margin-block: var(--cv-s-5);
+  padding: var(--cv-s-3) var(--cv-s-4);
+  border-block: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .cv-toc__title {
+  margin: 0 0 var(--cv-s-2);
+  font: 700 var(--cv-t-small) / 1.45 var(--f-body);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-article .article__toc-list,
+.tpl-civic .cv-tocdialog .article__toc-list {
+  padding: 0 0 0 1.25rem;
+  font-size: var(--cv-t-ui);
+}
+
+.tpl-civic .cv-article .article__toc-list a[aria-current] {
+  font-weight: 700;
+  box-shadow: -3px 0 0 var(--cv-primary);
+  padding-inline-start: var(--cv-s-2);
+}
+
+.tpl-civic .cv-toc__more summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--cv-tap);
+  font-weight: 700;
+  color: var(--cv-primary);
+  cursor: pointer;
+}
+
+/* ---------- Panduan serupa, iklan -------------------------------------- */
+
+.tpl-civic .cv-article .related--inline {
+  padding: var(--cv-s-3) var(--cv-s-4);
+  border: 0;
+  border-top: 1px solid var(--cv-ink);
+  border-radius: 0;
+  background: var(--cv-paper);
+}
+
+.tpl-civic .cv-article .related__title {
+  font: 700 var(--cv-t-small) / 1.45 var(--f-body);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-article .related__headline {
+  font-family: var(--f-heading);
+  font-size: var(--cv-t-title);
+}
+
+.tpl-civic .cv-article .ad-slot {
+  padding-inline: var(--cv-s-2);
+  border: 2px dashed var(--cv-control);
+  background: var(--cv-paper);
+}
+
+/* ---------- Langkah berikutnya ----------------------------------------- */
+
+.tpl-civic .cv-next {
+  margin-top: var(--cv-s-7);
+  padding-top: var(--cv-s-4);
+  border-top: 3px solid var(--cv-ink);
+}
+
+.tpl-civic .cv-next__title {
+  margin: 0 0 var(--cv-s-2);
+  font: 700 var(--cv-t-h2) / 1.2 var(--f-heading);
+}
+
+.tpl-civic .cv-next__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-civic .cv-next__item {
+  padding-block: var(--cv-s-3);
+}
+
+.tpl-civic .cv-next__item + .cv-next__item {
+  border-top: 1px solid var(--cv-hairline);
+}
+
+.tpl-civic .cv-next__label {
+  display: block;
+  font-size: var(--cv-t-small);
+  font-weight: 700;
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-next__link,
+.tpl-civic .cv-next__cta,
+.tpl-civic .cv-article__method a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cv-tap);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tpl-civic .cv-next__practice {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--cv-s-3);
+}
+
+.tpl-civic .cv-next__guide {
+  flex: none;
+  width: 3.5rem;
+  height: auto;
+  border-block-end: 2px solid var(--cv-primary);
+}
+
+.tpl-civic .cv-next__body {
+  min-width: 0;
+}
+
+.tpl-civic .cv-next__body > span {
+  display: block;
+}
+
+.tpl-civic .cv-next__mascot {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--cv-s-3);
+  margin-top: var(--cv-s-3);
+}
+
+.tpl-civic .cv-next__mascot .cv-mascot {
+  inline-size: 3.5rem;
+}
+
+.tpl-civic .cv-next__line {
+  flex: 1;
+  margin: 0;
+  font-size: var(--cv-t-ui);
+}
+
+/* Masuk sekali: geser 8 px + opacity (D1.14). Kelas dipasang hanya bila slot di bawah lipatan. */
+.tpl-civic .cv-next__mascot--wait .cv-mascot {
+  opacity: 0;
+}
+
+.tpl-civic .cv-next__mascot--in .cv-mascot {
+  animation: cv-mascot-in var(--cv-dur-medium) var(--cv-ease-out) both;
+}
+
+@keyframes cv-mascot-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Akhir artikel ---------------------------------------------- */
+
+.tpl-civic .cv-article .share {
+  margin-block: var(--cv-s-5);
+}
+
+.tpl-civic .cv-article .article__tags ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0;
+}
+
+.tpl-civic .cv-article .article__tags li + li::before {
+  content: '·';
+  margin-inline: var(--cv-s-2);
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-article .article__tags li {
+  display: flex;
+  align-items: center;
+}
+
+.tpl-civic .cv-article .article__tags a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--cv-tap);
+  min-height: var(--cv-tap);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.tpl-civic .cv-article__rail {
+  display: none;
+}
+
+/* ---------- Bilah bagian ----------------------------------------------- */
+
+.tpl-civic .cv-readbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: var(--cv-tap);
+  background: var(--cv-sheet);
+  border-bottom: 1px solid var(--cv-hairline);
+  box-shadow: var(--cv-e-2);
+  animation: cv-bar-in var(--cv-dur-short) var(--cv-ease-out);
+}
+
+@keyframes cv-bar-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.tpl-civic .cv-readbar[hidden] {
+  display: none;
+}
+
+.tpl-civic .cv-readbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cv-s-3);
+  max-width: 75rem;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--cv-gutter);
+}
+
+.tpl-civic .cv-readbar__current {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--cv-t-small);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tpl-civic .cv-readbar__button {
+  flex: none;
+  min-width: var(--cv-tap);
+  min-height: var(--cv-tap);
+  padding-inline: var(--cv-s-2);
+  border: 0;
+  background: none;
+  color: var(--cv-primary);
+  font: 700 var(--cv-t-ui) / 1 var(--f-body);
+  cursor: pointer;
+}
+
+.tpl-civic .cv-readbar__progress {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--cv-primary);
+  transform-origin: left;
+}
+
+/* Progres mengikuti gulir (dikendalikan pembaca), jadi tetap saat reduced-motion. */
+@supports (animation-timeline: scroll()) {
+  .tpl-civic .cv-readbar .cv-readbar__progress {
+    display: block;
+    animation: cv-progress linear both !important;
+    animation-timeline: scroll(root) !important;
+  }
+}
+
+@keyframes cv-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tpl-civic .cv-tocdialog {
+  position: fixed;
+  inset: var(--cv-tap) 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: 70vh;
+  margin: 0;
+  padding: 0 var(--cv-gutter) var(--cv-s-4);
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cv-sheet);
+  color: var(--cv-ink);
+  box-shadow: var(--cv-e-2);
+}
+
+.tpl-civic .cv-tocdialog[open] {
+  animation: cv-drawer-in var(--cv-dur-short) var(--cv-ease-out);
+}
+
+.tpl-civic .cv-tocdialog::backdrop {
+  background: rgb(15 23 42 / 0.45);
+}
+
+.tpl-civic .cv-tocdialog__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tpl-civic .cv-tocdialog__title {
+  margin: 0;
+  font: 700 var(--cv-t-h3) / 1.25 var(--f-heading);
+}
+
+/* ---------- Desktop ---------------------------------------------------- */
+
+@media (min-width: 62.5rem) {
+  .tpl-civic .cv-article {
+    display: grid;
+    grid-template-columns: minmax(8rem, 9.375rem) minmax(0, var(--cv-measure)) minmax(12rem, 16.5rem);
+    grid-template-rows: auto auto auto 1fr;
+    justify-content: center;
+    column-gap: var(--cv-s-5);
+    max-width: none;
+  }
+
+  .tpl-civic .cv-article__crumb,
+  .tpl-civic .cv-article__title {
+    grid-column: 1 / -1;
+  }
+
+  /* Judul melebar melewati kolom baca (satu-satunya pelanggaran grid). */
+  .tpl-civic .cv-article .article__title {
+    max-width: 60rem;
+  }
+
+  .tpl-civic .cv-article__excerpt {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .tpl-civic .cv-article__body {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .tpl-civic .cv-article__meta {
+    grid-column: 1;
+    grid-row: 3 / -1;
+  }
+
+  .tpl-civic .cv-article__rail {
+    display: block;
+    grid-column: 3;
+    grid-row: 3 / -1;
+  }
+
+  .tpl-civic .cv-meta,
+  .tpl-civic .cv-rail {
+    position: sticky;
+    top: 4rem;
+  }
+
+  .tpl-civic .cv-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: var(--cv-s-1);
+  }
+
+  .tpl-civic .cv-meta .cv-meta__share {
+    display: none;
+  }
+
+  .tpl-civic .cv-meta .cv-meta__rail {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin-block: var(--cv-s-3) 0;
+    padding-top: var(--cv-s-3);
+    border-top: 1px solid var(--cv-hairline);
+  }
+
+  .tpl-civic .cv-meta .cv-meta__rail .share__button {
+    flex: none;
+    max-width: none;
+  }
+
+  .tpl-civic .cv-article .cv-toc {
+    display: none;
+  }
+
+  .tpl-civic .cv-rail .article__toc-list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .tpl-civic .cv-next__guide,
+  .tpl-civic .cv-next__mascot .cv-mascot {
+    inline-size: 4.5rem;
+  }
+
+  /* Bilah desktop: nama bagian + progres; daftar isi sudah di kolom kanan. */
+  .tpl-civic .cv-readbar__button {
+    visibility: hidden;
+  }
+
+  .tpl-civic .cv-tocdialog .cv-readbar__button {
+    visibility: visible;
+  }
+}

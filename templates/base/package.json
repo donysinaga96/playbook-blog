@@ -10,6 +10,7 @@
     "./TemplateLayout.vue": "./src/TemplateLayout.vue",
     "./chrome": "./src/chrome.ts",
     "./mascot": "./src/mascot.ts",
+    "./article": "./src/article.ts",
     "./guide-portraits": "./src/components/practice/guide-portraits.ts",
     "./components/*": "./src/components/*",
     "./sections/*": "./src/sections/*",

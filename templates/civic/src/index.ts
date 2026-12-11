@@ -14,5 +14,6 @@ export default defineTemplate({
   layout: () => import('./CivicLayout.vue'),
   views: {
     home: () => import('./views/HomeView.vue'),
+    article: () => import('./views/ArticleView.vue'),
   },
 })

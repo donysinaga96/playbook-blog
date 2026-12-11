@@ -36,7 +36,10 @@
     "href": "/p/latihan-cpns",
     "label": "Uji pemahaman Anda: pilih jenis tes, lalu berlatih bersama pemandu. Ini latihan, bukan ujian resmi.",
     "cta": "Mulai latihan",
-    "eyebrow": "Akademi"
+    "eyebrow": "Akademi",
+    "categories": ["cpns"],
+    "tags": ["skd", "twk", "tiu", "tkp", "skb"],
+    "setByTag": { "twk": "twk", "tiu": "tiu", "tkp": "tkp", "skb": "skb" }
   },
   "sets": [
     {

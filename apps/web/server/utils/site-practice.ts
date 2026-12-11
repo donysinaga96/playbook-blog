@@ -3,7 +3,7 @@
 // soal dari tabel practice_questions. Halaman ber-viewKey 'practice' mendapat
 // vm.practice berisi satu sesi soal acak per jenis tes; tanpa file, tanpa
 // soal, atau konfigurasi tidak sah = halaman biasa (dicatat ke log).
-import { PRACTICE_VIEW_KEY, SITE_PRACTICE_FILE, buildPracticeView, buildPracticePromo, createPracticeRepository, parsePracticeConfig, type PracticeConfig } from '@framework/core'
+import { PRACTICE_VIEW_KEY, SITE_PRACTICE_FILE, buildArticlePracticePromo, buildPracticeView, buildPracticePromo, createPracticeRepository, parsePracticeConfig, type PracticeConfig } from '@framework/core'
 import type { PageViewModel } from '@framework/template-kit'
 import { useDatabase } from './database'
 import { log } from './log'
@@ -32,15 +32,23 @@ function loadConfig(siteCode: string): Promise<PracticeConfig | null> {
   return pending
 }
 
+const slugOf = ({ href }: { href: string }): string => href.replace(/[?#].*$/, '').replace(/\/$/, '').split('/').pop() ?? ''
+
 /**
  * Isi vm.practice: arena penuh untuk halaman ber-viewKey 'practice'; ajakan
- * ringkas (tanpa soal, tanpa kueri DB) untuk beranda bila practice.json punya `promote`.
+ * ringkas (tanpa soal, tanpa kueri DB) untuk beranda bila practice.json punya
+ * `promote`, dan untuk artikel yang rubrik atau tagnya terdaftar di sana.
  */
 export async function attachPractice(vm: PageViewModel, site: { id: string, code: string }, requestId?: string): Promise<void> {
   const context = { id: requestId, site: site.code }
-  if (vm.view === 'home') {
+  if (vm.view === 'home' || vm.view === 'article') {
     try {
-      const promo = await loadConfig(site.code).then((config) => (config ? buildPracticePromo(config) : null))
+      const config = await loadConfig(site.code)
+      if (!config) return
+      // Artikel: rubrik beserta induknya (breadcrumb tanpa beranda dan judul) dan tag.
+      const promo = vm.view === 'home'
+        ? buildPracticePromo(config)
+        : buildArticlePracticePromo(config, [...vm.breadcrumb.slice(1, -1), vm.category].map(slugOf), vm.tags.map(slugOf))
       if (promo) vm.practice = promo
     } catch (error) {
       cache.delete(site.code)

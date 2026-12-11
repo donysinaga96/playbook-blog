@@ -28,7 +28,7 @@ BEGIN;
 
 INSERT INTO site_themes (site_id, template_key, template_version, tokens, options, layouts, is_active)
 SELECT s.id, 'civic', '1.0.0', '{}'::jsonb,
-       '{"copy": {"disclaimer": "Situs ini bukan situs pemerintah.", "homeDek": "Urusan warga, dijelaskan sampai tuntas."}}'::jsonb,
+       '{"copy": {"disclaimer": "Situs ini bukan situs pemerintah.", "homeDek": "Urusan warga, dijelaskan sampai tuntas.", "editorialHref": "/p/pedoman-media-siber"}}'::jsonb,
        jsonb_build_object('home', $layout$[{"type": "search-box", "props": {"title": "Mau mengurus apa hari ini?"}}, {"type": "hero", "props": {"source": "featured", "limit": 1}}, {"type": "guide-list", "props": {"title": "Panduan pilihan redaksi", "tagSlug": "urusan-populer", "limit": 5}}, {"type": "practice-callout", "props": {"title": "Latihan soal CPNS", "categorySlug": "cpns"}}, {"type": "latest-grid", "props": {"title": "Terbaru", "limit": 6}}, {"type": "category-strip", "props": {"title": "Bantuan sosial", "categorySlug": "bantuan-sosial", "limit": 4}}, {"type": "category-strip", "props": {"title": "Berita", "categorySlug": "berita", "limit": 5}}]$layout$::jsonb),
        false
 FROM sites s

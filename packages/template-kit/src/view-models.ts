@@ -320,6 +320,12 @@ export interface ArticleView {
    * sebagai "Baca juga". Kosong = tidak ditampilkan.
    */
   related: ArticleCardView[]
+  /**
+   * Ajakan latihan soal untuk artikel yang rubrik atau tag-nya didaftarkan di
+   * data site (practice.json `promote`); `sets` berisi satu set yang paling
+   * cocok. Tidak ada = tanpa ajakan.
+   */
+  practice?: PracticePromoView
 }
 
 export interface PageView {

@@ -70,6 +70,11 @@ const promoteSchema = z.strictObject({
   label: text.max(120),
   cta: text.max(40),
   eyebrow: text.max(30).optional(),
+  /** Artikel mana yang mendapat ajakan: slug rubrik (termasuk induknya) atau tag. */
+  categories: z.array(text).default([]),
+  tags: z.array(text).default([]),
+  /** Slug tag ke key set yang pemandunya ditampilkan; tanpa cocok = set pertama. */
+  setByTag: z.record(z.string(), text).default({}),
 })
 
 const configSchema = z.strictObject({
@@ -214,4 +219,19 @@ export function buildPracticePromo(config: PracticeConfig): PracticePromoView | 
     ...(promote.eyebrow ? { eyebrow: promote.eyebrow } : {}),
     sets: config.sets.map((set) => ({ key: set.key, code: set.code, title: set.title, guide: { name: set.guide.name, character: set.guide.character } })),
   }
+}
+
+/**
+ * Ajakan latihan di akhir artikel: hanya bila rubrik atau tag artikel
+ * didaftarkan di `promote`; berisi satu set (menurut tag, selain itu yang pertama).
+ */
+export function buildArticlePracticePromo(config: PracticeConfig, categorySlugs: string[], tagSlugs: string[]): PracticePromoView | null {
+  const { promote } = config
+  const promo = buildPracticePromo(config)
+  if (!promote || !promo) return null
+  const matches = categorySlugs.some((slug) => promote.categories.includes(slug)) || tagSlugs.some((slug) => promote.tags.includes(slug))
+  if (!matches) return null
+  const key = tagSlugs.map((slug) => promote.setByTag[slug]).find((value) => value !== undefined)
+  const set = promo.sets.find((candidate) => candidate.key === key) ?? promo.sets[0]
+  return { ...promo, sets: set ? [set] : [] }
 }

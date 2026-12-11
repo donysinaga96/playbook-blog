@@ -22,6 +22,10 @@ export const civicOptionsSchema = baseOptionsSchema.extend({
       title: 'Kalimat pembuka beranda',
       description: 'Satu kalimat di bawah judul beranda; usahakan dua baris di HP',
     }),
+    editorialHref: z.string().trim().max(200).regex(/^(\/(?!\/)\S*)?$/).meta({
+      title: 'Halaman cara kami menulis',
+      description: 'Alamat internal halaman pedoman redaksi, ditautkan di bawah artikel. Kosong = tanpa tautan',
+    }),
   }).meta({ title: 'Teks khas site' }),
 })
 
@@ -59,6 +63,7 @@ export default defineManifest({
       copy: {
         disclaimer: 'Situs ini bukan situs pemerintah.',
         homeDek: 'Urusan warga, dijelaskan sampai tuntas.',
+        editorialHref: '',
       },
     },
   },

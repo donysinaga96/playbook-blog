@@ -1,0 +1,619 @@
+{
+ "panduan.320": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 353,
+  "facts": 608,
+  "mascot": [
+   "bust-teaching.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot cv-next__mascot--wait",
+  "barHidden": true,
+  "small": [],
+  "mascotAfter": "cv-next__mascot cv-next__mascot--in",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Dokumen yang disiapkan",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 52
+  },
+  "status": 200,
+  "errors": []
+ },
+ "serius.320": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 281,
+  "facts": 507,
+  "mascot": [
+   "bust-serious.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot",
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Langkah mengecek",
+    24
+   ],
+   [
+    "A",
+    "Bila nama tidak ditemuka",
+    24
+   ],
+   [
+    "A",
+    "Waspada tautan palsu",
+    24
+   ],
+   [
+    "A",
+    "Sanggahan data",
+    24
+   ]
+  ],
+  "mascotAfter": "cv-next__mascot",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Langkah mengecek",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "tanpa-maskot.320": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 313,
+  "facts": -1,
+  "mascot": [],
+  "guide": 0,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Apa yang berubah untuk w",
+    24
+   ],
+   [
+    "A",
+    "Tahap berikutnya",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Tahap berikutnya",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 52
+  },
+  "status": 200,
+  "errors": []
+ },
+ "cpns.320": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 313,
+  "facts": 563,
+  "mascot": [],
+  "guide": 1,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Berkas utama",
+    24
+   ],
+   [
+    "A",
+    "Periksa sebelum mengungg",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Berkas utama",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "panduan.360": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 321,
+  "facts": 576,
+  "mascot": [
+   "bust-teaching.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot cv-next__mascot--wait",
+  "barHidden": true,
+  "small": [],
+  "mascotAfter": "cv-next__mascot cv-next__mascot--in",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Dokumen yang disiapkan",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 52
+  },
+  "status": 200,
+  "errors": []
+ },
+ "serius.360": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 281,
+  "facts": 507,
+  "mascot": [
+   "bust-serious.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot",
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Langkah mengecek",
+    24
+   ],
+   [
+    "A",
+    "Bila nama tidak ditemuka",
+    24
+   ],
+   [
+    "A",
+    "Waspada tautan palsu",
+    24
+   ],
+   [
+    "A",
+    "Sanggahan data",
+    24
+   ]
+  ],
+  "mascotAfter": "cv-next__mascot",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Langkah mengecek",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "tanpa-maskot.360": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 281,
+  "facts": -1,
+  "mascot": [],
+  "guide": 0,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Apa yang berubah untuk w",
+    24
+   ],
+   [
+    "A",
+    "Tahap berikutnya",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Tahap berikutnya",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "cpns.360": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 313,
+  "facts": 563,
+  "mascot": [],
+  "guide": 1,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Berkas utama",
+    24
+   ],
+   [
+    "A",
+    "Periksa sebelum mengungg",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Berkas utama",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "panduan.768": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 299,
+  "facts": 443,
+  "mascot": [
+   "bust-teaching.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot cv-next__mascot--wait",
+  "barHidden": true,
+  "small": [],
+  "mascotAfter": "cv-next__mascot cv-next__mascot--in",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Dokumen yang disiapkan",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "serius.768": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 267,
+  "facts": 411,
+  "mascot": [
+   "bust-serious.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot",
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Langkah mengecek",
+    24
+   ],
+   [
+    "A",
+    "Bila nama tidak ditemuka",
+    24
+   ],
+   [
+    "A",
+    "Waspada tautan palsu",
+    24
+   ],
+   [
+    "A",
+    "Sanggahan data",
+    24
+   ]
+  ],
+  "mascotAfter": "cv-next__mascot",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Langkah mengecek",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "tanpa-maskot.768": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 267,
+  "facts": -1,
+  "mascot": [],
+  "guide": 0,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Apa yang berubah untuk w",
+    24
+   ],
+   [
+    "A",
+    "Tahap berikutnya",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Tahap berikutnya",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 52
+  },
+  "status": 200,
+  "errors": []
+ },
+ "cpns.768": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 267,
+  "facts": 443,
+  "mascot": [],
+  "guide": 1,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Berkas utama",
+    24
+   ],
+   [
+    "A",
+    "Periksa sebelum mengungg",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Berkas utama",
+   "progress": "block"
+  },
+  "dialogFocus": "cv-tocdialog__title",
+  "focusReturn": "cv-readbar__button",
+  "jump": {
+   "open": false,
+   "top": 53
+  },
+  "status": 200,
+  "errors": []
+ },
+ "panduan.1280": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 318,
+  "facts": 406,
+  "mascot": [
+   "bust-teaching.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot cv-next__mascot--wait",
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Dokumen yang disiapkan",
+    24
+   ],
+   [
+    "A",
+    "Langkah mengurus",
+    24
+   ],
+   [
+    "A",
+    "Jika data tidak cocok",
+    24
+   ],
+   [
+    "A",
+    "Memperpanjang SKCK",
+    24
+   ]
+  ],
+  "mascotAfter": "cv-next__mascot cv-next__mascot--in",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Dokumen yang disiapkan",
+   "progress": "block"
+  },
+  "status": 200,
+  "errors": []
+ },
+ "serius.1280": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 318,
+  "facts": 406,
+  "mascot": [
+   "bust-serious.v1.svg"
+  ],
+  "guide": 0,
+  "mascotClass": "cv-next__mascot",
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Langkah mengecek",
+    24
+   ],
+   [
+    "A",
+    "Bila nama tidak ditemuka",
+    24
+   ],
+   [
+    "A",
+    "Waspada tautan palsu",
+    24
+   ],
+   [
+    "A",
+    "Sanggahan data",
+    24
+   ]
+  ],
+  "mascotAfter": "cv-next__mascot",
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Langkah mengecek",
+   "progress": "block"
+  },
+  "status": 200,
+  "errors": []
+ },
+ "tanpa-maskot.1280": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 318,
+  "facts": -1,
+  "mascot": [],
+  "guide": 0,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Apa yang berubah untuk w",
+    24
+   ],
+   [
+    "A",
+    "Tahap berikutnya",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Tahap berikutnya",
+   "progress": "block"
+  },
+  "status": 200,
+  "errors": []
+ },
+ "cpns.1280": {
+  "h1": 1,
+  "overflow": false,
+  "h1Bottom": 318,
+  "facts": 406,
+  "mascot": [],
+  "guide": 1,
+  "mascotClass": null,
+  "barHidden": true,
+  "small": [
+   [
+    "A",
+    "Berkas utama",
+    24
+   ],
+   [
+    "A",
+    "Periksa sebelum mengungg",
+    24
+   ]
+  ],
+  "mascotAfter": null,
+  "broken": 0,
+  "bar": {
+   "hidden": false,
+   "h": 44,
+   "current": "Berkas utama",
+   "progress": "block"
+  },
+  "status": 200,
+  "errors": []
+ }
+}

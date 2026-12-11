@@ -445,3 +445,14 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - **Dapur/Tekno:** dibanding `screenshots/m2`, beda hanya daftar isi Dapur 1280 (sudah dari M3); selisih gambar lazy pada tangkapan artikel adalah waktu muat.
 - **Screenshot:** `screenshots/m5/` (data contoh sintetis dari `make-fixtures.mjs`; gambar sampul gradasi, bukan foto). Pipeline CI belum dijalankan (belum di-push).
 
+---
+
+## 19. Hasil Milestone 6 (2026-12-11)
+
+- **Dikerjakan:** `ArticleView` civic (urutan HP, Intinya bergaris ganda, karcis untuk daftar bernomor, "Di artikel ini" >6 bagian di `<details>`, bilah bagian 44 px + progres `scroll()` + `<dialog>`, satu tombol Bagikan, salin tautan berlabel `role="status"`, "Langkah berikutnya", kolom meta dan daftar isi di desktop); `ArticleView.practice` + `promote.categories/tags/setByTag` (A9, tanpa kueri DB); opsi `copy.editorialHref` ("Cara kami menulis"); urutan render dipindah ke `templates/base/src/article.ts` (markup base identik, diperiksa).
+- **Penyimpangan dari spesifikasi:** animasi masuk maskot memakai `IntersectionObserver` + keyframes 260 ms, bukan `animation-timeline: view()` (timeline gulir tidak bisa "sekali" dan tidak punya durasi). Hanya state `teaching`; `serious` diam. Rubrik tanpa/serius dihitung dari rubrik artikel beserta induknya.
+- **Pengukuran:** `vitest run` penuh 926 lulus, 1 dilewati; `pnpm typecheck` lulus; `pnpm lint` hanya gagal di `.github/modernize/`; smoke dan gate paralel lulus lokal. CSS publik tetap **115.051 B / 24.076 B gzip**. Dapur/Tekno dibanding `screenshots/m2`: beda hanya daftar isi (sudah dari M3) dan gambar lazy yang belum termuat saat ditangkap.
+- **Browser (320, 360x640, 768, 1280):** 1 h1, tanpa overflow, tanpa gambar rusak, tanpa galat konsol; tepi atas Intinya 576 px (panduan, 360x640); daftar isi 44 px hanya `pointer: coarse` (fine 24 px); reduced-motion dan tanpa JS: maskot tampil diam.
+- **Tidak dikerjakan:** domain ditulis di daftar sumber (komponen base dipakai apa adanya); iklan 300x600 di kolom kanan (tidak ada posisi iklannya); tautan dalam `#set-…` ke arena (M8); kartu ajakan di kategori CPNS (M7); `renderingRules` di `agent-spec.json` (M10). Pada 320x568 tepi atas Intinya 608 px (di bawah lipatan).
+- **Untuk M10:** `beranda-civic.sql` kini juga mengisi `copy.editorialHref`.
+- **Screenshot:** `screenshots/m6/` (data contoh sintetis, `make-fixtures.py`; gambar sampul gradasi). Pipeline CI belum dijalankan (belum di-push).

@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { SITE_PRACTICE_FILE, buildPracticePromo, buildPracticeView, parsePracticeConfig, parsePracticeQuestions, type PracticeQuestionInput, type PracticeQuestionRow } from './practice-bank'
+import { SITE_PRACTICE_FILE, buildArticlePracticePromo, buildPracticePromo, buildPracticeView, parsePracticeConfig, parsePracticeQuestions, type PracticeQuestionInput, type PracticeQuestionRow } from './practice-bank'
 
 const SITES_DIR = fileURLToPath(new URL('../../../../apps/web/scripts/sites/', import.meta.url))
 
@@ -61,6 +61,18 @@ describe('konfigurasi latihan', () => {
     expect(configIssues(config([{ ...setA, guide: { ...guide, character: 'naga' } }]))).toContain('character')
     expect(() => parsePracticeConfig(config([setA]), 'lain')).toThrow('untuk site uji, bukan lain')
     expect(configIssues({ ...config([setA]), extra: true })).toContain('extra')
+  })
+})
+
+describe('ajakan latihan di artikel', () => {
+  const promote = { href: '/p/latihan', label: 'Uji', cta: 'Mulai', categories: ['ujian'], tags: ['tag-b'], setByTag: { 'tag-b': setB.key } }
+  const parsed = parsePracticeConfig({ ...config([setA, setB]), promote }, 'uji')
+
+  it('hanya rubrik atau tag terdaftar; set menurut tag, selain itu yang pertama', () => {
+    expect(buildArticlePracticePromo(parsed, ['lain'], ['lain'])).toBeNull()
+    expect(buildArticlePracticePromo(parsed, ['ujian'], [])?.sets.map((s) => s.key)).toEqual([setA.key])
+    expect(buildArticlePracticePromo(parsed, [], ['tag-b'])?.sets.map((s) => s.key)).toEqual([setB.key])
+    expect(buildArticlePracticePromo(parsePracticeConfig(config([setA]), 'uji'), ['ujian'], [])).toBeNull()
   })
 })
 
