@@ -397,3 +397,13 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - **Admin menu:** `GET /api/admin/sites/{id}/menus` memberi lokasi menurut template aktif; baris menu `shortcuts` yang belum ada dibuat saat item pertama disimpan (`editor.ensureMenu`).
 - **Catatan untuk M10:** tab "Urusan cepat" baru muncul setelah `civic` aktif, jadi langkah (3) (isi menu `shortcuts`) dikerjakan sesudah langkah (6), atau barisnya diisi lewat SQL di VPS sebelum aktivasi.
 - Admin Tema di semua site kini menawarkan template "Civic" (belum bertampilan) dan tipe section `practice-callout`. Jangan diaktifkan sebelum M10.
+
+---
+
+## 15. Hasil Milestone 2 (2026-12-11)
+
+- P7 diterapkan di `templates/base` (ketiga site): target 44 px (paginasi, subkategori, daftar isi, footer, tag), cincin fokus 3 px `:focus-visible`, 404 tanpa path mentah dengan tautan `homeHref`. Ditambah reduced-motion global (C-9) dan h2 tersembunyi di kategori (C-13). C-8 tidak perlu perubahan: dua `<nav>` laci sudah berlabel "Rubrik" dan "Menu utama". P8 dan P9 tidak dikerjakan; C-17 sudah dihapus (D3).
+- `vitest run` 836 lulus, 1 dilewati; `pnpm typecheck` lulus; `eslint templates` bersih. Pipeline CI belum dijalankan (belum di-push).
+- CSS publik: 112.629 B / 23.910 B gzip (+135 B dari baseline; ambang 27.871 B).
+- Browser (Dapur + Tekno, 360 dan 1280): target terukur semua ≥ 44 px; cincin muncul saat Tab, tidak saat klik. Pengecualian: `iframe` video sematan tidak mendapat cincin.
+- Bukti untuk pemilik **sebelum merge**: `screenshots/m2-sebelum-sesudah.png`; screenshot penuh di `screenshots/m2/`. Persetujuan tampilan: **belum dicatat**.

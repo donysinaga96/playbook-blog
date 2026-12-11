@@ -34,6 +34,12 @@ defineProps<{ vm: CategoryView }>()
         </li>
       </ul>
     </header>
+    <h2
+      v-if="vm.articles.length > 0"
+      class="visually-hidden"
+    >
+      Terbaru di {{ vm.name }}
+    </h2>
     <ArticleList
       :articles="vm.articles"
       empty-text="Belum ada artikel di kategori ini."

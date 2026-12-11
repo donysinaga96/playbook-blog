@@ -28,6 +28,25 @@ describe('template base: view', () => {
     expect(html).toContain(`view--${name}`)
   })
 
+  it('kategori: urutan judul h1 lalu h2 tersembunyi sebelum kartu h3', async () => {
+    const html = await render(await load(base.views.category), { vm: views.category })
+    expect(html).toMatch(/<h1[\s\S]*<h2 class="visually-hidden">\s*Terbaru di [\s\S]*<h3/)
+  })
+
+  it('404: tanpa path mentah; tautan beranda memakai homeHref site', async () => {
+    const view = await load(base.views['not-found'])
+    const html = await render(view, { vm: views['not-found'] })
+    expect(html).not.toContain('/tidak-ada')
+    expect(html).not.toContain('<code>')
+    expect(html).toContain('<a href="/">Kembali ke beranda</a>')
+    const inLayout = await render(
+      await load(base.layout),
+      { chrome: { ...chrome, site: { ...chrome.site, homeHref: '/mulai' } }, options: baseOptionDefaults },
+      () => h(view, { vm: views['not-found'] }),
+    )
+    expect(inLayout).toContain('<a href="/mulai">Kembali ke beranda</a>')
+  })
+
   it('home: kartu utama, daftar terbaru, tautan indeks + keterangan dari kosakata site (tanpa pagination)', async () => {
     const html = await render(await load(base.views.home), { vm: views.home })
     expect(html).toContain('article-card--lead')

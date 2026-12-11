@@ -1,0 +1,354 @@
+{
+  "baseline-dapur/404.360": {
+    "path": "/tidak-ada-xyz",
+    "status": 404,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "baseline-dapur/beranda.360": {
+    "path": "/",
+    "status": 200,
+    "h1": 0,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/kategori.360": {
+    "path": "/category/resep",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/kategori-hal2.360": {
+    "path": "/category/resep?page=2",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/artikel.360": {
+    "path": "/sumatera/saksang-khas-batak",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/tag.360": {
+    "path": "/tag/pedas",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/cari.360": {
+    "path": "/search?q=catatan",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/fokus-menu.360": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 57,
+    "height": 48
+  },
+  "baseline-dapur/fokus-tombol.360": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 63,
+    "height": 48
+  },
+  "baseline-dapur/fokus-paginasi.360": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 44,
+    "height": 44
+  },
+  "baseline-dapur/fokus-tag.360": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 68,
+    "height": 44
+  },
+  "baseline-dapur/fokus-footer.360": {
+    "found": true,
+    "outline": "solid 3px rgb(255, 201, 60)",
+    "width": 45,
+    "height": 44
+  },
+  "baseline-dapur/404.1280": {
+    "path": "/tidak-ada-xyz",
+    "status": 404,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "baseline-dapur/beranda.1280": {
+    "path": "/",
+    "status": 200,
+    "h1": 0,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/kategori.1280": {
+    "path": "/category/resep",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/kategori-hal2.1280": {
+    "path": "/category/resep?page=2",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/artikel.1280": {
+    "path": "/sumatera/saksang-khas-batak",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/tag.1280": {
+    "path": "/tag/pedas",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/cari.1280": {
+    "path": "/search?q=catatan",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-dapur/fokus-menu.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 57,
+    "height": 48
+  },
+  "baseline-dapur/fokus-tombol.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 63,
+    "height": 48
+  },
+  "baseline-dapur/fokus-paginasi.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 44,
+    "height": 44
+  },
+  "baseline-dapur/fokus-tag.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(179, 38, 30)",
+    "width": 68,
+    "height": 44
+  },
+  "baseline-dapur/fokus-footer.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(255, 201, 60)",
+    "width": 45,
+    "height": 44
+  },
+  "baseline-tekno/404.360": {
+    "path": "/tidak-ada-xyz",
+    "status": 404,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "baseline-tekno/beranda.360": {
+    "path": "/",
+    "status": 200,
+    "h1": 0,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/kategori.360": {
+    "path": "/category/gadget",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/kategori-hal2.360": {
+    "path": "/category/gadget?page=2",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/artikel.360": {
+    "path": "/review/ponsel-lipat-makin-murah",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/tag.360": {
+    "path": "/tag/android",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/cari.360": {
+    "path": "/search?q=catatan",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/fokus-menu.360": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 69,
+    "height": 41
+  },
+  "baseline-tekno/fokus-tombol.360": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 67,
+    "height": 48
+  },
+  "baseline-tekno/fokus-paginasi.360": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 44,
+    "height": 44
+  },
+  "baseline-tekno/fokus-tag.360": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 74,
+    "height": 44
+  },
+  "baseline-tekno/fokus-footer.360": {
+    "found": true,
+    "outline": "solid 3px rgb(255, 255, 255)",
+    "width": 108,
+    "height": 44
+  },
+  "baseline-tekno/404.1280": {
+    "path": "/tidak-ada-xyz",
+    "status": 404,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "baseline-tekno/beranda.1280": {
+    "path": "/",
+    "status": 200,
+    "h1": 0,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/kategori.1280": {
+    "path": "/category/gadget",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/kategori-hal2.1280": {
+    "path": "/category/gadget?page=2",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/artikel.1280": {
+    "path": "/review/ponsel-lipat-makin-murah",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/tag.1280": {
+    "path": "/tag/android",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/cari.1280": {
+    "path": "/search?q=catatan",
+    "status": 200,
+    "h1": 1,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  "baseline-tekno/fokus-menu.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 69,
+    "height": 41
+  },
+  "baseline-tekno/fokus-tombol.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 67,
+    "height": 48
+  },
+  "baseline-tekno/fokus-paginasi.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 44,
+    "height": 44
+  },
+  "baseline-tekno/fokus-tag.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(15, 98, 254)",
+    "width": 74,
+    "height": 44
+  },
+  "baseline-tekno/fokus-footer.1280": {
+    "found": true,
+    "outline": "solid 3px rgb(255, 255, 255)",
+    "width": 108,
+    "height": 44
+  }
+}

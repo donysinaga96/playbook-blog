@@ -60,6 +60,27 @@
   padding-inline: var(--space);
 }
 
+/* Cincin fokus 3 px untuk navigasi papan ketik; tidak muncul saat klik. */
+.tpl :focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Footer bisa berlatar gelap: cincin mengikuti warna teksnya. */
+.tpl .site-footer :focus-visible {
+  outline-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpl *,
+  .tpl *::before,
+  .tpl *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Kata bertanda hubung yang pendek di judul (TitleText). */
 .tpl .nowrap {
   white-space: nowrap;
@@ -427,9 +448,14 @@
   margin: 0;
   padding: 0 1rem 0.875rem 1.5rem;
   display: grid;
-  gap: 0.375rem;
   font-size: 0.9375rem;
   line-height: 1.4;
+}
+
+.tpl .article__toc-list a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .tpl .article__toc-item--sub {
@@ -493,7 +519,6 @@
   .tpl .article__rail .article__toc-list {
     list-style: none;
     padding: 0;
-    gap: 0.5rem;
     border-left: 2px solid var(--c-border);
     padding-left: 0.875rem;
   }
@@ -821,7 +846,11 @@
 }
 
 .tpl .article__tags a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0.125rem 0.625rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
@@ -930,19 +959,30 @@
   margin-top: 2.5rem;
 }
 
+.tpl .pagination__prev,
+.tpl .pagination__next,
 .tpl .pagination__pages a,
 .tpl .pagination__current,
 .tpl .pagination__gap {
-  display: inline-block;
-  min-width: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0.25rem 0.5rem;
-  text-align: center;
   border-radius: var(--radius-card);
 }
 
 .tpl .pagination__current {
   background: var(--c-tint);
   font-weight: 700;
+}
+
+.tpl .listing__children a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
 }
 
 /* ---------- Footer ------------------------------------------------------ */
@@ -966,6 +1006,11 @@
 }
 
 .tpl .site-footer .menu-tree__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-block: 0.25rem;
   font-weight: 400;
   color: inherit;
 }
@@ -1024,11 +1069,6 @@
   box-shadow: none;
 }
 
-.tpl .site-footer__column .menu-tree__link {
-  display: inline-block;
-  padding-block: 0.375rem;
-}
-
 .tpl .site-footer__copy {
   flex-basis: 100%;
   margin: 0;
@@ -1074,6 +1114,15 @@
 .tpl .site-header--compact summary:focus-visible {
   outline: 3px solid var(--color-primary-contrast);
   outline-offset: 2px;
+}
+
+/* Laci berlatar terang: cincin warna kontras header tidak akan terlihat. */
+.tpl .site-header--compact .site-header__drawer :focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.tpl .site-header--compact .site-header__inline .menu-tree__link:focus-visible {
+  outline-offset: -3px;
 }
 
 .tpl .site-header__toggle {

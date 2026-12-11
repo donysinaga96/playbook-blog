@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import type { NotFoundView } from '@framework/template-kit'
+import { inject } from 'vue'
+import { CHROME_KEY } from '../chrome'
 
 defineProps<{ vm: NotFoundView }>()
+
+const chrome = inject(CHROME_KEY, null)
 </script>
 
 <template>
@@ -10,10 +14,10 @@ defineProps<{ vm: NotFoundView }>()
       Halaman tidak ditemukan
     </h1>
     <p>
-      Tidak ada halaman di <code>{{ vm.path }}</code>. Mungkin sudah dipindah atau alamatnya salah ketik.
+      Alamat yang Anda buka tidak ada. Mungkin sudah dipindah atau salah ketik.
     </p>
     <p>
-      <a href="/">Kembali ke beranda</a>
+      <a :href="chrome?.site.homeHref ?? '/'">Kembali ke beranda</a>
     </p>
   </div>
 </template>
