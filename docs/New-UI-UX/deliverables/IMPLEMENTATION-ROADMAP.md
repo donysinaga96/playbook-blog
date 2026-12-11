@@ -335,3 +335,49 @@ Ukuran: S ≤ 300 baris diff, M 300–900, L 900–2000, XL > 2000 (termasuk CSS
 ## 12. Keputusan Orkestrator atas §10 (Ronde 3, 2026-12-11)
 
 Semua butir K1–K10 diputus di `04-orchestrator-decisions.md` **D3.1–D3.11**; FINAL-DESIGN-SPEC §3 sudah disinkronkan. Ringkas: C-5 & C-22 masuk T3 (C-22/C-23 hanya untuk site ber-`brand.json`), C-18 `total`/`featured` ditunda, C-17 dihapus, jalur maskot B, mood mentor parsial, Zilla 800→700, wordmark dikonversi sekali jalan di M3 di luar repo, aksi data produksi milik pemilik di M10, gerbang DB = CI `check` + baseline produksi baca-saja, ADR 015/016.
+
+---
+
+## 13. Hasil Milestone 0 (2026-12-11)
+
+| Butir | Status | Catatan |
+|---|---|---|
+| (a) guard `multisite-names` | Terpenuhi | `.claude/` dikecualikan; `tests templates packages/template-kit`: 184 lulus, 1 dilewati |
+| (b) gerbang test | Sebagian | Lokal dengan Postgres 18.7 portabel dan seed bersih: **825 lulus, 1 dilewati (63 file)**; `pnpm typecheck` lulus. **Pipeline CI `check`/`build` di branch ini belum dijalankan** (belum di-push) |
+| (c) screenshot baseline | Terpenuhi (dari lokal, bukan produksi) | `screenshots/baseline-dapur/`, `screenshots/baseline-tekno/`, `screenshots/baseline-multisite-metrics.json` |
+| (d) byte CSS | Terpenuhi | tabel di bawah |
+| (e) rekonsiliasi `site_themes` | **Belum**: skrip siap, belum dijalankan di produksi | `apps/web/scripts/sites/beritakonoha/rekonsiliasi-tema.sql` |
+| (f) ADR | Terpenuhi | `docs/adr/015-template-civic.md`, `016-aset-maskot.md` |
+
+**Kriteria keluar M0 belum penuh** sampai pipeline CI hijau (b) dan hasil (e) dibandingkan serta selisihnya dijawab pemilik.
+
+### 13.1 Gerbang test
+- Gerbang suite DB: job `check` GitLab CI pada setiap MR milestone (D3.8); render lintas template: `smoke` + `gate` di job `build`.
+- Lokal: `vitest run` penuh bisa dijalankan dengan Postgres portabel di `~/.local/pg18` (server dari paket npm `@embedded-postgres/linux-x64@18.7.0-beta.19`, `psql` dari `.deb` `postgresql-client-18` dan `libpq5` 18.3-1). Nyalakan:
+  `LD_LIBRARY_PATH=~/.local/pg18/pkg/package/native/lib ~/.local/pg18/pkg/package/native/bin/pg_ctl -D ~/.local/pg18/data -l ~/.local/pg18/server.log -o "-p 5432 -h 127.0.0.1 -k $HOME/.local/pg18/sock -c timezone=UTC" -w start`
+- Database `blog_dev` = seed bersih (untuk test). Database `blog_baseline` = seed + demo Dapur + `fixtures.sql` (untuk screenshot).
+- `pnpm lint` lokal gagal 4 error di `.github/modernize/` (file lokal yang diabaikan git, bukan bagian repo); di luar folder itu hijau.
+
+### 13.2 Mengulang screenshot (pembanding M2+)
+1. Nyalakan Postgres; `pnpm --filter @framework/web build`.
+2. Jalankan server: `DATABASE_URL=<url .env, database blog_baseline> MEDIA_DIR=$HOME/.local/pg18/baseline-media PORT=3100 HOST=127.0.0.1 node --env-file=.env apps/web/.output/server/index.mjs` (variabel shell mengalahkan `--env-file`).
+3. `LD_LIBRARY_PATH=~/.local/chromelibs/usr/lib/x86_64-linux-gnu node docs/New-UI-UX/deliverables/baseline-tools/capture.mjs <dir> 3100`.
+
+Cakupan: beranda, kategori halaman 1 dan 2, artikel, tag, cari, 404 pada 360 dan 1280 (halaman penuh); fokus menu, tombol, paginasi, tag, footer. Gambar konten diganti blok abu-abu (`media.mjs`; seed tidak menyimpan file). Saat membandingkan, abaikan teks yang bergantung waktu: tanggal di header Kabar Tekno dan "Diperbarui …" pada artikel.
+
+Temuan baseline: beranda kedua site tanpa `<h1>`; tidak ada overflow horizontal maupun gambar rusak; fokus selain footer memakai outline bawaan browser (1 px); target paginasi 36×35 px dan tag 68×38 px pada Dapur (di bawah 44 px).
+
+### 13.3 CSS dan HTML sebelum redesign (build produksi, `gzip -9`)
+
+| Yang diunduh | Mentah (B) | gzip (B) |
+|---|---|---|
+| CSS publik Dapur/Tekno: `PublicPage.*.css` (satu-satunya `<link rel=stylesheet>`; memuat base, news, magazine, practice, `@font-face`) | 111.832 | 23.775 |
+| HTML beranda Dapur (termasuk `<style>` token inline) | 19.448 | 4.582 |
+| HTML kategori Dapur | 17.062 | 3.922 |
+| HTML beranda Tekno | 19.602 | 4.559 |
+| HTML kategori Tekno | 17.917 | 4.231 |
+
+Ambang: CSS publik Dapur ≤ 23.775 + 4.096 = **27.871 B gzip** (T8). HTML diukur dengan data baseline; bandingkan hanya dengan data yang sama.
+
+### 13.4 Menjalankan rekonsiliasi (e), oleh pemilik/Orkestrator di VPS
+Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR_STOP=1 -f - < rekonsiliasi-tema.sql > rekonsiliasi.txt`. Seluruh query berada dalam transaksi `READ ONLY`. Sudah diuji di database dev. Bandingkan dengan `agent-spec.json` (`site.template`, `site.homeLayout`, `menusAndClickableMap`) dan `practice.json`.
