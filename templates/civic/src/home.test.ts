@@ -42,7 +42,7 @@ const section = (type: string, articles: ArticleCardView[], props: Record<string
 
 const bust = (state: string): ImageView => ({ src: `/media/x/brand/bust-${state}.svg`, srcset: null, alt: '', width: 512, height: 512, focalX: 0.5, focalY: 0.5, caption: null, credit: null, sourceUrl: null })
 const mascot: MascotView = {
-  name: 'Tokoh Uji', lore: null, bust: { welcoming: bust('welcoming') }, lines: { home: 'Sapaan uji di halaman beranda.' }, seriousCategories: [], noMascotCategories: [],
+  name: 'Tokoh Uji', lore: null, bust: { idle: bust('idle') }, lines: { home: 'Sapaan uji di halaman beranda.' }, seriousCategories: [], noMascotCategories: [],
 }
 
 const chrome: ChromeView = {
@@ -192,11 +192,11 @@ describe('beranda civic', () => {
     expect(html).toContain('Sapaan uji di halaman beranda.')
     expect(html).toContain('Tokoh Uji')
     expect(html.indexOf('cv-doors')).toBeLessThan(html.indexOf('cv-speech'))
-    expect(html).toMatch(/<img class="mascot-image" src="\/media\/x\/brand\/bust-welcoming.svg" alt(="")? width="512" height="512" loading="lazy"/)
+    expect(html).toMatch(/<img class="mascot-image" src="\/media\/x\/brand\/bust-idle.svg" alt(="")? width="512" height="512" loading="lazy"/)
   })
 
-  it('maskot tanpa gambar state welcoming: papan teks saja, state lain tidak dipakai', async () => {
-    const html = await render(home(fullSections()), { mascot: { ...mascot, bust: { idle: bust('idle') } } })
+  it('maskot tanpa gambar state idle: papan teks saja, state lain tidak dipakai', async () => {
+    const html = await render(home(fullSections()), { mascot: { ...mascot, bust: { welcoming: bust('welcoming') } } })
     expect(html).toContain('Sapaan uji di halaman beranda.')
     expect(html).not.toContain('mascot-image')
   })

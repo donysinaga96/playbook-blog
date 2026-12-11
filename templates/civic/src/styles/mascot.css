@@ -8,6 +8,12 @@
   align-items: flex-end;
   gap: 0;
   margin-block: 1rem;
+  border-block-end: 2px solid var(--cv-primary);
+}
+
+.tpl-civic .cv-speech .cv-mascot,
+.tpl-civic .cv-speech .cv-board {
+  border-block-end: 0;
 }
 
 /* Tokoh duduk di garis tanah 2 px dan tidak pernah menutupi teks. */

@@ -50,6 +50,8 @@ interface BrowserLike {
     activeElement?: unknown
     documentElement: { style: { overflow: string } }
     getElementById(id: string): BoxElement | null
+    addEventListener(type: 'click', listener: (event: { target: unknown }) => void): void
+    removeEventListener(type: 'click', listener: (event: { target: unknown }) => void): void
   }
   navigator?: {
     share?: (data: { title: string, url: string }) => Promise<void>

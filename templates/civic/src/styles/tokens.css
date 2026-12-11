@@ -88,6 +88,27 @@
   }
 }
 
+/* Metrik fallback untuk font yang tidak di-preload (m14) agar swap tidak menggeser tata letak. */
+@font-face {
+  font-family: 'Zilla Slab Fallback';
+  src: local('Liberation Serif'), local('Times New Roman'), local('Georgia'), local('DejaVu Serif');
+  font-weight: 400 700;
+  size-adjust: 90%;
+  ascent-override: 100%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Source Sans 3 Fallback';
+  src: local('Roboto'), local('Arial'), local('Liberation Sans'), local('Ubuntu'), local('DejaVu Sans');
+  font-weight: 400 700;
+  size-adjust: 96%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 /*
  * Kelas root template dan .tpl dipasang di elemen yang sama; dua kelas
  * membuat nilai ini mengalahkan bawaan base tanpa bergantung urutan CSS.
@@ -95,6 +116,8 @@
 .tpl-civic.tpl {
   --container: 75rem;
   --space: var(--cv-gutter);
+  --f-heading: var(--font-heading), 'Zilla Slab Fallback', Georgia, serif;
+  --f-body: var(--font-body), 'Source Sans 3 Fallback', system-ui, sans-serif;
 
   background: var(--cv-sheet);
   color: var(--cv-ink);

@@ -22,6 +22,12 @@ describe('fontPreloads', () => {
     expect(urls.slice(0, 2)).toEqual(fontPreloads(font, '700'))
   })
 
+  it('tanpa preload judul (m14): hanya font isi yang dimuat', () => {
+    const urls = fontPreloads({ heading: 'Zilla Slab', body: 'Source Sans 3' }, '700', ['400'], false)
+    expect(urls).toHaveLength(1)
+    expect(urls[0]).toContain('source-sans-3-latin-400-normal')
+  })
+
   it('setiap font punya file untuk semua bobot judul', () => {
     for (const heading of FONTS) {
       for (const weight of HEADING_WEIGHTS) expect(fontPreloads({ heading }, weight)).toHaveLength(1)

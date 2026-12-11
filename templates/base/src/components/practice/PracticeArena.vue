@@ -9,7 +9,7 @@
               ulangi semua atau hanya yang belum tepat
 
   Satu h1 (judul halaman) di setiap tahap, satu wilayah aria-live di akar.
-  Maskot site (chrome.mascot) hanya tampil di menu dan hasil; tanpa data itu
+  Maskot site (chrome.mascot) hanya tampil di menu; tanpa data itu
   menu memakai sapaan pemandu sebagai teks. Kartu set ber-id `set-<key>`
   sebagai sasaran tautan dalam dari artikel.
 
@@ -88,27 +88,12 @@ const timeLow = computed(() => mode.value === 'exam' && remaining.value <= 60)
 const menuGuide = computed(() => props.practice.sets[spotlight.value] ?? props.practice.sets[0]!)
 
 const hostEntry = computed(() => mascotSlot(chrome?.value.mascot, 'arenaMenu', 'welcoming'))
-/** Maskot hasil hanya bila set punya ambang: kalimatnya menyebut ambang. */
-const resultEntry = computed(() => {
-  const passed = result.value?.passed
-  if (passed === null || passed === undefined) return null
-  return mascotSlot(chrome?.value.mascot, passed ? 'arenaPass' : 'arenaBelow', passed ? 'celebrating' : 'teaching')
-})
 const flaggedCount = computed(() => flagged.value.filter(Boolean).length)
 
 function say(text: string, next: GuideMood = 'idle', prefix = '') {
   line.value = text
   mood.value = next
   announcement.value = `${prefix}${set.value ? `${set.value.guide.name}: ` : ''}${text}`
-}
-
-/** Pra-muat dua state hasil agar pergantian gambar tidak berkedip. */
-function prefetchResultImages() {
-  const bust = chrome?.value.mascot?.bust
-  if (!bust || !browser.Image) return
-  for (const image of [bust.celebrating, bust.teaching]) {
-    if (image) new browser.Image().src = image.src
-  }
 }
 
 function scoringLabel(s: PracticeSetView): string {
@@ -176,7 +161,6 @@ function start(onlyIds: string[] | null = null) {
   result.value = null
   coachOpen.value = false
   mapOpen.value = browser.matchMedia?.('(min-width: 1000px)').matches ?? false
-  prefetchResultImages()
   stage.value = 'quiz'
   say(mode.value === 'exam'
     ? `Waktumu ${formatClock(remaining.value)} untuk ${n} soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!`
@@ -992,12 +976,6 @@ onBeforeUnmount(() => {
         :message="line"
         :mood="mood"
         size="md"
-      />
-
-      <ArenaMascot
-        v-if="resultEntry"
-        class="practice__host practice__host--result"
-        :entry="resultEntry"
       />
 
       <section

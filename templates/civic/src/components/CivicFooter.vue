@@ -22,7 +22,8 @@ const groups = computed(() => footer.value.filter((i) => i.children.length > 0))
 const loose = computed<MenuItemView[]>(() => footer.value.filter((i) => i.children.length === 0))
 const disclaimer = computed(() => props.options.copy?.disclaimer?.trim() ?? '')
 const year = computed(() => props.chrome.today.iso.slice(0, 4))
-const hasNav = computed(() => footer.value.length > 0 || shortcuts.value.length > 0)
+const hasMobileNav = computed(() => footer.value.length > 0)
+const hasNav = computed(() => hasMobileNav.value || shortcuts.value.length > 0)
 </script>
 
 <template>
@@ -54,6 +55,7 @@ const hasNav = computed(() => footer.value.length > 0 || shortcuts.value.length 
         v-if="hasNav"
         id="menu-situs"
         class="cv-footer__nav"
+        :class="{ 'cv-footer__nav--desktop-only': !hasMobileNav }"
         aria-label="Menu footer"
       >
         <div

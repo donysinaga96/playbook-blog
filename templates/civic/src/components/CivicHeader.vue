@@ -1,8 +1,8 @@
 <!--
   Kepala halaman civic: glif + nama site, tombol Cari dan Menu, lalu baris
   rubrik (menu header tingkat atas).
-    - < 360 px: tombol berupa ikon 44 px (nama aksesibel tetap "Cari"/"Menu").
-    - >= 360 px: tombol teks 44 px.
+    - < 400 px: tombol berupa ikon 44 px (nama aksesibel tetap "Cari"/"Menu").
+    - >= 400 px: tombol teks 44 px.
     - >= 1000 px: kotak cari terbuka di bar, rubrik dengan submenu <details>.
   Cari memakai <details> (jalan tanpa JavaScript). Menu membuka laci <dialog>
   setelah hidrasi; sebelum itu (atau tanpa JS) tautan mengarah ke menu footer.
@@ -21,6 +21,7 @@ const props = defineProps<{ chrome: ChromeView }>()
 const rubrics = computed(() => props.chrome.menus['header'] ?? [])
 
 const enhanced = ref(false)
+const headerEl = ref<HostBox | null>(null)
 const drawer = ref<InstanceType<typeof MenuDrawer> | null>(null)
 const list = ref<ScrollBox | null>(null)
 const atEnd = ref(false)
@@ -61,8 +62,30 @@ function focusSearch(event: { currentTarget: unknown }) {
   if (details.open) details.querySelector('input[type="search"]')?.focus()
 }
 
+function closeSubmenus(except?: unknown) {
+  const host = headerEl.value
+  if (!host) return
+  for (const details of host.querySelectorAll('details.cv-rubrics__more[open]')) {
+    if (details !== except) details.open = false
+  }
+}
+
+function onDocumentClick(event: { target: unknown }) {
+  const host = headerEl.value
+  if (!host) return
+  for (const details of host.querySelectorAll('details.cv-rubrics__more[open]')) {
+    if (!details.contains(event.target)) details.open = false
+  }
+}
+
+function onSubmenuToggle(event: { currentTarget: unknown }) {
+  const details = event.currentTarget as DetailsBox
+  if (details.open) closeSubmenus(details)
+}
+
 onMounted(() => {
   enhanced.value = true
+  browser.document?.addEventListener('click', onDocumentClick)
   const el = list.value
   if (!el) return
   // Rubrik aktif digulir ke tengah tanpa animasi.
@@ -72,11 +95,15 @@ onMounted(() => {
   el.addEventListener('scroll', measure, { passive: true })
 })
 
-onBeforeUnmount(() => list.value?.removeEventListener('scroll', measure))
+onBeforeUnmount(() => {
+  browser.document?.removeEventListener('click', onDocumentClick)
+  list.value?.removeEventListener('scroll', measure)
+})
 </script>
 
 <template>
   <header
+    ref="headerEl"
     class="cv-header"
     @keydown="closeOnEscape"
   >
@@ -207,6 +234,7 @@ onBeforeUnmount(() => list.value?.removeEventListener('scroll', measure))
           <details
             v-if="item.children.length > 0"
             class="cv-rubrics__more"
+            @toggle="onSubmenuToggle"
           >
             <summary class="cv-rubrics__link">
               {{ item.label }}

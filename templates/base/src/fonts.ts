@@ -58,10 +58,11 @@ export function fontPreloads(
   font: { heading?: string; body?: string } | undefined,
   headingWeight?: string,
   bodyWeights: readonly Weight[] = ['400'],
+  includeHeading = true,
 ): string[] {
   const out: string[] = []
   const weight = (headingWeight ?? '700') as Weight
-  const heading = font?.heading && FILES[font.heading as FontName]?.[weight]
+  const heading = includeHeading && font?.heading ? FILES[font.heading as FontName]?.[weight] : undefined
   const body = bodyWeights.map((w) => font?.body && FILES[font.body as FontName]?.[w])
   for (const url of [heading, ...body]) if (url && !out.includes(url)) out.push(url)
   return out

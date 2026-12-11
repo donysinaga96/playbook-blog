@@ -35,7 +35,7 @@ const options = inject(OPTIONS_KEY, null)
 
 const name = computed(() => chrome?.value.site.name ?? '')
 const dek = computed(() => (options?.value as Partial<CivicOptions> | undefined)?.copy?.homeDek?.trim() ?? '')
-const greeting = computed(() => mascotSlot(chrome?.value.mascot, 'home', 'welcoming'))
+const greeting = computed(() => mascotSlot(chrome?.value.mascot, 'home', 'idle'))
 
 interface Slot {
   kind: 'plain' | 'strip' | 'pair'

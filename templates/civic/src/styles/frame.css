@@ -1,6 +1,6 @@
 /*
- * Kerangka civic: header, laci menu, footer. Mobile dulu (320 sampai 359 px:
- * tombol ikon; 360 sampai 999 px: tombol teks; 1000 px ke atas: kotak cari
+ * Kerangka civic: header, laci menu, footer. Mobile dulu (320 sampai 399 px:
+ * tombol ikon; 400 sampai 999 px: tombol teks; 1000 px ke atas: kotak cari
  * terbuka dan rubrik bersubmenu).
  */
 
@@ -73,7 +73,7 @@
   display: none;
 }
 
-/* Tombol Cari dan Menu: ikon 44 px di bawah 360 px, teks mulai 360 px. */
+/* Tombol Cari dan Menu: ikon 44 px di bawah 400 px, teks mulai 400 px. */
 .tpl-civic .cv-tool {
   display: inline-flex;
   align-items: center;
@@ -123,7 +123,9 @@
   .tpl-civic .cv-header__bar {
     padding-inline: var(--cv-gutter);
   }
+}
 
+@media (min-width: 25rem) {
   .tpl-civic .cv-tool {
     padding-inline: 10px;
   }
@@ -409,6 +411,35 @@
   padding-left: var(--cv-s-3);
 }
 
+/* ---------- Breadcrumb (seragam lintas rubrik & artikel) --------------- */
+
+.tpl-civic .breadcrumb {
+  font-size: var(--cv-t-small);
+}
+
+.tpl-civic .breadcrumb ol {
+  align-items: baseline;
+}
+
+.tpl-civic .breadcrumb li {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.tpl-civic .breadcrumb li + li::before {
+  content: none;
+}
+
+.tpl-civic .breadcrumb li:not(:last-child)::after {
+  content: '\203a';
+  margin-inline-start: 0.5rem;
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .breadcrumb span[aria-current="page"] {
+  padding-block: 0.25rem;
+}
+
 /* ---------- Footer ----------------------------------------------------- */
 
 .tpl-civic .cv-footer {
@@ -473,7 +504,12 @@
   gap: var(--cv-s-4) var(--cv-s-3);
 }
 
+.tpl-civic .cv-footer__nav--desktop-only {
+  display: none;
+}
+
 .tpl-civic .cv-footer__column--wide {
+  display: none;
   grid-column: 1 / -1;
 }
 
@@ -612,10 +648,12 @@
   }
 
   .tpl-civic .cv-footer__nav {
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .tpl-civic .cv-footer__column--wide {
+    display: block;
     grid-column: auto;
   }
 

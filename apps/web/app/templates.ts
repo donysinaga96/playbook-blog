@@ -15,12 +15,12 @@ import news from '@framework/template-news'
 export const templateRegistry = createTemplateRegistry([base, civic, magazine, news], { fallback: 'base' })
 
 /**
- * Bobot font isi yang di-preload bila bukan hanya 400. Civic menebalkan teks
- * di layar pertama (pintu urusan, navigasi), jadi tanpa 700 hurufnya berganti
- * setelah tampil dan menggeser tata letak (CLS).
+ * Kebijakan preload font per template. Civic hanya mem-preload Source Sans 3
+ * bobot 400 agar jalur kritis 360 px tetap ringan (fallback m14); judul
+ * Zilla Slab memakai font-display: swap + metrik fallback.
  */
-export const bodyPreloadWeights: Readonly<Record<string, readonly ('400' | '700')[]>> = {
-  civic: ['400', '700'],
+export const fontPreloadPolicy: Readonly<Record<string, { heading?: boolean; body?: readonly ('400' | '700')[] }>> = {
+  civic: { heading: false, body: ['400'] },
 }
 
 /**
