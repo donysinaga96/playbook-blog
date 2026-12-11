@@ -28,6 +28,9 @@ import sourceSans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-4
 import sourceSans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2?url'
 import sourceSans700 from '@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2?url'
 import sourceSans800 from '@fontsource/source-sans-3/files/source-sans-3-latin-800-normal.woff2?url'
+import zilla400 from '@fontsource/zilla-slab/files/zilla-slab-latin-400-normal.woff2?url'
+import zilla600 from '@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2?url'
+import zilla700 from '@fontsource/zilla-slab/files/zilla-slab-latin-700-normal.woff2?url'
 import type { FontName, HeadingWeight } from './config'
 
 type Weight = '400' | HeadingWeight
@@ -39,6 +42,8 @@ const FILES: Record<FontName, Record<Weight, string>> = {
   'Merriweather': { '400': merriweather400, '600': merriweather600, '700': merriweather700, '800': merriweather800 },
   'Plus Jakarta Sans': { '400': jakarta400, '600': jakarta600, '700': jakarta700, '800': jakarta800 },
   'Source Sans 3': { '400': sourceSans400, '600': sourceSans600, '700': sourceSans700, '800': sourceSans800 },
+  // Tanpa bobot 800: memakai file 700, sama dengan pilihan browser di fonts.css.
+  'Zilla Slab': { '400': zilla400, '600': zilla600, '700': zilla700, '800': zilla700 },
 }
 
 /**

@@ -8,7 +8,7 @@ Dipindah dari `MASTER.md` site pertama (bagian "Komponen khas" serta "Gambar dan
 
 - Teks tampilan netral untuk jenis site apa pun. Kata yang bergantung pada jenis site (label dan contoh kotak cari, judul indeks) berasal dari kosakata site, bukan ditulis di komponen.
 - Warna hanya dari token: `--color-primary`, `--color-surface`, `--color-text`, `--color-accent`, plus pasangan `--color-<nama>-contrast` (hitam atau putih, otomatis menurut kontras) untuk teks atau garis di atas warna itu. Komponen tidak mengandaikan sebuah warna terang atau gelap.
-- Bobot judul dari token `weight.heading` (600/700/800). Setiap font yang bisa dipilih memuat bobot 400, 600, 700, dan 800.
+- Bobot judul dari token `weight.heading` (600/700/800). Setiap font yang bisa dipilih memuat bobot 400, 600, 700, dan 800, kecuali Zilla Slab (tanpa 800, memakai 700).
 - Hiasan khas sebuah identitas (mis. karcis bertakik di template news) adalah opsi tema, bawaannya mati.
 
 ## Komponen

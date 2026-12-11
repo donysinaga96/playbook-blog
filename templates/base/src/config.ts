@@ -8,7 +8,7 @@ import { z } from '@framework/template-kit'
  * Font yang file-nya di-self-host (styles/fonts.css). Menambah font = tambah
  * di sini, di fonts.css, dan di peta preload (fonts.ts).
  */
-export const FONTS = ['Inter', 'Lexend', 'Merriweather', 'Plus Jakarta Sans', 'Source Sans 3'] as const
+export const FONTS = ['Inter', 'Lexend', 'Merriweather', 'Plus Jakarta Sans', 'Source Sans 3', 'Zilla Slab'] as const
 export type FontName = (typeof FONTS)[number]
 /** Bobot judul yang bisa dipilih; bobot isi selalu 400. */
 export const HEADING_WEIGHTS = ['600', '700', '800'] as const
@@ -38,7 +38,8 @@ export const baseTokenSchema = z.object({
   /**
    * Ketebalan huruf judul (h1-h4 dan judul bernomor). Grup terpisah dari
    * `font`, karena nilai grup font ditulis sebagai nama family berkutip.
-   * Setiap font di FONTS memuat bobot 400, 600, 700, dan 800 (fonts.css).
+   * Setiap font di FONTS memuat bobot 400, 600, 700, dan 800 (fonts.css),
+   * kecuali Zilla Slab yang tidak punya 800 (dipakai file 700).
    */
   weight: z.object({
     heading: z.enum(HEADING_WEIGHTS).meta({ title: 'Tebal huruf judul', description: '600 = agak tebal, 700 = tebal, 800 = sangat tebal' }),

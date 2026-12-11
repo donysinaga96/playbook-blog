@@ -407,3 +407,15 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - CSS publik: 112.629 B / 23.910 B gzip (+135 B dari baseline; ambang 27.871 B).
 - Browser (Dapur + Tekno, 360 dan 1280): target terukur semua ≥ 44 px; cincin muncul saat Tab, tidak saat klik. Pengecualian: `iframe` video sematan tidak mendapat cincin.
 - Bukti untuk pemilik **sebelum merge**: `screenshots/m2-sebelum-sesudah.png`; screenshot penuh di `screenshots/m2/`. Persetujuan tampilan: **belum dicatat**.
+
+---
+
+## 16. Hasil Milestone 3 (2026-12-11)
+
+- **Dikerjakan:** `@fontsource/zilla-slab` 5.3.0 (versi dipin; bobot 400/600/700, `'800'` dipetakan ke file 700) di `templates/base`; token L1 bawaan civic + opsi `copy.disclaimer` / `copy.homeDek` (bawaan netral, teks khas site masuk lewat data); token L2 `--cv-*` (`styles/tokens.css`); `CivicLayout` dengan `CivicHeader`, `MenuDrawer` (`<dialog>`), `CivicFooter`, `BrandGlyph`; baris rubrik HP bergulir dengan penanda tepi; submenu `<details>` di desktop; skip link; garis ganda. Tanpa maskot.
+- **Menu tombol:** Cari = `<details>` (jalan tanpa JS); Menu = tautan ke `#menu-situs` sebelum hidrasi, lalu tombol pembuka laci.
+- **Wordmark (D3.6, diizinkan pemilik):** "BeritaKonoha.id" Zilla Slab 700 diubah ke path sekali jalan dengan opentype.js yang dipasang di direktori sementara di luar repo (bukan dependensi). Hasil: `apps/web/scripts/sites/beritakonoha/brand/wordmark.v1.svg` + `zilla-slab-OFL.txt` + `README.md`. Header masih memakai teks nama site; pemasangan gambar wordmark ikut jalur brand di M4. Titik "i" ketupat (spesifikasi §3.5) belum dibuat: hasilnya Zilla polos.
+- **Daftar isi (keputusan pemilik atas butir M2 #9):** baris 44 px hanya `@media (pointer: coarse)`; pointer halus kembali rapat seperti sebelum M2 (jarak 0,375 rem; rel 0,5 rem). Bukti: `screenshots/m3/toc-dapur-1280-sebelum-kiri-sesudah-kanan.png`, `toc-dapur-360-sesudah-pointer-halus.png`, `toc-dapur-360-sesudah-sentuh.png`.
+- **Pengukuran:** `vitest run` penuh 849 lulus, 1 dilewati; `pnpm typecheck` dan `eslint templates tests` bersih. CSS publik 115.051 B / **24.076 B gzip** (baseline 23.775 B, ambang 27.871 B); CSS civic = chunk terpisah `CivicLayout.*.css` 2.957 B gzip. Diff Dapur/Tekno vs `screenshots/m2`: hanya artikel Dapur 1280 (daftar isi kembali rapat) dan fokus tag 1280; semua lain identik.
+- **Browser (civic, 320/359/360/768/1280):** tanpa overflow horizontal; semua target header ≥ 44 px; header 52 px bar + 44 px rubrik + garis ganda; wordmark Zilla tidak terpotong di 320; Cari memfokuskan kolom, Esc menutup, laci modal menutup dan mengembalikan gulir. Screenshot: `screenshots/m3/`.
+- **Tidak terpenuhi:** tinggi footer HP ≤ 60% layar (±599 px dari 640 px dengan 6 Urusan cepat + 5 tautan, target 44 px); smoke/gate CI belum dijalankan; hitungan `<h1>` beranda 0 (milik M5).

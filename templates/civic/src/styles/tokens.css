@@ -1,0 +1,128 @@
+/*
+ * Token L2 civic (--cv-*): turunan dari token tema (--color-*, --font-*),
+ * jadi tidak ada key baru di skema token base. Baris pertama tiap pasangan
+ * adalah cadangan untuk WebView tanpa color-mix().
+ */
+.tpl-civic {
+  /* ---- Warna ---- */
+  --cv-ink: var(--color-text);
+  --cv-ink-soft: #4b515f;
+  --cv-ink-soft: color-mix(in srgb, var(--color-text) 75%, var(--color-surface));
+  --cv-sheet: var(--color-surface);
+  --cv-paper: #fff7e4;
+  --cv-paper: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
+  --cv-board: #fff0c8;
+  --cv-board: color-mix(in srgb, var(--color-accent) 28%, var(--color-surface));
+  --cv-primary: var(--color-primary);
+  --cv-on-primary: var(--color-primary-contrast);
+  --cv-mark: var(--color-accent);
+  --cv-on-mark: var(--color-accent-contrast);
+  --cv-hairline: #d5d7dc;
+  --cv-hairline: color-mix(in srgb, var(--color-text) 16%, var(--color-surface));
+  --cv-control: #6a6f7b;
+  --cv-control: color-mix(in srgb, var(--color-text) 62%, var(--color-surface));
+  --cv-good: #166534;
+  --cv-good-bg: #e8f5ec;
+  --cv-bad: #a61b1b;
+  --cv-bad-bg: #fdecec;
+  --cv-warn: #7c4a03;
+  --cv-warn-bg: #fff4d6;
+  --cv-focus: var(--color-primary);
+
+  /* ---- Huruf (HP 360 sampai desktop 1280) ---- */
+  --cv-t-display: clamp(2rem, 1.39rem + 2.61vw, 3.5rem);
+  --cv-t-dek: clamp(1.5rem, 1.11rem + 1.74vw, 2.5rem);
+  --cv-t-h1: clamp(1.75rem, 1.31rem + 1.96vw, 2.875rem);
+  --cv-t-h2: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
+  --cv-t-h3: clamp(1.25rem, 1.2rem + 0.22vw, 1.375rem);
+  --cv-t-title: clamp(1.1875rem, 1.16rem + 0.11vw, 1.25rem);
+  --cv-t-lead: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
+  --cv-t-body: clamp(1.125rem, 1.1rem + 0.11vw, 1.1875rem);
+  --cv-t-ui: 1.0625rem;
+  --cv-t-small: 0.9375rem;
+  --cv-measure: 42.5rem;
+
+  /* ---- Ruang dan bentuk ---- */
+  --cv-s-1: 0.25rem;
+  --cv-s-2: 0.5rem;
+  --cv-s-3: 0.75rem;
+  --cv-s-4: 1rem;
+  --cv-s-5: 1.5rem;
+  --cv-s-6: 2rem;
+  --cv-s-7: 3rem;
+  --cv-s-8: 4rem;
+  --cv-s-9: 6rem;
+  --cv-gutter: 1rem;
+  --cv-r-1: 2px;
+  --cv-tap: 2.75rem;
+  --cv-e-2: 0 8px 24px -8px rgb(15 23 42 / 0.28);
+
+  /* ---- Gerak ---- */
+  --cv-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cv-ease-press: cubic-bezier(0.3, 1.45, 0.5, 1);
+  --cv-ease-inout: cubic-bezier(0.45, 0, 0.25, 1);
+  --cv-dur-micro: 120ms;
+  --cv-dur-short: 180ms;
+  --cv-dur-medium: 260ms;
+  --cv-dur-macro: 420ms;
+}
+
+@media (min-width: 37.5rem) {
+  .tpl-civic {
+    --cv-gutter: 1.25rem;
+  }
+}
+
+@media (min-width: 62.5rem) {
+  .tpl-civic {
+    --cv-gutter: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpl-civic {
+    --cv-dur-micro: 0ms;
+    --cv-dur-short: 0ms;
+    --cv-dur-medium: 0ms;
+    --cv-dur-macro: 0ms;
+  }
+}
+
+/*
+ * Kelas root template dan .tpl dipasang di elemen yang sama; dua kelas
+ * membuat nilai ini mengalahkan bawaan base tanpa bergantung urutan CSS.
+ */
+.tpl-civic.tpl {
+  --container: 75rem;
+  --space: var(--cv-gutter);
+
+  background: var(--cv-sheet);
+  color: var(--cv-ink);
+  hyphens: manual;
+}
+
+.tpl-civic.tpl h1,
+.tpl-civic.tpl h2,
+.tpl-civic.tpl h3 {
+  text-wrap: balance;
+}
+
+/* ---- Garis ganda: 3 px + celah 3 px + 1 px ---- */
+.tpl-civic .cv-double::before,
+.tpl-civic .cv-header::after {
+  content: '';
+  display: block;
+  height: 7px;
+  background:
+    linear-gradient(var(--cv-primary) 0 0) top / 100% 3px no-repeat,
+    linear-gradient(var(--cv-primary) 0 0) bottom / 100% 1px no-repeat;
+}
+
+/* ---- Stabilo (markup base: <mark> pada lembar Intinya) ---- */
+.tpl-civic mark {
+  padding-inline: 0.15em;
+  background: linear-gradient(transparent 55%, var(--cv-mark) 55% 92%, transparent 92%);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

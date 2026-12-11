@@ -12,8 +12,7 @@ describe('template civic', () => {
   it('manifest di atas base dengan lokasi menu shortcuts', () => {
     expect(civic).toMatchObject({ key: 'civic', version: '1.0.0', lineage: ['civic', 'base'], menuLocations: ['header', 'footer', 'shortcuts'] })
     expect(civic.sections).toBe(base.sections)
-    expect(civic.tokens.defaults).toEqual(base.tokens.defaults)
-    expect(civic.options.defaults).toEqual(base.options.defaults)
+    expect(civic.tokens.schema).toBe(base.tokens.schema)
     expect(civic.defaultLayouts).toEqual(base.defaultLayouts)
     expect(civic.tokens).toBe(civicManifest.tokens)
   })

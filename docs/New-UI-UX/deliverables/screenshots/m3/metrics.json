@@ -1,0 +1,286 @@
+{
+  "beranda.320": {
+    "overflow": false,
+    "h1": 0,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 188,
+    "nameRight": 188,
+    "toolsLeft": 220,
+    "toolsRight": 312,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "404.320": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 188,
+    "nameRight": 188,
+    "toolsLeft": 220,
+    "toolsRight": 312,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "cari.320": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 188,
+    "nameRight": 188,
+    "toolsLeft": 220,
+    "toolsRight": 312,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "hydrated.320": "BUTTON",
+  "searchFocus.320": "search",
+  "drawer.320": {
+    "open": true,
+    "trapped": true
+  },
+  "drawerClosed.320": true,
+  "errors.320": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "beranda.359": {
+    "overflow": false,
+    "h1": 0,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 188,
+    "nameRight": 188,
+    "toolsLeft": 259,
+    "toolsRight": 351,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "404.359": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 188,
+    "nameRight": 188,
+    "toolsLeft": 259,
+    "toolsRight": 351,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "cari.359": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 188,
+    "nameRight": 188,
+    "toolsLeft": 259,
+    "toolsRight": 351,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "hydrated.359": "BUTTON",
+  "searchFocus.359": "search",
+  "drawer.359": {
+    "open": true,
+    "trapped": true
+  },
+  "drawerClosed.359": true,
+  "errors.359": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "beranda.360": {
+    "overflow": false,
+    "h1": 0,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 196,
+    "nameRight": 196,
+    "toolsLeft": 219,
+    "toolsRight": 344,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "404.360": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 196,
+    "nameRight": 196,
+    "toolsLeft": 219,
+    "toolsRight": 344,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "cari.360": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 196,
+    "nameRight": 196,
+    "toolsLeft": 219,
+    "toolsRight": 344,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 640
+  },
+  "hydrated.360": "BUTTON",
+  "searchFocus.360": "search",
+  "drawer.360": {
+    "open": true,
+    "trapped": true
+  },
+  "drawerClosed.360": true,
+  "errors.360": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "beranda.768": {
+    "overflow": false,
+    "h1": 0,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 200,
+    "nameRight": 200,
+    "toolsLeft": 623,
+    "toolsRight": 748,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 800
+  },
+  "404.768": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 200,
+    "nameRight": 200,
+    "toolsLeft": 623,
+    "toolsRight": 748,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 800
+  },
+  "cari.768": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      52,
+      104
+    ],
+    "brandRight": 200,
+    "nameRight": 200,
+    "toolsLeft": 623,
+    "toolsRight": 748,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 599,
+    "vh": 800
+  },
+  "hydrated.768": "BUTTON",
+  "searchFocus.768": "search",
+  "drawer.768": {
+    "open": true,
+    "trapped": true
+  },
+  "drawerClosed.768": true,
+  "errors.768": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "beranda.1280": {
+    "overflow": false,
+    "h1": 0,
+    "header": [
+      76,
+      132
+    ],
+    "brandRight": 291,
+    "nameRight": 291,
+    "toolsLeft": 0,
+    "toolsRight": 0,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 573,
+    "vh": 800
+  },
+  "404.1280": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      76,
+      132
+    ],
+    "brandRight": 291,
+    "nameRight": 291,
+    "toolsLeft": 0,
+    "toolsRight": 0,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 573,
+    "vh": 800
+  },
+  "cari.1280": {
+    "overflow": false,
+    "h1": 1,
+    "header": [
+      76,
+      132
+    ],
+    "brandRight": 291,
+    "nameRight": 291,
+    "toolsLeft": 0,
+    "toolsRight": 0,
+    "smallTargets": 0,
+    "font": "\"Zilla Slab\", system-ui, sans-",
+    "footerH": 573,
+    "vh": 800
+  },
+  "hydrated.1280": "BUTTON",
+  "errors.1280": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

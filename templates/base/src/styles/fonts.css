@@ -6,7 +6,8 @@
  *
  * Setiap font memuat bobot yang sama: 400 untuk isi dan 600/700/800 untuk
  * judul (token weight.heading), supaya font mana pun bisa dipakai untuk isi
- * maupun judul. Menambah font = tambah di config.ts, di sini, dan di fonts.ts.
+ * maupun judul. Pengecualian: Zilla Slab tidak punya 800; browser memakai
+ * 700 yang dimuat. Menambah font = tambah di config.ts, di sini, dan di fonts.ts.
  */
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/600.css';
@@ -28,3 +29,6 @@
 @import '@fontsource/source-sans-3/600.css';
 @import '@fontsource/source-sans-3/700.css';
 @import '@fontsource/source-sans-3/800.css';
+@import '@fontsource/zilla-slab/400.css';
+@import '@fontsource/zilla-slab/600.css';
+@import '@fontsource/zilla-slab/700.css';
