@@ -93,6 +93,53 @@ export interface ChromeView {
   ads: AdsView | null
   /** Pelacakan site; null = tanpa Google Tag Manager. */
   analytics: { googleTagManagerId: string } | null
+  /**
+   * Maskot site (ADR-016), diisi server dari data brand site. Tidak ada atau
+   * null = tanpa maskot: template tidak merender gambar dan tidak ada request.
+   */
+  mascot?: MascotView | null
+  /** Ikon dan warna merek dari data brand site; tidak ada atau null = tanpa. */
+  brand?: BrandView | null
+}
+
+/** State maskot yang dipakai halaman web. */
+export type MascotWebState = 'welcoming' | 'teaching' | 'serious' | 'confused' | 'surprised' | 'celebrating' | 'idle'
+
+/** Tempat ucapan maskot; template hanya mengenal nama penempatan, bukan tokoh. */
+export type MascotPlacement = 'home' | 'articleNext' | 'articleSerious' | 'searchEmpty' | 'notFound' | 'about' | 'arenaMenu' | 'arenaPass' | 'arenaBelow'
+
+export interface MascotView {
+  name: string
+  /** Gelar lore; hanya untuk arena dan halaman Tentang. */
+  lore: string | null
+  /** Gambar per state (width/height selalu ada). State yang tidak ada tidak diganti state lain. */
+  bust: Partial<Record<MascotWebState, ImageView>>
+  /** Ucapan per penempatan (paling banyak 120 karakter); kosong = slot dilewati. */
+  lines: Partial<Record<MascotPlacement, string>>
+  /** Slug rubrik serius: penempatan articleSerious, state serious. */
+  seriousCategories: string[]
+  /** Slug rubrik tanpa maskot sama sekali. */
+  noMascotCategories: string[]
+}
+
+export interface BrandIconView {
+  href: string
+  width: number
+  height: number
+  type: string
+}
+
+export interface BrandView {
+  /** Ikon SVG untuk <link rel="icon">. */
+  faviconSvg: string | null
+  /** PNG kecil (16, 32) untuk <link rel="icon" sizes>. */
+  faviconPng: BrandIconView[]
+  /** apple-touch-icon (180). */
+  appleTouch: BrandIconView | null
+  /** Warna <meta name="theme-color">. */
+  themeColor: string | null
+  /** Ada manifest: tautan <link rel="manifest">. */
+  manifestHref: string | null
 }
 
 /** Posisi slot iklan yang dikenal template base. */

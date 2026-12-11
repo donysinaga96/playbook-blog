@@ -21,6 +21,7 @@ import { useRepositories } from '../utils/database'
 import { usePageBuilder } from '../utils/pages'
 import { resolveSiteTheme, templateManifests } from '../utils/templates'
 import { isPreviewPath, preparePreview } from '../utils/theme-preview'
+import { attachBrand } from '../utils/site-brand'
 import { attachPractice } from '../utils/site-practice'
 import { useSiteMode } from '../utils/site-mode'
 import { log } from '../utils/log'
@@ -34,7 +35,7 @@ const BYPASS_PREFIXES = ['/api/health', '/api/internal/tls-ask', '/_nuxt/', '/__
  */
 const WEBHOOK_PATH = /^\/api\/webhooks\/revenue\/[a-z0-9_]{1,40}$/
 /** Route yang butuh site tetapi bukan halaman: dilayani server/routes, tanpa theme dan view model. */
-const NON_PAGE_PREFIXES = ['/api/', '/media/', '/sitemap.xml', '/robots.txt', '/rss.xml', '/ads.txt']
+const NON_PAGE_PREFIXES = ['/api/', '/media/', '/sitemap.xml', '/robots.txt', '/rss.xml', '/ads.txt', '/manifest.webmanifest']
 
 export default defineEventHandler(async (event) => {
   // X-Forwarded-Proto hanya memengaruhi skema URL redirect ke domain primary.
@@ -76,6 +77,7 @@ export default defineEventHandler(async (event) => {
     if (built.kind === 'redirect') return sendRedirect(event, built.location, built.status)
     for (const issue of built.issues) log('warn', 'page issue', { id: event.context.requestId, site: site.code, path: url.pathname, issue })
     await attachPractice(built.page.vm, site, event.context.requestId)
+    await attachBrand(built.page.chrome, site, event.context.requestId)
     event.context.theme = theme
     event.context.page = { status: built.status, ...built.page }
     // TTL cache = batas keterlambatan artikel terjadwal (utils/cache-control.ts).

@@ -28,4 +28,5 @@ export default defineTemplate({
 
 export * from './config'
 export { fontPreloads } from './fonts'
+export { articleMascotSlot, mascotSlot, type MascotSlot } from './mascot'
 export { sectionComponents } from './sections/components'

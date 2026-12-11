@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "shortName": "BeritaKonoha",
+  "themeColor": "#0e2f56",
+  "backgroundColor": "#ffffff",
+  "icons": {
+    "faviconSvg": "favicon.v1.svg",
+    "favicon16": "favicon-16.v1.png",
+    "favicon32": "favicon-32.v1.png",
+    "appleTouch": "icon-180.v1.png",
+    "icon192": "icon-192.v1.png",
+    "icon512": "icon-512.v1.png",
+    "iconMaskable512": "icon-maskable-512.v1.png"
+  },
+  "mascot": {
+    "name": "Bu Galuh",
+    "lore": "Tetua Desa · tokoh fiksi",
+    "bust": {
+      "welcoming": { "file": "bust-welcoming.v1.svg", "width": 512, "height": 512 },
+      "teaching": { "file": "bust-teaching.v1.svg", "width": 512, "height": 512 },
+      "serious": { "file": "bust-serious.v1.svg", "width": 512, "height": 512 },
+      "confused": { "file": "bust-confused.v1.svg", "width": 512, "height": 512 },
+      "surprised": { "file": "bust-surprised.v1.svg", "width": 512, "height": 512 },
+      "celebrating": { "file": "bust-celebrating.v1.svg", "width": 512, "height": 512 },
+      "idle": { "file": "bust-idle.v1.svg", "width": 512, "height": 512 }
+    },
+    "lines": {
+      "home": "Ketik urusan Anda di kotak cari, atau pilih salah satu pintu urusan di bawah.",
+      "articleNext": "Sudah paham langkahnya? Baca panduan terkait di bawah, atau cari urusan lain lewat kotak cari.",
+      "articleSerious": "Periksa kabar bantuan lewat kanal resmi instansi terkait sebelum mengurus atau membagikannya.",
+      "searchEmpty": "Belum ada hasil. Coba kata yang lebih umum, atau pilih salah satu urusan cepat di bawah.",
+      "notFound": "Halaman ini tidak ditemukan. Cari urusan Anda di kotak cari, atau kembali ke beranda.",
+      "about": "Saya tokoh fiksi maskot BeritaKonoha, bukan petugas atau pejabat. Panduan ditulis dan ditinjau redaksi.",
+      "arenaMenu": "Pilih jenis tes latihan, lalu kerjakan dengan tenang. Latihan ini bukan ujian resmi.",
+      "arenaPass": "Hasil latihan di atas ambang. Lihat daftar topik di bawah untuk menguatkan bagian yang masih lemah.",
+      "arenaBelow": "Belum di atas ambang latihan. Pelajari topik di bawah, lalu coba lagi."
+    },
+    "seriousCategories": ["bantuan-sosial"],
+    "noMascotCategories": ["berita", "politik-nasional", "politik-daerah"]
+  }
+}

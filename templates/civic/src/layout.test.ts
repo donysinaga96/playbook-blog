@@ -1,6 +1,6 @@
 // Render SSR kerangka civic (header, laci, footer) tanpa Nuxt.
 import base from '@framework/template-base'
-import { createTemplateRegistry, type ChromeView, type MenuItemView } from '@framework/template-kit'
+import { createTemplateRegistry, type ChromeView, type MascotView, type MenuItemView } from '@framework/template-kit'
 import { createSSRApp, h, type Component } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { describe, expect, it } from 'vitest'
@@ -31,6 +31,32 @@ async function render(options: unknown, menus = chrome.menus): Promise<string> {
     render: () => h(layout, { chrome: { ...chrome, menus }, options: resolved.options }, { default: () => h('p', 'Isi halaman') }),
   }))
 }
+
+describe('layout civic dan maskot (ADR-016)', () => {
+  const mascot: MascotView = {
+    name: 'Tokoh Uji', lore: null,
+    bust: { welcoming: { src: '/media/x/brand/w.svg', srcset: null, alt: '', width: 512, height: 512, focalX: 0.5, focalY: 0.5, caption: null, credit: null, sourceUrl: null } },
+    lines: { home: 'Sapaan uji.' }, seriousCategories: [], noMascotCategories: [],
+  }
+  const renderChrome = async (extra: Partial<ChromeView>) => {
+    const layout = (await civic.layout() as { default: Component }).default
+    const resolved = registry.resolveTheme({ templateKey: 'civic', templateVersion: '1.0.0', tokens: {}, options: {} })
+    return renderToString(createSSRApp({ render: () => h(layout, { chrome: { ...chrome, ...extra }, options: resolved.options }, { default: () => h('p', 'Isi') }) }))
+  }
+
+  it('mascot null atau tidak ada: tidak ada DOM maskot dan tidak ada gambar', async () => {
+    for (const extra of [{}, { mascot: null }, { mascot: null, brand: null }]) {
+      const html = await renderChrome(extra)
+      expect(html).not.toMatch(/cv-mascot|cv-speech|cv-board|mascot-image/)
+      expect(html).not.toContain('<img')
+    }
+  })
+
+  it('kerangka tidak memasang tokoh sendiri sebelum slot dipasang di view', async () => {
+    const html = await renderChrome({ mascot })
+    expect(html).not.toMatch(/cv-mascot|cv-speech|mascot-image|\/media\/x\/brand/)
+  })
+})
 
 describe('layout civic', () => {
   it('satu header, skip link, main #isi, satu footer', async () => {

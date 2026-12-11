@@ -22,6 +22,8 @@
     "log:report": "node scripts/log-report.mjs",
     "gate:content": "node --env-file-if-exists=../../.env --import tsx scripts/gate-content.ts",
     "demo": "node --env-file-if-exists=../../.env --import tsx scripts/demo.ts",
+    "site:brand": "node --env-file-if-exists=../../.env --import tsx scripts/site-brand.ts",
+    "mascot:export": "node --import tsx scripts/mascot-export.ts",
     "site:policies": "node --env-file-if-exists=../../.env --import tsx scripts/site-policies.ts",
     "revenue:sync": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-sync.ts",
     "revenue:demo": "node --env-file-if-exists=../../.env --import tsx scripts/revenue-demo.ts",

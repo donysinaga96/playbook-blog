@@ -1,0 +1,54 @@
+/*
+ * Maskot: papan tugas (.cv-board) dan tokoh (.cv-mascot). Komponen belum
+ * dipasang di view mana pun sampai ekspor aset lolos periksa Orkestrator
+ * (FINAL-DESIGN-SPEC §9.5); aturan ini disiapkan untuk M5 dan seterusnya.
+ */
+.tpl-civic .cv-speech {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  margin-block: 1rem;
+}
+
+/* Tokoh duduk di garis tanah 2 px dan tidak pernah menutupi teks. */
+.tpl-civic .cv-mascot {
+  flex: none;
+  margin: 0;
+  inline-size: 3rem;
+  border-block-end: 2px solid var(--cv-primary);
+}
+
+.tpl-civic .cv-mascot img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Papan: bilah terang bersudut potong serong 6 px, tanpa lubang atau rusuk. */
+.tpl-civic .cv-board {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--cv-board);
+  color: var(--cv-ink);
+  border-block-end: 2px solid var(--cv-primary);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+.tpl-civic .cv-board__name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic .cv-board__line {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 1000px) {
+  .tpl-civic .cv-mascot {
+    inline-size: 7.5rem;
+  }
+}

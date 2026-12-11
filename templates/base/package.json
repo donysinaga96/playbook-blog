@@ -9,6 +9,7 @@
     "./manifest": "./src/manifest.ts",
     "./TemplateLayout.vue": "./src/TemplateLayout.vue",
     "./chrome": "./src/chrome.ts",
+    "./mascot": "./src/mascot.ts",
     "./components/*": "./src/components/*",
     "./sections/*": "./src/sections/*",
     "./views/*": "./src/views/*"

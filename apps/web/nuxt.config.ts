@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     externals: { inline: ['@framework/core', '@framework/db', '@framework/template-kit', /^@framework\/template-/] },
     // File per site ikut di-bundle, dibaca lewat useStorage('assets:sites'):
     // spec agent (prompt jalur cadangan) dan bank soal latihan (ADR-014).
-    serverAssets: [{ baseName: 'sites', dir: fileURLToPath(new URL('./scripts/sites', import.meta.url)), pattern: '*/{agent-spec,practice}.json' }],
+    serverAssets: [{ baseName: 'sites', dir: fileURLToPath(new URL('./scripts/sites', import.meta.url)), pattern: '*/{agent-spec,practice,brand}.json' }],
   },
   hooks: {
     // Tanpa <link rel="prefetch">: halaman publik dimuat penuh dari server

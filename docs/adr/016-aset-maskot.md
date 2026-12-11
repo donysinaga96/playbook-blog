@@ -42,3 +42,10 @@ menolak SVG (`packages/core/src/media/image-info.ts`) karena SVG bisa memuat scr
 - Mengganti gambar atau kalimat butuh commit dan deploy, sama seperti `practice.json`; tidak ada UI admin.
 - Rollback = hapus `brand.json` (data) atau ganti template.
 - File brand di storage harus ikut disalin saat storage dipindah.
+
+## Implementasi (M4, 11 Des 2026)
+
+- Skema `brand.json` (versi 1, kunci tak dikenal ditolak) dan pembentuk view: `apps/web/server/utils/site-brand-config.ts`; pemuatan dan penempelan ke `chrome.mascot`/`chrome.brand`: `site-brand.ts`; route `/manifest.webmanifest` hanya menjawab untuk site ber-`brand.json` (lainnya 404 seperti sebelumnya).
+- `<head>` (ikon SVG, PNG 16/32, apple-touch 180, manifest, theme-color) hanya dipancarkan bila `chrome.brand` ada.
+- Ekspor: `pnpm mascot:export --site <kode>` (sumber di `brand/export.json`); `--check` memastikan SVG di repo sama dengan hasil ekspor master. Penyalinan ke media site: `tools site:brand --site <kode>` (idempotent, tidak menyentuh database).
+- Gambar tanpa `width`/`height` dianggap tidak ada; state yang tidak ada tidak pernah diganti state lain (`templates/base/src/mascot.ts`).

@@ -10,6 +10,7 @@
 #   admin:create | site:create | site:domain | media:variants | revenue:sync  [argumen ...]
 #   site:policies --site <kode>             halaman kebijakan + menu footer (scripts/sites/<kode>/)
 #   demo --site <kode> [argumen]            konten contoh satu site (scripts/sites/<kode>/demo.ts)
+#   site:brand --site <kode> [--dry-run]    salin berkas brand (maskot, ikon) ke media site (ADR-016)
 #   practice:import --site <kode> [--file -] [--publish]   soal latihan ke database
 #   size                        ukuran database dan per tabel
 #   log:report                  ringkasan latency/4xx/5xx per site dari log JSON (stdin)
@@ -41,6 +42,7 @@ case "$cmd" in
   media:variants) cd /repo/apps/web; exec node --import tsx scripts/media-variants.ts "$@" ;;
   revenue:sync) cd /repo/apps/web; exec node --import tsx scripts/revenue-sync.ts "$@" ;;
   practice:import) cd /repo/apps/web; exec node --import tsx scripts/practice-import.ts "$@" ;;
+  site:brand) cd /repo/apps/web; exec node --import tsx scripts/site-brand.ts "$@" ;;
   site:policies) cd /repo/apps/web; exec node --import tsx scripts/site-policies.ts "$@" ;;
   demo) cd /repo/apps/web; DEMO_CACHE_DIR=${DEMO_CACHE_DIR:-/tmp/demo-cache} exec node --import tsx scripts/demo.ts "$@" ;;
   size) exec psql -X -q -f "$DB_SCRIPTS/size.sql" ;;
@@ -48,7 +50,7 @@ case "$cmd" in
   node) exec node "$@" ;;
   psql) exec psql -X "$@" ;;
   help|-h|--help)
-    sed -n '3,19p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '3,20p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
     echo "perintah tidak dikenal: $cmd (lihat: tools help)" >&2

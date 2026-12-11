@@ -43,7 +43,9 @@ const links = computed(() => {
   const out: (
     | { rel: 'canonical'; href: string }
     | { rel: 'alternate'; type: 'application/rss+xml'; title: string; href: string }
-    | { rel: 'icon'; href: string }
+    | { rel: 'icon'; href: string; type?: string; sizes?: string; key?: string }
+    | { rel: 'apple-touch-icon'; href: string; sizes: string; key: string }
+    | { rel: 'manifest'; href: string; key: string }
     | { rel: 'preload'; as: 'font'; type: 'font/woff2'; href: string; crossorigin: 'anonymous'; key: string }
   )[] = []
   // Font judul dan isi tema aktif (subset latin): teks tampil dengan huruf
@@ -58,7 +60,16 @@ const links = computed(() => {
   if (!meta) return out
   if (meta.canonical) out.push({ rel: 'canonical', href: meta.canonical })
   out.push({ rel: 'alternate', type: 'application/rss+xml', title: meta.og.siteName, href: meta.feedUrl })
-  if (meta.favicon) out.push({ rel: 'icon', href: meta.favicon })
+  // Ikon merek hanya untuk site ber-brand.json (chrome.brand); site lain tidak berubah.
+  const brand = page.value?.chrome.brand
+  const hasBrandIcon = Boolean(brand && (brand.faviconSvg || brand.faviconPng.length > 0))
+  if (brand) {
+    if (brand.faviconSvg) out.push({ rel: 'icon', href: brand.faviconSvg, type: 'image/svg+xml', key: 'brand-icon-svg' })
+    for (const icon of brand.faviconPng) out.push({ rel: 'icon', href: icon.href, type: icon.type, sizes: `${icon.width}x${icon.height}`, key: `brand-icon-${icon.width}` })
+    if (brand.appleTouch) out.push({ rel: 'apple-touch-icon', href: brand.appleTouch.href, sizes: `${brand.appleTouch.width}x${brand.appleTouch.height}`, key: 'brand-apple-touch' })
+    if (brand.manifestHref) out.push({ rel: 'manifest', href: brand.manifestHref, key: 'brand-manifest' })
+  }
+  if (!hasBrandIcon && meta.favicon) out.push({ rel: 'icon', href: meta.favicon })
   return out
 })
 
@@ -77,6 +88,7 @@ const adsenseClient = computed(() => {
 useHead(() => ({
   htmlAttrs: { lang: page.value?.chrome.site.locale ?? 'id' },
   link: links.value,
+  meta: page.value?.chrome.brand?.themeColor ? [{ key: 'theme-color', name: 'theme-color', content: page.value.chrome.brand.themeColor }] : [],
   script: jsonLd.value ? [{ key: 'json-ld', type: 'application/ld+json', textContent: jsonLd.value }] : [],
   style: [
     ...(theme.value ? [{ key: 'theme-tokens', textContent: theme.value.css }] : []),

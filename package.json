@@ -33,7 +33,9 @@
     "media:variants": "pnpm --filter @framework/web media:variants",
     "revenue:sync": "pnpm --filter @framework/web revenue:sync",
     "revenue:demo": "pnpm --filter @framework/web revenue:demo",
-    "practice:import": "pnpm --filter @framework/web practice:import"
+    "practice:import": "pnpm --filter @framework/web practice:import",
+    "site:brand": "pnpm --filter @framework/web site:brand",
+    "mascot:export": "pnpm --filter @framework/web mascot:export"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
