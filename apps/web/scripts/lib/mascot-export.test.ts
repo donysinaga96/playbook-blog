@@ -1,12 +1,13 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { BUST_VIEWBOX, EXPORT_STATES, MAX_BUST_GZIP_BYTES, buildBust, buildWordmark, bustFileName, checkBust, checkWordmark, gzipSize, parseSheet, wordmarkFileName } from './mascot-export'
 
-const master = new URL('../../../../docs/New-UI-UX/deliverables/mascot/r2/a-galuh-ekspresi.svg', import.meta.url)
+const legacyMaster = new URL('../../../../docs/New-UI-UX/deliverables/mascot/r2/a-galuh-ekspresi.svg', import.meta.url)
+const v2MasterDir = new URL('../../../../docs/New-UI-UX-v2-proposal/master/', import.meta.url)
 const brandDir = new URL('../sites/beritakonoha/brand/', import.meta.url)
-const sheet = parseSheet(readFileSync(master, 'utf8'))
+const sheet = parseSheet(readFileSync(legacyMaster, 'utf8'))
 
-describe('ekspor bust dari master', () => {
+describe('ekspor bust dari master SVG (unit)', () => {
   it('lembar punya ketujuh state web', () => {
     for (const state of EXPORT_STATES) expect(sheet.states.has(state), state).toBe(true)
   })
@@ -18,12 +19,55 @@ describe('ekspor bust dari master', () => {
     expect(gzipSize(svg)).toBeLessThanOrEqual(MAX_BUST_GZIP_BYTES)
   })
 
-  it.each(EXPORT_STATES)('%s: berkas di repo sama dengan hasil ekspor master (tanpa suntingan tangan)', (state) => {
-    expect(readFileSync(new URL(bustFileName(state), brandDir), 'utf8')).toBe(buildBust(sheet, state))
-  })
-
   it('state tidak ada: galat, bukan diam-diam state lain', () => {
     expect(() => buildBust(sheet, 'bahagia')).toThrow(/state tidak ada/)
+  })
+})
+
+describe('aset brand v2 BeritaKonoha', () => {
+  const spec = JSON.parse(readFileSync(new URL('export.json', brandDir), 'utf8')) as {
+    version: string
+    bustExt: 'webp' | 'png'
+    icon: string
+    glyph: string
+    og: string
+    wordmarkVersion: string
+    wordmarkVariants: { suffixFromX: number, ink: { main: string, suffix: string }, light: { main: string, suffix: string } }
+  }
+
+  it.each(EXPORT_STATES)('%s: bust 3D WebP v2 di repo sama dengan master dan <= 100 KB', (state) => {
+    const outFile = bustFileName(state, spec.version, spec.bustExt)
+    const exported = readFileSync(new URL(outFile, brandDir))
+    const master = readFileSync(new URL(`bust-${state}.${spec.bustExt}`, v2MasterDir))
+    expect(Buffer.compare(exported, master)).toBe(0)
+    expect(exported.length).toBeLessThanOrEqual(100 * 1024)
+  })
+
+  it('glif & favicon SVG v2 sama dengan master Civic Diamond Crest', () => {
+    const master = readFileSync(new URL(spec.glyph, v2MasterDir), 'utf8')
+    expect(readFileSync(new URL(`glyph.${spec.version}.svg`, brandDir), 'utf8')).toBe(master)
+    expect(readFileSync(new URL(`favicon.${spec.version}.svg`, brandDir), 'utf8')).toBe(master)
+    expect(master).not.toMatch(/<script\b|<foreignObject\b/i)
+  })
+
+  it('OG default v2 ada di repo, sama dengan master, dan <= 200 KB', () => {
+    const ogName = `og-default.${spec.version}.png`
+    expect(existsSync(new URL(ogName, brandDir))).toBe(true)
+    const exported = readFileSync(new URL(ogName, brandDir))
+    const master = readFileSync(new URL(spec.og, v2MasterDir))
+    expect(Buffer.compare(exported, master)).toBe(0)
+    expect(exported.length).toBeLessThanOrEqual(200 * 1024)
+  })
+
+  it('wordmark berwarna tetap', () => {
+    const master = readFileSync(new URL('wordmark.v1.svg', brandDir), 'utf8')
+    const { suffixFromX } = spec.wordmarkVariants
+    for (const variant of ['ink', 'light'] as const) {
+      const svg = buildWordmark(master, suffixFromX, spec.wordmarkVariants[variant])
+      expect(readFileSync(new URL(wordmarkFileName(variant, spec.wordmarkVersion), brandDir), 'utf8')).toBe(svg)
+      expect(checkWordmark(svg)).toEqual([])
+      expect(svg).toContain(`fill="${spec.wordmarkVariants[variant].suffix}"`)
+    }
   })
 })
 
@@ -40,17 +84,10 @@ describe('checkBust', () => {
   })
 })
 
-describe('wordmark berwarna tetap', () => {
+describe('wordmark berwarna tetap (unit)', () => {
   const master = readFileSync(new URL('wordmark.v1.svg', brandDir), 'utf8')
   const spec = JSON.parse(readFileSync(new URL('export.json', brandDir), 'utf8')) as { wordmarkVariants: { suffixFromX: number, ink: { main: string, suffix: string }, light: { main: string, suffix: string } } }
   const { suffixFromX } = spec.wordmarkVariants
-
-  it.each(['ink', 'light'] as const)('%s: berkas di repo sama dengan hasil ekspor, dua path, tanpa currentColor', (variant) => {
-    const svg = buildWordmark(master, suffixFromX, spec.wordmarkVariants[variant])
-    expect(readFileSync(new URL(wordmarkFileName(variant), brandDir), 'utf8')).toBe(svg)
-    expect(checkWordmark(svg)).toEqual([])
-    expect(svg).toContain(`fill="${spec.wordmarkVariants[variant].suffix}"`)
-  })
 
   it('akhiran = tepat lima subpath (".", titik i, batang i, badan d, lubang d); huruf master tidak berubah', () => {
     const svg = buildWordmark(master, suffixFromX, spec.wordmarkVariants.ink)

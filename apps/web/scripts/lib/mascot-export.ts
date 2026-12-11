@@ -131,7 +131,7 @@ export function checkBust(svg: string): string[] {
   return problems
 }
 
-export const bustFileName = (state: string) => `bust-${state}.${ASSET_VERSION}.svg`
+export const bustFileName = (state: string, version = ASSET_VERSION, ext: 'svg' | 'webp' | 'png' = 'svg') => `bust-${state}.${version}.${ext}`
 
 // ---------------------------------------------------------------------------
 // Wordmark berwarna tetap (D5.4). Master `wordmark.v1.svg` satu path
@@ -149,8 +149,8 @@ export interface WordmarkColors {
 }
 
 /** Nama berkas varian wordmark: `wordmark-<varian>.<versi>.svg`. */
-export function wordmarkFileName(variant: string): string {
-  return `wordmark-${variant}.${ASSET_VERSION}.svg`
+export function wordmarkFileName(variant: string, version = 'v1'): string {
+  return `wordmark-${variant}.${version}.svg`
 }
 
 /** Memecah atribut d menjadi subpath (setiap "M" membuka satu subpath). */

@@ -43,10 +43,6 @@
   fill: var(--cv-primary);
 }
 
-.tpl-civic .cv-glyph__gap {
-  stroke: var(--cv-primary);
-}
-
 .tpl-civic .cv-brand__name {
   font-family: var(--f-heading);
   font-size: 1.375rem;

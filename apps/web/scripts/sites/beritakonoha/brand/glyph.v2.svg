@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Ikon BeritaKonoha v2: Civic Diamond Crest</title>
+  <rect id="ubin" width="512" height="512" rx="112" fill="#0e2f56"/>
+  <g id="civic-diamond-crest">
+    <!-- Sayap segitiga kiri & kanan -->
+    <polygon points="58,256 104,226 104,286" fill="#ffffff"/>
+    <polygon points="454,256 408,226 408,286" fill="#ffffff"/>
+    <!-- Bingkai berlian atas (chevron) & permata tengah -->
+    <polygon points="256,72 384,200 364,220 256,112 148,220 128,200" fill="#ffc93c"/>
+    <polygon points="256,140 290,174 256,208 222,174" fill="#ffc93c"/>
+    <!-- Dudukan berlian bawah -->
+    <polygon points="122,226 152,226 152,306 256,410 360,306 360,226 390,226 390,320 256,454 122,320" fill="#ffc93c"/>
+    <!-- Buku terbuka putih (halaman kiri & kanan) -->
+    <path d="M168,196 C200,196 228,208 247,228 L247,364 C228,342 200,322 168,314 Z" fill="#ffffff"/>
+    <path d="M344,196 C312,196 284,208 265,228 L265,364 C284,342 312,322 344,314 Z" fill="#ffffff"/>
+  </g>
+</svg>

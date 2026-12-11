@@ -4,13 +4,13 @@
   "themeColor": "#0e2f56",
   "backgroundColor": "#ffffff",
   "icons": {
-    "faviconSvg": "favicon.v1.svg",
-    "favicon16": "favicon-16.v1.png",
-    "favicon32": "favicon-32.v1.png",
-    "appleTouch": "icon-180.v1.png",
-    "icon192": "icon-192.v1.png",
-    "icon512": "icon-512.v1.png",
-    "iconMaskable512": "icon-maskable-512.v1.png"
+    "faviconSvg": "favicon.v2.svg",
+    "favicon16": "favicon-16.v2.png",
+    "favicon32": "favicon-32.v2.png",
+    "appleTouch": "icon-180.v2.png",
+    "icon192": "icon-192.v2.png",
+    "icon512": "icon-512.v2.png",
+    "iconMaskable512": "icon-maskable-512.v2.png"
   },
   "wordmark": {
     "ink": { "file": "wordmark-ink.v1.svg", "width": 723, "height": 74 },
@@ -20,13 +20,13 @@
     "name": "Bu Galuh",
     "lore": "Tetua Desa · tokoh fiksi",
     "bust": {
-      "welcoming": { "file": "bust-welcoming.v1.svg", "width": 512, "height": 512 },
-      "teaching": { "file": "bust-teaching.v1.svg", "width": 512, "height": 512 },
-      "serious": { "file": "bust-serious.v1.svg", "width": 512, "height": 512 },
-      "confused": { "file": "bust-confused.v1.svg", "width": 512, "height": 512 },
-      "surprised": { "file": "bust-surprised.v1.svg", "width": 512, "height": 512 },
-      "celebrating": { "file": "bust-celebrating.v1.svg", "width": 512, "height": 512 },
-      "idle": { "file": "bust-idle.v1.svg", "width": 512, "height": 512 }
+      "welcoming": { "file": "bust-welcoming.v2.webp", "width": 512, "height": 512 },
+      "teaching": { "file": "bust-teaching.v2.webp", "width": 512, "height": 512 },
+      "serious": { "file": "bust-serious.v2.webp", "width": 512, "height": 512 },
+      "confused": { "file": "bust-confused.v2.webp", "width": 512, "height": 512 },
+      "surprised": { "file": "bust-surprised.v2.webp", "width": 512, "height": 512 },
+      "celebrating": { "file": "bust-celebrating.v2.webp", "width": 512, "height": 512 },
+      "idle": { "file": "bust-idle.v2.webp", "width": 512, "height": 512 }
     },
     "lines": {
       "home": "Belum menemukan urusan Anda? Ketik di kotak cari di atas, atau pilih salah satu pintu urusan.",

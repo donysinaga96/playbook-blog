@@ -1,7 +1,8 @@
 <!--
-  Glif merek (ketupat anyam) di ubin warna primer. Dekoratif: nama site
-  selalu ada sebagai teks di sebelahnya, jadi gambar disembunyikan dari
-  pembaca layar. Warna ubin dan celah anyaman mengikuti token warna primer.
+  Glif merek (Civic Diamond Crest: buku panduan terbuka di dalam bingkai berlian
+  emas pada ubin warna primer). Dekoratif: nama site selalu ada sebagai teks di
+  sebelahnya, jadi gambar disembunyikan dari pembaca layar. Warna ubin mengikuti
+  token warna primer (--cv-primary).
 -->
 <template>
   <svg
@@ -16,42 +17,33 @@
       height="512"
       rx="112"
     />
-    <path
-      d="M248 162 C254 120 280 88 324 68 L340 94 C302 110 282 136 272 168 Z"
-      fill="#f0b227"
+    <polygon
+      points="58,256 104,226 104,286"
+      fill="#ffffff"
     />
-    <path
-      d="M246 160 C236 130 232 106 236 82 L262 84 C258 106 262 130 268 156 Z"
-      fill="#ffd35a"
+    <polygon
+      points="454,256 408,226 408,286"
+      fill="#ffffff"
     />
-    <path
-      d="M256 146 L328 218 L256 290 L184 218 Z"
-      fill="#ffd35a"
+    <polygon
+      points="256,72 384,200 364,220 256,112 148,220 128,200"
+      fill="#ffc93c"
     />
-    <path
-      d="M328 218 L400 290 L328 362 L256 290 Z"
-      fill="#f0b227"
+    <polygon
+      points="256,140 290,174 256,208 222,174"
+      fill="#ffc93c"
     />
-    <path
-      d="M256 290 L328 362 L256 434 L184 362 Z"
+    <polygon
+      points="122,226 152,226 152,306 256,410 360,306 360,226 390,226 390,320 256,454 122,320"
       fill="#ffc93c"
     />
     <path
-      d="M184 218 L256 290 L184 362 L112 290 Z"
-      fill="#e8a91f"
+      d="M168,196 C200,196 228,208 247,228 L247,364 C228,342 200,322 168,314 Z"
+      fill="#ffffff"
     />
     <path
-      d="M292 182 L220 254 M292 254 L364 326 M292 326 L220 398 M148 254 L220 326"
-      fill="none"
-      stroke="#b98512"
-      stroke-width="7"
-      stroke-linecap="round"
-    />
-    <path
-      class="cv-glyph__gap"
-      d="M328 218 L184 362 M184 218 L328 362"
-      fill="none"
-      stroke-width="16"
+      d="M344,196 C312,196 284,208 265,228 L265,364 C284,342 312,322 344,314 Z"
+      fill="#ffffff"
     />
   </svg>
 </template>

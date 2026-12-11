@@ -1,12 +1,14 @@
 {
-  "master": "docs/New-UI-UX/deliverables/mascot/r2",
-  "sheet": "a-galuh-ekspresi.svg",
-  "icon": "a-galuh-icon.svg",
-  "glyph": "glyph.svg",
-  "idPrefix": "a",
+  "version": "v2",
+  "master": "docs/New-UI-UX-v2-proposal/master",
+  "bustExt": "webp",
+  "icon": "icon-civic-diamond-crest.svg",
+  "glyph": "icon-civic-diamond-crest.svg",
+  "og": "og-default.v2.png",
   "wordmark": "wordmark.v1.svg",
+  "wordmarkVersion": "v1",
   "ink": "#0e2f56",
-  "paper": "#fff7e4",
+  "paper": "#faf6ee",
   "wordmarkVariants": {
     "suffixFromX": 617,
     "ink": {
