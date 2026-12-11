@@ -116,3 +116,4 @@ Pemilik proyek: "setuju semua default, lanjut Fase 2". **Hard Gate lulus.**
 | D5.3 | Gerbang S4 lulus: lembar 7 state (`screenshots/m4/aset-bust-7-state.png`) dan tangga ikon 16–512 diperiksa Orkestrator. `welcoming` (mata tertutup tersenyum) diterima; di ≤ 48 px ikon memakai wajah `idle`. Slot maskot boleh dipasang mulai M5. |
 | D5.4 | Wordmark header: ekspor varian berwarna tetap (kop putih: tinta + ".id" abu; latar gelap: putih + ".id" kuning) sebagai berkas `<img>` terpisah, bukan `currentColor`/`v-html`. Dikerjakan di M5. |
 | D5.5 | Tinggi footer HP > 60% layar: ditunda ke M9, opsi diajukan ke pemilik. |
+| D5.6 | Animasi masuk maskot di artikel: `IntersectionObserver` + keyframes 260 ms diterima sebagai pengganti `animation-timeline: view()` (timeline gulir tidak bisa sekali jalan/berdurasi). Reduced-motion dan tanpa JS: diam. |
