@@ -1,8 +1,9 @@
 <!--
   Pemandu + balon ucapan. Teks baru diketik huruf demi huruf (mulut
-  bergerak selama mengetik); ketuk balon untuk menampilkan semuanya.
-  Pembaca layar mendapat kalimat utuh sekali lewat aria-live, bukan
-  potongan ketikan. Render server dan prefers-reduced-motion: teks utuh.
+  bergerak selama mengetik); balonnya tombol untuk menampilkan semuanya.
+  Pembaca layar mendapat kalimat utuh, bukan potongan ketikan; pengumuman
+  perubahan dilakukan satu wilayah aria-live di arena. Render server dan
+  prefers-reduced-motion: teks utuh.
 -->
 <script setup lang="ts">
 import type { PracticeGuideView } from '@framework/template-kit'
@@ -16,9 +17,7 @@ const props = withDefaults(defineProps<{
   message: string
   mood?: GuideMood
   size?: 'sm' | 'md' | 'lg'
-  /** Umumkan pesan ke pembaca layar (matikan untuk pemandu dekoratif). */
-  live?: boolean
-}>(), { mood: 'idle', size: 'md', live: true })
+}>(), { mood: 'idle', size: 'md' })
 
 const shown = ref(props.message)
 const typing = ref(false)
@@ -73,14 +72,15 @@ onBeforeUnmount(stop)
         :talking="typing"
       />
     </div>
-    <div
+    <button
+      type="button"
       class="pg__bubble"
       @click="finish"
     >
-      <p class="pg__name">
+      <span class="pg__name">
         {{ guide.name }} <span class="pg__role">{{ guide.role }}</span>
-      </p>
-      <p
+      </span>
+      <span
         class="pg__text"
         aria-hidden="true"
       >
@@ -88,13 +88,8 @@ onBeforeUnmount(stop)
           v-if="typing"
           class="pg__caret"
         />
-      </p>
-      <p
-        class="visually-hidden"
-        :aria-live="live ? 'polite' : undefined"
-      >
-        {{ guide.name }}: {{ message }}
-      </p>
-    </div>
+      </span>
+      <span class="visually-hidden">{{ message }}</span>
+    </button>
   </div>
 </template>

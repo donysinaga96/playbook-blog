@@ -14,15 +14,17 @@ const PracticeArena = defineAsyncComponent(() => import('../components/practice/
     class="view view--page page"
     :class="`page--${vm.viewKey}`"
   >
+    <!-- Arena merender h1-nya sendiri (di dalam panggung). -->
     <h1
+      v-if="!vm.practice"
       class="page__title"
-      :class="{ 'visually-hidden': vm.practice }"
     >
       {{ vm.title }}
     </h1>
     <PracticeArena
       v-if="vm.practice"
       :practice="vm.practice"
+      :page-title="vm.title"
     />
     <BlockRenderer :blocks="vm.blocks" />
   </article>

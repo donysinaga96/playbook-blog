@@ -1,0 +1,289 @@
+/*
+ * Arena latihan civic (spesifikasi 7.4): tampilan di atas markup base. Dua
+ * kelas (.tpl-civic.tpl) agar menang atas practice.css tanpa bergantung urutan.
+ * Maskot selalu di papan terang; pemandu di bidang sendiri.
+ */
+.tpl-civic.tpl .page--practice {
+  max-width: none;
+}
+
+.tpl-civic.tpl .page--practice > .prose {
+  margin-inline: 0;
+}
+
+.tpl-civic.tpl .practice {
+  --p-radius: var(--cv-r-1);
+  margin-block-start: 0;
+}
+
+.tpl-civic.tpl .practice__button {
+  border-radius: var(--cv-r-1);
+}
+
+/* ---- Band Akademi ---- */
+.tpl-civic.tpl .practice__stage {
+  display: grid;
+  gap: 1rem;
+  overflow: visible;
+  padding: 1.25rem 0;
+  border-radius: 0;
+  background: var(--cv-primary);
+  /* Selebar layar tanpa overflow horizontal, dengan garis ganda kuning di atas:
+     border-image digambar ke luar kotak tanpa memperlebar halaman. */
+  border-image:
+    linear-gradient(var(--cv-mark) 0 3px, var(--cv-primary) 3px 6px, var(--cv-mark) 6px 7px, var(--cv-primary) 7px)
+    fill 0 / 0 / 0 100vmax;
+}
+
+.tpl-civic.tpl .practice__stage::after {
+  content: none;
+}
+
+.tpl-civic.tpl .practice__eyebrow {
+  color: var(--cv-mark);
+}
+
+.tpl-civic.tpl .practice__title {
+  font-size: var(--cv-t-h1);
+}
+
+.tpl-civic.tpl .practice__title--sub {
+  font-size: var(--cv-t-h2);
+}
+
+.tpl-civic.tpl .practice__stage .practice__title:focus-visible {
+  outline-color: var(--cv-mark);
+}
+
+.tpl-civic.tpl .practice__intro {
+  margin: 0;
+}
+
+.tpl-civic.tpl .practice__host {
+  margin: 0;
+}
+
+.tpl-civic.tpl .practice__host--mascot {
+  align-self: end;
+  padding: 0.75rem 0.75rem 0.5rem;
+  border-radius: 0;
+  background: var(--cv-board);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+.tpl-civic.tpl .practice__host-say {
+  align-self: center;
+}
+
+.tpl-civic.tpl .practice__host-name {
+  color: var(--cv-ink-soft);
+}
+
+.tpl-civic.tpl .practice__host-line {
+  font-size: var(--cv-t-ui);
+}
+
+.tpl-civic.tpl .practice__host--result {
+  margin-block: 1rem;
+  border: 0;
+}
+
+.tpl-civic.tpl .practice__crew {
+  padding: 0;
+}
+
+.tpl-civic.tpl .practice__crew-item {
+  width: 3.5rem;
+  transition: none;
+}
+
+.tpl-civic.tpl .practice__crew-item.is-spot {
+  transform: translateY(-4px);
+}
+
+.tpl-civic.tpl .practice__crew-item.is-spot::before {
+  content: none;
+}
+
+@media (min-width: 1000px) {
+  .tpl-civic.tpl .practice__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  .tpl-civic.tpl .practice__lead {
+    grid-column: 1 / -1;
+    max-width: 45rem;
+  }
+
+  .tpl-civic.tpl .practice__crew {
+    align-self: end;
+  }
+
+  .tpl-civic.tpl .practice__crew-item {
+    width: 6rem;
+  }
+}
+
+/* ---- Kartu ujian: stub pemandu | perforasi | isi ---- */
+.tpl-civic.tpl .practice-card {
+  position: relative;
+  padding-inline-start: 7rem;
+  border: 1px solid var(--cv-hairline);
+  border-top: 3px solid var(--pc);
+  border-radius: var(--cv-r-1);
+  /* Perforasi vertikal di antara stub dan isi. */
+  background:
+    repeating-linear-gradient(var(--cv-control) 0 4px, transparent 4px 10px) 6rem 0 / 2px 100% no-repeat,
+    var(--cv-sheet);
+  min-height: 10rem;
+}
+
+.tpl-civic.tpl .practice-card:hover,
+.tpl-civic.tpl .practice-card:focus-within {
+  transform: none;
+  box-shadow: none;
+}
+
+.tpl-civic.tpl .practice-card__head {
+  display: block;
+}
+
+.tpl-civic.tpl .practice-card__avatar {
+  position: absolute;
+  inset: 1rem auto auto 0.875rem;
+}
+
+.tpl-civic.tpl .practice-card__code {
+  position: absolute;
+  inset: 5.75rem auto auto 0;
+  width: 6rem;
+  text-align: center;
+  font-family: var(--f-heading);
+  font-size: 1.5rem;
+}
+
+/* ---- Formulir ketentuan dan bahan bacaan ---- */
+.tpl-civic.tpl .practice__facts {
+  padding: 0;
+  background: none;
+}
+
+.tpl-civic.tpl .practice__facts h2 {
+  padding-block-start: 0.75rem;
+  border-block-start: 3px solid var(--cv-primary);
+  font-size: var(--cv-t-h3);
+}
+
+.tpl-civic.tpl .practice__facts dt,
+.tpl-civic.tpl .practice__facts dd {
+  margin: 0;
+}
+
+.tpl-civic.tpl .practice__facts dt {
+  padding-block-start: 0.5rem;
+}
+
+.tpl-civic.tpl .practice__facts dd {
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--cv-hairline);
+}
+
+@media (min-width: 600px) {
+  .tpl-civic.tpl .practice__facts dt,
+  .tpl-civic.tpl .practice__facts dd {
+    padding-block: 0.5rem;
+    border-block-end: 1px solid var(--cv-hairline);
+  }
+}
+
+@media (min-width: 1000px) {
+  .tpl-civic.tpl .practice__cards {
+    gap: 1.5rem;
+  }
+
+  .tpl-civic.tpl .practice__facts,
+  .tpl-civic.tpl .practice__reading {
+    max-width: 50rem;
+  }
+}
+
+/* ---- Pengarahan dan soal ---- */
+.tpl-civic.tpl .practice__brief-facts,
+.tpl-civic.tpl .practice__modes,
+.tpl-civic.tpl .practice__brief-nav {
+  max-width: 45rem;
+}
+
+.tpl-civic.tpl .practice__chip,
+.tpl-civic.tpl .practice__clock,
+.tpl-civic.tpl .practice__progress {
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic.tpl .practice-q {
+  border: 0;
+  padding: 0;
+}
+
+.tpl-civic.tpl .practice-q__prompt {
+  font-size: 1.25rem;
+}
+
+.tpl-civic.tpl .practice-opt {
+  min-height: 3.5rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  border-width: 1px;
+  border-color: var(--cv-control);
+  font-size: 1.125rem;
+}
+
+.tpl-civic.tpl .practice-opt__letter {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic.tpl .practice-opt__text {
+  align-self: center;
+}
+
+.tpl-civic.tpl .practice-opt__badge {
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic.tpl .practice-opt.is-chosen {
+  border-color: var(--cv-primary);
+  box-shadow: inset 0 0 0 1px var(--cv-primary);
+}
+
+.tpl-civic.tpl .practice-opt.is-best {
+  border-color: var(--p-good);
+  box-shadow: inset 6px 0 0 var(--p-good);
+}
+
+.tpl-civic.tpl .practice-opt.is-miss {
+  border-color: var(--p-bad);
+  box-shadow: inset 6px 0 0 var(--p-bad);
+}
+
+/* ---- Lembar hasil ---- */
+.tpl-civic.tpl .practice-result {
+  border: 3px double var(--cv-primary);
+  border-radius: 0;
+}
+
+.tpl-civic.tpl .practice-result__status {
+  border-radius: var(--cv-r-1);
+}
+
+.tpl-civic.tpl .practice-result__actions .practice__button {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 600px) {
+  .tpl-civic.tpl .practice-result__actions .practice__button {
+    flex: 0 0 auto;
+  }
+}

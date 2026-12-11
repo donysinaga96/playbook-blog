@@ -8,18 +8,32 @@
     result    skor vs ambang batas proporsional, per topik, pembahasan,
               ulangi semua atau hanya yang belum tepat
 
+  Satu h1 (judul halaman) di setiap tahap, satu wilayah aria-live di akar.
+  Maskot site (chrome.mascot) hanya tampil di menu dan hasil; tanpa data itu
+  menu memakai sapaan pemandu sebagai teks. Kartu set ber-id `set-<key>`
+  sebagai sasaran tautan dalam dari artikel.
+
   Server merender menu saja (tanpa acak, tanpa localStorage) agar hidrasi
   bersih; semua keadaan latihan hidup di browser.
 -->
 <script setup lang="ts">
 import type { PracticeSetView, PracticeView } from '@framework/template-kit'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { browser, isTypingTarget, prefersReducedMotion, type FocusLike, type KeyLike, type ScrollLike } from './browser'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { CHROME_KEY } from '../../chrome'
+import { mascotSlot } from '../../mascot'
+import ArenaMascot from './ArenaMascot.vue'
+import { browser, isTypingTarget, prefersReducedMotion, type DialogLike, type FocusLike, type KeyLike, type ScrollLike } from './browser'
 import { LETTERS, formatClock, pickLine, prepareAttempt, readProgress, saveProgress, scoreAttempt, type AttemptQuestion, type AttemptResult, type GuideMood, type SetProgress } from './engine'
 import GuideCharacter from './GuideCharacter.vue'
 import PracticeGuide from './PracticeGuide.vue'
 
-const props = defineProps<{ practice: PracticeView }>()
+const props = defineProps<{
+  practice: PracticeView
+  /** Judul halaman (h1). Tanpa ini judul arena yang menjadi h1. */
+  pageTitle?: string
+}>()
+const chrome = inject(CHROME_KEY, null)
+const heading = computed(() => props.pageTitle || props.practice.title)
 
 type Stage = 'menu' | 'briefing' | 'quiz' | 'result'
 type Mode = 'learn' | 'exam'
@@ -44,15 +58,23 @@ const elapsed = ref(0)
 const confirmFinish = ref(false)
 const result = ref<AttemptResult | null>(null)
 const retryOnly = ref(false)
+const dialog = ref<DialogLike | null>(null)
+const dialogTitle = ref<FocusLike | null>(null)
+let dialogTrigger: FocusLike | null = null
+/** HP: balon pemandu penuh dibuka dari bilah ringkas. */
+const coachOpen = ref(false)
+/** Peta nomor terbuka di layar lebar, terlipat di HP. */
+const mapOpen = ref(false)
+/** Isi satu-satunya wilayah aria-live. */
+const announcement = ref('')
 
 const line = ref('')
 const mood = ref<GuideMood>('idle')
 let turn = 0
 
 const progress = ref<Record<string, SetProgress | null>>({})
-/** Pemandu yang menyapa di menu: mengikuti kartu yang disorot, bergilir sendiri sampai pembaca berinteraksi. */
+/** Pemandu yang disorot di menu: mengikuti kartu yang disentuh atau difokus. */
 const spotlight = ref(0)
-let cycle: ReturnType<typeof setInterval> | null = null
 let clock: ReturnType<typeof setInterval> | null = null
 let reducedMotion = false
 /** true setelah komponen aktif di browser (tombol sudah bisa dipakai). */
@@ -65,9 +87,28 @@ const weighted = computed(() => set.value?.scoring === 'weighted')
 const timeLow = computed(() => mode.value === 'exam' && remaining.value <= 60)
 const menuGuide = computed(() => props.practice.sets[spotlight.value] ?? props.practice.sets[0]!)
 
-function say(text: string, next: GuideMood = 'idle') {
+const hostEntry = computed(() => mascotSlot(chrome?.value.mascot, 'arenaMenu', 'welcoming'))
+/** Maskot hasil hanya bila set punya ambang: kalimatnya menyebut ambang. */
+const resultEntry = computed(() => {
+  const passed = result.value?.passed
+  if (passed === null || passed === undefined) return null
+  return mascotSlot(chrome?.value.mascot, passed ? 'arenaPass' : 'arenaBelow', passed ? 'celebrating' : 'teaching')
+})
+const flaggedCount = computed(() => flagged.value.filter(Boolean).length)
+
+function say(text: string, next: GuideMood = 'idle', prefix = '') {
   line.value = text
   mood.value = next
+  announcement.value = `${prefix}${set.value ? `${set.value.guide.name}: ` : ''}${text}`
+}
+
+/** Pra-muat dua state hasil agar pergantian gambar tidak berkedip. */
+function prefetchResultImages() {
+  const bust = chrome?.value.mascot?.bust
+  if (!bust || !browser.Image) return
+  for (const image of [bust.celebrating, bust.teaching]) {
+    if (image) new browser.Image().src = image.src
+  }
 }
 
 function scoringLabel(s: PracticeSetView): string {
@@ -82,18 +123,11 @@ function loadProgress() {
   progress.value = next
 }
 
-function stopCycle() {
-  if (cycle) clearInterval(cycle)
-  cycle = null
-}
-
 function highlight(index: number) {
-  stopCycle()
   spotlight.value = index
 }
 
 function choose(key: string) {
-  stopCycle()
   activeKey.value = key
   briefingStep.value = 0
   stage.value = 'briefing'
@@ -113,6 +147,7 @@ function backToMenu() {
   stage.value = 'menu'
   activeKey.value = null
   confirmFinish.value = false
+  announcement.value = ''
   loadProgress()
   void settle()
 }
@@ -139,6 +174,9 @@ function start(onlyIds: string[] | null = null) {
   remaining.value = Math.max(60, Math.round((s.durationMinutes * 60 * n) / s.questions.length))
   confirmFinish.value = false
   result.value = null
+  coachOpen.value = false
+  mapOpen.value = browser.matchMedia?.('(min-width: 1000px)').matches ?? false
+  prefetchResultImages()
   stage.value = 'quiz'
   say(mode.value === 'exam'
     ? `Waktumu ${formatClock(remaining.value)} untuk ${n} soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!`
@@ -154,6 +192,7 @@ function tick() {
   remaining.value--
   const total = Math.round((set.value!.durationMinutes * 60 * questions.value.length) / set.value!.questions.length)
   if (remaining.value === Math.floor(total / 2)) say('Waktu tinggal separuh. Soal yang sulit tandai ragu-ragu dulu, ya.', 'think')
+  else if (remaining.value === 300 && total > 300) say('Lima menit lagi. Periksa soal yang masih kosong.', 'think')
   else if (remaining.value === 60) say('Satu menit lagi! Pastikan tidak ada soal yang kosong.', 'think')
   else if (remaining.value <= 0) finish(true)
 }
@@ -166,14 +205,16 @@ function select(index: number) {
   revealed.value[current.value] = true
   const got = q.options[index]!.score
   const g = set.value!.guide
-  if (got === q.best) say(pickLine(g.correct, turn++), 'happy')
-  else say(`${pickLine(g.wrong, turn++)}${weighted.value ? ` Pilihanmu bernilai ${got}.` : ''}`, 'sad')
+  const heard = `${verdict(q, index)}. `
+  if (got === q.best) say(pickLine(g.correct, turn++), 'happy', heard)
+  else say(`${pickLine(g.wrong, turn++)}${weighted.value ? ` Pilihanmu bernilai ${got}.` : ''}`, 'sad', heard)
 }
 
 function askHint() {
   const q = question.value
   if (!q?.hint) return
   hintsUsed.value++
+  coachOpen.value = true
   say(q.hint, 'think')
 }
 
@@ -181,6 +222,7 @@ function go(index: number) {
   if (index < 0 || index >= questions.value.length) return
   current.value = index
   confirmFinish.value = false
+  coachOpen.value = false
   if (mode.value === 'learn' && !revealed.value[index]) say(`Soal ${index + 1}: ${questions.value[index]!.topic}. Baca pelan-pelan, ya.`, 'idle')
   void settle(false)
 }
@@ -189,13 +231,25 @@ function toggleFlag() {
   flagged.value[current.value] = !flagged.value[current.value]
 }
 
-function requestFinish() {
+async function requestFinish(event: { currentTarget: unknown }) {
   if (mode.value === 'exam' && answeredCount.value < questions.value.length) {
+    dialogTrigger = event.currentTarget as FocusLike
     confirmFinish.value = true
     say(`Masih ada ${questions.value.length - answeredCount.value} soal kosong. Soal kosong bernilai 0. Yakin selesai?`, 'think')
+    await nextTick()
+    dialog.value?.showModal?.()
+    dialogTitle.value?.focus()
     return
   }
   finish(false)
+}
+
+/** "Kembali mengerjakan" dan Esc: tutup dialog, fokus kembali ke tombol pemicu. */
+async function cancelFinish() {
+  dialog.value?.close?.()
+  confirmFinish.value = false
+  await nextTick()
+  dialogTrigger?.focus()
 }
 
 function finish(timeUp: boolean) {
@@ -206,13 +260,19 @@ function finish(timeUp: boolean) {
   // Mengulang sebagian soal tidak dicatat sebagai skor set.
   if (!retryOnly.value) progress.value[s.key] = saveProgress(s.key, r.percent)
   const pass = r.passed ?? r.percent >= 70
-  say(`${timeUp ? 'Waktu habis! ' : ''}${pass ? s.guide.finishPass : s.guide.finishFail}`, pass ? 'happy' : 'sad')
+  const label = r.passed === null ? '' : `${thresholdLabel(r.passed)}. `
+  say(`${timeUp ? 'Waktu habis! ' : ''}${pass ? s.guide.finishPass : s.guide.finishFail}`, pass ? 'happy' : 'sad', `Skor ${r.percent} persen, ${r.score} dari ${r.max} poin. ${label}`)
   confirmFinish.value = false
   stage.value = 'result'
   void settle()
 }
 
 /* ---------- Hasil ----------------------------------------------------- */
+
+/** Sengaja bukan "lolos": ini ambang latihan, bukan hasil seleksi. */
+function thresholdLabel(passed: boolean): string {
+  return passed ? 'Di atas ambang latihan (proporsional)' : 'Belum mencapai ambang latihan'
+}
 
 const ring = computed(() => {
   const circumference = 2 * Math.PI * 52
@@ -248,7 +308,7 @@ async function settle(scroll = true) {
 }
 
 function onKey(event: KeyLike) {
-  if (stage.value !== 'quiz' || event.ctrlKey || event.metaKey || event.altKey) return
+  if (stage.value !== 'quiz' || confirmFinish.value || event.ctrlKey || event.metaKey || event.altKey) return
   if (isTypingTarget(event.target)) return
   const letter = LETTERS.indexOf(event.key.toUpperCase() as typeof LETTERS[number])
   if (letter >= 0 && question.value && letter < question.value.options.length) {
@@ -265,16 +325,10 @@ onMounted(() => {
   ready.value = true
   reducedMotion = prefersReducedMotion()
   loadProgress()
-  if (!reducedMotion && props.practice.sets.length > 1) {
-    cycle = setInterval(() => {
-      spotlight.value = (spotlight.value + 1) % props.practice.sets.length
-    }, 5000)
-  }
   browser.addEventListener?.('keydown', onKey)
 })
 
 onBeforeUnmount(() => {
-  stopCycle()
   stopClock()
   browser.removeEventListener?.('keydown', onKey)
 })
@@ -287,27 +341,47 @@ onBeforeUnmount(() => {
     :class="[`practice--${stage}`, set ? `practice--${set.guide.character}` : null]"
     aria-labelledby="practice-title"
   >
+    <p
+      class="practice__live visually-hidden"
+      aria-live="polite"
+    >
+      {{ announcement }}
+    </p>
+
     <!-- ===== Menu ===== -->
     <template v-if="stage === 'menu'">
       <div class="practice__stage">
-        <h2
-          id="practice-title"
-          ref="focusTarget"
-          class="practice__title"
-          tabindex="-1"
-        >
-          {{ practice.title }}
-        </h2>
-        <p class="practice__intro">
-          {{ practice.intro }}
-        </p>
+        <div class="practice__lead">
+          <p
+            v-if="pageTitle"
+            class="practice__eyebrow"
+          >
+            {{ practice.title }}
+          </p>
+          <h1
+            id="practice-title"
+            ref="focusTarget"
+            class="practice__title"
+            tabindex="-1"
+          >
+            {{ heading }}
+          </h1>
+          <p class="practice__intro">
+            {{ practice.intro }}
+          </p>
+        </div>
+        <ArenaMascot
+          v-if="hostEntry"
+          class="practice__host"
+          :entry="hostEntry"
+        />
         <PracticeGuide
+          v-else
           class="practice__host"
           :guide="menuGuide.guide"
           :message="menuGuide.guide.greeting"
           mood="wave"
           size="lg"
-          :live="false"
         />
         <ul
           class="practice__crew"
@@ -328,9 +402,13 @@ onBeforeUnmount(() => {
         </ul>
       </div>
 
+      <h2 class="visually-hidden">
+        Pilih jenis tes
+      </h2>
       <ul class="practice__cards">
         <li
           v-for="(s, i) in practice.sets"
+          :id="`set-${s.key}`"
           :key="s.key"
           class="practice-card"
           :class="`practice-card--${s.guide.character}`"
@@ -359,21 +437,21 @@ onBeforeUnmount(() => {
           <p class="practice-card__meta">
             {{ s.questions.length }} soal · {{ s.durationMinutes }} menit · {{ scoringLabel(s) }}
           </p>
-          <p
-            v-if="progress[s.key]"
-            class="practice-card__progress"
-          >
-            Skor terbaik <strong>{{ progress[s.key]!.best }}%</strong> · {{ progress[s.key]!.attempts }} kali latihan
-            <span
-              class="practice-card__spark"
-              aria-hidden="true"
-            >
-              <i
-                v-for="(h, hi) in progress[s.key]!.history"
-                :key="hi"
-                :style="{ height: `${Math.max(8, h)}%` }"
-              />
-            </span>
+          <!-- Ruang baris dipesan agar skor (hanya di perangkat) tidak menggeser tombol. -->
+          <p class="practice-card__progress">
+            <template v-if="progress[s.key]">
+              Skor terbaik <strong>{{ progress[s.key]!.best }}%</strong> · {{ progress[s.key]!.attempts }} kali latihan
+              <span
+                class="practice-card__spark"
+                aria-hidden="true"
+              >
+                <i
+                  v-for="(h, hi) in progress[s.key]!.history"
+                  :key="hi"
+                  :style="{ height: `${Math.max(8, h)}%` }"
+                />
+              </span>
+            </template>
           </p>
           <button
             type="button"
@@ -390,9 +468,9 @@ onBeforeUnmount(() => {
         class="practice__facts"
         aria-labelledby="practice-facts"
       >
-        <h3 id="practice-facts">
+        <h2 id="practice-facts">
           Ketentuan resmi SKD
-        </h3>
+        </h2>
         <dl>
           <template
             v-for="f in practice.facts"
@@ -415,6 +493,23 @@ onBeforeUnmount(() => {
           Ketentuan bisa berubah setiap tahun; pastikan dengan pengumuman resmi.
         </p>
       </section>
+      <section
+        v-if="practice.reading?.length"
+        class="practice__reading"
+        aria-labelledby="practice-reading"
+      >
+        <h2 id="practice-reading">
+          Bahan bacaan sebelum latihan
+        </h2>
+        <ul>
+          <li
+            v-for="item in practice.reading"
+            :key="item.href"
+          >
+            <a :href="item.href">{{ item.label }}</a>
+          </li>
+        </ul>
+      </section>
       <!-- Bukan <noscript>: isinya dibaca browser sebagai teks dan merusak hidrasi. -->
       <p
         v-if="!ready"
@@ -435,8 +530,13 @@ onBeforeUnmount(() => {
           ← Pilih tes lain
         </button>
       </div>
-      <h2
+      <h1
         id="practice-title"
+        class="visually-hidden"
+      >
+        {{ heading }}
+      </h1>
+      <h2
         ref="focusTarget"
         class="practice__title practice__title--sub"
         tabindex="-1"
@@ -468,6 +568,21 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
+      <dl class="practice__brief-facts">
+        <div>
+          <dt>Jumlah soal</dt>
+          <dd>{{ set.questions.length }} soal</dd>
+        </div>
+        <div>
+          <dt>Waktu simulasi</dt>
+          <dd>{{ set.durationMinutes }} menit</dd>
+        </div>
+        <div>
+          <dt>Penilaian</dt>
+          <dd>{{ scoringLabel(set) }}</dd>
+        </div>
+      </dl>
+
       <fieldset class="practice__modes">
         <legend>Pilih mode</legend>
         <label
@@ -480,7 +595,7 @@ onBeforeUnmount(() => {
             name="practice-mode"
             value="learn"
           >
-          <span class="practice-mode__name">Belajar</span>
+          <span class="practice-mode__name">Mode Belajar: pembahasan langsung</span>
           <span class="practice-mode__desc">Jawaban langsung dinilai di setiap soal, tanpa batas waktu.</span>
         </label>
         <label
@@ -493,7 +608,7 @@ onBeforeUnmount(() => {
             name="practice-mode"
             value="exam"
           >
-          <span class="practice-mode__name">Simulasi CAT</span>
+          <span class="practice-mode__name">Simulasi: berwaktu</span>
           <span class="practice-mode__desc">Batas waktu {{ set.durationMinutes }} menit, tanda ragu-ragu, pembahasan di akhir.</span>
         </label>
       </fieldset>
@@ -508,6 +623,12 @@ onBeforeUnmount(() => {
 
     <!-- ===== Soal ===== -->
     <template v-else-if="stage === 'quiz' && set && question">
+      <h1
+        id="practice-title"
+        class="visually-hidden"
+      >
+        {{ heading }}
+      </h1>
       <div class="practice__bar">
         <button
           type="button"
@@ -537,27 +658,93 @@ onBeforeUnmount(() => {
         <span :style="{ width: `${(answeredCount / questions.length) * 100}%` }" />
       </div>
 
+      <div class="practice__minibar">
+        <span class="practice__minibar-face">
+          <GuideCharacter
+            :character="set.guide.character"
+            :mood="mood"
+          />
+        </span>
+        <p class="practice__minibar-text">
+          <strong>{{ set.guide.name }}</strong> {{ line }}
+        </p>
+        <button
+          type="button"
+          class="practice__button"
+          :aria-expanded="coachOpen || isRevealed"
+          :disabled="isRevealed"
+          @click="coachOpen = !coachOpen"
+        >
+          Lihat
+        </button>
+      </div>
+
       <div class="practice__play">
-        <PracticeGuide
-          class="practice__coach"
-          :guide="set.guide"
-          :message="line"
-          :mood="mood"
-          size="sm"
-        />
+        <div class="practice__side">
+          <PracticeGuide
+            class="practice__coach"
+            :guide="set.guide"
+            :message="line"
+            :mood="mood"
+            size="sm"
+          />
+          <details
+            v-if="mode === 'exam' || questions.length > 1"
+            class="practice__map"
+            :open="mapOpen"
+          >
+            <summary>
+              Nomor soal ({{ answeredCount }}/{{ questions.length }} terjawab{{ mode === 'exam' ? `, ${flaggedCount} ragu` : '' }})
+            </summary>
+            <nav
+              class="practice__grid"
+              aria-label="Nomor soal"
+            >
+              <button
+                v-for="(q, i) in questions"
+                :key="q.id"
+                type="button"
+                class="practice__cell"
+                :class="{
+                  'is-current': i === current,
+                  'is-answered': answers[i] !== null,
+                  'is-flagged': flagged[i],
+                }"
+                :aria-current="i === current ? 'step' : undefined"
+                :aria-label="`Soal ${i + 1}${answers[i] !== null ? ', dijawab' : ', kosong'}${flagged[i] ? ', ragu-ragu' : ''}`"
+                :disabled="mode === 'learn' && i > current && !revealed[i - 1]"
+                @click="go(i)"
+              >
+                {{ i + 1 }}<span
+                  v-if="flagged[i] || answers[i] !== null"
+                  class="practice__cell-mark"
+                  aria-hidden="true"
+                >{{ flagged[i] ? '?' : '✓' }}</span>
+              </button>
+            </nav>
+          </details>
+          <button
+            v-if="mode === 'exam'"
+            type="button"
+            class="practice__button practice__grid-finish"
+            @click="requestFinish"
+          >
+            Selesai
+          </button>
+        </div>
 
         <div class="practice-q">
           <p class="practice-q__meta">
             <span>Soal {{ current + 1 }} dari {{ questions.length }}</span>
             <span class="practice-q__topic">{{ question.topic }}</span>
           </p>
-          <h3
+          <h2
             ref="focusTarget"
             class="practice-q__prompt"
             tabindex="-1"
           >
             {{ question.prompt }}
-          </h3>
+          </h2>
           <ol class="practice-q__options">
             <li
               v-for="(opt, i) in question.options"
@@ -582,6 +769,15 @@ onBeforeUnmount(() => {
               </button>
             </li>
           </ol>
+
+          <PracticeGuide
+            v-if="isRevealed || coachOpen"
+            class="practice__reply"
+            :guide="set.guide"
+            :message="line"
+            :mood="mood"
+            size="sm"
+          />
 
           <div
             v-if="isRevealed"
@@ -649,64 +845,45 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <div
+          <dialog
             v-if="confirmFinish"
-            class="practice-q__confirm"
+            ref="dialog"
+            class="practice__dialog"
             role="alertdialog"
             aria-labelledby="practice-confirm"
+            aria-describedby="practice-confirm-text"
+            @cancel.prevent="cancelFinish"
           >
-            <p id="practice-confirm">
-              Masih ada {{ questions.length - answeredCount }} soal kosong.
+            <h2
+              id="practice-confirm"
+              ref="dialogTitle"
+              tabindex="-1"
+            >
+              Selesai sekarang?
+            </h2>
+            <p id="practice-confirm-text">
+              Masih ada {{ questions.length - answeredCount }} soal kosong. Soal kosong bernilai 0.
             </p>
-            <button
-              type="button"
-              class="practice__button"
-              @click="confirmFinish = false"
-            >
-              Kembali mengerjakan
-            </button>
-            <button
-              type="button"
-              class="practice__button practice__button--primary"
-              @click="finish(false)"
-            >
-              Selesai sekarang
-            </button>
-          </div>
+            <div class="practice__dialog-actions">
+              <button
+                type="button"
+                class="practice__button"
+                @click="cancelFinish"
+              >
+                Kembali mengerjakan
+              </button>
+              <button
+                type="button"
+                class="practice__button practice__button--primary"
+                @click="finish(false)"
+              >
+                Selesai sekarang
+              </button>
+            </div>
+          </dialog>
         </div>
       </div>
 
-      <nav
-        v-if="mode === 'exam' || questions.length > 1"
-        class="practice__grid"
-        aria-label="Nomor soal"
-      >
-        <button
-          v-for="(q, i) in questions"
-          :key="q.id"
-          type="button"
-          class="practice__cell"
-          :class="{
-            'is-current': i === current,
-            'is-answered': answers[i] !== null,
-            'is-flagged': flagged[i],
-          }"
-          :aria-current="i === current ? 'step' : undefined"
-          :aria-label="`Soal ${i + 1}${answers[i] !== null ? ', dijawab' : ', kosong'}${flagged[i] ? ', ragu-ragu' : ''}`"
-          :disabled="mode === 'learn' && i > current && !revealed[i - 1]"
-          @click="go(i)"
-        >
-          {{ i + 1 }}
-        </button>
-        <button
-          v-if="mode === 'exam'"
-          type="button"
-          class="practice__button practice__button--primary practice__grid-finish"
-          @click="requestFinish"
-        >
-          Selesai
-        </button>
-      </nav>
       <p class="practice__keys">
         Papan ketik: tekan A-{{ LETTERS[question.options.length - 1] }} untuk memilih, panah kiri/kanan untuk pindah soal.
       </p>
@@ -723,8 +900,13 @@ onBeforeUnmount(() => {
           ← Pilih tes lain
         </button>
       </div>
-      <h2
+      <h1
         id="practice-title"
+        class="visually-hidden"
+      >
+        {{ heading }}
+      </h1>
+      <h2
         ref="focusTarget"
         class="practice__title practice__title--sub"
         tabindex="-1"
@@ -733,16 +915,6 @@ onBeforeUnmount(() => {
       </h2>
 
       <div class="practice-result">
-        <div
-          v-if="result.passed"
-          class="practice__confetti"
-          aria-hidden="true"
-        >
-          <i
-            v-for="n in 18"
-            :key="n"
-          />
-        </div>
         <div class="practice-result__score">
           <svg
             class="practice-result__ring"
@@ -776,7 +948,13 @@ onBeforeUnmount(() => {
             class="practice-result__status"
             :class="result.passed ? 'is-pass' : 'is-fail'"
           >
-            {{ result.passed ? 'Melewati ambang batas (proporsional)' : 'Belum melewati ambang batas (proporsional)' }}
+            {{ thresholdLabel(result.passed) }}
+          </p>
+          <p
+            v-if="result.passed"
+            class="practice-result__stamp"
+          >
+            Latihan
           </p>
           <div
             v-if="result.thresholdPercent !== null"
@@ -814,6 +992,12 @@ onBeforeUnmount(() => {
         :message="line"
         :mood="mood"
         size="md"
+      />
+
+      <ArenaMascot
+        v-if="resultEntry"
+        class="practice__host practice__host--result"
+        :entry="resultEntry"
       />
 
       <section
@@ -911,6 +1095,24 @@ onBeforeUnmount(() => {
             Dasar: {{ q.source }}
           </p>
         </details>
+      </section>
+
+      <section
+        v-if="practice.reading?.length"
+        class="practice__reading"
+        aria-labelledby="practice-more"
+      >
+        <h3 id="practice-more">
+          Pelajari lagi
+        </h3>
+        <ul>
+          <li
+            v-for="item in practice.reading"
+            :key="item.href"
+          >
+            <a :href="item.href">{{ item.label }}</a>
+          </li>
+        </ul>
       </section>
     </template>
   </section>

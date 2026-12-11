@@ -20,7 +20,13 @@ export interface ScrollLike {
   scrollIntoView(options?: { block?: 'start' | 'center', behavior?: 'auto' | 'smooth' }): void
 }
 
+export interface DialogLike {
+  showModal?: () => void
+  close?: () => void
+}
+
 interface BrowserLike {
+  Image?: new () => { src: string }
   innerHeight?: number
   matchMedia?: (query: string) => { matches: boolean }
   addEventListener?: (type: 'keydown', listener: (event: KeyLike) => void) => void

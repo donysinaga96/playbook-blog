@@ -64,9 +64,11 @@ const setSchema = z.strictObject({
   guide: guideSchema,
 })
 
+const internalHref = z.string().regex(/^\/(?!\/)[^\s]*$/, 'href alamat internal yang diawali satu "/"')
+
 /** Ajakan latihan di halaman lain (beranda): alamat arena internal dan teks dari data site. */
 const promoteSchema = z.strictObject({
-  href: z.string().regex(/^\/(?!\/)[^\s]*$/, 'href alamat internal yang diawali satu "/"'),
+  href: internalHref,
   label: text.max(120),
   cta: text.max(40),
   eyebrow: text.max(30).optional(),
@@ -86,6 +88,8 @@ const configSchema = z.strictObject({
   facts: z.array(z.strictObject({ label: text, value: text })).default([]),
   source: z.strictObject({ label: text, url: z.url({ protocol: /^https$/ }) }).nullable().default(null),
   promote: promoteSchema.optional(),
+  /** Bahan bacaan di arena; hanya alamat artikel yang sudah terbit. */
+  reading: z.array(z.strictObject({ label: text.max(120), href: internalHref })).max(6).default([]),
   sets: z.array(setSchema).min(1),
 }).superRefine((config, ctx) => {
   const setKeys = new Set<string>()
@@ -202,7 +206,14 @@ export function buildPracticeView(config: PracticeConfig, rows: ReadonlyMap<stri
     }]
   })
   if (sets.length === 0) return null
-  return { title: config.title, intro: config.intro, facts: config.facts, source: config.source, sets }
+  return {
+    title: config.title,
+    intro: config.intro,
+    facts: config.facts,
+    source: config.source,
+    sets,
+    ...(config.reading.length ? { reading: config.reading } : {}),
+  }
 }
 
 /**
@@ -224,6 +235,7 @@ export function buildPracticePromo(config: PracticeConfig): PracticePromoView | 
 /**
  * Ajakan latihan di akhir artikel: hanya bila rubrik atau tag artikel
  * didaftarkan di `promote`; berisi satu set (menurut tag, selain itu yang pertama).
+ * Set yang dipilih lewat tag juga menjadi sasaran tautan (`#set-<key>`).
  */
 export function buildArticlePracticePromo(config: PracticeConfig, categorySlugs: string[], tagSlugs: string[]): PracticePromoView | null {
   const { promote } = config
@@ -233,5 +245,6 @@ export function buildArticlePracticePromo(config: PracticeConfig, categorySlugs:
   if (!matches) return null
   const key = tagSlugs.map((slug) => promote.setByTag[slug]).find((value) => value !== undefined)
   const set = promo.sets.find((candidate) => candidate.key === key) ?? promo.sets[0]
-  return { ...promo, sets: set ? [set] : [] }
+  const href = set && set.key === key ? `${promo.href.replace(/#.*$/, '')}#set-${set.key}` : promo.href
+  return { ...promo, href, sets: set ? [set] : [] }
 }

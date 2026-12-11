@@ -66,6 +66,12 @@
   outline-offset: 4px;
 }
 
+.tpl .practice__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
 .tpl .practice__title--sub {
   margin-top: 0.5rem;
 }
@@ -178,6 +184,56 @@
 
 .tpl .practice__host {
   margin-bottom: 0.25rem;
+}
+
+/* Maskot site: tokoh dan ucapan di satu papan terang, terpisah dari pemandu. */
+.tpl .practice__host--mascot {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--p-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.tpl .practice__host-figure {
+  flex: none;
+  width: 4.5rem;
+  margin: 0;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.tpl .practice__host-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tpl .practice__host-say p {
+  margin: 0;
+}
+
+.tpl .practice__host-name {
+  font-weight: 800;
+  font-size: 0.9375rem;
+}
+
+.tpl .practice__host--result {
+  margin-top: 0.75rem;
+  border: 1px solid var(--p-line);
+  animation: practice-enter 260ms ease;
+}
+
+@keyframes practice-enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (min-width: 1000px) {
+  .tpl .practice__host-figure {
+    width: 7.5rem;
+  }
 }
 
 .tpl .practice__host .pg__figure {
@@ -340,9 +396,42 @@
   background: var(--pc);
 }
 
+.tpl .practice-card__progress {
+  min-height: 1.5em;
+}
+
+.tpl .practice-card:target {
+  outline: 3px solid var(--pc);
+  outline-offset: 2px;
+}
+
+.tpl .practice-card {
+  scroll-margin-top: 1rem;
+}
+
 .tpl .practice-card__go {
   margin-top: auto;
   align-self: stretch;
+}
+
+.tpl .practice__reading ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl .practice__reading a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--p-line);
+}
+
+.tpl .practice__reading h2,
+.tpl .practice__reading h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-family: var(--f-heading);
+  font-size: 1.1875rem;
 }
 
 .tpl .practice__facts {
@@ -352,7 +441,7 @@
   background: var(--c-tint);
 }
 
-.tpl .practice__facts h3 {
+.tpl .practice__facts h2 {
   margin: 0 0 0.5rem;
   font-family: var(--f-heading);
   font-size: 1.125rem;
@@ -427,6 +516,8 @@
   border-radius: 16px 16px 16px 4px;
   background: var(--color-surface);
   color: var(--color-text);
+  font: inherit;
+  text-align: left;
   cursor: default;
   animation: pg-pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -455,6 +546,7 @@
 }
 
 .tpl .pg__name {
+  display: block;
   margin: 0;
   color: var(--pc-ink);
   font-weight: 800;
@@ -468,6 +560,7 @@
 }
 
 .tpl .pg__text {
+  display: block;
   min-height: 1.6em;
   margin: 0.125rem 0 0;
   font-size: 1.0625rem;
@@ -565,8 +658,8 @@
 
 /* Sedih: badan menunduk dan meredup, setetes keringat */
 .tpl .gc--sad .gc__body {
-  transform: rotate(-5deg) translateY(3px);
-  filter: saturate(0.7) brightness(0.95);
+  transform: rotate(-9deg) translateY(7px) scale(0.96);
+  filter: saturate(0.5) brightness(0.9);
 }
 
 .tpl .gc--sad .gc__fx--drop {
@@ -576,7 +669,7 @@
 
 /* Berpikir: badan miring, gelembung pikiran */
 .tpl .gc--think .gc__body {
-  transform: rotate(5deg);
+  transform: rotate(8deg) translateY(2px);
 }
 
 .tpl .gc--think .gc__fx--think {
@@ -664,6 +757,26 @@
 .tpl .practice__dots i.is-on {
   background: var(--pc);
   transform: scale(1.15);
+}
+
+.tpl .practice__brief-facts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+}
+
+.tpl .practice__brief-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.tpl .practice__brief-facts dt {
+  font-weight: 700;
+}
+
+.tpl .practice__brief-facts dd {
+  margin: 0;
 }
 
 .tpl .practice__modes {
@@ -773,27 +886,80 @@
   gap: 0.75rem;
 }
 
-/* HP dan tablet: pemandu menempel di atas soal agar reaksi dan petunjuknya
-   selalu terlihat saat pembaca menggulir pilihan jawaban. */
-@media (max-width: 999.98px) {
-  .tpl .practice__coach {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    margin-inline: -0.25rem;
-    padding: 0.375rem 0.25rem 0;
-    background: var(--color-surface);
-    box-shadow: 0 6px 8px -8px color-mix(in srgb, var(--color-text) 40%, transparent);
-  }
+/* HP dan tablet: pemandu diringkas jadi bilah 48 px; balon penuh muncul di
+   bawah pilihan jawaban. */
+.tpl .practice__minibar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 6px 8px -8px color-mix(in srgb, var(--color-text) 40%, transparent);
+}
 
-  .tpl .practice__coach .pg__figure {
-    width: 3.75rem;
-  }
+.tpl .practice__minibar-face {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pc) 14%, var(--color-surface));
+}
 
-  .tpl .practice__coach .pg__bubble {
-    margin-bottom: 0.5rem;
-    padding: 0.375rem 0.75rem;
-  }
+.tpl .practice__minibar-face .gc {
+  width: 100%;
+  height: 100%;
+  transform: translateY(44%) scale(1.7);
+}
+
+.tpl .practice__minibar-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tpl .practice__minibar .practice__button {
+  flex: none;
+}
+
+.tpl .practice__coach {
+  display: none;
+}
+
+.tpl .practice__reply {
+  margin-top: 1rem;
+}
+
+.tpl .practice__reply .pg__figure {
+  display: none;
+}
+
+.tpl .practice__reply .pg__bubble {
+  margin-bottom: 0;
+  border-radius: 16px;
+}
+
+.tpl .practice__reply .pg__bubble::before {
+  display: none;
+}
+
+.tpl .practice__side {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tpl .practice__map summary {
+  min-height: 2.75rem;
+  padding: 0.625rem 0;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 @media (min-width: 1000px) {
@@ -802,9 +968,18 @@
     align-items: start;
   }
 
-  .tpl .practice__coach {
+  .tpl .practice__minibar,
+  .tpl .practice__reply {
+    display: none;
+  }
+
+  .tpl .practice__side {
     position: sticky;
     top: 1rem;
+  }
+
+  .tpl .practice__coach {
+    display: flex;
     flex-direction: column-reverse;
     align-items: center;
   }
@@ -1026,29 +1201,16 @@
   flex: 1;
 }
 
-.tpl .practice-q__confirm {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid #b7791f;
-  border-radius: var(--p-radius);
-  background: #fffbeb;
-}
-
-.tpl .practice-q__confirm p {
-  flex-basis: 100%;
-  margin: 0;
-  font-weight: 700;
-}
-
 .tpl .practice__grid {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  padding: 0.25rem;
+}
+
+.tpl .practice__cell-mark {
+  margin-left: 1px;
+  font-size: 0.75rem;
 }
 
 .tpl .practice__cell {
@@ -1087,8 +1249,28 @@
   outline-offset: 2px;
 }
 
-.tpl .practice__grid-finish {
-  margin-left: auto;
+.tpl .practice__dialog {
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 1rem 1.25rem;
+  border: 2px solid #b7791f;
+  border-radius: var(--p-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.tpl .practice__dialog::backdrop {
+  background: rgb(15 23 42 / 0.55);
+}
+
+.tpl .practice__dialog h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.tpl .practice__dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* ---------- Hasil ----------------------------------------------------- */
@@ -1186,6 +1368,32 @@
   color: var(--p-bad);
 }
 
+/* Satu-satunya cap di situs: hanya untuk hasil di atas ambang latihan. */
+.tpl .practice-result__stamp {
+  display: grid;
+  place-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 0 0.75rem;
+  border: 6px double var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-weight: 800;
+  transform: rotate(-4deg);
+  animation: practice-stamp 420ms ease-in 600ms backwards;
+}
+
+@keyframes practice-stamp {
+  from { opacity: 0; transform: rotate(-4deg) scale(1.3); }
+}
+
+@media (min-width: 600px) {
+  .tpl .practice-result__stamp {
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
 .tpl .practice-result__meter {
   position: relative;
   height: 0.75rem;
@@ -1240,51 +1448,6 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 1rem 0 1.5rem;
-}
-
-.tpl .practice__confetti {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.tpl .practice__confetti i {
-  position: absolute;
-  top: -10%;
-  width: 8px;
-  height: 14px;
-  border-radius: 2px;
-  background: var(--color-accent, #ffc93c);
-  opacity: 0;
-  animation: practice-confetti 2.4s ease-in 2 forwards;
-}
-
-.tpl .practice__confetti i:nth-child(3n) { background: var(--color-primary); }
-.tpl .practice__confetti i:nth-child(3n + 1) { background: #4f8a3c; }
-.tpl .practice__confetti i:nth-child(4n) { width: 6px; height: 6px; border-radius: 50%; }
-
-.tpl .practice__confetti i:nth-child(1) { left: 4%; animation-delay: 0ms; }
-.tpl .practice__confetti i:nth-child(2) { left: 10%; animation-delay: 300ms; }
-.tpl .practice__confetti i:nth-child(3) { left: 16%; animation-delay: 120ms; }
-.tpl .practice__confetti i:nth-child(4) { left: 22%; animation-delay: 520ms; }
-.tpl .practice__confetti i:nth-child(5) { left: 28%; animation-delay: 220ms; }
-.tpl .practice__confetti i:nth-child(6) { left: 34%; animation-delay: 640ms; }
-.tpl .practice__confetti i:nth-child(7) { left: 40%; animation-delay: 80ms; }
-.tpl .practice__confetti i:nth-child(8) { left: 46%; animation-delay: 420ms; }
-.tpl .practice__confetti i:nth-child(9) { left: 52%; animation-delay: 160ms; }
-.tpl .practice__confetti i:nth-child(10) { left: 58%; animation-delay: 580ms; }
-.tpl .practice__confetti i:nth-child(11) { left: 64%; animation-delay: 260ms; }
-.tpl .practice__confetti i:nth-child(12) { left: 70%; animation-delay: 700ms; }
-.tpl .practice__confetti i:nth-child(13) { left: 76%; animation-delay: 40ms; }
-.tpl .practice__confetti i:nth-child(14) { left: 82%; animation-delay: 360ms; }
-.tpl .practice__confetti i:nth-child(15) { left: 88%; animation-delay: 200ms; }
-.tpl .practice__confetti i:nth-child(16) { left: 94%; animation-delay: 480ms; }
-.tpl .practice__confetti i:nth-child(17) { left: 7%; animation-delay: 760ms; }
-.tpl .practice__confetti i:nth-child(18) { left: 61%; animation-delay: 820ms; }
-
-@keyframes practice-confetti {
-  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
-  100% { opacity: 0; transform: translateY(26rem) rotate(540deg); }
 }
 
 .tpl .practice-topics h3,
@@ -1395,10 +1558,7 @@
   .tpl .practice *::before,
   .tpl .practice *::after {
     animation: none !important;
+    animation-delay: 0s !important;
     transition: none !important;
-  }
-
-  .tpl .practice__confetti {
-    display: none;
   }
 }

@@ -74,6 +74,16 @@ describe('ajakan latihan di artikel', () => {
     expect(buildArticlePracticePromo(parsed, [], ['tag-b'])?.sets.map((s) => s.key)).toEqual([setB.key])
     expect(buildArticlePracticePromo(parsePracticeConfig(config([setA]), 'uji'), ['ujian'], [])).toBeNull()
   })
+
+  it('set yang cocok lewat tag menjadi sasaran #set-<key>; selain itu alamat arena polos', () => {
+    expect(buildArticlePracticePromo(parsed, [], ['tag-b'])?.href).toBe(`/p/latihan#set-${setB.key}`)
+    expect(buildArticlePracticePromo(parsed, ['ujian'], [])?.href).toBe('/p/latihan')
+  })
+
+  it('bahan bacaan hanya menerima alamat internal', () => {
+    expect(() => parsePracticeConfig({ ...config([setA]), reading: [{ label: 'x', href: 'https://contoh.id/a' }] }, 'uji')).toThrow('href alamat internal')
+    expect(parsePracticeConfig({ ...config([setA]), reading: [{ label: 'x', href: '/a/b' }] }, 'uji').reading).toHaveLength(1)
+  })
 })
 
 describe('ajakan latihan (promote)', () => {

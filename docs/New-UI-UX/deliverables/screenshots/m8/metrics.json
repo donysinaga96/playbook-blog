@@ -1,0 +1,438 @@
+{
+ "320": {
+  "menu": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12333322",
+   "overflow": false,
+   "mascot": [
+    "bust-welcoming.v1.svg@72"
+   ],
+   "live": "",
+   "focus": "Lompat ke isiCari artikel Cari CariCari ",
+   "small": []
+  },
+  "menu-layar": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12333322",
+   "overflow": false,
+   "mascot": [
+    "bust-welcoming.v1.svg@72"
+   ],
+   "live": "",
+   "focus": "Lompat ke isiCari artikel Cari CariCari ",
+   "small": []
+  },
+  "pengarahan": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada soal yang dikosongkan.",
+   "focus": "TWK: Tes Wawasan Kebangsaan",
+   "small": []
+  },
+  "soal": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "focus": "Rumusan dasar negara yang disusun Paniti",
+   "small": []
+  },
+  "benar": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "focus": "APiagam Jakarta Benar",
+   "small": []
+  },
+  "salah": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "focus": "APasal 1 ayat (1) Pilihanmu",
+   "small": []
+  },
+  "panahKiri": "Soal 1 dari 14",
+  "hasil-di-atas": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12332",
+   "overflow": false,
+   "mascot": [
+    "bust-celebrating.v1.svg@72"
+   ],
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati ambang batas TWK secara proporsional. Pertahankan dengan rutin membaca ulang pasal penting!",
+   "focus": "Hasil TWK",
+   "small": []
+  },
+  "simpanan": "{\"attempts\":3,\"best\":93,\"last\":93,\"history\":[55,40,93]}",
+  "setelahUlang": "{\"attempts\":3,\"best\":93,\"last\":93,\"history\":[55,40,93]}",
+  "simulasi": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "focus": "Nomor soal (1/15 terjawab, 1 ragu)",
+   "small": []
+  },
+  "dialog": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "1222",
+   "overflow": false,
+   "mascot": [],
+   "live": "Prof. Sena: Masih ada 14 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "focus": "Selesai sekarang?",
+   "small": []
+  },
+  "setelahEsc": {
+   "dialog": false,
+   "focus": "Selesai"
+  },
+  "hasil-di-bawah": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12332",
+   "overflow": false,
+   "mascot": [
+    "bust-teaching.v1.svg@72"
+   ],
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. Latih deret dan hitungan cepat 15 menit setiap hari, hasilnya terasa.",
+   "focus": "Hasil TIU",
+   "small": []
+  },
+  "tkp-berbobot": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "focus": "AMemintanya menelepon keluarga untuk mem",
+   "small": []
+  },
+  "set": {
+   "top": 43,
+   "target": "set-tkp"
+  },
+  "errors": []
+ },
+ "360": {
+  "menu": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12333322",
+   "overflow": false,
+   "mascot": [
+    "bust-welcoming.v1.svg@72"
+   ],
+   "live": "",
+   "focus": "Lompat ke isiCari artikel Cari CariCari ",
+   "small": []
+  },
+  "menu-layar": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12333322",
+   "overflow": false,
+   "mascot": [
+    "bust-welcoming.v1.svg@72"
+   ],
+   "live": "",
+   "focus": "Lompat ke isiCari artikel Cari CariCari ",
+   "small": []
+  },
+  "pengarahan": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada soal yang dikosongkan.",
+   "focus": "TWK: Tes Wawasan Kebangsaan",
+   "small": []
+  },
+  "soal": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "focus": "UUD 1945 disahkan oleh PPKI pada tanggal",
+   "small": []
+  },
+  "benar": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "focus": "E18 Agustus 1945 Benar",
+   "small": []
+  },
+  "salah": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "focus": "ASatu tanah air, satu agama, dan satu pe",
+   "small": []
+  },
+  "panahKiri": "Soal 1 dari 14",
+  "hasil-di-atas": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12332",
+   "overflow": false,
+   "mascot": [
+    "bust-celebrating.v1.svg@72"
+   ],
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati ambang batas TWK secara proporsional. Pertahankan dengan rutin membaca ulang pasal penting!",
+   "focus": "Hasil TWK",
+   "small": []
+  },
+  "simpanan": "{\"attempts\":3,\"best\":93,\"last\":93,\"history\":[55,40,93]}",
+  "setelahUlang": "{\"attempts\":3,\"best\":93,\"last\":93,\"history\":[55,40,93]}",
+  "simulasi": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "focus": "Nomor soal (1/15 terjawab, 1 ragu)",
+   "small": []
+  },
+  "dialog": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "1222",
+   "overflow": false,
+   "mascot": [],
+   "live": "Prof. Sena: Masih ada 14 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "focus": "Selesai sekarang?",
+   "small": []
+  },
+  "setelahEsc": {
+   "dialog": false,
+   "focus": "Selesai"
+  },
+  "hasil-di-bawah": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12332",
+   "overflow": false,
+   "mascot": [
+    "bust-teaching.v1.svg@72"
+   ],
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. Latih deret dan hitungan cepat 15 menit setiap hari, hasilnya terasa.",
+   "focus": "Hasil TIU",
+   "small": []
+  },
+  "tkp-berbobot": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "focus": "AMengarahkannya ke petugas informasi",
+   "small": []
+  },
+  "set": {
+   "top": 42,
+   "target": "set-tkp"
+  },
+  "errors": []
+ },
+ "1280": {
+  "menu": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12333322",
+   "overflow": false,
+   "mascot": [
+    "bust-welcoming.v1.svg@120"
+   ],
+   "live": "",
+   "focus": "Lompat ke isiCari artikel Cari CariCari ",
+   "small": []
+  },
+  "menu-layar": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12333322",
+   "overflow": false,
+   "mascot": [
+    "bust-welcoming.v1.svg@120"
+   ],
+   "live": "",
+   "focus": "Lompat ke isiCari artikel Cari CariCari ",
+   "small": []
+  },
+  "pengarahan": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada soal yang dikosongkan.",
+   "focus": "TWK: Tes Wawasan Kebangsaan",
+   "small": []
+  },
+  "soal": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "focus": "Menurut Pasal 7 UUD 1945, Presiden dan W",
+   "small": []
+  },
+  "benar": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "focus": "CDapat dipilih kembali dalam jabatan yan",
+   "small": []
+  },
+  "salah": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "focus": "APararaton Pilihanmu",
+   "small": []
+  },
+  "panahKiri": "Soal 1 dari 14",
+  "hasil-di-atas": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12332",
+   "overflow": false,
+   "mascot": [
+    "bust-celebrating.v1.svg@120"
+   ],
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati ambang batas TWK secara proporsional. Pertahankan dengan rutin membaca ulang pasal penting!",
+   "focus": "Hasil TWK",
+   "small": []
+  },
+  "simpanan": "{\"attempts\":3,\"best\":93,\"last\":93,\"history\":[55,40,93]}",
+  "setelahUlang": "{\"attempts\":3,\"best\":93,\"last\":93,\"history\":[55,40,93]}",
+  "simulasi": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "focus": "Ditandai ragu-ragu",
+   "small": []
+  },
+  "dialog": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "1222",
+   "overflow": false,
+   "mascot": [],
+   "live": "Prof. Sena: Masih ada 14 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "focus": "Selesai sekarang?",
+   "small": []
+  },
+  "setelahEsc": {
+   "dialog": false,
+   "focus": "Selesai"
+  },
+  "hasil-di-bawah": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "12332",
+   "overflow": false,
+   "mascot": [
+    "bust-teaching.v1.svg@120"
+   ],
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. Latih deret dan hitungan cepat 15 menit setiap hari, hasilnya terasa.",
+   "focus": "Hasil TIU",
+   "small": []
+  },
+  "tkp-berbobot": {
+   "h1": [
+    "Latihan Ujian CPNS"
+   ],
+   "headings": "122",
+   "overflow": false,
+   "mascot": [],
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "focus": "ATetap memakai surat kertas karena lebih",
+   "small": []
+  },
+  "set": {
+   "top": 16,
+   "target": "set-tkp"
+  },
+  "errors": []
+ },
+ "tautanArtikel": [
+  "/p/latihan-cpns",
+  "/p/latihan-cpns",
+  "/p/latihan-cpns",
+  "/p/latihan-cpns#set-twk",
+  "/p/latihan-cpns"
+ ]
+}

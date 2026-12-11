@@ -405,6 +405,8 @@ export interface PracticeView {
   facts: { label: string, value: string }[]
   source: { label: string, url: string } | null
   sets: PracticeSetView[]
+  /** Bahan bacaan (alamat internal) dari data site; tidak ada = tanpa blok. */
+  reading?: { label: string; href: string }[]
 }
 
 export interface CategoryView {
