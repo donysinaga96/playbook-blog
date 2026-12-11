@@ -1,0 +1,1169 @@
+{
+ "tab / 360": {
+  "seq": [
+   "{\"el\":\"A.skip-link\",\"t\":\"Lompat ke isi\",\"o\":\"solid 3px rgb(14, 47, 86)\",\"after\":\"\",\"sh\":false,\"vis\":true,\"y\":8}",
+   "",
+   "Cari",
+   "Menu",
+   "Beranda",
+   "Latihan CPNS",
+   "Info CPNS",
+   "Panduan Layanan",
+   "Bantuan Sosial",
+   "Berita",
+   "search",
+   "Cari",
+   "Cek penerima bansos",
+   "KTP dan KK",
+   "SKCK",
+   "Paspor"
+  ],
+  "noRing": [],
+  "hidden": [],
+  "afterSkip": "BODY.",
+  "nextAfterSkip": "INPUT.:search"
+ },
+ "tab /surat-pribadi/daftar-paspor-online-m-paspor 360": {
+  "seq": [
+   "{\"el\":\"A.skip-link\",\"t\":\"Lompat ke isi\",\"o\":\"solid 3px rgb(14, 47, 86)\",\"after\":\"\",\"sh\":false,\"vis\":true,\"y\":8}",
+   "",
+   "Cari",
+   "Menu",
+   "Beranda",
+   "Latihan CPNS",
+   "Info CPNS",
+   "Panduan Layanan",
+   "Bantuan Sosial",
+   "Berita",
+   "Beranda",
+   "Panduan Layanan",
+   "Dokumen & Surat Pribad",
+   "Redaksi Berita Konoha",
+   "Bagikan",
+   "Situs resmi instansi"
+  ],
+  "noRing": [
+   "BODY.:Lompat ke isiCari arti"
+  ],
+  "hidden": [],
+  "afterSkip": "BODY.",
+  "nextAfterSkip": "A.:Beranda"
+ },
+ "tab /p/latihan-cpns 360": {
+  "seq": [
+   "{\"el\":\"A.skip-link\",\"t\":\"Lompat ke isi\",\"o\":\"solid 3px rgb(14, 47, 86)\",\"after\":\"\",\"sh\":false,\"vis\":true,\"y\":8}",
+   "",
+   "Cari",
+   "Menu",
+   "Beranda",
+   "Latihan CPNS",
+   "Info CPNS",
+   "Panduan Layanan",
+   "Bantuan Sosial",
+   "Berita",
+   "Latihan dengan Kak Bim",
+   "Latihan dengan Prof. S",
+   "Latihan dengan Mas Teg",
+   "Latihan dengan Mbak Ra",
+   "Kementerian PANRB (Kep",
+   "Cek penerima bansos"
+  ],
+  "noRing": [
+   "BODY.:Lompat ke isiCari arti"
+  ],
+  "hidden": [],
+  "afterSkip": "BODY.",
+  "nextAfterSkip": "BUTTON.practice__button:Latihan dengan Kak Bim"
+ },
+ "tab / 1280": {
+  "seq": [
+   "{\"el\":\"A.skip-link\",\"t\":\"Lompat ke isi\",\"o\":\"solid 3px rgb(14, 47, 86)\",\"after\":\"\",\"sh\":false,\"vis\":true,\"y\":8}",
+   "",
+   "search",
+   "Cari",
+   "Beranda",
+   "Latihan CPNS",
+   "Info CPNS",
+   "Panduan Layanan",
+   "Bantuan Sosial",
+   "Berita",
+   "search",
+   "Cari",
+   "Cek penerima bansos",
+   "KTP dan KK",
+   "SKCK",
+   "Paspor"
+  ],
+  "noRing": [],
+  "hidden": [],
+  "afterSkip": "BODY.",
+  "nextAfterSkip": "INPUT.:search"
+ },
+ "tab /surat-pribadi/daftar-paspor-online-m-paspor 1280": {
+  "seq": [
+   "{\"el\":\"A.skip-link\",\"t\":\"Lompat ke isi\",\"o\":\"solid 3px rgb(14, 47, 86)\",\"after\":\"\",\"sh\":false,\"vis\":true,\"y\":8}",
+   "",
+   "search",
+   "Cari",
+   "Beranda",
+   "Latihan CPNS",
+   "Info CPNS",
+   "Panduan Layanan",
+   "Bantuan Sosial",
+   "Berita",
+   "Beranda",
+   "Panduan Layanan",
+   "Dokumen & Surat Pribad",
+   "Redaksi Berita Konoha",
+   "WhatsApp",
+   "Salin tautan"
+  ],
+  "noRing": [
+   "BODY.:Lompat ke isiCari arti"
+  ],
+  "hidden": [],
+  "afterSkip": "BODY.",
+  "nextAfterSkip": "A.:Beranda"
+ },
+ "tab /p/latihan-cpns 1280": {
+  "seq": [
+   "{\"el\":\"A.skip-link\",\"t\":\"Lompat ke isi\",\"o\":\"solid 3px rgb(14, 47, 86)\",\"after\":\"\",\"sh\":false,\"vis\":true,\"y\":8}",
+   "",
+   "search",
+   "Cari",
+   "Beranda",
+   "Latihan CPNS",
+   "Info CPNS",
+   "Panduan Layanan",
+   "Bantuan Sosial",
+   "Berita",
+   "Latihan dengan Kak Bim",
+   "Latihan dengan Prof. S",
+   "Latihan dengan Mas Teg",
+   "Latihan dengan Mbak Ra",
+   "Kementerian PANRB (Kep",
+   "Cek penerima bansos"
+  ],
+  "noRing": [
+   "BODY.:Lompat ke isiCari arti"
+  ],
+  "hidden": [],
+  "afterSkip": "BODY.",
+  "nextAfterSkip": "BUTTON.practice__button:Latihan dengan Kak Bim"
+ },
+ "drawer": {
+  "open": {
+   "open": true,
+   "in": true,
+   "items": []
+  },
+  "escaped": 0,
+  "after": {
+   "open": false,
+   "focus": "cv-tool cv-tool--menu",
+   "scroll": ""
+  },
+  "nav": {
+   "url": "/category/cpns",
+   "open": false,
+   "scroll": ""
+  },
+  "e": []
+ },
+ "search360": {
+  "f": "INPUT.",
+  "closed": {
+   "open": false,
+   "focus": "SUMMARY"
+  },
+  "r": {
+   "url": "/search?q=paspor",
+   "panelOpen": false,
+   "rows": 1,
+   "live": [
+    "Hasil untuk “paspor”"
+   ]
+  },
+  "r2": {
+   "url": "?q=qqqzzz",
+   "mascot": "/media/beritakonoha/brand/bust-confused.v1.svg",
+   "live": [
+    "Belum ketemu “qqqzzz”"
+   ]
+  },
+  "e": []
+ },
+ "submenu1280": {
+  "o1": true,
+  "afterEsc": false,
+  "afterOutside": true,
+  "afterNav": {
+   "url": "/category/panduan-layanan",
+   "open": false
+  },
+  "e": []
+ },
+ "spa": {
+  "out": [
+   {
+    "u": "/bantuan-sosial/cek-penerima-pkh-bpnt",
+    "y": 0,
+    "h1": 1,
+    "title": "Cara Cek Penerima PKH dan BPNT",
+    "broken": 0,
+    "ld": 1,
+    "focus": "BODY"
+   },
+   {
+    "u": "/category/bantuan-sosial",
+    "y": 0,
+    "h1": 1,
+    "title": "Bantuan Sosial | Berita Konoha",
+    "broken": 0,
+    "ld": 1,
+    "focus": "BODY"
+   },
+   {
+    "u": "/p/latihan-cpns",
+    "y": 0,
+    "h1": 1,
+    "title": "Latihan Ujian CPNS | Berita Ko",
+    "broken": 0,
+    "ld": 0,
+    "focus": "BODY"
+   },
+   {
+    "u": "/",
+    "y": 0,
+    "h1": 1,
+    "title": "Berita Konoha – Panduan urusan",
+    "broken": 0,
+    "ld": 1,
+    "focus": "BODY"
+   },
+   "back http://konoha.localhost:3100/p/latihan-cpns"
+  ],
+  "e": []
+ },
+ "share 360": {
+  "status": [
+   "Tautan tersalin"
+  ],
+  "clip": "http://konoha.localhost:3100/surat-pribadi/daftar-paspor-online-m-paspor",
+  "wa": "https://wa.me/?text=Daftar%20Paspor%20Online%20lewat%20Aplikasi%20M-Paspor%3A%20",
+  "shared": null,
+  "e": []
+ },
+ "share 1280": {
+  "status": [
+   "Tautan tersalin"
+  ],
+  "clip": "http://konoha.localhost:3100/surat-pribadi/daftar-paspor-online-m-paspor",
+  "wa": "https://wa.me/?text=Daftar%20Paspor%20Online%20lewat%20Aplikasi%20M-Paspor%3A%20",
+  "shared": null,
+  "e": []
+ },
+ "bar": {
+  "/surat-pribadi/daftar-paspor-online-m-paspor": {
+   "bar": [],
+   "dlg": null,
+   "e": []
+  },
+  "/politik-nasional/revisi-aturan-layanan-publik": {
+   "bar": [],
+   "dlg": {
+    "open": true,
+    "in": true,
+    "afterEsc": {
+     "open": false,
+     "focus": "Daftar isi",
+     "y": 1800
+    }
+   },
+   "e": []
+  },
+  "/cpns/dokumen-pendaftaran-cpns": {
+   "bar": [],
+   "dlg": {
+    "open": true,
+    "in": true,
+    "afterEsc": {
+     "open": false,
+     "focus": "Daftar isi",
+     "y": 1800
+    }
+   },
+   "e": []
+  }
+ },
+ "motion": {
+  "no-preference /": {
+   "top": [],
+   "mid": [],
+   "late": []
+  },
+  "no-preference /surat-pribadi/daftar-paspor-online-m-paspor": {
+   "top": [],
+   "mid": [
+    "cv-mascot-in:260x1"
+   ],
+   "late": []
+  },
+  "no-preference /p/latihan-cpns": {
+   "top": [
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-sway:1200xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-sway:1200xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity"
+   ],
+   "mid": [
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-sway:1200xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-sway:1200xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity",
+    "gc-shadow:2600xInfinity",
+    "gc-bob:2600xInfinity"
+   ],
+   "late": [
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-sway:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-sway:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity",
+    "gc-shadow:Infinity",
+    "gc-bob:Infinity"
+   ]
+  },
+  "reduce /": {
+   "top": [],
+   "mid": [],
+   "late": []
+  },
+  "reduce /surat-pribadi/daftar-paspor-online-m-paspor": {
+   "top": [],
+   "mid": [],
+   "late": []
+  },
+  "reduce /p/latihan-cpns": {
+   "top": [],
+   "mid": [],
+   "late": []
+  }
+ },
+ "nojs": {
+  "404": {
+   "h1": 1,
+   "len": 364,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": []
+  },
+  "beranda": {
+   "h1": 1,
+   "len": 2693,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": []
+  },
+  "artikel": {
+   "h1": 1,
+   "len": 1198,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": [
+    "Salin tautan"
+   ]
+  },
+  "arena": {
+   "h1": 1,
+   "len": 1910,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": [
+    "Latihan dengan Kak Bim",
+    "Latihan dengan Prof. S",
+    "Latihan dengan Mas Teg",
+    "Latihan dengan Mbak Ra"
+   ]
+  },
+  "cari": {
+   "h1": 1,
+   "len": 177,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": []
+  },
+  "tentang": {
+   "h1": 1,
+   "len": 624,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": []
+  },
+  "rubrik": {
+   "h1": 1,
+   "len": 665,
+   "overflow": false,
+   "menu": "#menu-situs",
+   "target": true,
+   "buttons": []
+  },
+  "menuUrl": "http://konoha.localhost:3100/#menu-situs",
+  "searchUrl": "http://konoha.localhost:3100/"
+ },
+ "arena 320": {
+  "menu": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@72"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": []
+  },
+  "pengarahan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:TWK: Tes Wawasan Kebangsaan",
+   "y": 120,
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada so",
+   "small": []
+  },
+  "soal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:UUD 1945 mewajibkan negara mem",
+   "y": 120,
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "small": []
+  },
+  "benar": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:UUD 1945 mewajibkan negara mem",
+   "y": 120,
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "small": []
+  },
+  "afterAnswerScroll": 120,
+  "salah": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bumi dan air dan kekayaan alam",
+   "y": 120,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "salah-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bumi dan air dan kekayaan alam",
+   "y": 156,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "q2": "Soal 2 dari 14",
+  "kiri": "Soal 1 dari 14",
+  "hasil-lulus": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@72"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 120,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "hasil-lulus-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@72"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 14,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "store": [
+   [
+    "practice:v1:twk",
+    "{\"attempts\":1,\"best\":93,\"last\":93,\"history\":[93]}"
+   ]
+  ],
+  "menu-setelah-simpan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@72"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": []
+  },
+  "simulasi": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:KONKAF >< ...",
+   "y": 120,
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "dialog": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Selesai sekarang?",
+   "y": 120,
+   "live": "Prof. Sena: Masih ada 15 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "small": []
+  },
+  "dialogRole": {
+   "role": "alertdialog",
+   "modal": null,
+   "tag": "DIALOG"
+  },
+  "trap": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "esc": {
+   "dlg": false,
+   "focus": "Selesai"
+  },
+  "hasil-gagal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@72"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 120,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "hasil-gagal-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@72"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 15,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "tkp": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "BUTTON:AMembuka tautannya tetapi tida",
+   "y": 120,
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "hasil-skb": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Hasil SKB",
+   "y": 120,
+   "live": "Skor 100 persen, 55 dari 55 poin. Mbak Rani: Bekal umummu sudah kuat. Lanjutkan dengan kisi-kisi SKB",
+   "small": []
+  },
+  "hash": 43,
+  "errors": []
+ },
+ "arena 360": {
+  "menu": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@72"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": []
+  },
+  "pengarahan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:TWK: Tes Wawasan Kebangsaan",
+   "y": 120,
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada so",
+   "small": []
+  },
+  "soal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bumi dan air dan kekayaan alam",
+   "y": 120,
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "small": []
+  },
+  "benar": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bumi dan air dan kekayaan alam",
+   "y": 120,
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "small": []
+  },
+  "afterAnswerScroll": 120,
+  "salah": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Ketentuan \"Negara Indonesia ad",
+   "y": 120,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "salah-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Ketentuan \"Negara Indonesia ad",
+   "y": 154,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "q2": "Soal 2 dari 14",
+  "kiri": "Soal 1 dari 14",
+  "hasil-lulus": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@72"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 120,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "hasil-lulus-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@72"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 0,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "store": [
+   [
+    "practice:v1:twk",
+    "{\"attempts\":1,\"best\":93,\"last\":93,\"history\":[93]}"
+   ]
+  ],
+  "menu-setelah-simpan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@72"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": []
+  },
+  "simulasi": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Jumlah pelamar suatu formasi n",
+   "y": 120,
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "dialog": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Selesai sekarang?",
+   "y": 120,
+   "live": "Prof. Sena: Masih ada 15 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "small": []
+  },
+  "dialogRole": {
+   "role": "alertdialog",
+   "modal": null,
+   "tag": "DIALOG"
+  },
+  "trap": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "esc": {
+   "dlg": false,
+   "focus": "Selesai"
+  },
+  "hasil-gagal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@72"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 120,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "hasil-gagal-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@72"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 5,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "tkp": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "BUTTON:BTetap memaksakan pendapat And",
+   "y": 93,
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "hasil-skb": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Hasil SKB",
+   "y": 120,
+   "live": "Skor 100 persen, 55 dari 55 poin. Mbak Rani: Bekal umummu sudah kuat. Lanjutkan dengan kisi-kisi SKB",
+   "small": []
+  },
+  "hash": 42,
+  "errors": []
+ },
+ "arena 768": {
+  "menu": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@72"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": [
+    "Kementerian PANRB (K:21"
+   ]
+  },
+  "pengarahan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:TWK: Tes Wawasan Kebangsaan",
+   "y": 0,
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada so",
+   "small": []
+  },
+  "soal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bunyi sila keempat Pancasila a",
+   "y": 0,
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "small": []
+  },
+  "benar": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bunyi sila keempat Pancasila a",
+   "y": 0,
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "small": []
+  },
+  "afterAnswerScroll": 0,
+  "salah": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bumi dan air dan kekayaan alam",
+   "y": 0,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "salah-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Bumi dan air dan kekayaan alam",
+   "y": 0,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "q2": "Soal 2 dari 14",
+  "kiri": "Soal 1 dari 14",
+  "hasil-lulus": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@72"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 120,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "hasil-lulus-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@72"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 120,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "store": [
+   [
+    "practice:v1:twk",
+    "{\"attempts\":1,\"best\":93,\"last\":93,\"history\":[93]}"
+   ]
+  ],
+  "menu-setelah-simpan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@72"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": [
+    "Kementerian PANRB (K:21"
+   ]
+  },
+  "simulasi": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Jika hujan turun, jalan menjad",
+   "y": 0,
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "dialog": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Selesai sekarang?",
+   "y": 0,
+   "live": "Prof. Sena: Masih ada 15 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "small": []
+  },
+  "dialogRole": {
+   "role": "alertdialog",
+   "modal": null,
+   "tag": "DIALOG"
+  },
+  "trap": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "esc": {
+   "dlg": false,
+   "focus": "Selesai"
+  },
+  "hasil-gagal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@72"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 0,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "hasil-gagal-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@72"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 0,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "tkp": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "BUTTON:AMenerima berkas meski kurang ",
+   "y": 0,
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "hasil-skb": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Hasil SKB",
+   "y": 67,
+   "live": "Skor 100 persen, 55 dari 55 poin. Mbak Rani: Bekal umummu sudah kuat. Lanjutkan dengan kisi-kisi SKB",
+   "small": []
+  },
+  "hash": 18,
+  "errors": []
+ },
+ "arena 1280": {
+  "menu": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@120"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": [
+    "Kementerian PANRB (K:21"
+   ]
+  },
+  "pengarahan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:TWK: Tes Wawasan Kebangsaan",
+   "y": 0,
+   "live": "Kak Bima: Di TWK, jawaban benar bernilai 5. Jawaban salah atau kosong bernilai 0, jadi jangan ada so",
+   "small": []
+  },
+  "soal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:UUD 1945 mewajibkan negara mem",
+   "y": 11,
+   "live": "Kak Bima: Ada 14 soal. Pilih jawabanmu, nanti langsung saya bahas.",
+   "small": []
+  },
+  "benar": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:UUD 1945 mewajibkan negara mem",
+   "y": 11,
+   "live": "Benar. Kak Bima: Tepat sekali! Wawasanmu kokoh.",
+   "small": []
+  },
+  "afterAnswerScroll": 11,
+  "salah": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Rumusan dasar negara yang disu",
+   "y": 11,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "salah-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Rumusan dasar negara yang disu",
+   "y": 11,
+   "live": "Salah. Kak Bima: Hampir! Pasal yang mirip memang sering tertukar.",
+   "small": []
+  },
+  "q2": "Soal 2 dari 14",
+  "kiri": "Soal 1 dari 14",
+  "hasil-lulus": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@120"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 148,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "hasil-lulus-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "celebrating@120"
+   ],
+   "focus": "H2:Hasil TWK",
+   "y": 148,
+   "live": "Skor 93 persen, 65 dari 70 poin. Di atas ambang latihan (proporsional). Kak Bima: Nilaimu melewati a",
+   "small": []
+  },
+  "store": [
+   [
+    "practice:v1:twk",
+    "{\"attempts\":1,\"best\":93,\"last\":93,\"history\":[93]}"
+   ]
+  ],
+  "menu-setelah-simpan": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "welcoming@120"
+   ],
+   "focus": "BODY:Lompat ke isiCari artikel Cari",
+   "y": 0,
+   "live": "",
+   "small": [
+    "Kementerian PANRB (K:21"
+   ]
+  },
+  "simulasi": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Jika hujan turun, jalan menjad",
+   "y": 11,
+   "live": "Prof. Sena: Waktumu 14:00 untuk 15 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "dialog": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Selesai sekarang?",
+   "y": 464,
+   "live": "Prof. Sena: Masih ada 15 soal kosong. Soal kosong bernilai 0. Yakin selesai?",
+   "small": []
+  },
+  "dialogRole": {
+   "role": "alertdialog",
+   "modal": null,
+   "tag": "DIALOG"
+  },
+  "trap": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ],
+  "esc": {
+   "dlg": false,
+   "focus": "Selesai"
+  },
+  "hasil-gagal": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@120"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 148,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "hasil-gagal-penuh": {
+   "of": false,
+   "h1": 1,
+   "mascot": [
+    "teaching@120"
+   ],
+   "focus": "H2:Hasil TIU",
+   "y": 148,
+   "live": "Skor 0 persen, 0 dari 75 poin. Belum mencapai ambang latihan. Prof. Sena: Belum lewat ambang batas. ",
+   "small": []
+  },
+  "tkp": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "BUTTON:AMenuruti karena itu perintah ",
+   "y": 11,
+   "live": "Mas Tegar: Waktumu 09:00 untuk 10 soal. Saya diam dulu, nanti saya ingatkan waktunya. Semangat!",
+   "small": []
+  },
+  "hasil-skb": {
+   "of": false,
+   "h1": 1,
+   "mascot": [],
+   "focus": "H2:Hasil SKB",
+   "y": 112,
+   "live": "Skor 100 persen, 55 dari 55 poin. Mbak Rani: Bekal umummu sudah kuat. Lanjutkan dengan kisi-kisi SKB",
+   "small": []
+  },
+  "hash": 16,
+  "errors": []
+ }
+}

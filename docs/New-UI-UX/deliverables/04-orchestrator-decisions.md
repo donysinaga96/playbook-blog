@@ -117,3 +117,5 @@ Pemilik proyek: "setuju semua default, lanjut Fase 2". **Hard Gate lulus.**
 | D5.4 | Wordmark header: ekspor varian berwarna tetap (kop putih: tinta + ".id" abu; latar gelap: putih + ".id" kuning) sebagai berkas `<img>` terpisah, bukan `currentColor`/`v-html`. Dikerjakan di M5. |
 | D5.5 | Tinggi footer HP > 60% layar: ditunda ke M9, opsi diajukan ke pemilik. |
 | D5.6 | Animasi masuk maskot di artikel: `IntersectionObserver` + keyframes 260 ms diterima sebagai pengganti `animation-timeline: view()` (timeline gulir tidak bisa sekali jalan/berdurasi). Reduced-motion dan tanpa JS: diam. |
+| D5.7 | Footer HP (D5.5): pemilik memilih A — "Urusan cepat" disembunyikan di footer HP, tetap di desktop. Dikerjakan bersama perbaikan temuan Tahap 7. |
+| D5.8 | Tahap 7: M1 Critic → opsi A, mentor satu-satunya pembicara di layar hasil arena (menyimpang dari spec §7.4/K4; konsisten di keempat set). M2–M5 diterima. Sapaan beranda 48 px memakai `idle` (S12(b)). |
