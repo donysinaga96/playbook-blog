@@ -229,6 +229,9 @@ importers:
       '@framework/template-base':
         specifier: workspace:*
         version: link:../../templates/base
+      '@framework/template-civic':
+        specifier: workspace:*
+        version: link:../../templates/civic
       '@framework/template-kit':
         specifier: workspace:*
         version: link:../../packages/template-kit
@@ -322,6 +325,19 @@ importers:
       '@fontsource/source-sans-3':
         specifier: ^5.3.1
         version: 5.3.1
+      '@framework/template-kit':
+        specifier: workspace:*
+        version: link:../../packages/template-kit
+    devDependencies:
+      vue:
+        specifier: ^3.5.45
+        version: 3.5.45(typescript@6.0.3)
+
+  templates/civic:
+    dependencies:
+      '@framework/template-base':
+        specifier: workspace:*
+        version: link:../base
       '@framework/template-kit':
         specifier: workspace:*
         version: link:../../packages/template-kit

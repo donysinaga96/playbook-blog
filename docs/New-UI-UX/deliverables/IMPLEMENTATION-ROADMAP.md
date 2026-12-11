@@ -387,3 +387,13 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - **(b)** MR !3, pipeline 3184209403 (`1665c93`): `check`, `db`, `build` hijau.
 - **(e)** Rekonsiliasi `site_themes` produksi (baca-saja): `news` 1.0.0, `ornament = ticket`, header/footer, halaman, kategori cocok dengan `agent-spec.json`. Satu selisih: section "Tata cara mengurus" menunjuk kategori `tata-cara` yang tidak ada; atas perintah pemilik diganti di produksi menjadi "Panduan layanan" / `panduan-layanan` (cadangan di `~/playbook-backups/site_themes-layouts-beritakonoha-2026-12-11.json`). Heading produksi masih Plus Jakarta Sans (berubah di M3/M10).
 - **Semua gerbang M0 terpenuhi.**
+
+---
+
+## 14. Hasil Milestone 1 (2026-12-11)
+
+- Lokal (Postgres portabel): `vitest run` 834 lulus, 1 dilewati; `pnpm typecheck` lulus; `pnpm lint` hanya gagal di `.github/modernize/` (lihat §13.1). Smoke (termasuk `civic.localhost`), `gate`, `gate:admin`, `gate:proxy`, `gate:content` lulus pada database sekali pakai. **Pipeline CI belum dijalankan** (belum di-push).
+- **T8:** dengan CSS civic dummy 15.598 B gzip, CSS publik tetap 111.832 B / 23.775 B gzip. CSS civic menjadi chunk `CivicLayout.*.css`; tanpa pengaturan, Nuxt menyisipkannya ke HTML civic (48.936 B), jadi `features.inlineStyles` dimatikan khusus `templates/civic/`. Setelah itu halaman civic memakai `<link>` terpisah.
+- **Admin menu:** `GET /api/admin/sites/{id}/menus` memberi lokasi menurut template aktif; baris menu `shortcuts` yang belum ada dibuat saat item pertama disimpan (`editor.ensureMenu`).
+- **Catatan untuk M10:** tab "Urusan cepat" baru muncul setelah `civic` aktif, jadi langkah (3) (isi menu `shortcuts`) dikerjakan sesudah langkah (6), atau barisnya diisi lewat SQL di VPS sebelum aktivasi.
+- Admin Tema di semua site kini menawarkan template "Civic" (belum bertampilan) dan tipe section `practice-callout`. Jangan diaktifkan sebelum M10.

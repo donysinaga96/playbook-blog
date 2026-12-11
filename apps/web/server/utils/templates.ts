@@ -4,12 +4,13 @@
 // di-import (tanpa .vue/.css); komponen didaftarkan terpisah di
 // app/templates.ts dengan daftar template yang sama.
 import baseManifest from '@framework/template-base/manifest'
+import civicManifest from '@framework/template-civic/manifest'
 import { createTemplateRegistry, type ResolvedTheme, type StoredTheme } from '@framework/template-kit'
 import magazineManifest from '@framework/template-magazine/manifest'
 import newsManifest from '@framework/template-news/manifest'
 import { log } from './log'
 
-export const templateManifests = createTemplateRegistry([baseManifest, magazineManifest, newsManifest], { fallback: 'base' })
+export const templateManifests = createTemplateRegistry([baseManifest, civicManifest, magazineManifest, newsManifest], { fallback: 'base' })
 
 // Issue theme yang sama cukup dicatat sekali per proses, bukan setiap request.
 const loggedIssues = new Set<string>()

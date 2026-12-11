@@ -9,7 +9,8 @@ import HeroSection from './HeroSection.vue'
 import LatestGridSection from './LatestGridSection.vue'
 import SearchBoxSection from './SearchBoxSection.vue'
 
-export const sectionComponents: Readonly<Record<BaseSectionType, Component>> = Object.freeze({
+// practice-callout tidak punya komponen di base (hanya di civic, ADR-015).
+export const sectionComponents: Readonly<Record<Exclude<BaseSectionType, 'practice-callout'>, Component>> = Object.freeze({
   hero: HeroSection,
   'latest-grid': LatestGridSection,
   'headline-list': HeadlineListSection,

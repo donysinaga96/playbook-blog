@@ -71,6 +71,17 @@ export const baseSections = {
     props: z.object({ title, categorySlug: slug, limit: limit(4) }).meta({ title: 'Strip kategori' }),
     data: ({ categorySlug, limit }) => ({ source: 'category', slug: categorySlug, limit }),
   }),
+
+  /**
+   * Ajakan latihan soal, opsional dengan 3 artikel terbaru satu kategori.
+   * Komponennya hanya ada di template civic (ADR-015); beranda base melewati
+   * tipe yang tidak punya komponen.
+   */
+  'practice-callout': defineSection({
+    props: z.object({ title, categorySlug: slug.optional().meta({ title: 'Slug kategori', description: 'Kosong: tanpa daftar artikel' }) })
+      .meta({ title: 'Ajakan latihan' }),
+    data: ({ categorySlug }) => (categorySlug ? { source: 'category', slug: categorySlug, limit: 3 } : null),
+  }),
 }
 
 export type BaseSectionType = keyof typeof baseSections

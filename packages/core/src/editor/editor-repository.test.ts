@@ -361,6 +361,15 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
   })
 
   describe('menu', () => {
+    it('ensureMenu membuat baris menu sekali saja', async () => {
+      const location = 'shortcuts'
+      await editor.ensureMenu(SITE, location, 'Urusan cepat')
+      const first = await editor.getMenu(SITE, location)
+      await editor.ensureMenu(SITE, location, 'Nama lain')
+      expect(await editor.getMenu(SITE, location)).toEqual(first)
+      expect(first).toMatchObject({ location, name: 'Urusan cepat', items: [] })
+    })
+
     it('item menu: target milik site, induk di menu yang sama, tanpa siklus', async () => {
       const a = await editor.createArticle(SITE, article({ slug: `menu-${run}` }), USER)
       const item = await editor.createMenuItem(SITE, 'footer', { label: `${run} artikel`, type: 'ARTICLE', targetId: a.id })

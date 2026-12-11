@@ -32,8 +32,10 @@ dicatat dengan ADR. Rincian: `docs/New-UI-UX/deliverables/FINAL-DESIGN-SPEC.md` 
    manifest template aktif per request.
 7. CSS `civic` diimpor di komponen layout (dimuat async), bukan di `index.ts`, karena semua template
    diimpor oleh aplikasi. Gerbang: tambahan CSS yang diunduh site non-civic paling banyak 4 KB gzip.
-   Bila pengukuran di M1 menunjukkan CSS tetap masuk bundel bersama, mekanismenya diganti dan ADR ini
-   diperbarui.
+   Terukur di M1 (build produksi, CSS civic dummy 15,6 KB gzip): CSS publik tetap 23.775 B
+   gzip (selisih 0). Bawaan Nuxt menyisipkan CSS komponen itu ke HTML tiap halaman civic,
+   jadi `features.inlineStyles` di `apps/web/nuxt.config.ts` dimatikan khusus
+   `templates/civic/`; halaman civic memakai `<link>` terpisah yang ter-cache.
 8. Semua selector berawalan `.tpl-civic`. Kode di `templates/` dan `apps/web/app/` tetap netral:
    tanpa nama site atau kosakata portal; teks khusus site lewat opsi `copy.*` dan data site.
 9. Aktivasi per site (`site_themes`, baris `civic`) terpisah dari deploy; rollback = aktifkan baris

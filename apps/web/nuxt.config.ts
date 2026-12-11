@@ -7,6 +7,9 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-19',
   devtools: { enabled: false },
   typescript: { strict: true },
+  // CSS template civic tetap berkas terpisah (<link>, ter-cache), tidak
+  // disisipkan ke HTML tiap halaman (ADR-015 butir 7).
+  features: { inlineStyles: (id) => !id?.includes('/templates/civic/') },
   // Admin adalah SPA (ADR-009): tanpa SSR, tanpa SEO, tanpa risiko hidrasi.
   routeRules: {
     '/admin': { ssr: false },

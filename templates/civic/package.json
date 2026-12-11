@@ -1,0 +1,21 @@
+{
+  "name": "@framework/template-civic",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Template portal panduan: layout dan lima view sendiri di atas base (ADR-015)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts"
+  },
+  "dependencies": {
+    "@framework/template-base": "workspace:*",
+    "@framework/template-kit": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "vue": "^3.5.45"
+  }
+}

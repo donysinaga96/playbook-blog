@@ -19,7 +19,7 @@ import { isAdminPath, routedPath, useAdminConfig } from '../utils/admin'
 import { NO_STORE, setPublicCache } from '../utils/cache-control'
 import { useRepositories } from '../utils/database'
 import { usePageBuilder } from '../utils/pages'
-import { resolveSiteTheme } from '../utils/templates'
+import { resolveSiteTheme, templateManifests } from '../utils/templates'
 import { isPreviewPath, preparePreview } from '../utils/theme-preview'
 import { attachPractice } from '../utils/site-practice'
 import { useSiteMode } from '../utils/site-mode'
@@ -71,6 +71,7 @@ export default defineEventHandler(async (event) => {
       searchParams: url.searchParams,
       origin: event.context.siteOrigin,
       layouts: theme.layouts,
+      menuLocations: templateManifests.get(theme.templateKey).menuLocations,
     })
     if (built.kind === 'redirect') return sendRedirect(event, built.location, built.status)
     for (const issue of built.issues) log('warn', 'page issue', { id: event.context.requestId, site: site.code, path: url.pathname, issue })

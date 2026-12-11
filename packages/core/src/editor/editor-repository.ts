@@ -1053,6 +1053,14 @@ export function createEditorRepository(ctx: RepositoryContext) {
       return { ...menu, items: rows.map(toMenuItem) }
     },
 
+    /**
+     * Baris menu untuk lokasi yang dideklarasikan template. Site yang dibuat
+     * sebelum lokasi itu ada belum punya barisnya.
+     */
+    async ensureMenu(siteId: SiteId, location: string, name: string): Promise<void> {
+      await db.insert(menus).values({ siteId, location, name }).onConflictDoNothing()
+    },
+
     async createMenuItem(siteId: SiteId, location: string, raw: unknown): Promise<MenuItemRecord> {
       const input = parse(menuItemInputSchema, raw)
       return db.transaction(async (tx) => {

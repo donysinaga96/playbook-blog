@@ -89,6 +89,7 @@ async function buildThemeDraft(site: Site, userId: string, url: URL, parts: stri
     searchParams: url.searchParams,
     origin: `${url.origin}${prefix}`,
     layouts: theme.layouts,
+    menuLocations: templateManifests.get(theme.templateKey).menuLocations,
   })
   return { result, theme, draftId: draft ? draftId : null }
 }
@@ -120,6 +121,7 @@ async function buildGenerated(site: Site, id: string, url: URL, prefix: string):
     searchParams: url.searchParams,
     origin: `${url.origin}${prefix}`,
     layouts: theme.layouts,
+    menuLocations: templateManifests.get(theme.templateKey).menuLocations,
   })
   return { result, theme, draftId: null }
 }

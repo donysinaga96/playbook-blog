@@ -85,7 +85,7 @@ function parse<S extends z.ZodType>(schema: S, raw: unknown): z.output<S> {
   throw invalid(result.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message })))
 }
 
-const MENU_NAMES: Record<string, string> = { header: 'Menu utama', footer: 'Menu bawah' }
+export const MENU_NAMES: Record<string, string> = { header: 'Menu utama', footer: 'Menu bawah', shortcuts: 'Urusan cepat' }
 
 export function createSiteProvisioner(db: Database) {
   async function siteByCode(code: string) {

@@ -1,0 +1,4 @@
+/*
+ * CSS civic. Setiap selector wajib diawali .tpl-civic (ADR-005). Di-import
+ * hanya oleh CivicLayout.vue, bukan index.ts (ADR-015 butir 7).
+ */

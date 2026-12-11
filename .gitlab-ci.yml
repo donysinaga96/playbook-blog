@@ -130,7 +130,8 @@ build:
     - sh packages/db/scripts/setup.sh
     #    Site ketiga dibuat lewat CLI (M5 5.1b), bukan seed/SQL, lalu ikut diperiksa.
     - DATABASE_URL="postgres://blog_app:ci_app_password@db:5432/blog_dev" pnpm site:create --code ci-baru --name "Site CI" --template magazine --domain baru.localhost --alias www.baru.localhost
-    - DATABASE_URL="postgres://blog_app:ci_app_password@db:5432/blog_dev" SMOKE_HOSTS=tekno.localhost=magazine,kuliner.localhost=news,baru.localhost=magazine pnpm --filter @framework/web smoke
+    - DATABASE_URL="postgres://blog_app:ci_app_password@db:5432/blog_dev" pnpm site:create --code ci-civic --name "Site CI Civic" --template civic --domain civic.localhost
+    - DATABASE_URL="postgres://blog_app:ci_app_password@db:5432/blog_dev" SMOKE_HOSTS=tekno.localhost=magazine,kuliner.localhost=news,baru.localhost=magazine,civic.localhost=civic pnpm --filter @framework/web smoke
     # 3. Gate M2: request paralel ke dua domain tidak saling tertukar.
     - DATABASE_URL="postgres://blog_app:ci_app_password@db:5432/blog_dev" pnpm --filter @framework/web gate
     # 4. Gate admin (M4): admin pertama dibuat lewat CLI, bukan SQL manual.

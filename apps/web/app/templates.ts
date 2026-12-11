@@ -7,11 +7,12 @@
 import type { Component } from 'vue'
 import { defineAsyncComponent } from 'vue'
 import base from '@framework/template-base'
+import civic from '@framework/template-civic'
 import { createTemplateRegistry, type ViewName } from '@framework/template-kit'
 import magazine from '@framework/template-magazine'
 import news from '@framework/template-news'
 
-export const templateRegistry = createTemplateRegistry([base, magazine, news], { fallback: 'base' })
+export const templateRegistry = createTemplateRegistry([base, civic, magazine, news], { fallback: 'base' })
 
 /**
  * Cache komponen async per template & view agar tidak dibuat ulang di dalam

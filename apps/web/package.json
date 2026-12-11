@@ -33,6 +33,7 @@
     "@framework/core": "workspace:*",
     "@framework/db": "workspace:*",
     "@framework/template-base": "workspace:*",
+    "@framework/template-civic": "workspace:*",
     "@framework/template-kit": "workspace:*",
     "@framework/template-magazine": "workspace:*",
     "@framework/template-news": "workspace:*",

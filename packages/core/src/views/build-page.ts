@@ -50,6 +50,11 @@ export interface PageRequest {
    * template (ADR-008). Kosong atau tidak ada = tanpa section.
    */
   layouts?: { home?: readonly ResolvedSection[] }
+  /**
+   * Lokasi menu yang dideklarasikan template aktif (manifest.menuLocations).
+   * Tidak ada = options.menuLocations.
+   */
+  menuLocations?: readonly string[]
 }
 
 export interface RenderedPage {
@@ -108,6 +113,7 @@ export function createPageBuilder(
         urls: createUrlBuilder({ permalink: site.settings.permalink, timeZone: site.timezone }),
         dates: createDateFormatter(site.defaultLocale, site.timezone),
         origin,
+        menuLocations: request.menuLocations ?? menuLocations,
         issues: [],
       }
       const route = matchRoute(pathname, site.settings.permalink)
@@ -482,9 +488,9 @@ export function createPageBuilder(
   // ---------- Bagian bersama -----------------------------------------------
 
   async function chrome(ctx: BuildContext): Promise<ChromeView> {
-    const trees = await Promise.all(menuLocations.map((location) => menus.getMenuTree(ctx.site.id, location)))
+    const trees = await Promise.all(ctx.menuLocations.map((location) => menus.getMenuTree(ctx.site.id, location)))
     const menuViews: Record<string, MenuItemView[]> = {}
-    menuLocations.forEach((location, i) => {
+    ctx.menuLocations.forEach((location, i) => {
       menuViews[location] = (trees[i]?.items ?? []).map((node) => menuItem(ctx, node))
     })
     const { site } = ctx
@@ -600,6 +606,7 @@ export function createPageBuilder(
 // ---------- Fungsi murni ---------------------------------------------------
 
 interface BuildContext {
+  menuLocations: readonly string[]
   site: SiteInfo
   urls: UrlBuilder
   dates: DateFormatter

@@ -55,6 +55,15 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     return result
   }
 
+  it('menuLocations per request: hanya lokasi yang diminta dimuat; lokasi tanpa baris menu kosong', async () => {
+    const request: PageRequest = { site: await site('kabar-tekno'), pathname: '/', searchParams: new URLSearchParams(), origin: 'https://tekno.localhost', menuLocations: ['footer', 'shortcuts'] }
+    const result = await builder.build(request)
+    if (result.kind !== 'render') throw new Error('diharapkan render')
+    expect(Object.keys(result.page.chrome.menus)).toEqual(['footer', 'shortcuts'])
+    expect(result.page.chrome.menus['footer']).toHaveLength(2)
+    expect(result.page.chrome.menus['shortcuts']).toEqual([])
+  })
+
   it('chrome: identitas site, menu bersarang dengan URL jadi, tanggal hari ini', async () => {
     const { page } = await render('kabar-tekno', '/')
     expect(page.chrome.site).toEqual({

@@ -8,10 +8,7 @@ import type { ArticleListItem, CategoryRecord, MenuItemRecord, MenuRecord, Page,
 
 definePageMeta({ layout: 'admin' })
 
-const LOCATIONS = [
-  { key: 'header', label: 'Menu atas' },
-  { key: 'footer', label: 'Menu bawah' },
-]
+const LOCATION_LABELS: Record<string, string> = { header: 'Menu atas', footer: 'Menu bawah', shortcuts: 'Urusan cepat' }
 const TYPES = [
   { key: 'CATEGORY', label: 'Kategori' },
   { key: 'ARTICLE', label: 'Artikel' },
@@ -23,6 +20,17 @@ const TYPES = [
 
 const site = useAdminSite()
 const location = ref('header')
+
+// Lokasi mengikuti manifest template aktif site.
+const { data: available } = await useAsyncData(
+  () => `menu-locations-${site.value?.id}`,
+  () => (site.value ? adminApi<{ locations: string[] }>(site.value.id, 'menus') : Promise.resolve(null)),
+  { server: false },
+)
+const locations = computed(() => (available.value?.locations ?? ['header', 'footer']).map((key) => ({ key, label: LOCATION_LABELS[key] ?? key })))
+watch(locations, (list) => {
+  if (!list.some((l) => l.key === location.value)) location.value = 'header'
+})
 
 const { data: menu, error, refresh } = await useAsyncData(
   () => `menu-${site.value?.id}-${location.value}`,
@@ -161,7 +169,7 @@ const err = (field: string) => fieldError(errors.value, field)
         role="tablist"
       >
         <button
-          v-for="l in LOCATIONS"
+          v-for="l in locations"
           :key="l.key"
           type="button"
           role="tab"
