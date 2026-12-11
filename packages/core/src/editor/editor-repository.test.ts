@@ -457,6 +457,24 @@ describe.skipIf(!process.env['DATABASE_URL'])('repository editor (database dev, 
       expect(row2?.settings).not.toHaveProperty('labels')
     })
 
+    it('kotak cari: hintTag harus tag milik site, dikosongkan = key dibuang, tidak dikirim = dipertahankan', async () => {
+      const base = { name: 'Site Uji', seo: {} }
+      let current = await editor.getSiteSettings(SITE)
+      expect(current.search).toEqual({ hintTag: null })
+      await rejects(editor.updateSiteSettings(SITE, { ...base, search: { hintTag: 'tidak-ada' } }, current.updatedAt.toISOString()), 'invalid', 'search.hintTag')
+      await rejects(editor.updateSiteSettings(SITE, { ...base, search: { hintTag: 'Bukan Slug' } }, current.updatedAt.toISOString()), 'invalid', 'search.hintTag')
+
+      current = await editor.updateSiteSettings(SITE, { ...base, search: { hintTag: ' pedas ' } }, current.updatedAt.toISOString())
+      expect(current.search).toEqual({ hintTag: 'pedas' })
+      current = await editor.updateSiteSettings(SITE, { ...base, tagline: 'Tanpa search di body' }, current.updatedAt.toISOString())
+      expect(current.search.hintTag).toBe('pedas')
+
+      current = await editor.updateSiteSettings(SITE, { ...base, search: { hintTag: '' } }, current.updatedAt.toISOString())
+      expect(current.search.hintTag).toBeNull()
+      const [row] = await db.select({ settings: sites.settings }).from(sites).where(eq(sites.id, SITE))
+      expect(row?.settings).not.toHaveProperty('search')
+    })
+
     it.each([
       ['logo milik site lain', { logoMediaId: OTHER_MEDIA }, 'logoMediaId'],
       ['favicon milik site lain', { faviconMediaId: OTHER_MEDIA }, 'faviconMediaId'],

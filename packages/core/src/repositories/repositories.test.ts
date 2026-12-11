@@ -284,6 +284,7 @@ describe.skipIf(!hasDb)('repository (database dev, role blog_app)', () => {
       getCategoryTree: [],
       getCategory: ['review'],
       getTag: ['android'],
+      listPublishedTitlesByTag: ['android'],
       getAuthor: ['redaksi'],
       findRedirect: ['/gadget/ponsel-lipat-murah'],
       getMediaByIds: [['01930000-0000-7000-8000-000000000202', '01930000-0000-7000-8000-000000000212']],

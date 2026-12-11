@@ -158,6 +158,13 @@ export const siteSettingsInputSchema = z.strictObject({
     archiveHint: optionalText(120),
   }).optional(),
   /**
+   * Kotak cari (settings.search). Tidak dikirim = dipertahankan; hintTag
+   * null/kosong = contoh kotak cari kembali tetap (labels.searchPlaceholder).
+   */
+  search: z.strictObject({
+    hintTag: optionalText(SLUG_MAX).refine((s) => s === null || SLUG_PATTERN.test(s), 'slug hanya huruf kecil, angka, dan tanda hubung'),
+  }).optional(),
+  /**
    * Iklan AdSense. Tidak dikirim = pengaturan iklan tersimpan dipertahankan;
    * adsenseClient null = iklan dimatikan (slot dan skrip hilang).
    */

@@ -9,8 +9,14 @@ describe('sites.settings', () => {
       social: {},
       analytics: {},
       ads: {},
+      search: {},
       labels: {},
     })
+  })
+
+  it('search.hintTag berupa slug tag', () => {
+    expect(parseSiteSettings({ search: { hintTag: 'paling-dicari' } }).search.hintTag).toBe('paling-dicari')
+    expect(() => parseSiteSettings({ search: { hintTag: 'Paling Dicari' } })).toThrow()
   })
 
   it('menerima settings kedua site di data seed', () => {

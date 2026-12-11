@@ -10,6 +10,7 @@
   currentColor) bila site punya data wordmark; tanpa itu, teks nama site.
 -->
 <script setup lang="ts">
+import { useSearchHint } from '@framework/template-base/search-hints'
 import type { ChromeView, MenuItemView } from '@framework/template-kit'
 import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import BrandGlyph from './BrandGlyph.vue'
@@ -27,6 +28,7 @@ const list = ref<ScrollBox | null>(null)
 const atEnd = ref(false)
 const barSearchId = useId()
 const panelSearchId = useId()
+const { placeholder: hintText, pause: pauseHint, resume: resumeHint } = useSearchHint(() => props.chrome.site)
 
 /** page = halaman yang dibuka; true = induknya (mis. rubrik dari artikel). */
 function current(href: string): 'page' | 'true' | undefined {
@@ -144,7 +146,9 @@ onBeforeUnmount(() => {
           name="q"
           enterkeyhint="search"
           autocomplete="off"
-          :placeholder="chrome.site.searchPlaceholder ?? undefined"
+          :placeholder="hintText"
+          @focus="pauseHint"
+          @blur="resumeHint"
         >
         <button type="submit">
           Cari
@@ -182,7 +186,9 @@ onBeforeUnmount(() => {
                 name="q"
                 enterkeyhint="search"
                 autocomplete="off"
-                :placeholder="chrome.site.searchPlaceholder ?? undefined"
+                :placeholder="hintText"
+                @focus="pauseHint"
+                @blur="resumeHint"
               >
               <button type="submit">
                 Cari

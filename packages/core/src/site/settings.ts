@@ -2,6 +2,7 @@
 // site. Tampilan (token, layout) ada di site_themes, bukan di sini.
 // Database hanya memastikan settings berupa object; isinya divalidasi di sini.
 import { z } from 'zod'
+import { SLUG_MAX, SLUG_PATTERN } from '../editor/slug'
 
 const httpsUrl = z.url({ protocol: /^https$/ }).max(2_048)
 
@@ -73,6 +74,17 @@ export const siteSettingsSchema = z.object({
           slots: z.partialRecord(z.enum(AD_POSITIONS), z.string().regex(ADSENSE_SLOT, 'ID unit iklan berupa angka')).default({}),
         })
         .optional(),
+    })
+    .default({}),
+  /** Kotak cari. */
+  search: z
+    .object({
+      /**
+       * Slug tag yang judul artikel terbitnya bergantian menjadi contoh di
+       * kotak cari (placeholder). Kosong, tag tidak ada, atau tag tanpa
+       * artikel = contoh tetap labels.searchPlaceholder.
+       */
+      hintTag: z.string().trim().max(SLUG_MAX).regex(SLUG_PATTERN, 'slug hanya huruf kecil, angka, dan tanda hubung').optional(),
     })
     .default({}),
   /** Kosakata tampilan site; key kosong = SITE_LABEL_DEFAULTS. */

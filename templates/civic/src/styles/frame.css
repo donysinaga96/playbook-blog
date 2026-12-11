@@ -184,6 +184,8 @@
   background: var(--cv-sheet);
   color: var(--cv-ink);
   font: 400 var(--cv-t-ui) / 1.3 var(--f-body);
+  /* Contoh berupa judul artikel (settings.search.hintTag) bisa lebih panjang dari kotak. */
+  text-overflow: ellipsis;
 }
 
 .tpl-civic .cv-searchform input:focus,

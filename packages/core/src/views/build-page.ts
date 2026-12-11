@@ -488,7 +488,11 @@ export function createPageBuilder(
   // ---------- Bagian bersama -----------------------------------------------
 
   async function chrome(ctx: BuildContext): Promise<ChromeView> {
-    const trees = await Promise.all(ctx.menuLocations.map((location) => menus.getMenuTree(ctx.site.id, location)))
+    const hintTag = ctx.site.settings.search.hintTag
+    const [trees, searchHints] = await Promise.all([
+      Promise.all(ctx.menuLocations.map((location) => menus.getMenuTree(ctx.site.id, location))),
+      hintTag ? content.listPublishedTitlesByTag(ctx.site.id, hintTag) : Promise.resolve([]),
+    ])
     const menuViews: Record<string, MenuItemView[]> = {}
     ctx.menuLocations.forEach((location, i) => {
       menuViews[location] = (trees[i]?.items ?? []).map((node) => menuItem(ctx, node))
@@ -506,6 +510,7 @@ export function createPageBuilder(
         searchHref: ctx.urls.search(),
         searchLabel: labels.search,
         searchPlaceholder: labels.searchPlaceholder,
+        searchHints,
       },
       menus: menuViews,
       today: ctx.dates.today(now()),

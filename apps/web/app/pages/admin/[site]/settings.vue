@@ -23,6 +23,7 @@ const form = reactive({
   googleTagManagerId: '',
   adsenseClient: '', slotInArticle: '', slotHomeFeed: '', slotListing: '',
   labelSearch: '', labelSearchPlaceholder: '', labelArchive: '', labelArchiveHint: '',
+  searchHintTag: '',
 })
 watch(data, (d) => {
   if (!d) return
@@ -34,6 +35,7 @@ watch(data, (d) => {
     slotHomeFeed: d.ads.slots['home-feed'] ?? '', slotListing: d.ads.slots['listing'] ?? '',
     labelSearch: d.labels.search ?? '', labelSearchPlaceholder: d.labels.searchPlaceholder ?? '',
     labelArchive: d.labels.archive ?? '', labelArchiveHint: d.labels.archiveHint ?? '',
+    searchHintTag: d.search.hintTag ?? '',
   })
 }, { immediate: true })
 
@@ -60,6 +62,7 @@ async function save() {
             archive: form.labelArchive.trim() || null,
             archiveHint: form.labelArchiveHint.trim() || null,
           },
+          search: { hintTag: form.searchHintTag.trim() || null },
           analytics: { googleTagManagerId: form.googleTagManagerId.trim() || null },
           ads: {
             adsenseClient: form.adsenseClient.trim() || null,
@@ -227,6 +230,22 @@ async function save() {
               v-if="err('labels.searchPlaceholder')"
               class="field__error"
             >{{ err('labels.searchPlaceholder') }}</span>
+          </label>
+          <label class="field">
+            <span>Tag untuk contoh bergantian</span>
+            <input
+              v-model="form.searchHintTag"
+              type="text"
+              class="mono"
+              maxlength="200"
+              placeholder="slug tag, mis. paling-dicari"
+              :aria-invalid="!!err('search.hintTag') || undefined"
+            >
+            <span class="field__hint">Judul artikel terbaru ber-tag ini (paling banyak 10) bergantian menjadi contoh di kotak cari. Kosong, atau tag belum punya artikel: memakai contoh di atas.</span>
+            <span
+              v-if="err('search.hintTag')"
+              class="field__error"
+            >{{ err('search.hintTag') }}</span>
           </label>
           <label class="field">
             <span>Judul indeks</span>

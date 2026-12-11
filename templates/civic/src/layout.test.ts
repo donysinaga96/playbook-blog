@@ -10,7 +10,7 @@ import { civicOptionsSchema } from './manifest'
 const link = (label: string, href: string, children: MenuItemView[] = []): MenuItemView => ({ label, href, external: false, openInNewTab: false, children })
 
 const chrome: ChromeView = {
-  site: { name: 'Portal Contoh', tagline: 'Panduan jernih', locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari panduan', searchPlaceholder: 'mis. paspor' },
+  site: { name: 'Portal Contoh', tagline: 'Panduan jernih', locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari panduan', searchPlaceholder: 'mis. paspor', searchHints: [] },
   menus: {
     header: [link('Beranda', '/'), link('Panduan', '/category/panduan', [link('Perizinan', '/category/perizinan')]), link('Berita', '/category/berita')],
     footer: [link('Redaksi', '/p/redaksi', [link('Tentang Kami', '/p/tentang-kami')]), link('Kontak', '/p/kontak')],

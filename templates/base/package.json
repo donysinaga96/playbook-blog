@@ -11,6 +11,7 @@
     "./chrome": "./src/chrome.ts",
     "./mascot": "./src/mascot.ts",
     "./article": "./src/article.ts",
+    "./search-hints": "./src/search-hints.ts",
     "./guide-portraits": "./src/components/practice/guide-portraits.ts",
     "./components/*": "./src/components/*",
     "./sections/*": "./src/sections/*",

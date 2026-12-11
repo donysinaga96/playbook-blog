@@ -76,6 +76,11 @@ export interface SiteView {
   searchLabel: string
   /** Contoh di dalam kotak cari; null = tanpa placeholder. */
   searchPlaceholder: string | null
+  /**
+   * Judul artikel yang bergantian menjadi contoh kotak cari setelah hidrasi
+   * (settings.search.hintTag). Kosong = hanya searchPlaceholder.
+   */
+  searchHints: string[]
 }
 
 /** Bagian halaman yang sama untuk semua view: identitas site, menu, tanggal. */

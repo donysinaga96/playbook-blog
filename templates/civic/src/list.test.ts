@@ -34,7 +34,7 @@ const mascot: MascotView = {
   seriousCategories: [], noMascotCategories: [], aboutHref: '/p/tentang',
 }
 const chrome: ChromeView = {
-  site: { name: 'Portal Contoh', tagline: null, locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari panduan', searchPlaceholder: null },
+  site: { name: 'Portal Contoh', tagline: null, locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari panduan', searchPlaceholder: null, searchHints: [] },
   menus: { header: [link('Beranda', '/'), link('Panduan', '/category/panduan')], footer: [], shortcuts: [link('Cek bantuan', '/search?q=bantuan')] },
   today: { iso: '2026-12-11', label: 'Jumat, 11 Desember 2026' },
   activeHrefs: [], ads: null, analytics: null,

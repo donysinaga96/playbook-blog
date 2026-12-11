@@ -166,6 +166,8 @@ export interface SiteSettingsRecord {
   ads: { adsenseClient: string | null; slots: Record<AdPosition, string | null> }
   /** Google Tag Manager; null = tanpa pelacakan. */
   analytics: { googleTagManagerId: string | null }
+  /** Kotak cari: slug tag sumber contoh bergantian; null = contoh tetap. */
+  search: { hintTag: string | null }
   /** Kosakata milik site; null = memakai bawaan (labelDefaults). */
   labels: Record<SiteLabelKey, string | null>
   /** Kosakata bawaan netral, untuk placeholder form. */
@@ -584,6 +586,7 @@ export function createEditorRepository(ctx: RepositoryContext) {
         slots: Object.fromEntries(AD_POSITIONS.map((p) => [p, settings.ads.adsense?.slots[p] ?? null])) as Record<AdPosition, string | null>,
       },
       analytics: { googleTagManagerId: settings.analytics.googleTagManagerId ?? null },
+      search: { hintTag: settings.search.hintTag ?? null },
       labels: Object.fromEntries(SITE_LABEL_KEYS.map((k) => [k, settings.labels[k] ?? null])) as Record<SiteLabelKey, string | null>,
       labelDefaults: { ...SITE_LABEL_DEFAULTS },
       updatedAt: row.updatedAt,
@@ -633,7 +636,7 @@ export function createEditorRepository(ctx: RepositoryContext) {
     },
 
     /**
-     * Simpan identitas, logo, favicon, SEO bawaan, kosakata, dan iklan. Key settings lain
+     * Simpan identitas, logo, favicon, SEO bawaan, kosakata, kotak cari, dan iklan. Key settings lain
      * (permalink, social, analytics) dipertahankan. Logo, favicon, dan
      * gambar OG harus media milik site ini. expectedUpdatedAt = updatedAt
      * saat form dibuka.
@@ -660,6 +663,17 @@ export function createEditorRepository(ctx: RepositoryContext) {
           const own = drop(input.labels)
           if (Object.keys(own).length > 0) next['labels'] = own
           else delete next['labels']
+        }
+        if (input.search) {
+          const { hintTag } = input.search
+          if (hintTag) {
+            const [tag] = await tx.select({ id: tags.id }).from(tags).where(and(eq(tags.siteId, siteId), eq(tags.slug, hintTag))).limit(1)
+            if (!tag) throw invalid([{ field: 'search.hintTag', message: `tag "${hintTag}" tidak ditemukan di site ini` }])
+          }
+          const currentSearch = (typeof current['search'] === 'object' && current['search'] !== null ? current['search'] : {}) as Record<string, unknown>
+          const own = drop({ ...currentSearch, hintTag })
+          if (Object.keys(own).length > 0) next['search'] = own
+          else delete next['search']
         }
         if (input.ads) {
           const { adsenseClient, slots } = input.ads

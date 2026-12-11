@@ -46,7 +46,7 @@ const mascot: MascotView = {
 }
 
 const chrome: ChromeView = {
-  site: { name: 'Portal Contoh', tagline: null, locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari panduan', searchPlaceholder: null },
+  site: { name: 'Portal Contoh', tagline: null, locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari panduan', searchPlaceholder: null, searchHints: [] },
   menus: { header: [], footer: [], shortcuts: [link('Cek bantuan', '/search?q=bantuan'), link('KTP & KK', '/search?q=ktp'), link('Latihan', '/p/latihan')] },
   today: { iso: '2026-12-11', label: 'Jumat, 11 Desember 2026' },
   activeHrefs: [],

@@ -76,6 +76,7 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
       searchHref: '/search',
       searchLabel: 'Cari artikel',
       searchPlaceholder: null,
+      searchHints: [],
     })
     expect(page.chrome.menus['header']).toEqual([
       { label: 'Beranda', href: '/', external: false, openInNewTab: false, children: [] },
@@ -130,6 +131,22 @@ describe.skipIf(!process.env['DATABASE_URL'])('createPageBuilder (database dev, 
     const all = await createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW }).build({ site: (await repos.sites.findByCode('dapur-nusantara'))!, pathname: '/archive', searchParams: new URLSearchParams(), origin: 'https://kuliner.localhost' })
     if (all.kind !== 'render' || all.page.vm.view !== 'archive') throw new Error('bukan indeks')
     expect(all.page.vm.days.map((d) => [d.day.iso, d.entries.length])).toEqual([['2026-11-13', 1], ['2026-11-11', 1]])
+  })
+
+  it('contoh kotak cari (settings.search.hintTag): judul artikel tampil publik ber-tag itu, hanya milik site', async () => {
+    const tekno = (await repos.sites.findByCode('kabar-tekno'))!
+    const builder = createPageBuilder(repos, { mediaUrl: createMediaUrlResolver(), now: () => NOW })
+    const hints = async (hintTag: string) => {
+      const site = { ...tekno, settings: { ...tekno.settings, search: { hintTag } } }
+      const built = await builder.build({ site, pathname: '/', searchParams: new URLSearchParams(), origin: 'https://tekno.localhost' })
+      if (built.kind !== 'render') throw new Error('bukan render')
+      return built.page.chrome.site.searchHints
+    }
+    expect(await hints('android')).toEqual(['Ponsel lipat makin murah, layak dibeli?'])
+    // laptop hanya dipakai artikel terjadwal; pedas milik Dapur Nusantara.
+    expect(await hints('laptop')).toEqual([])
+    expect(await hints('pedas')).toEqual([])
+    expect(await hints('tidak-ada')).toEqual([])
   })
 
   it('kosakata site (settings.labels) mengganti kata bawaan di chrome, beranda, dan indeks', async () => {

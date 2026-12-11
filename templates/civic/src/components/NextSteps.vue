@@ -8,6 +8,7 @@
 <script setup lang="ts">
 import { GUIDE_PORTRAIT_SIZE, guidePortraits } from '@framework/template-base/guide-portraits'
 import type { MascotSlot } from '@framework/template-base/mascot'
+import { useSearchHint } from '@framework/template-base/search-hints'
 import type { PracticePromoView, SiteView } from '@framework/template-kit'
 import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import { browser, type BoxElement, type ObserverHandle } from './dom'
@@ -21,6 +22,7 @@ const props = defineProps<{
 }>()
 
 const id = useId()
+const { placeholder: hintText, pause: pauseHint, resume: resumeHint } = useSearchHint(() => props.site)
 const guide = computed(() => props.practice?.sets[0] ?? null)
 
 const slot = ref<unknown>(null)
@@ -111,8 +113,10 @@ onBeforeUnmount(() => observer?.disconnect())
               :id="`${id}-q`"
               type="search"
               name="q"
-              :placeholder="site.searchPlaceholder ?? undefined"
+              :placeholder="hintText"
               required
+              @focus="pauseHint"
+              @blur="resumeHint"
             >
             <button type="submit">
               Cari

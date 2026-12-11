@@ -184,6 +184,9 @@ export function normalizePath(path: string): string | null {
  * "tentang-kami" ada di dua site). Hanya konten yang sudah tampil publik
  * (PUBLISHED dan published_at <= now) yang dikembalikan.
  */
+/** Batas judul untuk contoh kotak cari (listPublishedTitlesByTag). */
+export const MAX_TITLES_BY_TAG = 10
+
 export function createContentRepository(ctx: RepositoryContext) {
   const { db } = ctx
 
@@ -525,6 +528,24 @@ export function createContentRepository(ctx: RepositoryContext) {
         parent: parent[0] ?? null,
         children,
       }
+    },
+
+    /**
+     * Judul artikel tampil publik ber-tag `tagSlug`, terbaru dulu, paling
+     * banyak `limit` (1..MAX_TITLES_BY_TAG). Satu query ringan untuk contoh
+     * kotak cari di chrome setiap halaman. Tag tidak dikenal = [].
+     */
+    async listPublishedTitlesByTag(siteId: SiteId, tagSlug: string, limit: number = MAX_TITLES_BY_TAG): Promise<string[]> {
+      const size = Math.min(Math.max(Math.trunc(limit) || 1, 1), MAX_TITLES_BY_TAG)
+      const rows = await db
+        .select({ title: articles.title })
+        .from(articles)
+        .innerJoin(articleTags, and(eq(articleTags.siteId, articles.siteId), eq(articleTags.articleId, articles.id)))
+        .innerJoin(tags, and(eq(tags.siteId, articleTags.siteId), eq(tags.id, articleTags.tagId)))
+        .where(and(eq(articles.siteId, siteId), eq(tags.slug, tagSlug), publiclyVisible(articles, ctx.now())))
+        .orderBy(desc(articles.publishedAt), desc(articles.id))
+        .limit(size)
+      return rows.map((r) => r.title)
     },
 
     async getTag(siteId: SiteId, slug: string): Promise<TagRef | null> {

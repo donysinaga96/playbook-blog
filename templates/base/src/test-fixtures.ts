@@ -27,7 +27,7 @@ export const image: ImageView = {
 const date = { iso: '2026-11-17T03:00:00.000Z', label: '17 November 2026' }
 
 export const chrome: ChromeView = {
-  site: { name: 'Kabar Tekno', tagline: 'Teknologi tanpa jargon', locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari artikel', searchPlaceholder: null },
+  site: { name: 'Kabar Tekno', tagline: 'Teknologi tanpa jargon', locale: 'id', logo: null, icon: null, homeHref: '/', searchHref: '/search', searchLabel: 'Cari artikel', searchPlaceholder: null, searchHints: [] },
   menus: {
     header: [
       { label: 'Gadget', href: '/gadget', external: false, openInNewTab: false, children: [
