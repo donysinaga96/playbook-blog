@@ -1,0 +1,80 @@
+{
+  "judul": "Cara Mengurus Mutasi Kendaraan Antar Daerah dari Cabut Berkas hingga STNK Baru",
+  "slug": "mutasi-kendaraan-antar-daerah",
+  "status": "lanjut",
+  "alasan_status": "Dasar aturan (Perpol 7/2021 Pasal 40-41) dan tarif PNBP (PP 76/2020) terbaca langsung dari dokumen resmi. Tidak ada artikel [x] di docs/judul-artikel-tata-cara.md yang membahas mutasi antar daerah (yang ada: balik nama, STNK/BPKB hilang, perpanjang STNK). Cek duplikasi terhadap database produksi tidak bisa dilakukan (mode offline). Catatan: hampir semua halaman Samsat/Bapenda per daerah tidak terbaca atau tidak bertanggal, jadi rincian lokal (loket, jam, tarif BBNKB/PKB daerah) tidak boleh ditulis sebagai fakta umum.",
+  "kategori": "surat-pribadi",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Mutasi Kendaraan", "STNK", "BPKB", "Samsat", "Korlantas Polri", "Layanan Publik"],
+  "sumber": [
+    {
+      "url": "https://k3i.korlantas.polri.go.id/api/web/uploads/regulation_doc/PERPOL%20NOMOR%207%20TAHUN%202021%20TENTANG%20REGISTRASI%20DAN%20IDENTIFIKASI%20KENDARAAN%20BERMOTOR.pdf",
+      "judul": "Peraturan Kepolisian Negara RI Nomor 7 Tahun 2021 tentang Registrasi dan Identifikasi Kendaraan Bermotor",
+      "penerbit": "Korlantas Polri (k3i.korlantas.polri.go.id), PDF 80 halaman; teks dibaca dengan pdftotext",
+      "tanggal_halaman": "2021 (Perpol 7/2021)",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Mutasi masuk dalam registrasi perubahan pemilik: alamat dan/atau nama pemilik, dalam wilayah, keluar wilayah, atau masuk wilayah Regident (Pasal 13 ayat 1 huruf b)", "kutipan": "alamat pemilik dan/atau nama pemilik Ranmor, berupa mutasi Ranmor: 1. dalam wilayah Regident Ranmor; 2. keluar wilayah Regident Ranmor; atau 3. masuk wilayah Regident Ranmor."},
+        {"klaim": "Cek fisik wajib untuk registrasi perubahan identitas Ranmor dan/atau pemilik (Pasal 11 ayat 10 huruf b)", "kutipan": "Cek Fisik Ranmor sebagaimana dimaksud pada ayat (1), wajib dilakukan untuk: ... b. Regident perubahan identitas Ranmor dan/atau Pemilik;"},
+        {"klaim": "Cek fisik memeriksa kelengkapan/fungsi keselamatan dan identitas kendaraan (Pasal 11 ayat 1)", "kutipan": "merupakan kegiatan pemeriksaan terhadap: a. kelengkapan dan fungsi keselamatan Ranmor; dan b. identitas Ranmor."},
+        {"klaim": "Persyaratan penggantian/perubahan BPKB untuk mutasi keluar daerah mencakup BPKB, STNK, bukti bayar PNBP mutasi keluar daerah, dan hasil cek fisik; serta KTP/identitas atau surat kuasa bermeterai bila diwakilkan (daftar di pasal sebelum Pasal 29)", "kutipan": "4. BPKB; 5. STNK; 6. tanda bukti pembayaran penerimaan negara bukan pajak Mutasi Ranmor keluar daerah; dan 7. hasil Cek Fisik Ranmor."},
+        {"klaim": "Alur di unit asal (mutasi keluar), Pasal 40 ayat 2: periksa berkas, pemohon diminta bayar PNBP mutasi keluar, bukti bayar diterima, tujuan mutasi dicetak di lembar perubahan BPKB, arsip BPKB dan STNK digabung, surat pengantar mutasi dicetak dan ditandatangani", "kutipan": "pemberitahuan kepada pemohon untuk melakukan pembayaran penerimaan negara bukan pajak mutasi keluar wilayah Regident Ranmor;"},
+        {"klaim": "Dokumen mutasi keluar dan surat keterangan pengganti STNK diserahkan kepada pemohon, yang membawanya ke unit tujuan", "kutipan": "penyerahan dokumen mutasi keluar wilayah Regident Ranmor dan surat keterangan pengganti STNK kepada pemohon untuk diserahkan kepada unit pelaksana Regident mutasi Ranmor tujuan;"},
+        {"klaim": "Surat keterangan pengganti STNK berlaku paling lama 60 hari selama proses mutasi keluar (Pasal 40 ayat 3)", "kutipan": "berfungsi sebagai pengganti STNK selama proses mutasi keluar wilayah Regident Ranmor, yang berlaku paling lama 60 (enam puluh) hari."},
+        {"klaim": "Di unit tujuan (Pasal 41 ayat 1): pemohon diminta cek fisik, hasilnya dicocokkan dengan dokumen mutasi, dokumen dicek silang ke unit asal, lalu BPKB dan STNK/TNKB diterbitkan", "kutipan": "pemberitahuan kepada pemohon untuk melakukan Cek Fisik Ranmor; b. pencocokan hasil Cek Fisik Ranmor dengan dokumen mutasi Ranmor keluar wilayah Regident"},
+        {"klaim": "Penerbitan STNK dan TNKB di tujuan dilakukan dengan melampirkan bukti pendaftaran BPKB", "kutipan": "untuk penerbitan STNK dan TNKB dengan melampirkan tanda bukti pendaftaran BPKB."},
+        {"klaim": "Dokumen tidak lengkap dikembalikan secara tertulis untuk dilengkapi", "kutipan": "pemberitahuan secara tertulis dan mengembalikan kepada pemohon untuk melengkapi persyaratan, apabila dokumen persyaratan ... tidak lengkap;"},
+        {"klaim": "Unit mutasi berkedudukan di Ditlantas Polda, Satlantas Polres, atau kantor bersama Samsat (Pasal 42 ayat 2)", "kutipan": "a. kantor Direktorat Lalu Lintas Kepolisian Daerah; b. Satuan Lalu Lintas Kepolisian Resor; atau c. kantor bersama Samsat."}
+      ]
+    },
+    {
+      "url": "https://jdih.kemenkeu.go.id/download/4f94fbec-2af5-4cd5-ab44-6c37147b27ec/76TAHUN2020PP.pdf",
+      "judul": "PP Nomor 76 Tahun 2020 tentang Jenis dan Tarif atas Jenis PNBP yang Berlaku pada Kepolisian Negara RI",
+      "penerbit": "JDIH Kemenkeu (salinan PP, PDF hasil pindai; teks dibaca lewat pdftotext, ejaan OCR dirapikan)",
+      "tanggal_halaman": "2020 (PP 76/2020)",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Penerbitan surat mutasi kendaraan bermotor ke luar daerah adalah jenis PNBP Polri", "kutipan": "penerbitan surat mutasi kendaraan bermotor ke luar daerah;"},
+        {"klaim": "Tarif surat mutasi keluar daerah: roda 2 atau 3 Rp150.000; roda 4 atau lebih Rp250.000 per penerbitan", "kutipan": "IX. PENERBITAN SURAT MUTASI KENDARAAN BERMOTOR KE LUAR DAERAH A. Kendaraan Bermotor Roda 2 atau 3 per penerbitan 150.000,00 B. Kendaraan Bermotor Roda 4 atau Lebih per penerbitan 250.000,00"},
+        {"klaim": "Tarif STNK baru: roda 2/3 Rp100.000; roda 4 atau lebih Rp200.000 per penerbitan", "kutipan": "IV. PENERBITAN SURAT TANDA NOMOR KENDARAAN BERMOTOR (STNK) A. Kendaraan Bermotor Roda 2 atau Roda 3 1. Baru per penerbitan 100.000,00 ... B. Kendaraan Bermotor Roda 4 atau Lebih 1. Baru per penerbitan 200.000,00"},
+        {"klaim": "Tarif TNKB (pelat nomor): roda 2/3 Rp60.000 per pasang; roda 4 atau lebih Rp100.000 per pasang", "kutipan": "VI. PENERBITAN TANDA NOMOR KENDARAAN BERMOTOR (TNKB) A. Kendaraan Bermotor Roda 2 atau Roda 3 per pasang 60.000,00 B. Kendaraan Bermotor Roda 4 atau Lebih per pasang 100.000,00"},
+        {"klaim": "Tarif dapat ditetapkan sampai Rp0 untuk pertimbangan tertentu (kegiatan sosial, keagamaan, masyarakat tidak mampu, pelajar, UMKM, dll.); penjelasan hanya menyebut SKCK sebagai layanan prioritas tarif nol, bukan mutasi", "kutipan": "Layanan yang mendapatkan prioritas untuk dikenakan tarif sampai dengan Rp0,00 (nol rupiah) atau 0% (nol persen) antara lain jenis Penerimaan Negara Bukan Pajak berupa penerbitan Surat Keterangan Catatan Kepolisian."}
+      ]
+    },
+    {
+      "url": "https://korlantas.polri.go.id/2026-04-15-jangan-tertipu-korlantas-pastikan-pemutihan-pajak-2026-online-gratis-itu-hoaks/",
+      "judul": "Jangan Tertipu! Korlantas Pastikan Pemutihan Pajak 2026 Online Gratis Itu Hoaks",
+      "penerbit": "Korlantas Polri",
+      "tanggal_halaman": "2026-04-15",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Korlantas menyebut PNBP Polri (termasuk biaya Mutasi Keluar Daerah) diatur dengan PP 76/2020; tidak ada pembebasan biaya mutasi yang diumumkan di halaman ini, dan klaim pemutihan pajak gratis online dinyatakan hoaks. Halaman dibaca lewat WebFetch (ringkasan), kutipan berikut dari ringkasan itu dan harus dicek ulang bila dikutip kata per kata.", "kutipan": "biaya Mutasi Keluar Daerah ... Peraturan Pemerintah No. 76 Tahun 2020"}
+      ]
+    },
+    {
+      "url": "https://bapenda.jabarprov.go.id/2019/01/20/persyaratan-pendaftaran-samsat/",
+      "judul": "Persyaratan Pendaftaran Samsat",
+      "penerbit": "Bapenda Provinsi Jawa Barat",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Contoh praktik di Samsat Jabar: kendaraan dibawa ke Samsat induk asal untuk cek fisik (gesek nomor rangka dan mesin)", "kutipan": "Kendaraan dihadirkan ke Samsat Induk tempat kendaraan terdaftar untuk melakukan Cek Fisik (gesek nomor rangka+mesin)."},
+        {"klaim": "Urutan di Samsat asal: ambil berkas di gudang arsip, serahkan BPKB dan KTP daerah tujuan di loket mutasi, tunggu berkas, bagian fiskal, dapat surat jalan sementara", "kutipan": "Menuju Bagian Loket Mutasi (menyerahkan BPKB+KTP daerah yang dituju beserta fotokopi)."},
+        {"klaim": "Di daerah tujuan: lapor ke Samsat induk, cek fisik kembali, tunggu STNK dan pelat, lalu BPKB yang diperbarui", "kutipan": "Kendaraan dihadirkan ke Samsat Induk daerah tujuan untuk melakukan Cek Fisik kembali (gesek nomor rangka+mesin)."},
+        {"klaim": "Daftar persyaratan di Jabar: BPKB, STNK (asli dan fotokopi), cek fisik, kuitansi jual beli bermeterai (bila beralih pemilik), KTP pemilik di daerah tujuan", "kutipan": "KTP pemilik daerah yang akan dituju (asli dan fotokopi)"}
+      ]
+    }
+  ],
+  "konflik": [
+    "Klaim 'mutasi/balik nama gratis (Rp0)' beredar di media non-resmi (mis. journalarta.com, 2026-06-13), tetapi sumber resmi yang dibuka (PP 76/2020, Korlantas 2026-04-15) tidak menyebut pembebasan biaya mutasi keluar daerah. Jangan tulis mutasi gratis. Sumber media itu tidak dibuka sendiri dan tidak dipakai.",
+    "Halaman Bapenda Jabar tidak bertanggal (URL berangka 2019); alurnya contoh satu daerah, mungkin sudah berubah. Samsat/Polda lain bisa berbeda (loket, gesek, surat jalan). Tulis sebagai contoh, bukan aturan nasional.",
+    "Perpol 7/2021 mewajibkan cek fisik pada registrasi perubahan pemilik/identitas (Pasal 11 ayat 10) dan Pasal 41 menyebut cek fisik di tujuan; teks Perpol tidak menyebut cek fisik di asal secara eksplisit pada Pasal 40, tetapi persyaratan mutasi keluar mencantumkan 'hasil Cek Fisik Ranmor'. Sumber media menyebut cek fisik di dua tempat; hanya cek fisik tujuan yang tertulis jelas di Pasal 41.",
+    "Tarif cek fisik: sebagian situs komersial menyebut Rp20.000-50.000 atau gratis; tidak ada angka di PP 76/2020 yang dibaca. Tidak ditemukan sumber resmi, jangan dicantumkan.",
+    "Pajak/BBNKB di daerah tujuan: tidak ditemukan sumber resmi yang bisa dibuka untuk aturan umum mutasi masuk. Hasil pencarian hanya mengindikasikan UU 1/2022 (HKPD) menghapus BBNKB untuk penyerahan kedua dst. sejak 5 Januari 2025, dan beberapa daerah punya kebijakan sendiri; tidak diverifikasi di halaman resmi. Arahkan pembaca bertanya ke Samsat/Bapenda tujuan."
+  ],
+  "pelurusan": "Tidak ada sumber resmi yang menyatakan mutasi kendaraan antar daerah kini tanpa cek fisik atau bebas biaya. Cek fisik tetap wajib menurut Perpol 7/2021 dan tarif surat mutasi keluar daerah tetap Rp150.000 (roda 2/3) dan Rp250.000 (roda 4 atau lebih) menurut PP 76/2020. Pencarian tidak menemukan perubahan Perpol 7/2021 yang terbit 2025-2026 (bukan bukti tidak ada; belum dicek di JDIH Polri).",
+  "kata_kunci_gambar": ["kantor Samsat", "STNK dan BPKB", "pelat nomor kendaraan", "loket pelayanan Samsat", "cek fisik kendaraan nomor rangka"],
+  "catatan_untuk_penulis": "Sudut: panduan dua tahap. Tahap 1 di Samsat/unit asal: siapkan BPKB, STNK, identitas pemilik, kuitansi jual beli bila pemilik berganti (Perpol Pasal 29: bukti pemindahtanganan), cek fisik, bayar PNBP mutasi keluar, terima dokumen mutasi dan surat keterangan pengganti STNK (maks. 60 hari). Tahap 2 di Samsat/unit tujuan: serahkan dokumen mutasi, cek fisik, pencocokan dan cek silang ke unit asal, bayar PNBP penerbitan STNK/TNKB, lalu terima STNK, pelat, dan BPKB baru. Biaya resmi yang terbukti: mutasi keluar Rp150.000/Rp250.000; STNK baru Rp100.000/Rp200.000; TNKB Rp60.000/Rp100.000 per pasang (PP 76/2020). BPKB baru: tarif ada di PP 76/2020 bagian VIII tetapi tidak saya catat (jangan menulis nominalnya). Pajak (PKB/BBNKB/opsen) bersifat daerah dan tidak terverifikasi, sebut saja tanyakan ke Samsat/Bapenda tujuan dan cek tunggakan pajak di asal. Belum ditemukan sumber resmi untuk: waktu proses, pendaftaran online mutasi lewat SIGNAL/Samsat Digital, jam layanan, dan daftar persyaratan lengkap per Pasal 34 untuk mutasi masuk (Pasal 41 tidak merinci). Jangan menyebut angka 5-14 hari, biaya cek fisik, atau 'tanpa cek fisik/gratis'. Peringatkan bahwa prosedur loket bisa berbeda antar Samsat."
+}

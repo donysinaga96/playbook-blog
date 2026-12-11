@@ -1,0 +1,29 @@
+Sumber yang dipakai (semua dari riset.json, penulis tidak membuka web):
+- ANTARA Babel, "Ramai peserta PBI dinonaktifkan, ini tanggapan BPJS Kesehatan" (babel.antaranews.com/berita/543490), Kepala Humas BPJS Kesehatan Rizzky Anugerah, Feb 2026. Sumber lembar Intinya.
+- ANTARA Megapolitan, "Mensos: Pemerintah kaji perluasan BPJS gratis hingga desil delapan" (megapolitan.antaranews.com/berita/559891), 4 Nov 2026.
+- ANTARA, "Masyarakat yang dicoret dari PBI JKN bisa reaktivasi lewat Cek Bansos" (antaranews.com/berita/4969133), Jul 2025.
+- ANTARA, "Mensos umumkan data PBI-JK berlaku aktif tiga bulan setelah verifikasi" (antaranews.com/berita/5448222), Mar 2026.
+- Kemenkes, "Keselamatan Pasien Prioritas, RS Tak Boleh Tolak Peserta JKN Nonaktif Sementara" (kemkes.go.id), Feb 2026.
+
+Pelurusan judul: judul memakai "daftar" dan "gratis", padahal PBI-JK ditetapkan lewat data DTSEN (dikelola BPS, diperbarui Kemensos), bukan pendaftaran bebas. Warga bisa mengusulkan diri (RT/RW/kelurahan atau Cek Bansos) tanpa jaminan lolos. Disampaikan di paragraf pembuka dan diulang di bagian "Hal yang perlu diingat".
+
+Sengaja dihilangkan (tidak ada sumber terbaca): angka desil pasti syarat PBI, daftar berkas usulan (KTP/KK/SKTM), nama menu di aplikasi Cek Bansos selain "usul sanggah", lama proses usulan, nominal iuran yang dibayar pemerintah. Rencana skema berbasis desil 2027/2028 hanya disebut sebagai rencana tanpa angka desil. Nomor SE Kemenkes tidak ditulis karena tidak ada di kutipan. Aturan "berlaku tiga bulan setelah verifikasi" kini hanya ada di bagian nonaktif, dengan konteks pemutakhiran 11 juta peserta nonaktif.
+
+Lembar Intinya: tanpa baris Biaya karena fakta iuran APBN berasal dari halaman lain (Megapolitan), bukan halaman source Intinya; fakta itu ditaruh di isi artikel dengan atribusi. Sumber Intinya adalah pemberitaan ANTARA, bukan situs resmi, karena situs Kemensos memblokir akses saat riset.
+
+Konflik/keraguan: sumber utama pemberitaan ANTARA (mengutip Mensos dan jubir BPJS), bukan siaran pers situs resmi; kemensos.go.id dan peraturan.bpk.go.id 403 saat riset. Kriteria reaktivasi kini dimuat lengkap (tiga kriteria); kriteria pertama diambil dari hasil periksa fakta.
+
+Tag: mode offline, tag existing tidak tersedia. Tag dipilih dari tag_usulan riset (PBI-JK, BPJS Kesehatan, DTSEN, Cek Bansos, Bansos); ejaan tag belum diverifikasi terhadap tag yang sudah ada di site.
+
+Catatan proses: spec.py tidak dijalankan karena penulis dibatasi memakai Bash hanya untuk articles:check; kepatuhan aturan dicek lewat articles:check.
+
+Saran kurasi: cocok untuk tag Urusan populer (topik banyak dicari). Artikel terkait: cara mengurus SKTM, perbaikan data KTP/KK (satu run).
+
+Perbaikan setelah periksa fakta (mode perbaikan, bagian lain tidak diubah):
+- Berat: kalimat "status berlaku tiga bulan kemudian" dihapus dari bagian verifikasi usulan baru, lalu dipindah ke bagian "Bila status PBI-JK dinonaktifkan" dengan konteks pemutakhiran sekitar 11 juta peserta PBI-JKN yang dinonaktifkan (masa transisi reaktivasi). Ditegaskan bukan jadwal baku usulan baru.
+- "kelayakan dilihat dari data dan hasil verifikasi" dihapus; diganti pernyataan bahwa sumber tidak merinci desil atau kriteria kelayakan.
+- "hanya bisa" diganti "bisa". Klaim "langsung ke kantor kelurahan" dihapus; blok RT/RW kini: pemutakhiran formal lewat RT/RW/kelurahan (Mensos), warga dapat menanyakan mekanisme ke RT/RW atau kelurahan, sumber tidak merinci berkas/langkah. Langkah 2 dan 4 di daftar bernomor disesuaikan.
+- Reaktivasi: pembuka diberi syarat (dinonaktifkan Januari 2026, bila memenuhi kriteria); tiga kriteria dimuat; pembaca yang dinonaktifkan pada waktu lain diarahkan ke Dinas Sosial/Care Center 165. Baris facts "Bila dinonaktifkan" diberi "Bila memenuhi kriteria".
+- Pelaku verifikasi: BPS (usul sanggah Cek Bansos, ANTARA Jul 2025); tim BPS bersama Pendamping PKH Kemensos (pemutakhiran 2026, ANTARA Mar 2026); Kemensos (jalur Dinas Sosial, BPJS Kesehatan Feb 2026). Judul subbagian "Verifikasi oleh BPS" diganti "Verifikasi usulan".
+- Rizzky Anugerah ditulis Kepala Humas BPJS Kesehatan; "bulan sebelumnya" diganti "Januari 2026", pernyataan diberi tanggal Februari 2026.
+- Catatan: konteks 11 juta peserta, kriteria pertama, Pendamping PKH, dan jabatan Kepala Humas tidak ada di kutipan riset.json; diambil dari temuan periksa.json yang membuka sumber yang sama.

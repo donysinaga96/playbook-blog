@@ -1,0 +1,44 @@
+{
+  "lulus": true,
+  "putaran": 2,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.0 (facts, item Bawa) dan body.blocks.(list berkas akta, butir terakhir)",
+      "klaim": "Facts: F-1.06 + SPTJM dibawa untuk KTP-el, KK, atau akta kelahiran (Tegal). Daftar akta: 'Formulir F1.05 yang dibubuhi meterai cukup. Nomor formulir ini berbeda dari F-1.06 yang dipakai untuk perbaikan KK dan KTP-el.'",
+      "masalah": "Kedua klaim ada di sumbernya (Tegal menyebut F-1.06 untuk dokumen yang salah termasuk akta; Kuansing menyebut F1.05 bermeterai untuk akta; Bantul dan Purworejo menyebut F-1.06/F1.06 untuk KTP-el/KK). Tetapi pembaca bisa bingung: facts menyiratkan F-1.06 juga untuk akta, sedangkan bagian akta menyebut F1.05. Kalimat 'berbeda dari F-1.06 yang dipakai untuk KK dan KTP-el' adalah penjelasan penulis, bukan kalimat sumber. Penulisan 'F1.05' mengikuti sumber (tanpa tanda hubung).",
+      "saran": "Tambahkan kalimat netral bahwa formulir untuk akta berbeda antardaerah: Tegal menyebut F-1.06 untuk daftar berkasnya, Kuantan Singingi menyebut F1.05 bermeterai untuk perbaikan akta; minta pembaca memastikan formulir ke Disdukcapil setempat. Atau hapus kalimat 'Nomor formulir ini berbeda...' dan cukup atribusi ke Kuansing."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(list langkah, butir 2)",
+      "klaim": "Disdukcapil Purworejo juga mencantumkan fotokopi penetapan pengadilan atau penetapan dari instansi yang berwenang.",
+      "masalah": "Sesuai FAQ Purworejo (tata cara perubahan data KTP-el menurut Permendagri 74/2015, daftar: datang ke Dinas, isi F1.06, data dukung akta/ijazah/surat nikah, fotokopi penetapan pengadilan atau penetapan instansi berwenang). Kalimat artikel sudah berhati-hati ('tanyakan apakah... memerlukannya'), tetapi daftar itu untuk perubahan data secara umum, bukan khusus pembetulan salah tulis, dan sumber tidak menyebut syarat itu wajib untuk semua kasus.",
+      "saran": "Opsional: tulis 'dalam daftar tata cara perubahan data KTP-el yang sama' agar konteksnya jelas."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.(list langkah, butir 3-5)",
+      "klaim": "Urutan KK dulu (Bantul), lalu cetak ulang KTP-el, lalu 'Serahkan KTP-el lama' (hakim PN Parepare: petugas menerbitkan KTP baru sekaligus menarik KTP lama).",
+      "masalah": "Dua sumber digabung. Bantul menyebut alur lewat KK, sedangkan uraian hakim Parepare tentang pembetulan KTP langsung di Disdukcapil tanpa menyebut KK. Tidak bertentangan, tetapi 'Serahkan KTP-el lama' adalah kalimat perintah yang disimpulkan dari uraian opini hakim; butir ini sudah diatribusikan ke hakim sebagai artikel opini.",
+      "saran": "Opsional: ubah menjadi 'Menurut seorang hakim PN Parepare dalam artikel opininya, KTP lama ditarik saat KTP baru diterbitkan, jadi siapkan KTP-el lama.'"
+    }
+  ],
+  "verifikasi_fokus_putaran_2": {
+    "atribusi_pn_parepare": "OK. Semua penyebutan ('seorang hakim PN Parepare', 'artikel opininya', 'hakim yang sama', 'artikel opini hakim tersebut') sesuai halaman: penulis Romi Hardhika, S.H., Hakim PN Parepare, dengan disclaimer 'pendapat pribadi penulis... tidak mewakili kebijakan instansi' (tayang 22 Okt 2025). Tidak ada lagi frasa 'sumber resmi' atau 'PN menegaskan' untuk artikel itu. Label publisher di references sudah menyebut artikel opini. Disclaimer pendapat pribadi disebut eksplisit di bagian tanggal lahir.",
+    "isi_atribusi_parepare": "OK: contoh tanggal 3 menjadi 30 sebagai kesalahan tulis redaksional; Permendagri 74/2015 punya tiga elemen yang butuh penetapan (jenis kelamin, status perkawinan, tempat dan tanggal lahir); 'pembetulan KTP sama sekali tidak memerlukan penetapan pengadilan'; KTP baru terbit sekaligus KTP lama ditarik; alur perubahan nama 4 langkah sesuai sumber.",
+    "F1.05_bermeterai_kuansing": "OK: 'Mengisi Formuir F1.05 dibubuhi matrey yang cukup' ada di halaman Kuansing (22 Jul 2025). Daftar lima berkas lain, catatan pinggir, kutipan baru, gratis menurut Pasal 79A UU Adminduk, dan batas jenis kesalahan (status hukum butuh penetapan pengadilan) cocok.",
+    "NIK_KTPel_vs_akta_purworejo": "OK: FAQ Purworejo (06 Okt 2025): NIK akta berbeda dengan KK, yang dipakai NIK akta; NIK akta berbeda dengan KTP-el, yang dipakai NIK KTP-el dan diterbitkan Kutipan Akta Kelahiran ke-2. Artikel persis.",
+    "penetapan_pengadilan_purworejo": "OK dengan catatan ringan di atas. Item 'Melampirkan foto copy Penetapan Pengadilan atau penetapan dari instansi yang berwenang' ada di FAQ. Pernyataan Purworejo bahwa perubahan tanggal, bulan, dan tahun lahir bukan kesalahan redaksional dan harus berdasarkan putusan pengadilan negeri juga cocok.",
+    "batas_lapor_30_hari": "OK: 'Penduduk wajib melaporkan penetapan perubahan nama kepada Disdukcapil paling lambat 30 hari sejak menerima salinan penetapan pengadilan negeri' ada di artikel opini Parepare dan diatribusikan dengan benar.",
+    "lain_lain": "Facts, kutipan Tegal (Sutarno/Soetarno, visa/perbankan/NPWP, tanpa biaya), Bantul (pembetulan vs perubahan, alur KK dulu, daftar dokumen pembanding), daftar berkas, URL block link, references, dan penutup wajib (ketentuan bisa berubah, cek kanal resmi, jangan bayar perantara, paragraf terakhir) semuanya cocok atau memenuhi aturan. Halaman Tegal tidak memuat tahun terbit (hanya '21 Februari'); tidak ada tanda sumber usang."
+  },
+  "sumber_dibuka": [
+    { "url": "https://disdukcapil.tegalkab.go.id/berita/285-perbaiki-nama-tidak-perlu-sidang-berikut-syarat-dan-ketentuannya", "hasil": "ok" },
+    { "url": "https://disdukcapil.bantulkab.go.id/news/pembetulan-nama-di-ktp-el-yang-salah-tanpa-sidang-pengadilan-ini-syaratnya", "hasil": "ok" },
+    { "url": "https://disdukcapil.purworejokab.go.id/halaman/detail/faq", "hasil": "ok" },
+    { "url": "https://www.pn-parepare.go.id/berita/artikel-hukum/koreksi-nama-di-ktp-tidak-selalu-memerlukan-penetapan-pengadilan", "hasil": "ok" },
+    { "url": "https://disdukcapil.kuansing.go.id/id/blog/ada-salah-di-akta-kelahiran-ini-solusinya.html", "hasil": "ok" }
+  ],
+  "ringkasan": "Putaran 2: lulus, 0 temuan berat dan 3 ringan. Atribusi PN Parepare sudah benar sebagai artikel opini hakim (pendapat pribadi), dan F1.05 bermeterai, NIK akta vs KTP-el, syarat penetapan pengadilan Purworejo, serta batas lapor 30 hari cocok dengan sumbernya. Temuan ringan: kejelasan formulir F-1.06 vs F1.05 untuk akta, konteks daftar Purworejo, dan penggabungan alur KK dengan uraian hakim."
+}

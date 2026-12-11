@@ -1,0 +1,16 @@
+Sumber yang dipakai (semua dari riset.json, penulis tidak punya akses web):
+1. Kementerian ATR/BPN, "Ingin Sertipikatkan Tanah untuk Pertama Kali secara Mandiri..." (atrbpn.go.id, 6 Apr 2026): sumber facts, syarat, langkah, PNBP, Sentuh Tanahku, hotline.
+2. Kementerian ATR/BPN, "Bantah Isu 2026 Tanah Tak Bersertipikat Diambil Negara, Dirjen PHPT" (atrbpn.go.id, 1 Jul 2025): pelurusan, Pasal 96 PP 18/2021, kutipan Dirjen PHPT.
+3. Kementerian ATR/BPN, "Mau Ikut PTSL? Ketahui Biaya Persiapannya..." (atrbpn.go.id, 16 Apr 2026): biaya persiapan PTSL per kategori, SKB 3 Menteri, pungli.
+4. Kompas.com, "Girik dan Letter C Tak Lagi Berlaku Februari..." (18 Jan 2026): hanya untuk tanggal 2 Februari 2026, diatribusikan ke Kompas.com dan disebut tidak ditemukan di halaman ATR/BPN.
+5. Kementerian ATR/BPN, "Girik Tidak Akan Berlaku Lagi di Tahun 2026..." (tanggal halaman 14 Jan 2025, acara 31 Des 2024): pernyataan Menteri. Artikel merujuk tanggal acara 31 Desember 2024, bukan tanggal halaman (dugaan salah ketik tahun di situs).
+
+Pelurusan: judul bisa terbaca seolah girik hangus. Paragraf pembuka menyatakan girik tidak hangus dan tanah tidak diambil negara; girik/letter C/petok D/AJB bukan bukti hak tetapi diterima sebagai dasar penelitian; PTSL ada biaya persiapan Rp150.000-Rp450.000 (belum termasuk akta, BPHTB, PPh).
+
+Facts: baris Lama (lama proses) dan Tenggat dihilangkan karena tidak ada sumber resmi. Baris Biaya tidak menyebut nominal karena tarif PNBP per bidang tidak ada di sumber; hanya dasar hukum PP 128/2015 dan arahan hitung di Sentuh Tanahku. Biaya PTSL ditaruh di isi, bukan facts, karena berasal dari halaman lain dari source facts.
+
+Sengaja tidak ditulis (ditandai riset tidak terbukti/tidak ada sumber): isi Pasal 96 ayat (2), Pasal 95 (bekas hak Barat), tarif PNBP per bidang, lama proses, daftar syarat PTSL baku nasional, tahapan PTSL rinci, nama formulir (F-01-KNV), kepanjangan PTSL dan kepanjangan PHPT. Pasal 96 ditulis tanpa nomor ayat, sesuai kutipan ATR/BPN. Pengecualian "cacat administrasi kurang dari lima tahun" dan "sertipikat >5 tahun hanya lewat pengadilan" tidak dimasukkan agar tidak membingungkan; capaian 126,55 juta bidang juga tidak dimasukkan karena tidak jelas apakah khusus PTSL.
+
+Tag: mode offline, daftar tag existing tidak tersedia. Dipilih: Sertifikat Tanah, PTSL, Kementerian ATR/BPN, Girik, Layanan Publik. Ejaan tag belum diverifikasi terhadap tag yang ada di produksi; mohon dicocokkan sebelum publikasi (mis. "Sertifikat Tanah" vs "Sertipikat Tanah", "Kementerian ATR/BPN" vs "ATR/BPN").
+
+Saran kurasi: cocok untuk Urusan populer (topik girik 2026 ramai dicari). Artikel terkait bila sudah terbit: "Balik Nama Sertifikat Tanah" dan "Memecah Sertifikat". Penulis: redaksi (status ACTIVE belum diverifikasi, mode offline).

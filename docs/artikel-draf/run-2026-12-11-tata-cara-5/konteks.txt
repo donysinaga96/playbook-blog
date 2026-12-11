@@ -1,0 +1,4 @@
+MODE OFFLINE: VPS tidak terjangkau (SSH ditolak), konteks produksi TIDAK tersedia.
+Kategori valid: pakai validPostingCategorySlugs spec. Tag existing, judul terbaru, dan bentrok slug belum diverifikasi.
+Cek duplikasi: hanya terhadap judul di docs/judul-artikel-tata-cara.md yang bertanda [x].
+Penulis: redaksi (belum diverifikasi ACTIVE).

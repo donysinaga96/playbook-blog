@@ -1,0 +1,27 @@
+Sumber yang dipakai (semua dari riset.json, tidak ada akses web saat menulis):
+1. Disdukcapil Kab. Tegal, "Perbaiki Nama Tidak Perlu Sidang..." (disdukcapil.tegalkab.go.id/berita/285-...) - sumber lembar Intinya. Tahun halaman tidak tertera.
+2. Disdukcapil Kab. Bantul, "Pembetulan Nama di KTP-el yang Salah Tanpa Sidang..." (disdukcapil.bantulkab.go.id/news/...)
+3. Disdukcapil Kab. Purworejo, FAQ (disdukcapil.purworejokab.go.id/halaman/detail/faq)
+4. PN Parepare, "Koreksi Nama di KTP Tidak (Selalu) Memerlukan Penetapan Pengadilan" (pn-parepare.go.id/...)
+5. Disdukcapil Kab. Kuantan Singingi, "Ada Salah di Akta Kelahiran? Ini Solusinya" (disdukcapil.kuansing.go.id/...)
+Halaman Kemendagri/Dukcapil pusat dan teks Permendagri 73/2022 dan 74/2015 tidak terbuka saat riset; semua prosedur disajikan dengan atribusi daerah/PN.
+
+Pelurusan judul: tidak ada. Judul tetap memuat "tanggal lahir", tetapi artikel tidak memastikan satu jalur: ditulis "bergantung jenis kesalahan dan kebijakan Disdukcapil setempat", dengan kedua sisi sumber (PN Parepare contoh 3 jadi 30 dan Kuansing = salah tulis; PN Parepare soal Permendagri 74/2015 dan Purworejo = perlu putusan PN).
+
+Konflik yang disebut di artikel: syarat SPTJM 2 saksi hanya disebut Tegal (ditulis sebagai versi Tegal, pembaca diminta menanyakan ke daerahnya); tanggal lahir (lihat di atas). Biaya gratis hanya diatribusikan ke Tegal (pembetulan) dan Kuansing (akta, Pasal 79A UU Adminduk).
+
+Baris facts yang dihilangkan: Lama (tidak ada angka waktu proses di sumber); Tenggat (batas 30 hari hanya untuk lapor penetapan perubahan nama dan ada di halaman PN Parepare, bukan halaman sumber facts Tegal; dipindah ke isi artikel).
+
+Sengaja tidak ditulis: nomor pasal yang hanya ada di klaim, bukan di kutipan (UU Adminduk Pasal 52 ayat (1), Perpres 96/2018 Pasal 53, Permendagri 73/2022 Pasal 4 ayat (3), Pasal 70-71 UU 23/2006 versi Tegal); daftar dokumen perubahan nama versi Perpres 96/2018 (konteksnya ambigu); formulir F1.05 untuk akta Kuansing (tidak ada di kutipan); biaya dan syarat permohonan ke PN; layanan online/IKD; syarat nama minimal 2 kata; surat edaran Disdukcapil Serang.
+
+Tag: mode offline, tag existing tidak tersedia. Dipakai: Administrasi Kependudukan, Layanan Publik, KTP-el, Kartu Keluarga, Akta Kelahiran, Dukcapil. Ejaan tag belum diverifikasi terhadap tag yang sudah ada di produksi; mohon dicek (mis. "KTP-el" vs "e-KTP", "Dukcapil" vs "Disdukcapil").
+
+Saran kurasi: cocok untuk Urusan populer (urusan umum warga). Artikel terkait yang disarankan (slug belum diverifikasi, tidak dibuat tautan internal): e-KTP hilang/rusak, ubah anggota KK, akta kelahiran baru.
+
+Perbaikan setelah periksa (2026-12-11):
+- PN Parepare: semua atribusi lembaga diganti menjadi "seorang hakim PN Parepare dalam artikel opininya" (butir 5 langkah KK/KTP-el, paragraf Sutarno, dua paragraf tanggal lahir, pengantar alur ganti nama). "Sumber resmi yang kami baca" menjadi "Sumber yang kami baca"; disclaimer pendapat pribadi disebut di paragraf tanggal lahir. Publisher di references ditandai "artikel opini hakim, pendapat pribadi penulis". Nama hakim tidak ditulis di isi.
+- Batas lapor 30 hari: kini beratribusi "menurut artikel opini hakim tersebut"; pasal UU tidak disebut (sumbernya bukan bagian references).
+- Bagian akta: ditambah penunjuk balik ke bagian tanggal lahir (Purworejo berbeda sikap).
+- Butir 2 langkah KK/KTP-el: ditambah fotokopi penetapan pengadilan atau instansi berwenang menurut Disdukcapil Purworejo.
+- Daftar berkas Kuansing: ditambah formulir F1.05 bermeterai cukup, dengan catatan beda dari F-1.06. F1.05 hanya ada di klaim riset.json (bukan kutipan); isinya mengikuti kutipan halaman di periksa.json.
+- Paragraf NIK Purworejo: ditambah kasus akta vs KTP-el (pakai NIK KTP-el, terbit kutipan akta kedua), berdasarkan kutipan halaman FAQ di periksa.json, bukan riset.json.

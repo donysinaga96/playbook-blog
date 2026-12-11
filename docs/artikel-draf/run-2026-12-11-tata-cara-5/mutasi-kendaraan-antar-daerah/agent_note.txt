@@ -1,0 +1,28 @@
+Sumber yang dipakai (dari riset.json, tidak dibuka ulang oleh penulis):
+1. PP 76/2020 tentang Jenis dan Tarif PNBP Polri, JDIH Kemenkeu (jdih.kemenkeu.go.id/.../76TAHUN2020PP.pdf). Sumber lembar Intinya: tarif surat mutasi keluar, STNK baru, TNKB.
+2. Perpol 7/2021 tentang Registrasi dan Identifikasi Kendaraan Bermotor, Korlantas Polri (k3i.korlantas.polri.go.id/.../PERPOL NOMOR 7 TAHUN 2021...pdf). Syarat, alur Pasal 40-41, cek fisik Pasal 11, lokasi unit Pasal 42, surat pengganti STNK 60 hari.
+3. Persyaratan Pendaftaran Samsat, Bapenda Jabar (bapenda.jabarprov.go.id/2019/01/20/...). Halaman tanpa tanggal terbit (URL memuat 2019/01/20, tabel tarif masih merujuk PP 60/2016); ditulis sebagai contoh satu daerah, bukan aturan nasional.
+
+Pelurusan (di paragraf pembuka): tidak ditemukan aturan resmi yang menyatakan mutasi bebas biaya atau tanpa cek fisik; cek fisik tetap wajib (Perpol 7/2021) dan tarif surat mutasi keluar tetap Rp150.000/Rp250.000 (PP 76/2020). Pencarian riset belum mengecek JDIH Polri untuk perubahan Perpol 2025-2026.
+
+Sengaja tidak dipakai/ditulis:
+- Halaman Korlantas 2026-04-15 (pemutihan pajak hoaks): kutipannya dari ringkasan WebFetch, bukan kata per kata. Tidak ada klaim yang bersandar padanya, dan tidak dicantumkan di references.
+- Baris Intinya "Daftar", "Bawa", "Lama", "Tenggat": Lama tidak ada di sumber resmi; Daftar/Bawa bersumber dari Perpol (URL lain), jadi dipindah ke isi artikel agar semua baris facts terbaca di halaman PP 76/2020. Masa berlaku 60 hari surat pengganti STNK juga dari Perpol, jadi ditaruh di isi, bukan facts.
+- Pajak daerah (PKB/BBNKB/opsen), waktu proses, biaya cek fisik, pendaftaran online SIGNAL/Samsat Digital, nominal tarif BPKB: tidak terverifikasi. Artikel hanya mengarahkan pembaca bertanya ke Samsat/Bapenda tujuan.
+- KTP/surat kuasa bermeterai dari Perpol: kutipan di riset hanya memuat butir 4-7 (BPKB, STNK, bukti PNBP, hasil cek fisik), jadi KTP hanya disebut sebagai contoh daftar Bapenda Jabar. Bukti pemindahtanganan (Perpol Pasal 29) tidak ada kutipannya; kuitansi jual beli disebut dari daftar Jabar.
+
+Klaim yang perlu perhatian pemeriksa fakta:
+- Tarif "STNK baru" dan TNKB disajikan sebagai tarif penerbitan dokumen yang terbit di daerah tujuan. Bahwa mutasi masuk ditagih kategori "STNK baru" adalah penalaran dari catatan riset, bukan pernyataan eksplisit sumber; artikel menulisnya sebagai tarif yang "perlu diketahui" dan menyarankan menanyakan rincian tagihan.
+- Cek fisik di daerah asal: Pasal 40 tidak menyebutnya langsung; artikel menyebut dasarnya dari daftar persyaratan (hasil cek fisik) dan contoh Jabar. Konflik ini dijelaskan di artikel.
+
+Tag (mode offline, ejaan belum diverifikasi terhadap tag existing): Mutasi Kendaraan, STNK, BPKB, Samsat, Layanan Publik. Mohon dicocokkan dengan tag yang ada sebelum terbit.
+
+Saran kurasi: cocok untuk Urusan populer (urusan kendaraan banyak dicari). Artikel terkait yang disarankan: balik nama kendaraan, STNK/BPKB hilang, perpanjang STNK (sudah ada di daftar judul bertanda [x]).
+
+Perbaikan setelah periksa fakta (periksa.json):
+- [berat] Label facts "STNK baru" diganti "Tarif STNK PP 76/2020 (kategori Baru)" (kata "dalam" dibuang karena batas label 40 karakter) dengan note bahwa PP tidak menyebut tarif mana yang berlaku untuk STNK mutasi masuk; kalimat yang sama ditambahkan di bagian biaya dan butir daftar diberi label "STNK kategori Baru dalam PP 76/2020". Judul utama dari pemilik tetap ("hingga STNK Baru"); seo.title/description dan subjudul tidak memuat frasa itu, jadi tidak diubah.
+- [ringan] Daftar syarat: formulir permohonan dan KTP/surat kuasa bermeterai kini dikaitkan ke Perpol 7/2021 (Pasal 10 ayat 6, Pasal 28 ayat 3); bukti pemindahtanganan bila berganti pemilik ke Perpol Pasal 29-30; kata "asli" dan kuitansi jual beli bermeterai hanya di butir Jabar.
+- [ringan] Alur Jabar butir 4: tunggu berkas keluar (dapat surat jalan sementara), ke bagian fiskal, lalu ambil berkas mutasi keluar.
+- [ringan] "Halaman itu tidak bertanggal" diganti dengan keterangan URL 2019 dan rujukan PP 60/2016.
+- [ringan] Langkah 5: surat pengantar mutasi ditandatangani pejabat yang berwenang (Perpol Pasal 40 ayat 2 huruf i).
+Catatan: rujukan Pasal 10 ayat (6), 28 ayat (3), 29-30, 40 ayat (2) huruf i, dan PP 60/2016 berasal dari temuan pemeriksa fakta (periksa.json), bukan kutipan kata per kata di riset.json. Catatan lama poin "KTP/surat kuasa ... hanya disebut sebagai contoh Jabar" tidak berlaku lagi.

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "title": "Cara Memperbaiki Salah Nama, Tanggal Lahir, atau Data Lain di KTP, KK, dan Akta",
+  "slug": "perbaiki-data-ktp-kk-akta",
+  "excerpt": "Salah satu huruf di KTP-el atau KK berbeda urusannya dengan mengganti nama atau tanggal lahir. Kenali jalurnya agar tidak bolak-balik ke kantor layanan.",
+  "category": "surat-pribadi",
+  "author": "redaksi",
+  "tags": [
+    "Administrasi Kependudukan",
+    "Layanan Publik",
+    "KTP-el",
+    "Kartu Keluarga",
+    "Akta Kelahiran",
+    "Dukcapil"
+  ],
+  "format": "STANDARD",
+  "images": [],
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Biaya",
+            "value": "Tanpa biaya bila syarat terpenuhi",
+            "note": "Untuk pembetulan salah tulis, menurut Disdukcapil Kabupaten Tegal.",
+            "highlight": true
+          },
+          {
+            "label": "Daftar",
+            "value": "Langsung di Dinas Dukcapil"
+          },
+          {
+            "label": "Bawa",
+            "value": "Dokumen yang salah, dokumen pembanding yang benar (ijazah, paspor, atau akta perkawinan), formulir F-1.06, dan SPTJM dengan 2 saksi",
+            "note": "Daftar versi Disdukcapil Kabupaten Tegal; daerah lain bisa berbeda."
+          },
+          {
+            "label": "Berlaku untuk",
+            "value": "Kesalahan seperti satu huruf di KTP-el, KK, atau akta kelahiran"
+          }
+        ],
+        "source": {
+          "label": "Disdukcapil Kabupaten Tegal",
+          "url": "https://disdukcapil.tegalkab.go.id/berita/285-perbaiki-nama-tidak-perlu-sidang-berikut-syarat-dan-ketentuannya"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Disdukcapil Kabupaten Tegal dan Bantul, salah tulis nama di KTP-el, KK, atau akta kelahiran bisa dibetulkan di Dinas Dukcapil tanpa sidang, asalkan ada dokumen autentik lain yang memuat data yang benar. Lain halnya bila Anda ingin mengganti nama padahal semua dokumen sudah sama; jalur itu wajib melalui penetapan pengadilan negeri. Untuk tanggal lahir dan data lain, jalur perbaikannya bergantung pada jenis kesalahan dan kebijakan Disdukcapil setempat."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Syarat dan berkas yang disiapkan"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Dokumen yang datanya salah, yaitu KTP-el, KK, atau akta kelahiran.",
+          "Dokumen pembanding yang memuat data yang benar. Disdukcapil Kabupaten Bantul menyebut akta kelahiran, ijazah, buku nikah, atau akta perkawinan, sedangkan Disdukcapil Kabupaten Tegal juga menyebut paspor.",
+          "Formulir F-1.06, yaitu Surat Pernyataan Perubahan Elemen Data Kependudukan, yang diisi dan ditandatangani pemohon.",
+          "Surat Pernyataan Tanggung Jawab Mutlak (SPTJM) dengan 2 saksi, seperti yang diminta Disdukcapil Kabupaten Tegal. Tanyakan apakah Disdukcapil di daerah Anda juga memintanya."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah membetulkan salah tulis di KK dan KTP-el"
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Pastikan dokumen rujukan sudah benar. Menurut Disdukcapil Kabupaten Purworejo, nama di KK, KTP, dan ijazah yang harus menyesuaikan akta kelahiran.",
+          "Datang ke Disdukcapil kabupaten/kota, isi formulir perubahan biodata (F-1.06), lalu lampirkan data dukung berupa akta kelahiran dan/atau ijazah, atau surat nikah. Dalam daftar yang sama, Disdukcapil Kabupaten Purworejo juga mencantumkan fotokopi penetapan pengadilan atau penetapan dari instansi yang berwenang, jadi tanyakan apakah perubahan data Anda memerlukannya.",
+          "Ajukan perbaikan data di KK terlebih dahulu. Disdukcapil Kabupaten Bantul menjelaskan bahwa perubahan data seperti nama, tempat/tanggal lahir, golongan darah, agama, pekerjaan, atau alamat dilakukan di KK, bukan langsung di KTP-el.",
+          "Setelah KK dengan data terbaru terbit, ajukan cetak ulang KTP-el sesuai data KK tersebut.",
+          "Serahkan KTP-el lama. Menurut seorang hakim PN Parepare dalam artikel opininya, petugas Disdukcapil menerbitkan KTP baru sekaligus menarik KTP lama."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Pembetulan atau perubahan nama: kenali bedanya"
+      },
+      {
+        "type": "paragraph",
+        "text": "Disdukcapil Kabupaten Bantul membedakan dua hal. Pembetulan nama dilakukan bila ada dokumen autentik lain yang memuat nama yang benar, sedangkan perubahan nama dilakukan bila semua dokumen sudah tertulis sama tetapi pemilik ingin menggantinya. Untuk perubahan nama, prosesnya wajib disertai penetapan pengadilan negeri."
+      },
+      {
+        "type": "paragraph",
+        "text": "Disdukcapil Kabupaten Tegal memberi contoh nama yang tertulis Sutarno di KK tetapi Soetarno di akta kelahiran. Karena perbedaan itu tidak mengubah makna, perbaikannya tidak perlu lewat pengadilan. Seorang hakim PN Parepare, dalam artikel opini di situs pengadilan itu, juga berpendapat bahwa pembetulan KTP sama sekali tidak memerlukan penetapan pengadilan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Disdukcapil Kabupaten Tegal, memperbaiki data sejak awal membantu menghindari kendala saat mengurus visa, perbankan, hingga NPWP."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Kalau yang salah tanggal lahir"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sumber yang kami baca tidak seragam soal tanggal lahir. Seorang hakim PN Parepare, dalam artikel opininya yang ia nyatakan sebagai pendapat pribadi dan bukan kebijakan instansi, memberi contoh tanggal lahir yang seharusnya 3 tetapi tertulis 30 sebagai kesalahan tulis redaksional, yaitu salah penulisan huruf dan/atau angka. Disdukcapil Kabupaten Kuantan Singingi juga memasukkan tanggal lahir ke dalam kesalahan penulisan data administratif pada akta kelahiran."
+      },
+      {
+        "type": "paragraph",
+        "text": "Di sisi lain, hakim yang sama dalam artikel itu menyebut Permendagri Nomor 74 Tahun 2015 mengatur tiga perubahan elemen data yang memerlukan penetapan pengadilan, yaitu jenis kelamin, status perkawinan, serta tempat dan tanggal lahir. Disdukcapil Kabupaten Purworejo juga menyatakan perubahan tanggal, bulan, dan tahun lahir tidak bisa dikategorikan sebagai kesalahan redaksional sehingga harus berdasarkan putusan pengadilan negeri."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jadi, apakah cukup dibetulkan di Dukcapil atau perlu ke pengadilan bergantung pada jenis kesalahannya dan kebijakan Disdukcapil setempat. Tanyakan dulu ke Disdukcapil di daerah Anda sambil membawa dokumen yang salah dan dokumen pembandingnya."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Memperbaiki akta kelahiran"
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Disdukcapil Kabupaten Kuantan Singingi, permohonan perbaikan diajukan ke Dinas Dukcapil tempat akta diterbitkan. Jalur ini untuk salah penulisan data administratif, seperti salah ketik nama, tempat lahir, tanggal lahir, atau nama orang tua, tanpa mengubah status hukum. Bila perbaikan mengubah status hukum, perlu penetapan pengadilan terlebih dahulu. Khusus tanggal lahir, baca juga bagian Kalau yang salah tanggal lahir di atas, karena Disdukcapil Kabupaten Purworejo memperlakukannya berbeda."
+      },
+      {
+        "type": "paragraph",
+        "text": "Berkas yang diminta Disdukcapil Kabupaten Kuantan Singingi adalah sebagai berikut."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Akta kelahiran asli yang salah.",
+          "Fotokopi Kartu Keluarga.",
+          "Fotokopi KTP pemohon.",
+          "Bukti pendukung yang menunjukkan data yang benar, misalnya ijazah, akta nikah orang tua, atau KTP/KK yang konsisten.",
+          "Surat permohonan perbaikan data.",
+          "Formulir F1.05 yang dibubuhi meterai cukup. Nomor formulir ini berbeda dari F-1.06 yang dipakai untuk perbaikan KK dan KTP-el."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Pemohon akan menerima kutipan akta kelahiran baru dengan catatan perbaikan di bagian pinggir. Disdukcapil Kabupaten Kuantan Singingi menyebut perbaikan ini tidak dikenakan biaya, sesuai Pasal 79A UU Administrasi Kependudukan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Disdukcapil Kabupaten Purworejo juga mencatat soal NIK yang berbeda. Bila NIK di akta kelahiran dan KK berbeda, NIK yang digunakan adalah NIK dalam akta kelahiran. Sebaliknya, bila NIK di akta kelahiran berbeda dengan KTP-el, NIK yang dipakai adalah NIK KTP-el dan akan terbit kutipan akta kelahiran kedua."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Jika ingin mengganti nama"
+      },
+      {
+        "type": "paragraph",
+        "text": "Penggantian nama, bukan sekadar pembetulan salah tulis, harus melalui pengadilan negeri. Seorang hakim PN Parepare menguraikan alurnya dalam artikel opininya sebagai berikut."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Ajukan permohonan ke pengadilan negeri di tempat pemohon untuk mendapatkan penetapan perubahan nama.",
+          "Laporkan penetapan itu ke Disdukcapil. Menurut artikel opini hakim tersebut, batasnya paling lambat 30 hari sejak menerima salinan penetapan pengadilan negeri.",
+          "Kutipan akta kelahiran kemudian dilengkapi dengan catatan pinggir tentang perubahan nama tersebut.",
+          "Gunakan kutipan akta kelahiran yang sudah diberi catatan pinggir sebagai dokumen autentik untuk membetulkan nama di KTP-el."
+        ]
+      },
+      {
+        "type": "link",
+        "url": "https://disdukcapil.bantulkab.go.id/news/pembetulan-nama-di-ktp-el-yang-salah-tanpa-sidang-pengadilan-ini-syaratnya",
+        "label": "Syarat pembetulan nama di KTP-el (Disdukcapil Bantul)",
+        "description": "Penjelasan beda pembetulan dan perubahan nama serta berkas yang dibawa."
+      },
+      {
+        "type": "link",
+        "url": "https://disdukcapil.kuansing.go.id/id/blog/ada-salah-di-akta-kelahiran-ini-solusinya.html",
+        "label": "Solusi bila ada salah di akta kelahiran (Disdukcapil Kuantan Singingi)",
+        "description": "Jenis kesalahan akta, berkas yang disiapkan, dan hasil perbaikannya."
+      },
+      {
+        "type": "paragraph",
+        "text": "Syarat, formulir, dan jalur perbaikan bisa berbeda antardaerah dan dapat berubah, jadi cek dulu ke Disdukcapil kabupaten/kota Anda atau kanal resminya sebelum datang. Menurut Disdukcapil Tegal dan Kuantan Singingi, layanan perbaikan ini tidak dipungut biaya; urus sendiri lewat loket atau kanal resmi Dukcapil dan jangan membayar perantara atau pihak lain."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Perbaiki Nama Tidak Perlu Sidang, Berikut Syarat dan Ketentuannya",
+      "url": "https://disdukcapil.tegalkab.go.id/berita/285-perbaiki-nama-tidak-perlu-sidang-berikut-syarat-dan-ketentuannya",
+      "publisher": "Disdukcapil Kabupaten Tegal",
+      "kind": "ARTICLE"
+    },
+    {
+      "title": "Pembetulan Nama di KTP-el yang Salah Tanpa Sidang Pengadilan, Ini Syaratnya",
+      "url": "https://disdukcapil.bantulkab.go.id/news/pembetulan-nama-di-ktp-el-yang-salah-tanpa-sidang-pengadilan-ini-syaratnya",
+      "publisher": "Disdukcapil Kabupaten Bantul",
+      "kind": "ARTICLE"
+    },
+    {
+      "title": "FAQ Disdukcapil Purworejo",
+      "url": "https://disdukcapil.purworejokab.go.id/halaman/detail/faq",
+      "publisher": "Disdukcapil Kabupaten Purworejo",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Koreksi Nama di KTP Tidak (Selalu) Memerlukan Penetapan Pengadilan",
+      "url": "https://www.pn-parepare.go.id/berita/artikel-hukum/koreksi-nama-di-ktp-tidak-selalu-memerlukan-penetapan-pengadilan",
+      "publisher": "Pengadilan Negeri Parepare (artikel opini hakim, pendapat pribadi penulis)",
+      "kind": "ARTICLE"
+    },
+    {
+      "title": "Ada Salah di Akta Kelahiran? Ini Solusinya",
+      "url": "https://disdukcapil.kuansing.go.id/id/blog/ada-salah-di-akta-kelahiran-ini-solusinya.html",
+      "publisher": "Disdukcapil Kabupaten Kuantan Singingi",
+      "kind": "ARTICLE"
+    }
+  ],
+  "seo": {
+    "title": "Cara Memperbaiki Salah Nama dan Tanggal Lahir di KTP, KK, dan Akta",
+    "description": "Panduan membetulkan salah tulis nama atau data di KTP-el, KK, dan akta kelahiran di Disdukcapil, beda pembetulan dan perubahan nama lewat pengadilan, serta catatan soal tanggal lahir."
+  }
+}

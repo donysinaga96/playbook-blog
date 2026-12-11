@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "title": "Cara Daftar BPJS Kesehatan Gratis dari Pemerintah (PBI-JK) untuk Keluarga Kurang Mampu",
+  "slug": "daftar-pbi-jk-bpjs-gratis",
+  "excerpt": "Alur mengusulkan diri sebagai peserta PBI-JK lewat RT, RW, kelurahan, atau aplikasi Cek Bansos, cara mengecek status, dan langkah bila kepesertaan dinonaktifkan.",
+  "category": "bantuan-sosial",
+  "author": "redaksi",
+  "tags": [
+    "PBI-JK",
+    "BPJS Kesehatan",
+    "DTSEN",
+    "Cek Bansos",
+    "Bansos"
+  ],
+  "format": "STANDARD",
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Pembaruan data peserta",
+            "value": "Dilakukan secara berkala oleh Kementerian Sosial"
+          },
+          {
+            "label": "Cek status kepesertaan",
+            "value": "WhatsApp PANDAWA 08118165165, BPJS Kesehatan Care Center 165, aplikasi Mobile JKN, atau kantor BPJS Kesehatan terdekat"
+          },
+          {
+            "label": "Bila dinonaktifkan",
+            "value": "Bila memenuhi kriteria, lapor ke Dinas Sosial setempat dengan membawa Surat Keterangan Membutuhkan Layanan Kesehatan",
+            "note": "Dinas Sosial mengusulkan ke Kementerian Sosial untuk diverifikasi; kriteria disampaikan BPJS Kesehatan terkait penonaktifan Januari 2026"
+          }
+        ],
+        "source": {
+          "label": "ANTARA: Ramai peserta PBI dinonaktifkan, ini tanggapan BPJS Kesehatan",
+          "url": "https://babel.antaranews.com/berita/543490/ramai-peserta-pbi-dinonaktifkan-ini-tanggapan-bpjs-kesehatan"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "BPJS Kesehatan gratis dari pemerintah, atau Penerima Bantuan Iuran Jaminan Kesehatan (PBI-JK), bukan layanan yang bisa didaftari bebas. Pesertanya ditetapkan berdasarkan data kesejahteraan dalam Data Tunggal Sosial Ekonomi Nasional (DTSEN) yang dikelola Badan Pusat Statistik (BPS), dan datanya diperbarui oleh Kementerian Sosial. Keluarga yang merasa layak tetapi belum tercatat bisa mengusulkan diri lewat RT, RW, dan kelurahan atau aplikasi Cek Bansos, lalu menunggu verifikasi. Usulan itu tidak menjamin lolos."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Apa itu PBI-JK dan siapa yang menentukan pesertanya"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bagi peserta PBI-JK, iuran jaminan kesehatan dibantu pemerintah. Menteri Sosial, seperti dikutip ANTARA pada November 2026, menyebut pemerintah saat ini mengalokasikan bantuan iuran jaminan kesehatan melalui APBN bagi sekitar 96,8 juta penduduk di seluruh Indonesia."
+      },
+      {
+        "type": "paragraph",
+        "text": "Data calon penerima dikelola BPS untuk mengelompokkan masyarakat berdasarkan tingkat kesejahteraan, dari desil satu hingga desil sepuluh. Sumber yang dikutip artikel ini tidak merinci desil berapa atau kriteria apa yang membuat seseorang berhak menjadi peserta PBI-JK."
+      },
+      {
+        "type": "paragraph",
+        "text": "Kepesertaan juga bisa berubah. Kepala Humas BPJS Kesehatan, Rizzky Anugerah, kepada ANTARA pada Februari 2026 menjelaskan bahwa pembaruan data PBI-JK dilakukan secara berkala oleh Kementerian Sosial agar tepat sasaran. Sebagian peserta yang dinonaktifkan digantikan peserta baru, sehingga jumlah total peserta saat itu sama dengan jumlah pada Januari 2026."
+      },
+      {
+        "type": "paragraph",
+        "text": "Menteri Sosial juga menyampaikan bahwa pemerintah menyiapkan dua alternatif skema pembiayaan jaminan kesehatan yang ditargetkan berjalan pada 2027 atau paling lambat 2028. Skema itu masih rencana, belum aturan yang berlaku sekarang."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah mengusulkan diri sebagai peserta PBI-JK"
+      },
+      {
+        "type": "paragraph",
+        "text": "Menteri Sosial mengakui masih ada masyarakat yang membutuhkan bantuan tetapi belum tercatat dalam basis data penerima manfaat. Bagi keluarga seperti ini, alurnya bisa diringkas sebagai berikut."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Cek dulu status kepesertaan BPJS Kesehatan seluruh anggota keluarga, siapa tahu sudah terdaftar sebagai PBI-JK.",
+          "Bila belum tercatat, tanyakan mekanisme usulan ke pengurus RT, RW, atau kantor kelurahan, atau ajukan usulan lewat aplikasi Cek Bansos.",
+          "Lengkapi jawaban dan keterangan yang diminta dalam proses usulan.",
+          "Tunggu hasil verifikasi data.",
+          "Cek kembali status kepesertaan secara berkala."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Cek status kepesertaan lebih dulu"
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Kepala Humas BPJS Kesehatan yang dikutip ANTARA pada Februari 2026, status kepesertaan bisa ditanyakan lewat Pelayanan Administrasi melalui WhatsApp (PANDAWA) di nomor 08118165165, BPJS Kesehatan Care Center 165, aplikasi Mobile JKN, atau kantor BPJS Kesehatan terdekat. Pastikan nomor yang dihubungi sama persis dengan nomor resmi ini."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Usulan lewat RT, RW, dan kelurahan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Menteri Sosial, pemutakhiran data secara formal dilakukan melalui RT, RW, dan kelurahan. Warga yang belum tercatat dapat menanyakan mekanisme usulan ke pengurus RT/RW atau kantor kelurahan. Sumber yang dikutip artikel ini tidak merinci berkas atau langkah usulan di tingkat RT, RW, dan kelurahan."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Usulan lewat aplikasi Cek Bansos"
+      },
+      {
+        "type": "paragraph",
+        "text": "Selain jalur formal, masyarakat dapat mengajukan usulan maupun sanggahan melalui aplikasi Cek Bansos serta saluran pengaduan yang disediakan pemerintah. Menteri Sosial, dalam pemberitaan ANTARA Juli 2025, menyebut aplikasi ini memiliki fitur usul sanggah dengan 39 pertanyaan yang dijawab oleh warga yang mengusulkan maupun menyanggah."
+      },
+      {
+        "type": "paragraph",
+        "text": "Usulan juga perlu menyertakan beberapa hal yang dibutuhkan untuk verifikasi. Ikuti petunjuk yang tampil di aplikasi, dan isi jawaban sesuai kondisi keluarga yang sebenarnya."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Verifikasi usulan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sumber yang dikutip menyebut pihak pemverifikasi yang berbeda untuk tiap jalur. Menurut Menteri Sosial dalam pemberitaan ANTARA Juli 2025, berkas usul sanggah lewat Cek Bansos diverifikasi oleh BPS, yang bertugas memutakhirkan dan mengelola DTSEN. Pada pemutakhiran data 2026, ANTARA (Maret 2026) menyebut verifikasi ulang dilakukan tim BPS bersama Pendamping PKH Kemensos. Untuk peserta nonaktif yang lapor lewat Dinas Sosial, BPJS Kesehatan menyebut verifikasinya dilakukan Kementerian Sosial. Jadi, tidak semua usulan otomatis menjadi peserta PBI-JK."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Bila status PBI-JK dinonaktifkan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Pada Februari 2026, Kepala Humas BPJS Kesehatan menjelaskan bahwa peserta PBI-JK yang dinonaktifkan pada Januari 2026 bisa diaktifkan kembali bila memenuhi kriteria tertentu. Peserta tersebut bisa melapor ke Dinas Sosial setempat dengan membawa Surat Keterangan Membutuhkan Layanan Kesehatan."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Datang ke Dinas Sosial setempat dengan membawa Surat Keterangan Membutuhkan Layanan Kesehatan.",
+          "Dinas Sosial mengusulkan peserta tersebut ke Kementerian Sosial.",
+          "Kementerian Sosial melakukan verifikasi terhadap peserta yang diusulkan."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Kriteria yang disebut BPJS Kesehatan saat itu ada tiga. Pertama, peserta termasuk dalam daftar PBI-JK yang dinonaktifkan pada Januari 2026. Kedua, berdasarkan verifikasi di lapangan, peserta termasuk masyarakat miskin dan rentan miskin. Ketiga, peserta mengidap penyakit kronis atau dalam kondisi darurat medis yang mengancam keselamatan jiwanya. Bila status Anda dinonaktifkan pada waktu lain, tanyakan ke Dinas Sosial setempat atau BPJS Kesehatan Care Center 165 apakah kriteria ini masih berlaku."
+      },
+      {
+        "type": "paragraph",
+        "text": "Jalur usul sanggah di aplikasi Cek Bansos juga bisa dipakai warga yang dicoret dari PBI. Menurut Menteri Sosial, setelah verifikasi berkas oleh BPS dan peserta dinyatakan layak, status PBI peserta yang nonaktif akan diaktifkan kembali."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pada Maret 2026, terkait pemutakhiran data sekitar 11 juta peserta PBI-JKN yang dinonaktifkan, Menteri Sosial menyampaikan bahwa verifikasi lapangan dilakukan setiap bulan, tetapi status kepesertaan hasil verifikasi baru diberlakukan tiga bulan kemudian sebagai masa transisi reaktivasi. Ketentuan ini disampaikan untuk pemutakhiran tersebut, bukan jadwal baku usulan baru, dan bisa saja berubah. Tanyakan perkembangannya ke Dinas Sosial setempat."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Layanan rumah sakit saat status nonaktif sementara"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kementerian Kesehatan pada Februari 2026 menegaskan rumah sakit dilarang menolak pasien yang status kepesertaan JKN-nya dinonaktifkan sementara oleh BPJS Kesehatan, sepanjang pasien membutuhkan pelayanan kesehatan sesuai indikasi medis. Larangan penolakan ini berlaku paling lama tiga bulan sejak status dinyatakan nonaktif sementara."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Hal yang perlu diingat"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "PBI-JK ditetapkan lewat data DTSEN, bukan pendaftaran bebas; usulan tidak menjamin lolos.",
+          "Sebagian informasi di artikel ini berasal dari pernyataan Februari sampai Maret 2026, jadi prosedurnya bisa berubah.",
+          "Tanyakan kepastian ke Dinas Sosial setempat atau BPJS Kesehatan Care Center 165.",
+          "Isi usulan dengan data yang sesuai kondisi sebenarnya."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Ketentuan PBI-JK bisa berubah sewaktu-waktu, jadi selalu cek informasi terbaru di sumber resmi Kementerian Sosial, Dinas Sosial, atau BPJS Kesehatan. Urus usulan hanya lewat kanal resmi, dan jangan lewat perantara yang menjanjikan usulan pasti lolos atau meminta bayaran."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Ramai peserta PBI dinonaktifkan, ini tanggapan BPJS Kesehatan",
+      "url": "https://babel.antaranews.com/berita/543490/ramai-peserta-pbi-dinonaktifkan-ini-tanggapan-bpjs-kesehatan",
+      "publisher": "ANTARA"
+    },
+    {
+      "title": "Mensos: Pemerintah kaji perluasan BPJS gratis hingga desil delapan",
+      "url": "https://megapolitan.antaranews.com/berita/559891/mensos-pemerintah-kaji-perluasan-bpjs-gratis-hingga-desil-delapan",
+      "publisher": "ANTARA"
+    },
+    {
+      "title": "Masyarakat yang dicoret dari PBI JKN bisa reaktivasi lewat Cek Bansos",
+      "url": "https://www.antaranews.com/berita/4969133/masyarakat-yang-dicoret-dari-pbi-jkn-bisa-reaktivasi-lewat-cek-bansos",
+      "publisher": "ANTARA"
+    },
+    {
+      "title": "Mensos umumkan data PBI-JK berlaku aktif tiga bulan setelah verifikasi",
+      "url": "https://www.antaranews.com/berita/5448222/mensos-umumkan-data-pbi-jk-berlaku-aktif-tiga-bulan-setelah-verifikasi",
+      "publisher": "ANTARA"
+    },
+    {
+      "title": "Keselamatan Pasien Prioritas, RS Tak Boleh Tolak Peserta JKN Nonaktif Sementara",
+      "url": "https://www.kemkes.go.id/id/keselamatan-pasien-prioritas-rs-tak-boleh-tolak-peserta-jkn-nonaktif-sementara",
+      "publisher": "Kementerian Kesehatan RI"
+    }
+  ],
+  "seo": {
+    "title": "Cara Daftar BPJS Gratis PBI-JK: Alur Usulan dan Cek Status",
+    "description": "PBI-JK ditetapkan lewat data DTSEN, bukan pendaftaran bebas. Simak alur usulan lewat RT, RW, kelurahan, atau Cek Bansos, cara cek status, dan langkah bila kepesertaan dinonaktifkan."
+  }
+}

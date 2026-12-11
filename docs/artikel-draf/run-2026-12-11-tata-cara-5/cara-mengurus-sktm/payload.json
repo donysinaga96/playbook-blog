@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "title": "Cara Mengurus Surat Keterangan Tidak Mampu (SKTM) untuk Pendidikan, Kesehatan, dan Bansos",
+  "slug": "cara-mengurus-sktm",
+  "excerpt": "SKTM diterbitkan kelurahan atau desa dengan syarat yang berbeda di tiap daerah. Berikut pola umumnya, contoh dari Bantul, Salatiga, dan Kuansing, serta posisinya untuk KIP Kuliah dan layanan kesehatan.",
+  "category": "surat-pribadi",
+  "author": "redaksi",
+  "tags": [
+    "SKTM",
+    "Layanan Publik",
+    "Kelurahan",
+    "KIP Kuliah",
+    "DTSEN"
+  ],
+  "format": "STANDARD",
+  "images": [],
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Daftar",
+            "value": "Kantor kalurahan atau kelurahan tempat tinggal",
+            "note": "Contoh dari Kalurahan Patalan, Bantul. Tempat dan syarat bisa berbeda di daerah Anda."
+          },
+          {
+            "label": "Bawa",
+            "value": "Surat pengantar dari RT sebagai dokumen pertama"
+          },
+          {
+            "label": "Verifikasi",
+            "value": "Beberapa kalurahan melakukan verifikasi lapangan atas data dan kondisi ekonomi pemohon"
+          },
+          {
+            "label": "Penanda tangan",
+            "value": "Lurah atau pejabat yang berwenang"
+          },
+          {
+            "label": "Kegunaan",
+            "value": "Pengajuan bantuan sosial, keringanan biaya pendidikan, pengobatan gratis, dan keperluan lain"
+          }
+        ],
+        "source": {
+          "label": "Kalurahan Patalan, Pemerintah Kabupaten Bantul",
+          "url": "https://patalan.bantulkab.go.id/first/artikel/1731--Syarat-Pengurusan-Surat-Keterangan-Tidak-Mampu--SKTM--di-Kalurahan"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Surat Keterangan Tidak Mampu (SKTM) diurus di kantor kelurahan atau desa tempat Anda tinggal, biasanya dimulai dengan surat pengantar dari RT. Surat ini menyatakan bahwa seseorang atau keluarga tergolong kurang mampu, dan sering diminta untuk keringanan biaya pendidikan, pengobatan, atau bantuan sosial. Syaratnya tidak sama di semua daerah, jadi panduan ini memakai contoh dari beberapa pemerintah daerah dan sebaiknya dicocokkan dengan kelurahan atau desa Anda."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Syarat dan berkas yang biasa diminta"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Surat pengantar dari RT. Di Kelurahan Dukuh, Salatiga, yang diminta adalah surat pengantar RT dan RW.",
+          "Fotokopi KTP dan KK. Kelurahan Dukuh, Salatiga, meminta fotokopi KTP dan KK orang tua masing-masing 2 lembar.",
+          "Surat pernyataan tidak mampu bermeterai Rp10.000 (contoh Kelurahan Dukuh, Salatiga).",
+          "Surat pernyataan penghasilan orang tua bermeterai Rp10.000 (contoh Kelurahan Dukuh, Salatiga).",
+          "Berkas lain yang diminta kelurahan atau desa setempat, karena daftar di atas belum tentu sama dengan daerah Anda."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah mengurus SKTM di kelurahan atau desa"
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Minta surat pengantar dari RT. Di sebagian daerah, seperti Kelurahan Dukuh, Salatiga, pengantar juga perlu dari RW.",
+          "Siapkan fotokopi KTP dan KK, lalu isi surat pernyataan yang diminta kelurahan atau desa.",
+          "Bawa berkas ke kantor kelurahan atau desa sesuai alamat Anda dan sampaikan keperluan SKTM tersebut.",
+          "Tunggu pemeriksaan berkas. Menurut Kalurahan Patalan, Bantul, beberapa kalurahan melakukan verifikasi lapangan untuk memastikan kebenaran data dan kondisi ekonomi pemohon.",
+          "Ambil SKTM yang sudah diterbitkan dan ditandatangani oleh lurah atau pejabat yang berwenang."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Contoh perbedaan aturan di daerah"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tiga situs pemerintah daerah yang dipakai dalam panduan ini menunjukkan syarat yang tidak persis sama. Kalurahan Patalan di Bantul menyebut surat pengantar RT sebagai dokumen pertama dan verifikasi lapangan yang tidak selalu dilakukan. Kelurahan Dukuh di Salatiga meminta pengantar RT dan RW, fotokopi KTP dan KK, serta surat pernyataan bermeterai."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Kuantan Singingi: ada tahap lanjutan di Dinas Sosial"
+      },
+      {
+        "type": "paragraph",
+        "text": "Di Kabupaten Kuantan Singingi (Kuansing), SKTM asli dari kepala desa atau lurah beserta fotokopinya 1 lembar menjadi berkas untuk penerbitan SKTM oleh Dinsospmd Kuansing. Berkas lain yang diminta adalah fotokopi KK 2 lembar dan fotokopi KTP atau surat keterangan domisili 2 lembar. Penyuluh sosial lalu meneliti persyaratan dan memverifikasi data."
+      },
+      {
+        "type": "paragraph",
+        "text": "Dinsospmd Kuansing mencantumkan waktu layanan 8 hari kerja dengan biaya Rp0 atau gratis. Ketentuan ini berlaku untuk layanan di Kuansing, bukan patokan untuk semua daerah."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "SKTM untuk pendidikan: contoh KIP Kuliah"
+      },
+      {
+        "type": "paragraph",
+        "text": "Untuk KIP Kuliah, SKTM bukan satu-satunya bukti keterbatasan ekonomi. Halaman panduan resmi KIP Kuliah menyebut keterbatasan ekonomi dibuktikan dengan salah satu dari tiga kriteria berikut."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Memiliki Kartu Indonesia Pintar (KIP).",
+          "Terdata pada Data Terpadu Sosial dan Ekonomi Nasional (DTSEN) maksimum pada desil 4.",
+          "Mahasiswa dari panti sosial atau panti asuhan."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Calon penerima yang tidak memenuhi ketiga kriteria itu tetap bisa mendaftar bila pendapatan kotor gabungan orang tua atau wali dalam satu bulan di bawah Upah Minimum Provinsi (UMP) domisili asal mahasiswa. Calon penerima pada jalur ini wajib mengunggah SKTM."
+      },
+      {
+        "type": "paragraph",
+        "text": "Menurut Medcom.id (26 Agustus 2026), SKTM untuk KIP Kuliah 2026 harus dikeluarkan dan dilegalisasi pemerintah, minimum tingkat desa atau kelurahan. SKTM itu juga disertai bukti dukung, antara lain rekening listrik dan foto rumah. Halaman panduan resmi masih memuat sebagian kalimat versi lama, jadi cek pedoman KIP Kuliah tahun berjalan sebelum mendaftar."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "SKTM untuk kesehatan dan bantuan sosial"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apakah SKTM diterima untuk layanan kesehatan bisa berbeda di tiap daerah. Contohnya Banten: ANTARA News (29 Oktober 2025) memberitakan Pemerintah Provinsi Banten menjamin pembiayaan BPJS-PBI, termasuk bagi warga yang memakai SKTM. Menurut Kepala Dinas Kesehatan Banten, Ati Pramudji Hastuti, pembiayaan BPJS-PBI lewat APBD Banten itu diberikan bagi warga desil 1 hingga desil 7 yang memerlukan layanan kesehatan di empat rumah sakit milik Pemprov Banten. Berita itu tidak menyebut jaminan ini berlaku di puskesmas, rumah sakit kabupaten/kota, atau rumah sakit swasta."
+      },
+      {
+        "type": "quote",
+        "text": "Kita pastikan masyarakat tidak mampu tetap mendapatkan layanan kesehatan tanpa terkendala administrasi.",
+        "cite": "Gubernur Banten Andra Soni, dikutip ANTARA News (29 Oktober 2025)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Kebijakan Banten itu berasal dari berita 2025 dan bisa berubah, serta belum tentu sama dengan provinsi atau kabupaten lain. Tanyakan ke dinas kesehatan, dinas sosial, atau fasilitas kesehatan setempat apakah SKTM masih diterima untuk keperluan Anda."
+      },
+      {
+        "type": "paragraph",
+        "text": "Kalurahan Patalan menyebut SKTM seringkali menjadi syarat untuk pengajuan bantuan sosial, tetapi setiap program bisa punya ketentuan sendiri. Sebelum mengurus SKTM, tanyakan dulu ke penyelenggara program yang Anda tuju apakah surat ini memang diminta."
+      },
+      {
+        "type": "link",
+        "url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+        "label": "Panduan dan FAQ KIP Kuliah",
+        "description": "Kriteria penerima KIP Kuliah dan ketentuan unggah SKTM dari situs resmi Kemdiktisaintek."
+      },
+      {
+        "type": "link",
+        "url": "https://dukuh.salatiga.go.id/surat-keterangan-tidak-mampu-sktm/",
+        "label": "Syarat SKTM di Kelurahan Dukuh, Salatiga",
+        "description": "Contoh daftar berkas SKTM dari situs resmi kelurahan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Syarat, lama proses, dan biaya SKTM bisa berbeda di tiap daerah dan bisa berubah, jadi cek dulu ke kantor kelurahan atau desa, atau situs resmi pemerintah daerah Anda. Bila ada biaya, bayar hanya sesuai ketentuan resmi di kantor layanan; Anda tidak perlu membayar perantara atau pihak lain untuk mengurus SKTM."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Syarat Pengurusan Surat Keterangan Tidak Mampu (SKTM) di Kalurahan",
+      "url": "https://patalan.bantulkab.go.id/first/artikel/1731--Syarat-Pengurusan-Surat-Keterangan-Tidak-Mampu--SKTM--di-Kalurahan",
+      "publisher": "Kalurahan Patalan, Pemkab Bantul",
+      "kind": "ARTICLE"
+    },
+    {
+      "title": "Surat Keterangan Tidak Mampu (SKTM)",
+      "url": "https://dukuh.salatiga.go.id/surat-keterangan-tidak-mampu-sktm/",
+      "publisher": "Kelurahan Dukuh, Pemkot Salatiga",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Penerbitan Surat Keterangan Tidak Mampu (SKTM)",
+      "url": "https://disospemdes.kuansing.go.id/id/page/penerbitan-surat-keterangan-tidak-mampu-sktm.html",
+      "publisher": "Dinsospmd Kabupaten Kuantan Singingi",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Panduan dan FAQ KIP Kuliah",
+      "url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan",
+      "publisher": "Kemdiktisaintek",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Syarat dan Cara Daftar KIP Kuliah 2026 di PTN dan PTS, Lengkap dengan Aturan Desil DTSEN",
+      "url": "https://www.medcom.id/pendidikan/news-pendidikan/gNQrJ45b-syarat-dan-cara-daftar-kip-kuliah-2026-di-ptn-dan-pts-lengkap-dengan-aturan-desil-dtsen",
+      "publisher": "Medcom.id",
+      "kind": "ARTICLE"
+    },
+    {
+      "title": "Gubernur Banten jamin warga miskin tetap dilayani meski DTSEN berubah",
+      "url": "https://www.antaranews.com/berita/5207181/gubernur-banten-jamin-warga-miskin-tetap-dilayani-meski-dtsen-berubah",
+      "publisher": "ANTARA News",
+      "kind": "ARTICLE"
+    }
+  ],
+  "seo": {
+    "title": "Cara Mengurus SKTM: Syarat Umum, Langkah, dan Contoh Daerah",
+    "description": "Panduan umum mengurus Surat Keterangan Tidak Mampu (SKTM) di kelurahan atau desa: berkas yang biasa diminta, langkahnya, contoh aturan di Bantul, Salatiga, dan Kuansing, serta pemakaiannya untuk KIP Kuliah dan kesehatan."
+  }
+}

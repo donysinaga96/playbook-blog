@@ -1,0 +1,72 @@
+{
+  "lulus": true,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.1; seo.description",
+      "klaim": "\"Tanah girik tidak hangus dan tidak diambil negara.\" / \"Girik tidak hangus dan tanah tidak diambil negara.\"",
+      "masalah": "Bagian \"tidak diambil negara\" didukung (atrbpn.go.id, Dirjen PHPT, 1 Juli 2025). Kata \"tidak hangus\" tidak ada di sumber mana pun. Di deskripsi SEO kata itu bisa terbaca sebagai girik (dokumennya) tetap berlaku, padahal sumber ATR/BPN 14 Januari 2025 dan Kompas 18 Januari 2026 menyebut girik tidak lagi berlaku sebagai bukti kepemilikan.",
+      "saran": "Ganti menjadi \"Tanah girik tidak diambil negara\". Di seo.description tambahkan bahwa girik bukan lagi bukti kepemilikan, hanya dasar penelitian untuk menerbitkan sertipikat (sumber: https://www.atrbpn.go.id/berita/ingin-sertipikatkan-tanah-untuk-pertama-kali-secara-mandiri-lengkapi-syarat-berikut)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.1",
+      "klaim": "\"...atau lewat program PTSL bila wilayahnya menjadi lokasi program, dengan biaya persiapan Rp150.000 sampai Rp450.000 menurut kategori wilayah.\"",
+      "masalah": "Angka sesuai sumber (atrbpn.go.id, 16 April 2026), tetapi hanya berlaku untuk persiapan PTSL. Kalimat ini juga memuat jalur mandiri, sehingga pembaca bisa mengira jalur mandiri berbiaya sama. Biaya jalur mandiri adalah PNBP per PP 128/2015 dan tidak ada nominalnya di sumber.",
+      "saran": "Pisahkan: \"Lewat PTSL ada biaya persiapan Rp150.000 sampai Rp450.000 menurut kategori wilayah; jalur mandiri membayar PNBP sesuai PP 128/2015\"."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.0 (facts, baris Biaya) dan body.blocks.6",
+      "klaim": "\"PNBP sesuai Peraturan Pemerintah Nomor 128 Tahun 2015\"; \"Estimasi biaya bisa dihitung lewat aplikasi Sentuh Tanahku.\"",
+      "masalah": "Didukung sumber 1 (atrbpn.go.id, 6 April 2026): \"dibayarkan melalui mekanisme PNBP sesuai ketentuan Peraturan Pemerintah Nomor 128 Tahun 2015\" dan \"dapat menghitung estimasi biaya melalui aplikasi Sentuh Tanahku\". Pencarian tambahan tidak menemukan PP pengganti. Ada petunjuk PMK 63 Tahun 2026 (Agustus 2026) dan rencana revisi PP 128/2015, tetapi isinya tidak bisa diverifikasi (rri.co.id dan laman peraturan memblokir akses). Baris ini tidak memuat nominal, jadi tidak ada angka usang. Bukan temuan berat.",
+      "saran": "Tidak perlu diubah. Penutup artikel sudah mengarahkan pembaca mengecek tarif terbaru ke Kantor Pertanahan atau Sentuh Tanahku."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.5",
+      "klaim": "Urutan langkah 1 sampai 6 (hitung biaya, lengkapi berkas, pasang tanda batas, ajukan permohonan di loket, ikut pengukuran, penelitian dan penerbitan sertipikat).",
+      "masalah": "Setiap unsur ada di sumber 1, tetapi sumber tidak menyusunnya sebagai daftar langkah berurutan. Sumber hanya menyebut tanda batas dipasang pada tahap pengukuran, dan loket khusus tersedia. Urutan \"hitung biaya dulu\" dan \"pasang tanda batas sebelum mengajukan\" adalah susunan redaksi.",
+      "saran": "Tambahkan kalimat pengantar bahwa urutan ini ringkasan dari penjelasan ATR/BPN dan urutan di loket bisa berbeda tiap Kantor Pertanahan. Atau ubah langkah 3 menjadi \"Siapkan tanda batas...\"."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.8",
+      "klaim": "\"Menurut Kementerian ATR/BPN, ... pada 2026 seharusnya semua tanah bekas milik adat sudah terdaftar, dan batas waktu itu kini sudah terlewati.\"",
+      "masalah": "Bagian pertama sesuai sumber 2 (30 Juni 2025). Klausa \"batas waktu itu kini sudah terlewati\" adalah kesimpulan redaksi (hari ini 11 Desember 2026), tetapi tertulis di dalam kalimat yang diatribusikan ke ATR/BPN.",
+      "saran": "Pisahkan menjadi kalimat sendiri, mis. \"Per Desember 2026, batas lima tahun itu sudah lewat.\""
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.9",
+      "klaim": "\"Kompas.com pada 18 Januari 2026 memberitakan girik, letter C, dan bukti hak Barat tidak lagi berlaku mulai 2 Februari 2026 dengan mengacu pada PP 18/2021. Tanggal 2 Februari itu tidak ditemukan di halaman Kementerian ATR/BPN yang menjadi rujukan artikel ini.\"",
+      "masalah": "Kedua kalimat benar. Kompas (18 Januari 2026, 14:30 WIB) memuat kalimat itu persis. Saya membuka empat halaman atrbpn.go.id dan tidak ada kata \"Februari\" di satu pun, jadi kalimat kedua juga benar. Dua hal yang bisa lebih jelas. (1) Kompas menjelaskan asal tanggalnya: lima tahun sejak PP 18/2021 ditetapkan 2 Februari 2021. Bila ini tidak ditulis, pembaca mengira tanggal itu klaim tanpa dasar, padahal hitungannya sejalan dengan Pasal 96 yang dikutip ATR/BPN. (2) Kompas juga menulis bahwa menurut Pasal 95 alat bukti tanah bekas hak Barat yang tidak didaftarkan menjadi tanah yang dikuasai langsung negara. Ini berbeda nuansa dengan ATR/BPN yang menyebut verponding tidak diambil negara. Artikel tidak menyinggung Pasal 95, jadi tidak ada klaim salah, tetapi pembaca pemilik hak Barat tidak diberi tahu bahwa sumber-sumber berbeda. Karena sekarang Desember 2026, artikel juga belum menyatakan status setelah 2 Februari 2026.",
+      "saran": "Tambahkan: \"Kompas menjelaskan tanggal itu dihitung lima tahun sejak PP 18/2021 ditetapkan pada 2 Februari 2021\" (sumber: halaman Kompas di references). Tambahkan satu kalimat bahwa Kompas menyebut hak Barat yang tidak didaftarkan menjadi tanah negara menurut Pasal 95, sedangkan ATR/BPN membantah isu tanah diambil negara untuk girik dan bekas hak lama. Sebut bahwa tanggal 2 Februari 2026 sudah lewat dan ATR/BPN tetap menerima girik sebagai dasar penelitian."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.18",
+      "klaim": "\"...dapat dikategorikan sebagai pungutan liar dan bisa dilaporkan ke Hotline WhatsApp Pengaduan 0811-1068-0000.\"",
+      "masalah": "Pungli dan nomor hotline ada di sumber, tetapi di sumber 3 (16 April 2026) tidak ada kalimat yang menyuruh melaporkan pungutan ke hotline. Nomor itu disebut sebagai kanal pengaduan di sumber 1 dan sumber 2 (dengan label \"Chat Only\"). Penggabungan ini wajar tetapi merupakan sintesis redaksi.",
+      "saran": "Pisahkan atribusi: \"Menurut ATR/BPN, pungutan ... dapat dikategorikan pungli. Kanal pengaduan resmi ATR/BPN adalah Hotline WhatsApp 0811-1068-0000 (hanya chat).\""
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "title; slug; tags",
+      "klaim": "\"Cara Mengurus Sertifikat Hak Milik (SHM) Tanah dari Girik, AJB, atau Program PTSL\"",
+      "masalah": "Sumber ATR/BPN hanya menyebut \"sertipikat\" dan tidak menyebut jenis haknya. \"SHM\" hanya ada di judul Kompas. Jenis hak yang terbit tergantung penetapan hak oleh Kantor Pertanahan. Judul bukan clickbait dan isi artikel konsisten memakai \"sertipikat\".",
+      "saran": "Tambahkan satu kalimat bahwa jenis hak yang diterbitkan ditetapkan Kantor Pertanahan, atau biarkan karena SHM adalah istilah pencarian umum."
+    }
+  ],
+  "sumber_dibuka": [
+    { "url": "https://www.atrbpn.go.id/berita/ingin-sertipikatkan-tanah-untuk-pertama-kali-secara-mandiri-lengkapi-syarat-berikut", "hasil": "ok" },
+    { "url": "https://www.atrbpn.go.id/berita/kementerian-atrbpn-bantah-isu-2026-tanah-tak-bersertipikat-diambil-negara-dirjen-phpt-itu-tidak-benar", "hasil": "ok" },
+    { "url": "https://www.atrbpn.go.id/berita/mau-ikut-ptsl-ketahui-biaya-persiapannya-yang-berlaku-di-masing-masing-wilayah", "hasil": "ok" },
+    { "url": "https://www.kompas.com/tren/read/2026/01/18/143000565/girik-dan-letter-c-tak-lagi-berlaku-februari-bpn-jelaskan-cara-dan-biaya?page=all", "hasil": "ok" },
+    { "url": "https://www.atrbpn.go.id/berita/girik-tidak-akan-berlaku-lagi-di-tahun-2026-begini-tanggapan-kementerian-atrbpn", "hasil": "ok" },
+    { "url": "https://rri.co.id/tual/regional/2608108/atrbpn-imbau-masyarakat-cek-tarif-layanan-pertanahan", "hasil": "diblokir" },
+    { "url": "https://rmol.id/bisnis/read/2026/02/18/697737/atr-bpn-pastikan-tanah-tidak-diambil-negara-warga-diminta-segera-mutakhirkan-data", "hasil": "diblokir" },
+    { "url": "https://peraturan.bpk.go.id/Details/161848/pp-no-18-tahun-2021", "hasil": "diblokir" }
+  ],
+  "ringkasan": "Semua angka (biaya persiapan PTSL lima kategori, Rp150.000 sampai Rp450.000), berkas, nama SKB, nomor hotline, kutipan Dirjen PHPT, tanggal Kompas 18 Januari 2026 dan tanggal 2 Februari 2026 cocok dengan sumber di references, lima URL references terbuka, dan penutup wajib ada. Baris Biaya PP 128/2015 didukung sumber ATR/BPN 6 April 2026 dan tidak memuat nominal. Tidak ada temuan berat. Ada delapan temuan ringan, terutama kata \"tidak hangus\", kalimat biaya Rp150.000 sampai Rp450.000 yang bisa terbaca berlaku untuk jalur mandiri, asal tanggal 2 Februari yang belum dijelaskan, dan perbedaan Pasal 95 hak Barat (Kompas) dengan bantahan ATR/BPN."
+}

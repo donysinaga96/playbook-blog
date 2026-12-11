@@ -1,0 +1,95 @@
+{
+  "judul": "Cara Mengurus Sertifikat Hak Milik (SHM) Tanah dari Girik, AJB, atau Program PTSL",
+  "slug": "mengurus-shm-tanah-girik-ajb-ptsl",
+  "status": "lanjut",
+  "alasan_status": "Inti judul (syarat dokumen, jalur mandiri via Kantor Pertanahan, biaya persiapan PTSL, status girik) terjawab oleh halaman resmi atrbpn.go.id. Tidak ditemukan sumber resmi untuk rincian tarif PNBP per bidang, lama proses, dan daftar syarat PTSL nasional yang baku; hal itu ditandai di catatan_untuk_penulis.",
+  "kategori": "panduan-layanan",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Sertifikat Tanah", "PTSL", "Kementerian ATR/BPN", "Kantor Pertanahan", "Girik", "Layanan Publik"],
+  "sumber": [
+    {
+      "url": "https://www.atrbpn.go.id/berita/ingin-sertipikatkan-tanah-untuk-pertama-kali-secara-mandiri-lengkapi-syarat-berikut",
+      "judul": "Ingin Sertipikatkan Tanah untuk Pertama Kali secara Mandiri, Lengkapi Syarat Berikut",
+      "penerbit": "Kementerian ATR/BPN",
+      "tanggal_halaman": "2026-04-06",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Pengurusan mandiri lewat Kantor Pertanahan tanpa perantara", "kutipan": "Masyarakat dapat mengurus pembuatan sertipikat tanah secara mandiri melalui Kantor Pertanahan (Kantah), dengan memenuhi persyaratan yang telah diatur dalam peraturan perundang-undangan tanpa harus menggunakan perantara." },
+        { "klaim": "Identitas yang disiapkan", "kutipan": "pemohon perlu menyiapkan identitas diri berupa Kartu Tanda Penduduk (KTP) dan Kartu Keluarga (KK) terbaru sebagai bukti subjek hukum dalam proses pendaftaran tanah." },
+        { "klaim": "Dokumen riwayat tanah yang diterima: girik, letter C, petok D, AJB, atau surat keterangan riwayat tanah", "kutipan": "Dokumen tersebut dapat berupa girik, letter C, petok D, akta jual beli, maupun Surat Keterangan Riwayat Tanah dari pemerintah desa atau kelurahan setempat." },
+        { "klaim": "Dokumen itu bukan lagi bukti hak, melainkan dasar penelitian", "kutipan": "Dokumen tersebut tidak lagi merupakan bukti kepemilikan hak atas tanah, melainkan menjadi dasar penelitian dalam proses penetapan hak." },
+        { "klaim": "Dokumen pajak bila tanah diperoleh lewat peralihan hak", "kutipan": "apabila tanah diperoleh melalui peralihan hak, pemohon juga perlu melengkapi dokumen perpajakan seperti Surat Pemberitahuan Pajak Terutang Pajak Bumi dan Bangunan (SPPT PBB) tahun berjalan serta bukti pelunasan Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB)" },
+        { "klaim": "Bila bukti tertulis tidak lengkap: penguasaan fisik 20 tahun + saksi", "kutipan": "pembuktian hak dapat dilakukan melalui penguasaan fisik tanah secara terus-menerus dengan itikad baik selama 20 tahun atau lebih secara berturut-turut serta didukung oleh kesaksian pihak yang dapat dipercaya." },
+        { "klaim": "Pemohon wajib memasang tanda batas dan menyepakati batas dengan tetangga sebelum pengukuran", "kutipan": "pemohon wajib memasang tanda batas serta memastikan batas bidang tanah telah disepakati dengan pemilik tanah yang berbatasan langsung. Pengukuran dilakukan setelah batas dinyatakan jelas" },
+        { "klaim": "Hasil akhir: pencatatan buku tanah dan penerbitan sertipikat", "kutipan": "Kantah akan melakukan pencatatan pada buku tanah dan menerbitkan sertipikat sebagai tanda bukti hak atas tanah" },
+        { "klaim": "Biaya pendaftaran berupa PNBP (PP 128/2015); estimasi bisa dihitung di Sentuh Tanahku", "kutipan": "biaya yang timbul dalam proses pendaftaran tanah dibayarkan melalui mekanisme Penerimaan Negara Bukan Pajak (PNBP) sesuai ketentuan Peraturan Pemerintah Nomor 128 Tahun 2015. Masyarakat juga dapat menghitung estimasi biaya melalui aplikasi Sentuh Tanahku." },
+        { "klaim": "Kanal resmi: WhatsApp pengaduan, aplikasi Sentuh Tanahku (iOS/Android), loket khusus di Kantor Pertanahan", "kutipan": "Hotline WhatsApp Pengaduan di nomor 0811-1068-0000 serta aplikasi Sentuh Tanahku yang tersedia di iOS dan Android. Bagi masyarakat yang mengurus sertipikat tanahnya sendiri, Kementerian ATR/BPN juga telah menyediakan loket khusus di Kantor Pertanahan" }
+      ]
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/mau-ikut-ptsl-ketahui-biaya-persiapannya-yang-berlaku-di-masing-masing-wilayah",
+      "judul": "Mau Ikut PTSL? Ketahui Biaya Persiapannya yang Berlaku di Masing-Masing Wilayah",
+      "penerbit": "Kementerian ATR/BPN",
+      "tanggal_halaman": "2026-04-16",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Biaya persiapan PTSL menurut SKB 3 Menteri: lima kategori, Rp150.000 sampai Rp450.000", "kutipan": "Besaran biaya yang diperlukan untuk pelaksanaan persiapan PTSL berdasarkan Surat Keputusan Bersama (SKB) 3 Menteri dibagi menjadi lima kategori wilayah. Biayanya mulai dari Rp150.000 hingga Rp450.000" },
+        { "klaim": "Kategori I (Papua, Papua Barat, Maluku, Maluku Utara, NTT) Rp450.000; Kategori II (Kepri, Babel, Sulteng, Sulut, Sultra, NTB) Rp350.000", "kutipan": "Kategori I yang meliputi Provinsi Papua, Papua Barat, Maluku, Maluku Utara, dan Nusa Tenggara Timur sebesar Rp450.000; sedangkan untuk Kategori II yang meliputi Kepulauan Riau, Bangka Belitung, Sulawesi Tengah, Sulawesi Utara, Sulawesi Tenggara, dan Nusa Tenggara Barat sebesar Rp350.000." },
+        { "klaim": "Kategori III Rp250.000; Kategori IV Rp200.000; Kategori V (Jawa dan Bali) Rp150.000", "kutipan": "Kategori III, yaitu Gorontalo, Sulawesi Barat, Sulawesi Selatan, Kalimantan Tengah, Kalimantan Barat, Sumatera Utara, Aceh, Sumatera Barat, dan Kalimantan Timur sebesar Rp250.000. Kategori IV, yaitu Riau, Jambi, Sumatera Selatan, Lampung, Bengkulu, dan Kalimantan Selatan sebesar Rp200.000; serta Kategori V yang mencakup Provinsi Jawa dan Bali sebesar Rp150.000." },
+        { "klaim": "Nomor SKB 3 Menteri dan isi pembiayaannya", "kutipan": "SKB 3 Menteri No. 25/SKB/V/2017, No. 590-3167A Tahun 2017, dan No. 34 Tahun 2017 ini menetapkan bahwa pembiayaan persiapan PTSL mencakup untuk kegiatan penyiapan dokumen, kegiatan pengadaan patok dan meterai hingga kegiatan operasional petugas kelurahan/desa." },
+        { "klaim": "Biaya persiapan belum termasuk akta, BPHTB, PPh", "kutipan": "biaya tersebut belum termasuk pembuatan akta, Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB), atau Pajak Penghasilan (PPh)." },
+        { "klaim": "Pungutan di atas SKB tanpa dasar sah dapat dikategorikan pungli", "kutipan": "Jika ada pungutan yang melebihi standar SKB 3 Menteri tersebut tanpa dasar peraturan yang sah, maka dapat dikategorikan sebagai pungutan liar" },
+        { "klaim": "Lokasi PTSL ditanyakan ke desa/kelurahan atau Kantor Pertanahan", "kutipan": "Informasi lengkap mengenai lokasi PTSL di masing-masing daerah, dapat ditanyakan melalui pemerintah desa/kelurahan setempat ataupun Kantor Pertanahan Kota/Kabupaten setempat." },
+        { "klaim": "Capaian PTSL per April 2026", "kutipan": "tercatat per April 2026 sudah ada 126,55 juta bidang yang terdaftar." }
+      ]
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/kementerian-atrbpn-bantah-isu-2026-tanah-tak-bersertipikat-diambil-negara-dirjen-phpt-itu-tidak-benar",
+      "judul": "Kementerian ATR/BPN Bantah Isu 2026 Tanah Tak Bersertipikat Diambil Negara, Dirjen PHPT: Itu Tidak Benar",
+      "penerbit": "Kementerian ATR/BPN",
+      "tanggal_halaman": "2025-07-01",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Isu tanah girik diambil negara 2026 dibantah", "kutipan": "informasi terkait tanah girik yang tidak didaftarkan hingga 2026 nanti tanahnya akan diambil negara itu tidak benar" },
+        { "klaim": "Girik bukan bukti kepemilikan, hanya petunjuk; dapat diakui, ditegaskan, dikonversi", "kutipan": "girik, verponding, dan bekas hak lama lainnya bukan menjadi alat bukti kepemilikan tanah, namun dapat menjadi petunjuk bahwa di dalam sebidang tanah itu dulunya adanya bekas kepemilikan hak/hak adat." },
+        { "klaim": "Isi Pasal 96 PP 18/2021 dan implikasi tahun 2026", "kutipan": "Pasal 96, dinyatakan bahwa alat bukti tertulis tanah bekas milik adat yang dimiliki oleh perorangan, wajib didaftarkan dalam jangka waktu paling lama 5 (lima) tahun sejak berlakunya Peraturan Pemerintah ini. Sehubungan dengan itu, jika dihitung sejak terbitnya PP tersebut maka tahun 2026 seharusnya sudah terdaftar semua tanah-tanah bekas milik adat." },
+        { "klaim": "Tanah tetap dikuasai pemilik selama girik dan tanah ada", "kutipan": "Kalau itu giriknya ada, tanahnya ada, ia juga tetap menguasai tanah miliknya, ya enggak ada kaitannya itu diambil oleh negara" },
+        { "klaim": "Kanal informasi resmi", "kutipan": "situs web di www.atrbpn.go.id; akun sosial media resmi Kementerian ATR/BPN; dan kanal-kanal pengaduan, termasuk Hotline Pengaduan di nomor 0811-1068-0000." }
+      ]
+    },
+    {
+      "url": "https://www.atrbpn.go.id/berita/girik-tidak-akan-berlaku-lagi-di-tahun-2026-begini-tanggapan-kementerian-atrbpn",
+      "judul": "Girik Tidak Akan Berlaku Lagi di Tahun 2026, Begini Tanggapan Kementerian ATR/BPN",
+      "penerbit": "Kementerian ATR/BPN",
+      "tanggal_halaman": "2025-01-14 (tertulis di halaman; acara yang dikutip 31 Desember 2024)",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Menteri: girik tidak berlaku otomatis setelah kawasan lengkap terpetakan dan bersertipikat", "kutipan": "girik secara otomatis tidak berlaku setelah seluruh tanah di suatu kawasan telah terpetakan dan diterbitkan sertipikatnya." },
+        { "klaim": "Pengecualian: cacat administrasi dalam kurang dari lima tahun", "kutipan": "jika ada cacat administrasi yang terbukti dalam waktu kurang dari lima tahun, maka girik masih dapat digunakan sebagai bukti" },
+        { "klaim": "Sertipikat berusia lebih dari lima tahun hanya bisa diganti lewat pengadilan", "kutipan": "sertipikat tanah yang telah terbit lebih dari lima tahun tidak dapat dicabut atau diganti kecuali melalui perintah pengadilan." },
+        { "klaim": "Alasan penghapusan girik: sengketa dan mafia tanah", "kutipan": "penghapusan girik ini bertujuan untuk mencegah konflik di masa depan" }
+      ]
+    },
+    {
+      "url": "https://www.kompas.com/tren/read/2026/01/18/143000565/girik-dan-letter-c-tak-lagi-berlaku-februari-bpn-jelaskan-cara-dan-biaya?page=all",
+      "judul": "Girik dan Letter C Tak Lagi Berlaku Februari, BPN Jelaskan Cara dan Biaya Urus SHM",
+      "penerbit": "Kompas.com",
+      "tanggal_halaman": "2026-01-18",
+      "status_url": "ok",
+      "fakta": [
+        { "klaim": "Media melaporkan girik, letter C, bukti hak Barat tak berlaku mulai 2 Februari 2026 (mengacu PP 18/2021). Tanggal 2 Februari hanya dari media, tidak dari halaman ATR/BPN yang dibuka.", "kutipan": "Berbagai surat tanah lama seperti girik, letter C, dan bukti hak Barat tidak lagi berlaku mulai 2 Februari 2026. Kebijakan ini mengacu pada Peraturan Pemerintah Nomor 18 Tahun 2021" }
+      ]
+    }
+  ],
+  "konflik": [
+    "Judul/permintaan menyebut girik 'dihapus/berakhir 2026'. Sumber resmi ATR/BPN: Menteri (31/12/2024) bilang girik otomatis tidak berlaku setelah kawasan dinyatakan lengkap terdaftar; Dirjen PHPT (30/6/2025) bilang girik memang tidak pernah jadi bukti kepemilikan, hanya petunjuk, dan tanah tidak diambil negara; Pasal 96 PP 18/2021 mewajibkan pendaftaran dalam 5 tahun. Tanggal pasti '2 Februari 2026' hanya ditemukan di Kompas (media), bukan di halaman ATR/BPN yang dibuka. Penulis jangan menyatakan girik 'hangus' atau tanah 'disita'; tulis: girik bukan bukti hak, hanya petunjuk/dasar penelitian, dan tetap bisa dipakai untuk mengurus sertipikat.",
+    "Teks Pasal 96 ayat (2) (akibat bila lewat 5 tahun) dan Pasal 95 (bekas hak Barat) TIDAK berhasil dibaca langsung dari naskah PP (peraturan.go.id dan peraturan.bpk.go.id gagal dibuka); hanya ayat (1) Pasal 96 yang terbukti dari kutipan halaman ATR/BPN. Jangan menulis isi ayat (2) atau Pasal 95 sebagai fakta.",
+    "Tanggal halaman 'Girik Tidak Akan Berlaku Lagi...' tertulis 14 Januari 2025, padahal mengutip acara 31 Desember 2024; kemungkinan salah ketik tahun di situs. Cukup rujuk 'pernyataan Menteri ATR/Kepala BPN pada 31 Desember 2024'.",
+    "Artikel ATR/BPN 6 April 2026 menyebut girik/letter C/petok D/AJB sebagai dokumen riwayat yang bukan lagi bukti hak, tetapi diterima sebagai dasar penelitian; selaras dengan pernyataan Dirjen PHPT."
+  ],
+  "pelurusan": "Judul bisa terbaca seolah girik hangus dan tanah hilang. Fakta menurut ATR/BPN: girik memang tidak lagi (atau tidak pernah) menjadi bukti kepemilikan, tetapi tanah tidak diambil negara dan girik tetap diterima sebagai dasar/petunjuk untuk mengurus SHM. AJB juga diterima sebagai dokumen riwayat, bukan bukti hak. PTSL bukan sepenuhnya gratis: ada biaya persiapan sesuai SKB 3 Menteri (Rp150.000-Rp450.000 menurut kategori wilayah) dan belum termasuk akta, BPHTB, PPh.",
+  "kata_kunci_gambar": ["sertifikat tanah", "kantor pertanahan", "pengukuran tanah patok batas", "dokumen tanah girik", "petugas BPN lapangan"],
+  "catatan_untuk_penulis": "Sudut: tiga jalur (girik/alas hak lama, AJB, PTSL) bermuara pada pendaftaran tanah pertama kali; dokumen lama = dasar penelitian, bukan bukti hak. Urutan yang didukung sumber: (1) siapkan KTP, KK terbaru, dokumen riwayat (girik/letter C/petok D/AJB/surat keterangan riwayat tanah dari desa/kelurahan), SPPT PBB tahun berjalan dan bukti BPHTB bila tanah dari peralihan hak; (2) tanpa bukti tertulis lengkap: penguasaan fisik 20 tahun+ dengan saksi; (3) pasang tanda batas dan sepakati dengan tetangga, baru pengukuran; (4) penelitian data fisik/yuridis oleh Kantah, pencatatan buku tanah, terbit sertipikat; (5) jalur mandiri lewat loket khusus Kantah; hitung estimasi biaya di Sentuh Tanahku; bantuan WA 0811-1068-0000 (chat only). PTSL: lokasi ditanyakan ke desa/kelurahan atau Kantah; biaya persiapan per kategori (Jawa-Bali Rp150.000) dan peringatan pungli. BELUM ADA sumber resmi yang dibuka untuk: tarif PNBP per bidang, lama proses, daftar syarat PTSL baku nasional, tahapan PTSL rinci (modul PPSDM hanya muncul di ringkasan pencarian, tidak dibuka), nama formulir (F-01-KNV muncul di hasil pencarian kot-denpasar.atrbpn.go.id tapi tidak dibuka), dan isi Pasal 96 ayat (2). Jangan menulis hal-hal itu; arahkan pembaca ke Sentuh Tanahku dan Kantor Pertanahan setempat. Tanggal 2 Februari 2026 hanya dari Kompas; bila disebut, atribusikan ke media dan sebut batas 5 tahun Pasal 96 ayat (1) dari ATR/BPN. Hari ini 11 Desember 2026, jadi tulis dalam bentuk sudah lewat (batas lima tahun sudah terlewati). Kategori dipilih panduan-layanan (aturan 5), karena sertifikat tanah tidak ada di daftar dokumen pribadi aturan 3. Mode offline: duplikasi hanya dicek terhadap docs/judul-artikel-tata-cara.md, judul ini belum bertanda [x]; judul tetangga 'Balik Nama Sertifikat Tanah' dan 'Memecah Sertifikat' bisa jadi tautan internal bila sudah terbit."
+}

@@ -1,0 +1,49 @@
+{
+  "lulus": true,
+  "putaran": 2,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.3 (bullet \"Tanda bukti identitas pemilik (KTP), atau surat kuasa bermeterai ...\")",
+      "klaim": "Identitas pemilik ditulis sebagai KTP; surat kuasa bermeterai bila diwakilkan.",
+      "masalah": "Perpol 7/2021 Pasal 28 ayat (3) merujuk Pasal 10 ayat (6): KTP hanya untuk WNI (dan WNA pemegang izin tinggal tetap). WNA izin tinggal terbatas, badan usaha, dan instansi memakai bukti identitas lain. Pasal 28 ayat (3) juga meminta fotokopi KTP penerima kuasa. Tidak salah untuk pembaca perorangan WNI, hanya disederhanakan.",
+      "saran": "Opsional: tambahkan \"(untuk perorangan WNI; badan usaha dan instansi memakai dokumen identitas lain)\" dan \"beserta fotokopi KTP penerima kuasa\". (sumber: Perpol 7/2021 Pasal 10 ayat (6), Pasal 28 ayat (3))"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.17 (contoh alur Jawa Barat, butir 5-6)",
+      "klaim": "Di daerah tujuan: lapor ke Samsat induk, cek fisik kembali, lalu tunggu STNK dan pelat nomor, kemudian BPKB.",
+      "masalah": "Urutan sudah sesuai halaman Jabar. Halaman itu juga menyebut pengembalian ke Samsat daerah tujuan untuk menyerahkan berkas dan mendapat surat jalan sementara sebelum menunggu STNK dan pelat, lalu pengambilan STNK dan pelat. Langkah ini diringkas dan tidak keliru, hanya tidak lengkap.",
+      "saran": "Opsional, bila ruang ada: \"Setelah cek fisik, serahkan berkas di Samsat tujuan (mendapat surat jalan sementara), tunggu, lalu ambil STNK dan pelat nomor baru; BPKB diperbarui menyusul.\" (sumber: https://bapenda.jabarprov.go.id/2019/01/20/persyaratan-pendaftaran-samsat/)"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.16 (\"Halaman itu tidak mencantumkan tanggal terbit\")",
+      "klaim": "Halaman Jabar tidak mencantumkan tanggal terbit; URL memuat 2019; tabel tarif merujuk PP 60/2016.",
+      "masalah": "URL 2019/01/20 dan rujukan tabel tarif ke \"PP No. 60 Tahun 2016 dan PP No. 50 Tahun 2010\" terkonfirmasi. Pada putaran ini pengambilan ulang halaman hanya mengembalikan cangkang HTML pengalihan JavaScript, jadi \"tidak mencantumkan tanggal\" dikonfirmasi dari teks halaman hasil pengambilan sebelumnya (tidak ada tanggal di teks isi), bukan dari pengambilan baru.",
+      "saran": "Tidak perlu diubah."
+    }
+  ],
+  "terverifikasi_cocok": [
+    "Facts \"Tarif STNK PP 76/2020 (kategori Baru)\": PP 76/2020 Lampiran IV.A.1 (roda 2 atau 3, Baru) Rp100.000 dan IV.B.1 (roda 4 atau lebih, Baru) Rp200.000, per penerbitan. Cocok. Label sekarang menyebut kategori Baru dan sumber PP, tidak lagi mengklaim itu tarif STNK mutasi.",
+    "Kalimat bahwa PP tidak menyebut tarif untuk STNK mutasi masuk: benar. Teks PP hanya memuat STNK dengan kategori Baru dan Perpanjangan (Lampiran IV), STNK-LBN (Lampiran X), serta STCK; kata \"mutasi\" hanya muncul pada Pasal 1 huruf i dan Lampiran IX (surat mutasi ke luar daerah). Tidak ada tarif STNK mutasi masuk.",
+    "PP 76/2020 Lampiran IX: surat mutasi ke luar daerah Rp150.000 (roda 2 atau 3) dan Rp250.000 (roda 4 atau lebih) per penerbitan. Lampiran VI: TNKB Rp60.000 dan Rp100.000 per pasang. Cocok.",
+    "PP 76/2020 Pasal 7 ayat (1) dan Penjelasan: tarif dapat sampai Rp0 untuk pertimbangan tertentu (kegiatan sosial, masyarakat tidak mampu); contoh layanan prioritas adalah SKCK. Cocok.",
+    "Perpol 7/2021 Pasal 10 ayat (6): bukti identitas pemilik (KTP untuk WNI); Pasal 28 ayat (3): syarat perubahan alamat pemilik ke luar wilayah (formulir, identitas, surat kuasa bermeterai bila diwakilkan, BPKB, STNK, bukti bayar PNBP mutasi keluar, hasil cek fisik). Cocok.",
+    "Perpol Pasal 29 huruf b angka 5 dan Pasal 30: bukti pemindahtanganan kepemilikan (kuitansi pembelian bermeterai cukup dll.) untuk perubahan pemilik. Cocok.",
+    "Perpol Pasal 40 ayat (2): huruf b (pemberitahuan tertulis dan pengembalian bila berkas tidak lengkap), c-d (pemberitahuan bayar PNBP, penerimaan bukti bayar), e (cetak tujuan mutasi di lembar perubahan BPKB), g (penggabungan arsip BPKB dan STNK), h (cetak surat pengantar mutasi), i (penandatanganan oleh pejabat yang berwenang secara manual dan/atau elektronik), j (penyerahan dokumen mutasi dan surat keterangan pengganti STNK). Ayat (3): surat keterangan pengganti STNK berlaku paling lama 60 hari. Langkah 5 artikel sekarang sesuai (penandatangan adalah pejabat berwenang). Pasal 40 tidak menyebut cek fisik, sesuai kalimat artikel.",
+    "Perpol Pasal 41 ayat (1): pemberitahuan cek fisik di tujuan (a), pencocokan hasil cek fisik dengan dokumen (b), cek silang ke unit asal (c), penerbitan BPKB, STNK, dan TNKB, dengan STNK/TNKB melampirkan tanda bukti pendaftaran BPKB (g). Cocok dengan langkah 7-9. Pasal 42 ayat (2): Ditlantas Polda, Satlantas Polres, atau kantor bersama Samsat. Cocok.",
+    "Perpol Pasal 10 ayat (10) huruf b (cek fisik wajib untuk registrasi perubahan identitas dan/atau pemilik), Pasal 11 (isi cek fisik: kelengkapan, fungsi keselamatan, identitas), Pasal 13 ayat (1) huruf b (mutasi termasuk perubahan pemilik). Cocok.",
+    "Urutan langkah Jabar: cek fisik di Samsat induk, ambil berkas di gudang arsip, loket mutasi (BPKB dan KTP daerah tujuan beserta fotokopi), menunggu berkas keluar (mendapat surat jalan sementara), bagian fiskal, ambil berkas mutasi keluar, lapor ke Samsat induk tujuan, cek fisik kembali, tunggu STNK dan pelat, lalu BPKB yang diperbarui. Cocok dengan versi artikel.",
+    "Syarat Jabar (BPKB dan STNK asli dan fotokopi, cek fisik, kuitansi jual beli bermeterai 6000, KTP pemilik daerah tujuan asli dan fotokopi): cocok. Atribusi kuitansi sudah dipisah dari kondisi \"berganti pemilik\" yang berasal dari Perpol Pasal 29-30.",
+    "Judul tidak clickbait; paragraf pembuka meluruskan bahwa tidak ada aturan yang menyatakan mutasi bebas biaya atau tanpa cek fisik. Penutup wajib (ketentuan bisa berubah, kanal resmi, tidak perlu perantara) ada.",
+    "URL block link dan references (PP 76/2020 JDIH Kemenkeu, Perpol 7/2021 Korlantas, Bapenda Jabar) sama dengan sumber yang dibuka; judul dan nomor peraturan cocok."
+  ],
+  "catatan_batas": "Mode offline: tidak mencari sumber di luar references. Status berlaku terkini Perpol 7/2021 dan PP 76/2020 per Desember 2026 tidak diperiksa ulang pada putaran ini.",
+  "sumber_dibuka": [
+    { "url": "https://jdih.kemenkeu.go.id/download/4f94fbec-2af5-4cd5-ab44-6c37147b27ec/76TAHUN2020PP.pdf", "hasil": "ok" },
+    { "url": "https://k3i.korlantas.polri.go.id/api/web/uploads/regulation_doc/PERPOL%20NOMOR%207%20TAHUN%202021%20TENTANG%20REGISTRASI%20DAN%20IDENTIFIKASI%20KENDARAAN%20BERMOTOR.pdf", "hasil": "ok" },
+    { "url": "https://bapenda.jabarprov.go.id/2019/01/20/persyaratan-pendaftaran-samsat/", "hasil": "ok (isi dari teks hasil pengambilan sebelumnya; pengambilan ulang curl hanya mengembalikan halaman pengalihan JavaScript)" }
+  ],
+  "ringkasan": "Putaran 2 lulus: label facts STNK Baru dan kalimat bahwa PP 76/2020 tidak menyebut tarif STNK mutasi masuk didukung PP, rujukan Perpol 7/2021 Pasal 10(6), 28(3), 29-30, 40(2)i, 41, dan urutan Jabar sudah cocok dengan sumber. Tidak ada temuan berat; tiga temuan ringan opsional (penyederhanaan KTP/surat kuasa, ringkasan langkah Jabar di tujuan, konfirmasi ketiadaan tanggal halaman Jabar)."
+}

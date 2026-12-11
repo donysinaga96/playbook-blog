@@ -1,0 +1,52 @@
+{
+  "lulus": true,
+  "putaran": 2,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.20 (paragraf 'Apakah SKTM diterima untuk layanan kesehatan bisa berbeda di tiap daerah')",
+      "klaim": "Apakah SKTM diterima untuk layanan kesehatan bisa berbeda di tiap daerah. Contohnya Banten: ...",
+      "masalah": "Tidak ada sumber di references yang membandingkan daerah lain atau menyatakan penerimaan SKTM untuk layanan kesehatan berbeda antardaerah. ANTARA hanya melaporkan kebijakan satu provinsi (Banten), jadi Banten bukan contoh perbedaan, melainkan contoh satu kebijakan lokal. Kalimat ini berupa kehati-hatian, tidak menyesatkan, dan paragraf penutup artikel sudah memberi peringatan serupa.",
+      "saran": "Opsional: ubah menjadi 'Penerimaan SKTM untuk layanan kesehatan tidak otomatis sama di semua daerah. Sebagai contoh, Banten: ...' atau 'Contoh satu kebijakan daerah adalah Banten: ...'."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.20 (kalimat 'Berita itu tidak menyebut jaminan ini berlaku di puskesmas, rumah sakit kabupaten/kota, atau rumah sakit swasta.')",
+      "klaim": "Berita itu tidak menyebut jaminan ini berlaku di puskesmas, rumah sakit kabupaten/kota, atau rumah sakit swasta.",
+      "masalah": "Secara harfiah benar: ANTARA tidak memuat kata puskesmas, rumah sakit swasta, atau rumah sakit kabupaten/kota. Tetapi lead ANTARA menulis Andra Soni 'menjamin warga kurang mampu tetap mendapatkan pelayanan kesehatan di seluruh rumah sakit daerah', dan Andra bicara di RSUD Malimping, Kabupaten Lebak. Pembaca yang membuka sumber bisa melihat frasa 'seluruh rumah sakit daerah' yang tidak disebut artikel. Cakupan sebenarnya memang tidak jelas di berita, tetapi hanya Ati yang menyebut 'empat rumah sakit milik Pemprov Banten'.",
+      "saran": "Opsional, demi transparansi: tambahkan 'Lead berita menyebut 'seluruh rumah sakit daerah' tanpa merinci, sedangkan Kepala Dinas Kesehatan menyebut empat rumah sakit milik Pemprov.' (sumber: https://www.antaranews.com/berita/5207181/gubernur-banten-jamin-warga-miskin-tetap-dilayani-meski-dtsen-berubah). Kalimat 'tidak menyebut' boleh dipertahankan."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.0 (facts, label 'Verifikasi') dan body.blocks.9 (langkah 4)",
+      "klaim": "Beberapa kalurahan melakukan verifikasi lapangan atas data dan kondisi ekonomi pemohon",
+      "masalah": "Patalan menulis 'Verifikasi (Opsional namun Umum): Beberapa kalurahan mungkin akan melakukan verifikasi lapangan'. Kata 'mungkin' dan 'opsional' hilang di facts dan langkah 4. Paragraf 'Contoh perbedaan aturan' sudah menulis 'tidak selalu dilakukan', jadi artikel tidak bertentangan dengan dirinya sendiri.",
+      "saran": "Ganti 'melakukan' dengan 'bisa melakukan' di facts dan langkah 4."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "excerpt",
+      "klaim": "SKTM diterbitkan kelurahan atau desa dengan syarat yang berbeda di tiap daerah.",
+      "masalah": "Contoh Kuansing menunjukkan SKTM untuk keperluan tertentu diterbitkan Dinsospmd setelah SKTM dari kepala desa atau lurah. Itu sudah dijelaskan di badan artikel, jadi excerpt hanya menyederhanakan.",
+      "saran": "Opsional: 'SKTM umumnya diurus lewat kelurahan atau desa, dengan syarat yang berbeda di tiap daerah.'"
+    }
+  ],
+  "verifikasi_perbaikan_putaran_2": {
+    "empat_rumah_sakit_Pemprov": "Didukung. Ati Pramudji Hastuti: 'bagi masyarakat Desil 1 sampai Desil 7 yang memerlukan layanan kesehatan di empat rumah sakit milik Pemprov Banten akan kita akomodasi pembiayaan BPJS-PBI melalui APBD'.",
+    "Ati_Pramudji_Hastuti": "Nama dan jabatan 'Kepala Dinas Kesehatan Provinsi Banten' cocok dengan sumber.",
+    "Andra_Soni_kutipan": "Kutipan 'Kita pastikan masyarakat tidak mampu tetap mendapatkan layanan kesehatan tanpa terkendala administrasi.' persis seperti di sumber (kalimat penuh di sumber berlanjut 'Karena kesehatan adalah hak setiap warga', dan pemotongan di titik tidak mengubah makna). Cite dan tanggal 29 Oktober 2025 benar.",
+    "SKTM_termasuk": "Didukung: Desil 1 hingga 7 dijamin BPJS-PBI APBD Banten, 'termasuk dengan menggunakan SKTM'.",
+    "Patalan_seringkali": "Didukung: 'SKTM ini seringkali menjadi syarat untuk berbagai keperluan, seperti pengajuan bantuan sosial, keringanan biaya pendidikan, pengobatan gratis'. Kalimat 'setiap program bisa punya ketentuan sendiri' adalah kehati-hatian penulis, bukan klaim sumber, dan tidak menyesatkan."
+  },
+  "periksa_sekilas_bagian_lain": "Tidak ada yang berubah dan semua cocok dengan sumber: Patalan (RT dokumen pertama, penanda tangan lurah atau pejabat berwenang, kegunaan), Salatiga (RT dan RW, KTP dan KK orang tua masing-masing 2 lembar, dua surat pernyataan bermeterai Rp10.000), Kuansing (SKTM asli 1 lembar fotokopi, KK 2, KTP atau domisili 2, penyuluh sosial memverifikasi, 8 hari kerja, Rp0), KIP Kuliah (tiga kriteria, UMP, wajib unggah SKTM, halaman panduan memuat sisa kategori lama DTKS/P3KE), Medcom 26 Agustus 2026 (SKTM dilegalisasi minimum desa atau kelurahan, rekening listrik dan foto rumah). Penutup wajib (ketentuan bisa berubah, cek kanal resmi, tidak perlu bayar perantara) ada. Judul tidak clickbait. URL block link cocok dengan references.",
+  "sumber_dibuka": [
+    { "url": "https://www.antaranews.com/berita/5207181/gubernur-banten-jamin-warga-miskin-tetap-dilayani-meski-dtsen-berubah", "hasil": "ok" },
+    { "url": "https://patalan.bantulkab.go.id/first/artikel/1731--Syarat-Pengurusan-Surat-Keterangan-Tidak-Mampu--SKTM--di-Kalurahan", "hasil": "ok" },
+    { "url": "https://dukuh.salatiga.go.id/surat-keterangan-tidak-mampu-sktm/", "hasil": "ok" },
+    { "url": "https://disospemdes.kuansing.go.id/id/page/penerbitan-surat-keterangan-tidak-mampu-sktm.html", "hasil": "ok" },
+    { "url": "https://kip-kuliah.kemdiktisaintek.go.id/panduan", "hasil": "ok" },
+    { "url": "https://www.medcom.id/pendidikan/news-pendidikan/gNQrJ45b-syarat-dan-cara-daftar-kip-kuliah-2026-di-ptn-dan-pts-lengkap-dengan-aturan-desil-dtsen", "hasil": "ok" }
+  ],
+  "catatan_mode": "Mode offline: tidak mencari sumber di luar references, jadi tidak dicek apakah kebijakan Banten (berita Oktober 2025) sudah berubah. Artikel sudah memberi peringatan bahwa kebijakan itu berasal dari 2025 dan bisa berubah.",
+  "ringkasan": "Putaran 2 lulus: tidak ada temuan berat, perbaikan klaim Banten (empat RS Pemprov, Ati Pramudji Hastuti, kutipan Andra Soni, 'seringkali' Patalan) cocok dengan sumber. Ada 4 temuan ringan, yang utama: 'bisa berbeda di tiap daerah' tidak ada di sumber mana pun (hanya kehati-hatian), dan lead ANTARA menyebut 'seluruh rumah sakit daerah' yang tidak disebut artikel."
+}

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "title": "Cara Mengurus Mutasi Kendaraan Antar Daerah dari Cabut Berkas hingga STNK Baru",
+  "slug": "mutasi-kendaraan-antar-daerah",
+  "excerpt": "Panduan dua tahap mutasi kendaraan: cabut berkas dan bayar PNBP di daerah asal, lalu cek fisik dan terima STNK, pelat, serta BPKB di daerah tujuan.",
+  "category": "surat-pribadi",
+  "author": "redaksi",
+  "tags": [
+    "Mutasi Kendaraan",
+    "STNK",
+    "BPKB",
+    "Samsat",
+    "Layanan Publik"
+  ],
+  "format": "STANDARD",
+  "images": [],
+  "body": {
+    "version": 3,
+    "blocks": [
+      {
+        "type": "facts",
+        "items": [
+          {
+            "label": "Biaya",
+            "value": "Surat mutasi ke luar daerah: Rp150.000 (roda 2 atau 3), Rp250.000 (roda 4 atau lebih) per penerbitan",
+            "note": "Tarif PNBP Polri menurut PP 76/2020.",
+            "highlight": true
+          },
+          {
+            "label": "Tarif STNK PP 76/2020 (kategori Baru)",
+            "value": "Rp100.000 (roda 2 atau 3), Rp200.000 (roda 4 atau lebih) per penerbitan",
+            "note": "PP tidak menyebut tarif mana yang berlaku untuk STNK mutasi masuk; tanyakan ke Samsat tujuan."
+          },
+          {
+            "label": "Pelat nomor (TNKB)",
+            "value": "Rp60.000 (roda 2 atau 3), Rp100.000 (roda 4 atau lebih) per pasang"
+          }
+        ],
+        "source": {
+          "label": "PP Nomor 76 Tahun 2020 (JDIH Kementerian Keuangan)",
+          "url": "https://jdih.kemenkeu.go.id/download/4f94fbec-2af5-4cd5-ab44-6c37147b27ec/76TAHUN2020PP.pdf"
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Mutasi kendaraan antar daerah diurus dalam dua tahap: cabut berkas di unit registrasi daerah asal, lalu daftar ulang di daerah tujuan sampai STNK, pelat nomor, dan BPKB baru terbit. Perlu diluruskan, redaksi tidak menemukan aturan resmi yang menyatakan mutasi kini bebas biaya atau tanpa cek fisik. Cek fisik tetap diwajibkan Peraturan Kepolisian (Perpol) Nomor 7 Tahun 2021, dan tarif surat mutasi ke luar daerah dalam PP Nomor 76 Tahun 2020 tetap Rp150.000 untuk roda 2 atau 3 dan Rp250.000 untuk roda 4 atau lebih."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Syarat dan berkas yang disiapkan"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Formulir permohonan.",
+          "Tanda bukti identitas pemilik (KTP), atau surat kuasa bermeterai bila pengurusan diwakilkan.",
+          "BPKB.",
+          "STNK.",
+          "Tanda bukti pembayaran PNBP mutasi kendaraan ke luar daerah.",
+          "Hasil cek fisik kendaraan.",
+          "Bila kendaraan sudah berganti pemilik, Perpol 7/2021 Pasal 29-30 mensyaratkan bukti pemindahtanganan kepemilikan.",
+          "Contoh tambahan dari daftar Bapenda Jawa Barat: BPKB dan STNK asli beserta fotokopinya, KTP pemilik di daerah tujuan (asli dan fotokopi), serta kuitansi jual beli bermeterai."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Langkah mengurus dari daerah asal sampai daerah tujuan"
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Datangi unit pelaksana registrasi kendaraan di daerah asal. Menurut Perpol 7/2021, unit ini berada di kantor Ditlantas Polda, Satlantas Polres, atau kantor bersama Samsat.",
+          "Hadirkan kendaraan untuk cek fisik, karena hasil cek fisik termasuk persyaratan mutasi keluar.",
+          "Serahkan berkas. Bila berkas tidak lengkap, petugas memberi tahu secara tertulis dan mengembalikannya untuk dilengkapi.",
+          "Bayar PNBP mutasi keluar setelah mendapat pemberitahuan dari petugas, lalu serahkan bukti bayarnya.",
+          "Petugas mencetak tujuan mutasi di lembar perubahan BPKB, menggabungkan arsip BPKB dan STNK, lalu mencetak surat pengantar mutasi, yang kemudian ditandatangani pejabat yang berwenang.",
+          "Terima dokumen mutasi keluar dan surat keterangan pengganti STNK. Bawa dokumen ini ke unit registrasi di daerah tujuan.",
+          "Di daerah tujuan, lakukan cek fisik kendaraan sesuai pemberitahuan petugas.",
+          "Petugas mencocokkan hasil cek fisik dengan dokumen mutasi dan mengecek silang dokumen ke unit di daerah asal.",
+          "BPKB, STNK, dan pelat nomor (TNKB) baru diterbitkan. Penerbitan STNK dan TNKB dilakukan dengan melampirkan tanda bukti pendaftaran BPKB."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Biaya resmi yang tercantum dalam PP 76/2020"
+      },
+      {
+        "type": "paragraph",
+        "text": "Penerbitan surat mutasi kendaraan bermotor ke luar daerah termasuk jenis PNBP yang berlaku di Polri menurut PP 76/2020. Tarifnya Rp150.000 per penerbitan untuk kendaraan roda 2 atau 3 dan Rp250.000 untuk kendaraan roda 4 atau lebih."
+      },
+      {
+        "type": "paragraph",
+        "text": "Karena STNK dan pelat nomor diterbitkan di daerah tujuan, tarif penerbitan dokumen itu dalam PP yang sama juga perlu diketahui. Namun, PP 76/2020 tidak menyebut tarif mana yang berlaku untuk STNK hasil mutasi masuk, jadi tanyakan ke petugas Samsat tujuan tarif STNK yang akan ditagihkan."
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "STNK kategori Baru dalam PP 76/2020: Rp100.000 per penerbitan untuk roda 2 atau 3, Rp200.000 untuk roda 4 atau lebih.",
+          "TNKB atau pelat nomor: Rp60.000 per pasang untuk roda 2 atau 3, Rp100.000 per pasang untuk roda 4 atau lebih."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "PP 76/2020 memang membuka kemungkinan tarif sampai Rp0 untuk pertimbangan tertentu, misalnya kegiatan sosial atau masyarakat tidak mampu. Namun, penjelasan PP itu menyebut SKCK sebagai contoh layanan prioritas tarif Rp0, bukan mutasi kendaraan. Biaya lain, termasuk untuk BPKB, tidak kami rinci di sini, jadi tanyakan rincian tagihan langsung kepada petugas Samsat tujuan."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Cek fisik tetap wajib"
+      },
+      {
+        "type": "paragraph",
+        "text": "Perpol 7/2021 mewajibkan cek fisik untuk registrasi perubahan identitas kendaraan dan/atau pemilik, dan mutasi termasuk dalam registrasi perubahan pemilik. Cek fisik memeriksa kelengkapan dan fungsi keselamatan kendaraan serta identitas kendaraan."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pasal 41 Perpol itu menyebut cek fisik di daerah tujuan secara tegas. Untuk daerah asal, pasal tentang alur mutasi keluar tidak menyebutnya langsung, tetapi daftar persyaratannya mencantumkan hasil cek fisik. Dalam contoh Bapenda Jawa Barat, kendaraan dihadirkan untuk cek fisik berupa gesek nomor rangka dan mesin di Samsat induk asal maupun tujuan."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Contoh alur di Samsat Jawa Barat"
+      },
+      {
+        "type": "paragraph",
+        "text": "Bapenda Jawa Barat memuat urutan praktik mutasi di Samsat. Halaman itu tidak mencantumkan tanggal terbit; alamat URL-nya memuat 2019 dan tabel tarifnya masih merujuk PP 60/2016, jadi anggap sebagai gambaran satu daerah yang mungkin sudah berubah, bukan aturan nasional."
+      },
+      {
+        "type": "list",
+        "style": "numbered",
+        "items": [
+          "Bawa kendaraan ke Samsat induk tempat kendaraan terdaftar untuk cek fisik.",
+          "Ambil berkas kendaraan di gudang arsip.",
+          "Ke loket mutasi untuk menyerahkan BPKB dan KTP daerah tujuan beserta fotokopinya.",
+          "Tunggu berkas keluar (mendapat surat jalan sementara), ke bagian fiskal, lalu ambil berkas mutasi keluar.",
+          "Di daerah tujuan, lapor ke Samsat induk dan lakukan cek fisik kembali.",
+          "Tunggu STNK dan pelat nomor, lalu BPKB yang sudah diperbarui."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Hal yang perlu diperhatikan"
+      },
+      {
+        "type": "list",
+        "style": "bullet",
+        "items": [
+          "Surat keterangan pengganti STNK berfungsi sebagai pengganti STNK selama proses mutasi keluar dan berlaku paling lama 60 hari. Jangan menunda pengurusan di daerah tujuan.",
+          "Susunan loket, urutan, dan nama dokumen bisa berbeda di tiap Samsat atau Polda. Tanyakan dulu ke Samsat asal dan Samsat tujuan sebelum datang.",
+          "Selain PNBP Polri di atas, kewajiban lain di daerah tujuan bisa berbeda per daerah. Tanyakan langsung ke Samsat atau Bapenda tujuan."
+        ]
+      },
+      {
+        "type": "link",
+        "url": "https://k3i.korlantas.polri.go.id/api/web/uploads/regulation_doc/PERPOL%20NOMOR%207%20TAHUN%202021%20TENTANG%20REGISTRASI%20DAN%20IDENTIFIKASI%20KENDARAAN%20BERMOTOR.pdf",
+        "label": "Perpol Nomor 7 Tahun 2021 tentang Registrasi dan Identifikasi Kendaraan Bermotor",
+        "description": "Teks resmi aturan mutasi, cek fisik, dan penerbitan STNK serta BPKB dari Korlantas Polri."
+      },
+      {
+        "type": "link",
+        "url": "https://jdih.kemenkeu.go.id/download/4f94fbec-2af5-4cd5-ab44-6c37147b27ec/76TAHUN2020PP.pdf",
+        "label": "PP Nomor 76 Tahun 2020 tentang Tarif PNBP Polri",
+        "description": "Daftar tarif resmi surat mutasi, STNK, dan TNKB di JDIH Kementerian Keuangan."
+      },
+      {
+        "type": "link",
+        "url": "https://bapenda.jabarprov.go.id/2019/01/20/persyaratan-pendaftaran-samsat/",
+        "label": "Persyaratan Pendaftaran Samsat Bapenda Jawa Barat",
+        "description": "Contoh persyaratan dan alur mutasi di Samsat Jawa Barat."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ketentuan, prosedur loket, dan biaya bisa berubah, jadi cek informasi terbaru di situs resmi Korlantas Polri, Samsat, atau Bapenda daerah Anda sebelum mengurus. Bayar hanya sesuai tagihan resmi di loket atau kanal pembayaran resmi, dan Anda tidak perlu membayar perantara atau pihak lain untuk mengurus mutasi."
+      }
+    ]
+  },
+  "references": [
+    {
+      "title": "Peraturan Pemerintah Nomor 76 Tahun 2020 tentang Jenis dan Tarif atas Jenis PNBP yang Berlaku pada Kepolisian Negara Republik Indonesia",
+      "url": "https://jdih.kemenkeu.go.id/download/4f94fbec-2af5-4cd5-ab44-6c37147b27ec/76TAHUN2020PP.pdf",
+      "publisher": "JDIH Kementerian Keuangan",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Peraturan Kepolisian Negara Republik Indonesia Nomor 7 Tahun 2021 tentang Registrasi dan Identifikasi Kendaraan Bermotor",
+      "url": "https://k3i.korlantas.polri.go.id/api/web/uploads/regulation_doc/PERPOL%20NOMOR%207%20TAHUN%202021%20TENTANG%20REGISTRASI%20DAN%20IDENTIFIKASI%20KENDARAAN%20BERMOTOR.pdf",
+      "publisher": "Korlantas Polri",
+      "kind": "OTHER"
+    },
+    {
+      "title": "Persyaratan Pendaftaran Samsat",
+      "url": "https://bapenda.jabarprov.go.id/2019/01/20/persyaratan-pendaftaran-samsat/",
+      "publisher": "Bapenda Provinsi Jawa Barat",
+      "kind": "ARTICLE"
+    }
+  ],
+  "seo": {
+    "title": "Cara Mutasi Kendaraan Antar Daerah: Syarat, Biaya Resmi, dan Langkahnya",
+    "description": "Panduan mutasi kendaraan antar daerah: berkas, cek fisik yang tetap wajib, biaya surat mutasi Rp150.000/Rp250.000 menurut PP 76/2020, hingga terbit STNK, pelat, dan BPKB di daerah tujuan."
+  }
+}

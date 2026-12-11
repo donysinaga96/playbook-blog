@@ -1,0 +1,140 @@
+{
+ "judul": "Cara Daftar BPJS Kesehatan Gratis dari Pemerintah (PBI-JK) untuk Keluarga Kurang Mampu",
+ "slug": "daftar-pbi-jk-bpjs-gratis",
+ "status": "lanjut",
+ "alasan_status": "Tidak ada judul serupa bertanda [x] di docs/judul-artikel-tata-cara.md (mode offline, judul terbaru di DB tidak terverifikasi). Inti judul (jalur usulan lewat Cek Bansos/RT-RW-kelurahan/Dinas Sosial, verifikasi, reaktivasi, cek status) terjawab oleh pemberitaan Antara yang mengutip Mensos dan BPJS Kesehatan. Catatan: situs kemensos.go.id dan peraturan.bpk.go.id memblokir (403), jadi sumber primer Kemensos/peraturan tidak terbaca; langkah rinci per menu aplikasi dan syarat berkas TIDAK terverifikasi.",
+ "kategori": "bantuan-sosial",
+ "bentuk": "panduan-layanan",
+ "format": "STANDARD",
+ "length": "standard",
+ "tag_usulan": [
+  "PBI-JK",
+  "BPJS Kesehatan",
+  "DTSEN",
+  "Cek Bansos",
+  "Kemensos",
+  "Bansos"
+ ],
+ "sumber": [
+  {
+   "url": "https://megapolitan.antaranews.com/berita/559891/mensos-pemerintah-kaji-perluasan-bpjs-gratis-hingga-desil-delapan",
+   "judul": "Mensos: Pemerintah kaji perluasan BPJS gratis hingga desil delapan",
+   "penerbit": "ANTARA",
+   "tanggal_halaman": "2026-11-04",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Cara masyarakat yang belum tercatat mengusulkan diri: lewat RT/RW/kelurahan (formal) dan aplikasi Cek Bansos",
+     "kutipan": "Pemutakhiran secara formal dilakukan melalui RT, RW, dan kelurahan, sedangkan masyarakat dapat mengajukan usulan maupun sanggahan melalui aplikasi Cek Bansos serta saluran pengaduan yang disediakan pemerintah."
+    },
+    {
+     "klaim": "Ada warga membutuhkan yang belum tercatat di basis data penerima manfaat",
+     "kutipan": "masih terdapat masyarakat yang membutuhkan bantuan tetapi belum tercatat dalam basis data penerima manfaat."
+    },
+    {
+     "klaim": "Data dikelola BPS dan dikelompokkan desil 1-10",
+     "kutipan": "Data tersebut selanjutnya dikelola Badan Pusat Statistik (BPS) untuk mengelompokkan masyarakat berdasarkan tingkat kesejahteraan dari desil satu hingga desil sepuluh."
+    },
+    {
+     "klaim": "Skema pembiayaan baru berbasis desil baru dikaji/target 2027 atau paling lambat 2028 (bukan aturan berlaku sekarang)",
+     "kutipan": "pemerintah menyiapkan dua alternatif skema pembiayaan jaminan kesehatan yang ditargetkan dapat direalisasikan pada 2027 atau paling lambat 2028."
+    },
+    {
+     "klaim": "Bantuan iuran lewat APBN bagi sekitar 96,8 juta penduduk",
+     "kutipan": "pemerintah saat ini mengalokasikan bantuan iuran jaminan kesehatan melalui APBN bagi sekitar 96,8 juta penduduk di seluruh Indonesia."
+    }
+   ]
+  },
+  {
+   "url": "https://www.antaranews.com/berita/4969133/masyarakat-yang-dicoret-dari-pbi-jkn-bisa-reaktivasi-lewat-cek-bansos",
+   "judul": "Masyarakat yang dicoret dari PBI JKN bisa reaktivasi lewat Cek Bansos",
+   "penerbit": "ANTARA",
+   "tanggal_halaman": "2025-07-16",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Cek Bansos adalah aplikasi Kemensos dengan fitur usul sanggah; ada 39 pertanyaan",
+     "kutipan": "Ini adalah aplikasi yang di dalamnya ada usul sanggah dengan menyertakan beberapa hal yang diperlukan untuk kita verifikasi. Ada 39 pertanyaan yang bisa dijawab oleh mereka yang usul maupun sanggah"
+    },
+    {
+     "klaim": "Verifikasi oleh BPS yang mengelola DTSEN; bila layak status PBI diaktifkan kembali",
+     "kutipan": "Verifikasi akan dilakukan oleh BPS yang tugasnya memutakhirkan dan mengelola Data Tunggal Sosial Ekonomi Nasional (DTSEN). Setelah verifikasi berkas dan dinyatakan layak, maka peserta PBI nonaktif akan diaktifkan kembali status PBI-nya."
+    }
+   ]
+  },
+  {
+   "url": "https://babel.antaranews.com/berita/543490/ramai-peserta-pbi-dinonaktifkan-ini-tanggapan-bpjs-kesehatan",
+   "judul": "Ramai peserta PBI dinonaktifkan, ini tanggapan BPJS Kesehatan",
+   "penerbit": "ANTARA (pernyataan juru bicara BPJS Kesehatan, Rizzky Anugerah; kutipan bertanggal Rabu 04/02, tahun 2026 menurut SK Mensos 3/HUK/2026)",
+   "tanggal_halaman": "2026-02-04 (diturunkan dari 'Rabu (04/02)' dan SK per 1 Februari 2026; tanggal terbit tidak tertera di teks yang terbaca)",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Penonaktifan berdasar SK Mensos; peserta diganti peserta baru, jumlah total sama",
+     "kutipan": "telah dilakukan penyesuaian di mana sejumlah peserta PBI JK yang dinonaktifkan, digantikan dengan peserta baru. Jadi, secara jumlah total peserta PBI JK sama dengan jumlah peserta PBI JK pada bulan sebelumnya."
+    },
+    {
+     "klaim": "Pembaruan data PBI JK dilakukan Kemensos",
+     "kutipan": "Pembaruan data PBI JK dilakukan secara berkala oleh Kementerian Sosial supaya data peserta PBI JK tepat sasaran."
+    },
+    {
+     "klaim": "Jalur Dinas Sosial: bawa Surat Keterangan Membutuhkan Layanan Kesehatan, Dinsos usul ke Kemensos, Kemensos verifikasi, BPJS aktifkan kembali",
+     "kutipan": "bisa melapor ke Dinas Sosial setempat dengan membawa Surat Keterangan Membutuhkan Layanan Kesehatan. Selanjutnya, Dinas Sosial akan mengusulkan peserta tersebut ke Kementerian Sosial, dan Kementerian Sosial akan melakukan verifikasi terhadap peserta yang diusulkan."
+    },
+    {
+     "klaim": "Kriteria peserta nonaktif yang bisa diaktifkan lagi (miskin/rentan miskin hasil verifikasi lapangan; penyakit kronis atau darurat medis)",
+     "kutipan": "berdasarkan verifikasi di lapangan, peserta termasuk kategori masyarakat miskin dan rentan miskin. Ketiga, jika peserta termasuk peserta yang mengidap penyakit kronis, atau dalam kondisi darurat medis yang mengancam keselamatan jiwanya."
+    },
+    {
+     "klaim": "Cara cek status aktif: PANDAWA 08118165165, Care Center 165, Mobile JKN, kantor BPJS Kesehatan",
+     "kutipan": "peserta yang bersangkutan dapat menghubungi Pelayanan Administrasi melalui Whatsapp (PANDAWA) di nomor 08118165165, BPJS Kesehatan Care Center 165, Aplikasi Mobile JKN, atau melalui Kantor BPJS Kesehatan terdekat."
+    }
+   ]
+  },
+  {
+   "url": "https://www.antaranews.com/berita/5448222/mensos-umumkan-data-pbi-jk-berlaku-aktif-tiga-bulan-setelah-verifikasi",
+   "judul": "Mensos umumkan data PBI-JK berlaku aktif tiga bulan setelah verifikasi",
+   "penerbit": "ANTARA",
+   "tanggal_halaman": "2026-03-02",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "Status kepesertaan hasil verifikasi lapangan baru berlaku tiga bulan kemudian (pernyataan Maret 2026; belum tentu masih berlaku Desember 2026)",
+     "kutipan": "updating - verifikasi lapangan dilakukan setiap bulan, namun status kepesertaan yang telah diverifikasi baru diberlakukan tiga bulan kemudian"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kemkes.go.id/id/keselamatan-pasien-prioritas-rs-tak-boleh-tolak-peserta-jkn-nonaktif-sementara",
+   "judul": "Keselamatan Pasien Prioritas, RS Tak Boleh Tolak Peserta JKN Nonaktif Sementara",
+   "penerbit": "Kementerian Kesehatan RI",
+   "tanggal_halaman": "2026-02-11",
+   "status_url": "ok",
+   "fakta": [
+    {
+     "klaim": "RS dilarang menolak pasien JKN nonaktif sementara yang butuh layanan medis, paling lama 3 bulan (SE HK.02.02/D/539/2026)",
+     "kutipan": "Rumah Sakit dilarang menolak pasien yang status kepesertaan Jaminan Kesehatan Nasional (JKN) dinonaktifkan sementara oleh BPJS Kesehatan sepanjang pasien tersebut membutuhkan pelayanan kesehatan sesuai indikasi medis."
+    },
+    {
+     "klaim": "Batas waktu 3 bulan",
+     "kutipan": "Ketentuan larangan penolakan tersebut berlaku paling lama tiga bulan sejak status kepesertaan dinyatakan nonaktif sementara oleh BPJS Kesehatan."
+    }
+   ]
+  }
+ ],
+ "konflik": [
+  "Syarat desil belum terverifikasi dari sumber resmi yang terbaca. Hasil pencarian media non-resmi menyebut desil 1-5 (Infobank, via ringkasan pencarian) dan desil 1-4 (BPJS Papua Barat untuk jendela reaktivasi enam bulan, via ringkasan Antara). Antara 4 Nov 2026 hanya memuat rencana skema desil 1-4 APBN dan perluasan hingga desil 8 (belum berlaku, target 2027/2028). Penulis jangan menyebut angka desil pasti; cukup bilang kelayakan ditentukan lewat data DTSEN/pengelompokan desil oleh BPS.",
+  "Kemensos (kemensos.go.id) dan peraturan.bpk.go.id (Perpres 59/2024, Permensos 21/2019) memblokir akses (403) lewat WebFetch dan curl; ketentuan formal (Keputusan Mensos sebagai penetapan, dll.) tidak bisa dikutip dari halaman asli. Hanya muncul di cuplikan pencarian, jadi tidak dipakai.",
+  "Sumber utama adalah pemberitaan Antara (mengutip Mensos dan juru bicara BPJS Kesehatan), bukan siaran pers situs resmi. Beberapa fakta berasal dari Feb-Mar 2026 dan terkait gelombang penonaktifan 11 juta peserta; prosedur Desember 2026 bisa berubah.",
+  "Nama menu di aplikasi Cek Bansos (Usul Sanggah / Daftar Usulan / Tambah Usulan) berbeda-beda di blog/media dan tidak dikonfirmasi sumber resmi yang terbaca; hanya 'usul sanggah' yang dikutip Mensos (Antara Jul 2025).",
+  "Nominal iuran PBI yang dibayar pemerintah (Rp42 ribu per orang) hanya muncul di cuplikan media sekunder, tidak dibuka; jangan ditulis."
+ ],
+ "pelurusan": "Judul memakai kata 'gratis' dan 'daftar', tetapi PBI-JK bukan layanan yang bisa didaftari bebas di BPJS Kesehatan atau lewat Mobile JKN. Peserta PBI ditetapkan pemerintah berdasarkan data kesejahteraan (DTSEN, dikelola BPS; pembaruan oleh Kemensos). Warga yang belum tercatat hanya dapat MENGUSULKAN diri lewat RT/RW/kelurahan atau aplikasi Cek Bansos (usul sanggah), lalu menunggu verifikasi; tidak ada jaminan lolos. Iuran memang dibayar pemerintah (APBN) bagi yang ditetapkan, tetapi status bisa dinonaktifkan bila data menunjukkan tidak lagi memenuhi kriteria (SK Mensos 3/HUK/2026, 11 juta peserta dinonaktifkan/diganti per Februari 2026). Perluasan hingga desil 8 baru kajian untuk 2027-2028, bukan aturan berlaku.",
+ "kata_kunci_gambar": [
+  "aplikasi Cek Bansos di ponsel",
+  "kartu BPJS Kesehatan",
+  "petugas kelurahan melayani warga",
+  "antrean puskesmas"
+ ],
+ "catatan_untuk_penulis": "Bentuk panduan-layanan, STANDARD. Sudut: PBI-JK itu 'ditetapkan', bukan 'didaftar'; jelaskan alur usulan. Urutan: (1) apa itu PBI-JK (iuran ditanggung pemerintah, tulis hanya yang dikutip; definisi formal belum ada sumber terbaca); (2) cek dulu status lewat Mobile JKN/Care Center 165/PANDAWA 08118165165; (3) bila belum tercatat, usulkan lewat RT/RW/kelurahan atau Cek Bansos (usul sanggah, 39 pertanyaan; verifikasi BPS/DTSEN); (4) bila peserta PBI dinonaktifkan: lapor ke Dinas Sosial dengan Surat Keterangan Membutuhkan Layanan Kesehatan, Dinsos usul ke Kemensos, bila lolos BPJS aktifkan kembali; syarat miskin/rentan miskin atau penyakit kronis/darurat medis; (5) perlindungan layanan RS bagi nonaktif sementara maks 3 bulan (SE Kemenkes, Feb 2026). BELUM ADA sumber untuk: daftar berkas persyaratan usulan (jangan tulis KTP/KK/SKTM sebagai syarat resmi), angka desil pasti, lama proses, nominal iuran, nama menu pasti di Cek Bansos. Beri catatan bahwa informasi bisa berubah dan arahkan ke Dinas Sosial setempat atau Care Center 165. Hubungkan tanpa menyatakan tiga-bulan sebagai aturan permanen."
+}

@@ -1,0 +1,100 @@
+{
+  "judul": "Cara Memperbaiki Salah Nama, Tanggal Lahir, atau Data Lain di KTP, KK, dan Akta",
+  "slug": "perbaiki-data-ktp-kk-akta",
+  "status": "lanjut",
+  "alasan_status": "Tidak ada judul serupa di daftar [x] docs/judul-artikel-tata-cara.md (terdekat: ubah anggota KK, akta kelahiran baru, e-KTP hilang; sudutnya beda). Inti judul terjawab sumber instansi (Disdukcapil daerah, PN Parepare), tetapi halaman Kemendagri/Dukcapil pusat dan teks Permendagri 73/2022 dan 74/2015 TIDAK berhasil dibuka (peraturan.go.id gagal lewat proxy). Cek duplikasi terhadap artikel terbit di VPS tidak bisa dilakukan (mode offline).",
+  "kategori": "surat-pribadi",
+  "bentuk": "panduan-layanan",
+  "format": "STANDARD",
+  "length": "standard",
+  "tag_usulan": ["Administrasi Kependudukan", "Layanan Publik", "KTP-el", "Kartu Keluarga", "Akta Kelahiran", "Dukcapil"],
+  "sumber": [
+    {
+      "url": "https://disdukcapil.bantulkab.go.id/news/pembetulan-nama-di-ktp-el-yang-salah-tanpa-sidang-pengadilan-ini-syaratnya",
+      "judul": "Pembetulan Nama di KTP-el yang Salah Tanpa Sidang Pengadilan, Ini Syaratnya",
+      "penerbit": "Disdukcapil Kabupaten Bantul",
+      "tanggal_halaman": "2026-07-01",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Beda pembetulan nama (tanpa pengadilan) dan perubahan nama (wajib penetapan PN) menurut Permendagri 73/2022 Pasal 4", "kutipan": "Pasal 4 ayat (3) mengatur bahwa pencatatan perubahan nama dilaksanakan berdasarkan penetapan pengadilan negeri"},
+        {"klaim": "Pembetulan dilakukan bila ada dokumen otentik lain yang benar", "kutipan": "Pembetulan nama dilakukan apabila terdapat dokumen otentik lain, seperti akta kelahiran, ijazah, buku nikah, atau akta perkawinan"},
+        {"klaim": "Perubahan nama (semua dokumen sudah sama tetapi ingin diganti) wajib penetapan PN", "kutipan": "Perubahan nama dilakukan apabila seluruh dokumen otentik yang dimiliki sudah tertulis sama, namun penduduk berkehendak untuk mengubah nama tersebut. Dalam kondisi ini, proses wajib disertai penetapan pengadilan negeri."},
+        {"klaim": "Perbaikan dimulai dari KK, lalu cetak ulang KTP-el", "kutipan": "Perubahan data kependudukan, termasuk nama, pada dasarnya bukan dilakukan langsung pada KTP-el, melainkan pada KK terlebih dahulu."},
+        {"klaim": "Setelah KK diperbarui, KTP-el dicetak ulang sesuai KK", "kutipan": "Warga kemudian tinggal mengajukan cetak ulang KTP-el sesuai dengan data KK terbaru."},
+        {"klaim": "Elemen data yang disebut mengikuti KK", "kutipan": "elemen data seperti Nama, Tempat/Tanggal Lahir, Golongan Darah, Agama, Pekerjaan, maupun Alamat pada KK telah diperbarui dan diterbitkan"},
+        {"klaim": "Syarat pembetulan nama versi Bantul (3 berkas, tanpa SPTJM)", "kutipan": "Formulir F-1.06 , yaitu Surat Pernyataan Perubahan Elemen Data Kependudukan yang wajib diisi dan ditandatangani oleh pemohon."}
+      ]
+    },
+    {
+      "url": "https://disdukcapil.tegalkab.go.id/berita/285-perbaiki-nama-tidak-perlu-sidang-berikut-syarat-dan-ketentuannya",
+      "judul": "Perbaiki Nama Tidak Perlu Sidang, Berikut Syarat dan Ketentuannya",
+      "penerbit": "Disdukcapil Kabupaten Tegal",
+      "tanggal_halaman": "21 Februari (tahun tidak tertera di teks; kemungkinan 2025)",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Salah satu huruf bisa dibetulkan di Dukcapil tanpa sidang", "kutipan": "Jika ada kesalahan satu huruf dalam dokumen seperti KTP-el, KK, atau Akta Kelahiran, warga bisa langsung memperbaikinya di Dinas Dukcapil tanpa proses yang rumit"},
+        {"klaim": "Berkas pembetulan versi Tegal, termasuk SPTJM 2 saksi", "kutipan": "Dokumen dengan kesalahan (KTP-el, KK, atau Akta Kelahiran), Dokumen pembanding yang benar (Ijazah, Paspor, atau Akta Perkawinan), Formulir F-1.06 Surat Penyataan Perubahan Elemen Data Kependudukan, dan Surat Pernyataan Tanggung Jawab Mutlak (SPTJM) dengan 2 saksi."},
+        {"klaim": "Pembetulan tanpa biaya bila syarat terpenuhi", "kutipan": "Proses ini cepat jika syarat dipenuhi, tanpa biaya."},
+        {"klaim": "Contoh pembetulan (Sutarno/Soetarno)", "kutipan": "nama dalam KK tertulis \"Sutarno\", sementara di akta kelahiran \"Soetarno\". Karena perubahan ini tidak mengubah makna, maka tidak perlu melalui pengadilan."},
+        {"klaim": "Manfaat memperbaiki segera", "kutipan": "menghindari kendala dalam pengurusan visa, perbankan, hingga NPWP"}
+      ]
+    },
+    {
+      "url": "https://www.pn-parepare.go.id/berita/artikel-hukum/koreksi-nama-di-ktp-tidak-selalu-memerlukan-penetapan-pengadilan",
+      "judul": "Koreksi Nama di KTP Tidak (Selalu) Memerlukan Penetapan Pengadilan",
+      "penerbit": "Pengadilan Negeri Parepare",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Definisi salah tulis redaksional, termasuk contoh tanggal lahir 3 jadi 30", "kutipan": "yang dimaksud dengan “kesalahan tulis redaksional” misalnya kesalahan penulisan huruf dan/atau angka."},
+        {"klaim": "Contoh salah tanggal lahir sebagai kesalahan redaksional", "kutipan": "tanggal lahir yang benar ialah tanggal “3”, akan tetapi yang tercantum adalah tanggal “30”."},
+        {"klaim": "Alur pembetulan KTP: bawa dokumen autentik ke Disdukcapil, KTP baru terbit, KTP lama ditarik", "kutipan": "Petugas Disdukcapil menerbitkan KTP baru, sekaligus menarik KTP lama."},
+        {"klaim": "Dokumen autentik dasar pembetulan (Permendagri 74/2015 Pasal 6 huruf a)", "kutipan": "dokumen autentik yang dimaksud dapat berupa akta kelahiran atau ijazah"},
+        {"klaim": "Pembetulan KTP tidak perlu penetapan PN; PN bisa menolak permohonan semacam itu", "kutipan": "pembetulan KTP sama sekali tidak memerlukan penetapan pengadilan."},
+        {"klaim": "Perubahan nama: dasar hukum UU Adminduk Pasal 52 ayat (1), harus didahului perubahan kutipan akta kelahiran", "kutipan": "pencatatan perubahan nama dilaksanakan berdasarkan penetapan pengadilan negeri tempat pemohon."},
+        {"klaim": "Dokumen perubahan nama menurut Perpres 96/2018 Pasal 53", "kutipan": "a) salinan penetapan pengadilan negeri; b) kutipan akta pencatatan sipil; c) kartu keluarga; d) KTP-el; dan e) dokumen perjalanan bagi orang asing."},
+        {"klaim": "Langkah perubahan nama lewat PN, lapor 30 hari, catatan pinggir akta", "kutipan": "Penduduk wajib melaporkan penetapan perubahan nama kepada Disdukcapil paling lambat 30 hari sejak menerima salinan penetapan pengadilan negeri"},
+        {"klaim": "Setelah catatan pinggir, akta jadi dasar pembetulan KTP", "kutipan": "Kutipan akta kelahiran yang telah dilengkapi dengan catatan pinggir selanjutnya dapat dijadikan sebagai dokumen autentik yang menjadi dasar pembetulan nama pada KTP."},
+        {"klaim": "Tiga elemen data KTP yang butuh penetapan PN menurut Permendagri 74/2015", "kutipan": "terdapat tiga jenis perubahan elemen data yang memerlukan penetapan pengadilan, yaitu: 1) jenis kelamin; 2) status perkawinan; serta 3) tempat dan tanggal lahir."}
+      ]
+    },
+    {
+      "url": "https://disdukcapil.kuansing.go.id/id/blog/ada-salah-di-akta-kelahiran-ini-solusinya.html",
+      "judul": "Ada Salah di Akta Kelahiran? Ini Solusinya",
+      "penerbit": "Disdukcapil Kabupaten Kuantan Singingi",
+      "tanggal_halaman": "2025-07-22",
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Salah tulis administratif pada akta (termasuk tanggal lahir) berbeda dari perubahan status hukum", "kutipan": "Kesalahan penulisan elemen data administratif (seperti kesalahan ketik nama, tempat lahir, tanggal lahir, nama orang tua, dll) tanpa mengubah substansi status hukum."},
+        {"klaim": "Perubahan status hukum butuh penetapan pengadilan dulu", "kutipan": "maka perbaikannya harus melalui penetapan pengadilan terlebih dahulu."},
+        {"klaim": "Dokumen perbaikan akta (versi Kuansing)", "kutipan": "Akta kelahiran asli yang salah. Fotokopi Kartu Keluarga. Fotokopi KTP pemohon. Bukti pendukung yang menunjukkan data yang benar (misalnya ijazah, akta nikah orang tua, KTP/KK yang konsisten). Surat permohonan perbaikan data."},
+        {"klaim": "Formulir F1.05 dan hasil berupa kutipan akta baru dengan catatan pinggir", "kutipan": "Pemohon akan menerima kutipan akta kelahiran baru dengan catatan perbaikan di bagian pinggir."},
+        {"klaim": "Diajukan ke Dukcapil tempat akta diterbitkan", "kutipan": "mengajukan permohonan perbaikan kepada Dinas Dukcapil tempat akta diterbitkan."},
+        {"klaim": "Gratis", "kutipan": "Perbaikan tidak dikenakan biaya (gratis), sesuai dengan ketentuan Pasal 79A UU Adminduk"}
+      ]
+    },
+    {
+      "url": "https://disdukcapil.purworejokab.go.id/halaman/detail/faq",
+      "judul": "FAQ Disdukcapil Purworejo",
+      "penerbit": "Disdukcapil Kabupaten Purworejo",
+      "tanggal_halaman": null,
+      "status_url": "ok",
+      "fakta": [
+        {"klaim": "Perubahan tanggal/bulan/tahun lahir dianggap bukan salah redaksional, perlu putusan PN (versi Purworejo)", "kutipan": "perubahan tanggal, bulan dan tahun lahir tidak bisa dikatagorikan sebagai kesalahan redaksional jadi harus berdasarkan putusan pengadilan negeri."},
+        {"klaim": "Akta kelahiran jadi acuan: nama di KK, KTP, ijazah menyesuaikan akta", "kutipan": "Perubahan nama di KK, KTP dan ijazah yang harus menyesuaikan akta kelahirannya."},
+        {"klaim": "Langkah perubahan data KTP-el menurut Permendagri 74/2015", "kutipan": "Datang ke dinas kependudukan dan Capil Kabupaten; Mengisi Formulir Perubahan biodata (F1.06), Melampirkan Data Dukung Akte Kelahiran dan atau ijazah, Surat nikah."},
+        {"klaim": "Bila NIK di akta dan KK berbeda", "kutipan": "Dalam hal NIK di Akta kelahiran dan KK berbeda maka Nik yang digunakan adalah NIK dalam Akta kelahiran."}
+      ]
+    }
+  ],
+  "konflik": [
+    "TANGGAL LAHIR: tidak ada satu aturan yang diterima sama oleh semua sumber. PN Parepare memberi contoh salah ketik tanggal lahir (3 jadi 30) sebagai kesalahan redaksional yang cukup dibetulkan di Dukcapil, dan Kuansing memasukkan tanggal lahir ke salah tulis administratif akta; tetapi PN Parepare juga menyebut Permendagri 74/2015 mewajibkan penetapan pengadilan untuk perubahan tempat dan tanggal lahir, dan Purworejo menyatakan perubahan tanggal/bulan/tahun lahir wajib putusan PN. Hasil pencarian juga menunjukkan surat edaran Disdukcapil Serang (2025) mewajibkan putusan pengadilan (tidak dibuka penuh, jangan dikutip). Penulis harus menyajikan ini sebagai 'bergantung jenis kesalahan dan kebijakan Dukcapil setempat; konfirmasi ke Disdukcapil', tanpa memastikan satu jalur.",
+    "SYARAT PEMBETULAN NAMA berbeda antardaerah: Tegal menyebut F-1.06 + SPTJM dengan 2 saksi + dokumen pembanding; Bantul hanya menyebut dokumen salah + dokumen benar + F-1.06 (tanpa SPTJM); Kuansing untuk akta memakai F1.05. Jangan menyatakan SPTJM selalu wajib.",
+    "Halaman Tegal menyebut 'Pasal 70 dan 71 UU No. 23 Tahun 2006' sebagai dasar pembetulan salah tulis; tidak diverifikasi pada teks UU, jangan dipakai sebagai nomor pasal. Tanggal halaman Tegal tidak jelas tahunnya.",
+    "Status berlaku Permendagri 74/2015 dan 73/2022 pada 2026-12 tidak diverifikasi dari teks resmi (peraturan.go.id tidak terbuka); rujukan hanya dari kutipan PN Parepare dan Dukcapil Bantul.",
+    "Waktu proses dan masa berlaku/biaya KTP-el/KK: tidak ada angka waktu proses dari sumber; biaya gratis hanya didukung Kuansing (Pasal 79A, untuk akta) dan Tegal (pembetulan nama)."
+  ],
+  "pelurusan": null,
+  "kata_kunci_gambar": ["loket pelayanan dukcapil", "kartu keluarga dan KTP", "berkas dokumen kependudukan", "akta kelahiran"],
+  "catatan_untuk_penulis": "Sudut: bedakan tiga jalur. (1) Pembetulan salah tulis (huruf/angka) berdasar dokumen otentik yang benar (akta kelahiran, ijazah, buku nikah/akta perkawinan, paspor): urus di Disdukcapil kabupaten/kota, tanpa pengadilan. (2) Perubahan nama (semua dokumen sudah sama tetapi ingin ganti): penetapan PN tempat tinggal, lapor ke Disdukcapil paling lambat 30 hari sejak salinan penetapan, akta diberi catatan pinggir, lalu KK/KTP-el menyesuaikan. (3) Tanggal lahir/jenis kelamin/status perkawinan: lihat konflik; arahkan cek dulu ke Disdukcapil setempat. Urutan praktis: samakan dulu dokumen rujukan (akta kelahiran sebagai acuan menurut Purworejo), perbaiki KK dulu lalu cetak ulang KTP-el (Bantul), akta diurus di Dukcapil tempat akta diterbitkan (Kuansing). Belum ditemukan sumber untuk: lama proses, rincian biaya penetapan PN, syarat resmi permohonan ke PN, cara online/IKD untuk perbaikan, syarat nama minimal 2 kata (ada berita detik, tidak dibuka). Jangan menulis nomor pasal selain yang dikutip di atas. Sebut bahwa syarat persis dapat berbeda antardaerah. Cek tautan internal ke artikel e-KTP hilang/rusak, ubah anggota KK, akta kelahiran (ada di daftar [x]); slug belum diverifikasi."
+}

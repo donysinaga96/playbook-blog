@@ -1,0 +1,31 @@
+Penulis: penulis-artikel (ditulis hanya dari riset.json, tanpa akses web).
+
+Sumber yang dipakai:
+- Syarat Pengurusan SKTM di Kalurahan - Kalurahan Patalan, Bantul (patalan.bantulkab.go.id) - sumber block facts.
+- Surat Keterangan Tidak Mampu (SKTM) - Kelurahan Dukuh, Salatiga (dukuh.salatiga.go.id).
+- Penerbitan SKTM - Dinsospmd Kuansing (disospemdes.kuansing.go.id).
+- Panduan dan FAQ KIP Kuliah - Kemdiktisaintek (kip-kuliah.kemdiktisaintek.go.id/panduan).
+- Medcom.id, 26 Agustus 2026 - format SKTM KIP Kuliah 2026 (legalisasi minimal desa/kelurahan, rekening listrik, foto rumah).
+- ANTARA News, 29 Oktober 2025 - contoh kebijakan Banten (BPJS-PBI APBD, desil 1-7, kutipan gubernur).
+
+Sudut: panduan umum, bukan aturan nasional. Semua syarat spesifik diberi atribusi daerah (Bantul, Salatiga, Kuansing). Tidak ada pelurusan judul.
+
+Baris facts yang dihilangkan: Biaya, Lama, Tenggat. Tidak ada sumber umum/nasional; Rp0 dan 8 hari kerja hanya berlaku untuk SKTM Dinsospmd Kuansing sehingga ditaruh di isi artikel dengan atribusi, bukan di facts. Semua baris facts diambil dari halaman Patalan.
+
+Sengaja tidak ditulis (tidak ada sumber atau belum terverifikasi): biaya resmi nasional, masa berlaku SKTM, SKTM untuk PIP/KIP sekolah, syarat BPJS Kesehatan, jalur usul PBI/DTSEN lewat RT/RW-musdes-Cek Bansos, klaim "SKTM bukan pengganti DTSEN", batas Rp4.000.000/Rp750.000 KIP Kuliah, jadwal pendaftaran KIP Kuliah 2026 (kemungkinan sudah lewat), sikap Kutai Timur (sumber JPNN 2017, usang). Tidak ada klaim bahwa SKTM menentukan bansos nasional.
+
+Klaim yang perlu perhatian pemeriksa fakta:
+- Kutipan Antara pertama di riset adalah parafrase; di artikel dipakai sebagai klaim umum tanpa tanda petik ("menjamin pembiayaan BPJS-PBI, termasuk bagi warga yang memakai SKTM"). Mohon cek ulang ke halaman Antara.
+- Quote block gubernur Banten diambil kata per kata dari riset; nama gubernur tidak ada di riset sehingga cite hanya "Gubernur Banten, dikutip ANTARA News". Mohon cek kata per kata.
+- Halaman panduan KIP Kuliah bercampur versi (DTSEN desil 4 vs kalimat lama P3KE/DTKS); artikel memakai desil 4 dan menyarankan pembaca mengecek pedoman tahun berjalan.
+
+Tag: SKTM, Layanan Publik, Kelurahan, KIP Kuliah, DTSEN. Mode offline: daftar tag produksi tidak tersedia, ejaan tag BELUM diverifikasi ke produksi; samakan dengan tag yang ada (mis. bila sudah ada "Bantuan Sosial" atau "Administrasi Kependudukan") sebelum insert.
+
+Saran kurasi: cocok untuk Urusan populer (topik dicari warga). Artikel terkait: daftar-pbi-jk-bpjs-gratis, perbaiki-data-ktp-kk-akta (satu run), dan artikel KIP Kuliah bila ada.
+
+Perbaikan setelah periksa fakta (2026-12-11):
+- Temuan berat (paragraf kesehatan, block 17 di payload): ditambah batasan dari ANTARA bahwa, menurut Kepala Dinas Kesehatan Banten Ati Pramudji Hastuti, pembiayaan BPJS-PBI lewat APBD untuk warga desil 1-7 berlaku bagi layanan di empat rumah sakit milik Pemprov Banten; ditambah kalimat bahwa berita tidak menyebut jaminan ini berlaku di puskesmas, RS kabupaten/kota, atau RS swasta.
+- Kalimat "Penerimaan SKTM ... bergantung pada kebijakan daerah" dilunakkan menjadi "Apakah SKTM diterima untuk layanan kesehatan bisa berbeda di tiap daerah. Contohnya Banten: ...".
+- Quote gubernur: cite menjadi "Gubernur Banten Andra Soni, dikutip ANTARA News (29 Oktober 2025)", ditambah titik di akhir kutipan.
+- Paragraf bansos: "syarat umum" diganti "Kalurahan Patalan menyebut SKTM seringkali menjadi syarat untuk pengajuan bantuan sosial".
+- Catatan: nama Andra Soni, Ati Pramudji Hastuti, dan batasan empat RS tidak ada di riset.json; diambil dari temuan periksa.json yang membuka halaman ANTARA. Bagian lain tidak diubah.

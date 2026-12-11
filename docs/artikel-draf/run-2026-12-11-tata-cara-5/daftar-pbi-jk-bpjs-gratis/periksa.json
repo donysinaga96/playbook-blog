@@ -1,0 +1,57 @@
+{
+  "lulus": true,
+  "putaran": 2,
+  "temuan": [
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.5",
+      "klaim": "Kepala Humas BPJS Kesehatan, Rizzky Anugerah, kepada ANTARA pada Februari 2026 menjelaskan ...",
+      "masalah": "Jabatan (Kepala Humas) dan tanggal (Februari 2026; kutipan bertanggal Rabu 4/2/2026) cocok dengan sumber. Namun 'kepada ANTARA' menyiratkan wawancara, padahal sumber (ANTARA Babel, 4 Feb 2026) berstatus siaran PR Wire (kolom Pewarta: PR Wire). Hal yang sama berlaku pada blok 11 ('yang dikutip ANTARA'), yang sudah benar.",
+      "saran": "Ganti 'kepada ANTARA' menjadi 'dalam siaran yang dimuat ANTARA' atau 'seperti dimuat ANTARA' (sumber: https://babel.antaranews.com/berita/543490/ramai-peserta-pbi-dinonaktifkan-ini-tanggapan-bpjs-kesehatan)."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.19",
+      "klaim": "Ketentuan ini disampaikan untuk pemutakhiran tersebut, bukan jadwal baku usulan baru, dan bisa saja berubah.",
+      "masalah": "Konteks 11 juta peserta nonaktif dan masa transisi reaktivasi sudah benar dan ditempatkan di bagian nonaktif (sumber ANTARA 2 Mar 2026). Frasa 'bukan jadwal baku usulan baru' adalah penegasan negatif yang tidak tertulis di sumber; sumber hanya diam soal usulan baru.",
+      "saran": "Ganti dengan 'Sumber tidak menyebut apakah ketentuan ini juga berlaku bagi usulan baru, dan bisa saja berubah.' (sumber: https://www.antaranews.com/berita/5448222/mensos-umumkan-data-pbi-jk-berlaku-aktif-tiga-bulan-setelah-verifikasi)"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.18 dan body.blocks.20",
+      "klaim": "'Menurut Menteri Sosial ... berkas usul sanggah lewat Cek Bansos diverifikasi oleh BPS' dan 'Menurut Menteri Sosial, setelah verifikasi berkas oleh BPS dan peserta dinyatakan layak, status PBI ... akan diaktifkan kembali.'",
+      "masalah": "Isi cocok dengan ANTARA 16 Jul 2025, tetapi dua kalimat itu (verifikasi oleh BPS; reaktivasi setelah dinyatakan layak) adalah narasi wartawan, bukan kutipan langsung Mensos. Mensos hanya dikutip soal Cek Bansos, 39 pertanyaan, dan kriteria BPS. Atribusi 'Menurut Menteri Sosial' sedikit melebar, meski seluruh berita berpusat pada pernyataan Mensos di RDP Komisi IX.",
+      "saran": "Ubah menjadi 'Dalam pemberitaan ANTARA Juli 2025 ...' untuk dua kalimat itu."
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.21",
+      "klaim": "Kriteria yang disebut BPJS Kesehatan saat itu ada tiga. Pertama ... Kedua ... Ketiga ...",
+      "masalah": "Ketiga kriteria cocok kata demi kata dengan sumber (daftar PBI JK nonaktif Januari 2026; miskin dan rentan miskin berdasarkan verifikasi lapangan; penyakit kronis atau darurat medis mengancam jiwa). Namun sumber hanya menulis 'memenuhi beberapa kriteria' dan tidak menjelaskan apakah semuanya harus dipenuhi sekaligus. Daftar 'Pertama, Kedua, Ketiga' bisa dibaca sebagai syarat kumulatif.",
+      "saran": "Tambahkan 'Sumber tidak menjelaskan apakah semua kriteria harus dipenuhi sekaligus; tanyakan ke Dinas Sosial.'"
+    },
+    {
+      "berat": "ringan",
+      "lokasi": "body.blocks.28",
+      "klaim": "Sebagian informasi di artikel ini berasal dari pernyataan Februari sampai Maret 2026, jadi prosedurnya bisa berubah.",
+      "masalah": "Artikel juga memakai pernyataan Juli 2025 (Cek Bansos, 39 pertanyaan, verifikasi BPS) dan November 2026. Rentang 'Februari sampai Maret 2026' tidak mencakup sumber Juli 2025 yang sudah berusia 17 bulan.",
+      "saran": "Tulis 'dari pernyataan antara Juli 2025 dan November 2026'."
+    }
+  ],
+  "pemeriksaan_fokus": {
+    "tiga_bulan_dan_11_juta": "Lolos. Kini hanya ada di bagian 'Bila status PBI-JK dinonaktifkan' (blok 19), dengan konteks 'pemutakhiran data sekitar 11 juta peserta PBI-JKN yang dinonaktifkan', Maret 2026, masa transisi reaktivasi. Cocok dengan ANTARA 2 Mar 2026. Tidak lagi di bagian usulan baru atau verifikasi. 'Tiga bulan' lain (blok 25) adalah batas larangan RS menolak pasien, cocok dengan Kemenkes 11 Feb 2026 dan tidak tercampur.",
+    "tiga_kriteria_reaktivasi": "Lolos. Cocok dengan ANTARA/BPJS Kesehatan 4 Feb 2026, dibatasi ke penonaktifan Januari 2026, dan pembaca diarahkan bertanya bila dinonaktifkan di waktu lain. Facts block juga memuat 'bila memenuhi kriteria'. Catatan ringan: kumulatif atau alternatif tidak dijelaskan.",
+    "pelaku_verifikasi_per_sumber": "Lolos. BPS (ANTARA Jul 2025, Cek Bansos), tim BPS bersama Pendamping PKH Kemensos (ANTARA Mar 2026, 11 juta peserta), Kementerian Sosial (BPJS Kesehatan Feb 2026, jalur Dinas Sosial). Semua cocok dan perbedaannya dinyatakan terang. Catatan ringan: atribusi 'Menurut Menteri Sosial' pada narasi wartawan.",
+    "rizzky_anugerah": "Lolos pada jabatan dan tanggal: Kepala Humas BPJS Kesehatan, Rabu 4 Februari 2026. 'Juru bicara' dan 'bulan sebelumnya' sudah diganti (kini 'jumlah pada Januari 2026', konsisten dengan SK 3/HUK/2026 per 1 Feb 2026). Catatan ringan: 'kepada ANTARA' padahal siaran PR Wire.",
+    "kalimat_yang_dihapus": "Lolos. Pencarian teks pada payload.json tidak menemukan sisa 'sehingga kelayakan', 'hanya bisa', 'Juru bicara', 'bulan sebelumnya', 'langsung ke kantor kelurahan', atau 'jalur resmi'. Satu-satunya 'sehingga' (blok 5) adalah kalimat sebab-akibat yang memang ada di sumber (peserta nonaktif digantikan, jumlah total sama)."
+  },
+  "pemeriksaan_lain": "Angka 96,8 juta (ANTARA 4 Nov 2026), 39 pertanyaan, nomor PANDAWA 08118165165, Care Center 165, Mobile JKN, dua skema pembiayaan 2027/2028, larangan RS menolak pasien, batas tiga bulan Kemenkes, nama Cek Bansos, DTSEN, BPS, desil 1-10, semuanya cocok dengan sumber. Isi facts block cocok dengan sumber ANTARA Babel yang dicantumkan. Pelurusan judul ada di paragraf pembuka ('bukan layanan yang bisa didaftari bebas'), penutup wajib ada, JSON valid.",
+  "sumber_dibuka": [
+    { "url": "https://babel.antaranews.com/berita/543490/ramai-peserta-pbi-dinonaktifkan-ini-tanggapan-bpjs-kesehatan", "hasil": "ok" },
+    { "url": "https://megapolitan.antaranews.com/berita/559891/mensos-pemerintah-kaji-perluasan-bpjs-gratis-hingga-desil-delapan", "hasil": "ok" },
+    { "url": "https://www.antaranews.com/berita/4969133/masyarakat-yang-dicoret-dari-pbi-jkn-bisa-reaktivasi-lewat-cek-bansos", "hasil": "ok (redirect ke m.antaranews.com, isi cocok)" },
+    { "url": "https://www.antaranews.com/berita/5448222/mensos-umumkan-data-pbi-jk-berlaku-aktif-tiga-bulan-setelah-verifikasi", "hasil": "ok (redirect ke m.antaranews.com, isi cocok)" },
+    { "url": "https://www.kemkes.go.id/id/keselamatan-pasien-prioritas-rs-tak-boleh-tolak-peserta-jkn-nonaktif-sementara", "hasil": "ok" }
+  ],
+  "ringkasan": "Putaran 2: temuan berat putaran 1 (tiga bulan di bagian usulan baru tanpa konteks) sudah diperbaiki, dan tiga kriteria reaktivasi, pelaku verifikasi per sumber, jabatan serta tanggal Rizzky Anugerah semuanya cocok dengan sumber. Kalimat yang dihapus tidak tersisa. Tinggal lima temuan ringan, antara lain 'kepada ANTARA' padahal siaran PR Wire, dan penegasan 'bukan jadwal baku usulan baru' yang tidak ada di sumber."
+}
