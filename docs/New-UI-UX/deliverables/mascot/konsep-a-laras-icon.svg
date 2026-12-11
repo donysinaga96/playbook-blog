@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64">
+  <title>Konsep A — Bu Laras (ikon web 16–512 px)</title>
+  <desc>Ubin biru tua, cakram kuning, kepala bob gelap dengan uban perak, tusuk berujung bintang-ketupat menembus tepi cakram. Semua isi penting di dalam lingkaran r=28 (aman crop lingkaran medsos).</desc>
+  <defs>
+    <clipPath id="a-ikon-cakram"><circle cx="32" cy="32" r="28"/></clipPath>
+    <g id="a-ikon-lambang">
+      <path d="M0 -10 Q2.4 -2.4 10 0 Q2.4 2.4 0 10 Q-2.4 2.4 -10 0 Q-2.4 -2.4 0 -10 Z" fill="#ffc93c" stroke="#1a1d2b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M0 -3.2 L3.2 0 L0 3.2 L-3.2 0 Z" fill="#0e2f56"/>
+    </g>
+  </defs>
+
+  <rect id="ubin" width="64" height="64" rx="14" fill="#0e2f56"/>
+  <circle id="cakram" cx="32" cy="32" r="28" fill="#ffc93c"/>
+
+  <g clip-path="url(#a-ikon-cakram)" stroke="#1a1d2b" stroke-width="1.4" stroke-linejoin="round">
+    <path id="rambut-belakang" d="M13 33 C12 17 21 9 32 9 C44 9 53 17 51.5 33 L52.5 46 Q47.5 49 43 46.5 L42 41 L22 41 L21.5 45 Q16 48 12 45 Z" fill="#1f2538"/>
+    <path id="badan" d="M4 64 C4 55 13 50.5 24 49.5 L32 51.5 L40 49.5 C51 50.5 60 55 60 64 Z" fill="#0e2f56"/>
+    <path id="leher" d="M28.5 44 L35.5 44 L35.6 50 L28.4 50 Z" fill="#edbb92"/>
+    <path id="kerah" d="M26.2 48 L37.8 48 L38.4 52.5 Q32 54.6 25.6 52.5 Z" fill="#163f70"/>
+    <path d="M27 49.5 L37 49.5" fill="none" stroke="#ffc93c" stroke-width="1.3" stroke-linecap="round"/>
+    <path id="wajah" d="M19 32 C19 22 24.5 16.5 32 16.5 C39.5 16.5 45 22 45 32 C45 41.5 39.5 48 32 48.5 C24.5 48 19 41.5 19 32 Z" fill="#edbb92"/>
+    <g id="pipi" stroke="none" fill="#ee8b7c" opacity="0.55">
+      <ellipse cx="23.8" cy="39" rx="2.4" ry="1.3"/>
+      <ellipse cx="40.2" cy="39" rx="2.4" ry="1.3"/>
+    </g>
+    <g id="mata" stroke="none">
+      <ellipse cx="27" cy="34" rx="2.3" ry="3" fill="#1d130e"/>
+      <ellipse cx="37" cy="34" rx="2.3" ry="3" fill="#1d130e"/>
+      <circle cx="27.8" cy="32.8" r="0.85" fill="#ffffff"/>
+      <circle cx="37.8" cy="32.8" r="0.85" fill="#ffffff"/>
+    </g>
+    <g id="alis" fill="none" stroke="#1f2538" stroke-width="1.6" stroke-linecap="round">
+      <path d="M24 29.4 Q27 27.8 30.2 28.8"/>
+      <path d="M33.8 28.8 Q37 27.8 40 29.4"/>
+    </g>
+    <path id="mulut" d="M29.4 41.4 Q32.2 43.4 35 41" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+    <path id="rambut-depan" d="M16.5 33.5 C15 18 23 10.5 32.5 10.5 C42.5 10.5 50 18 50 33 C48.5 27 45.5 24 42 23 Q42.6 25 41.8 27 Q38.5 23 33.5 22.5 Q29 22 26.5 20 Q21 23 19.5 30 Z" fill="#1f2538"/>
+    <path id="uban" d="M23.5 13.6 Q37 11.4 45.2 20 Q37 17 24.4 17.6 Z" fill="#d3d9e4" stroke="none"/>
+  </g>
+
+  <g id="tusuk" fill="none" stroke-linecap="round">
+    <path d="M40 21.5 L46 15.5" stroke="#1a1d2b" stroke-width="3.6"/>
+    <path d="M40 21.5 L46 15.5" stroke="#0e2f56" stroke-width="2"/>
+  </g>
+  <use id="lambang" xlink:href="#a-ikon-lambang" transform="translate(46 15) scale(0.8)"/>
+</svg>

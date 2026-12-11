@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">
+  <title>Konsep A — Bu Laras, Pemimpin Redaksi (kepala dan bahu)</title>
+  <desc>Maskot orisinal BeritaKonoha. Bob asimetris hitam-tinta dengan sejumput uban perak, tusuk pena berujung lambang bintang-ketupat, jas kerah tegak biru tua berlis kuning, bros lambang. Rig: grup alis, mata, mulut terpisah (state idle).</desc>
+  <defs>
+    <g id="lambang">
+      <path d="M0 -10 Q2.4 -2.4 10 0 Q2.4 2.4 0 10 Q-2.4 2.4 -10 0 Q-2.4 -2.4 0 -10 Z" fill="#ffc93c" stroke="#1a1d2b" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M0 -3 L3 0 L0 3 L-3 0 Z" fill="#0e2f56"/>
+    </g>
+  </defs>
+
+  <g id="latar">
+    <rect width="512" height="512" rx="56" fill="#f5f0e6"/>
+    <circle cx="256" cy="236" r="200" fill="#e3ebf4"/>
+  </g>
+
+  <g id="rambut-belakang">
+    <path d="M140 214 C134 128 190 80 258 80 C332 80 386 128 380 214 L386 330 Q360 348 330 334 L326 300 L188 300 L184 312 Q156 326 134 310 Z" fill="#1f2538" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M369 236 L373 316" fill="none" stroke="#34405c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M145 240 L144 294" fill="none" stroke="#34405c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g id="leher">
+    <path d="M230 316 L282 316 L284 372 L228 372 Z" fill="#edbb92" stroke="#1a1d2b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M231 326 Q256 344 281 326 L282 344 Q256 358 230 344 Z" fill="#d79a74"/>
+  </g>
+
+  <g id="badan">
+    <path d="M92 512 C92 436 128 394 196 378 L256 392 L316 378 C384 394 420 436 420 512 Z" fill="#0e2f56"/>
+    <path d="M353 391 C396 410 420 448 420 512 L384 512 C384 466 374 428 344 402 Z" fill="#0a2240"/>
+    <path d="M118 476 C122 438 148 408 190 392" fill="none" stroke="#2a5c94" stroke-width="8" stroke-linecap="round"/>
+    <path d="M92 512 C92 436 128 394 196 378 L256 392 L316 378 C384 394 420 436 420 512" fill="none" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M292 398 C282 440 264 478 240 512" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="283" cy="429" r="6" fill="#ffc93c" stroke="#1a1d2b" stroke-width="3"/>
+    <circle cx="271" cy="458" r="6" fill="#ffc93c" stroke="#1a1d2b" stroke-width="3"/>
+    <circle cx="257" cy="486" r="6" fill="#ffc93c" stroke="#1a1d2b" stroke-width="3"/>
+    <path d="M212 352 L300 352 L304 392 Q256 408 208 392 Z" fill="#163f70" stroke="#1a1d2b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M216 361 L296 361" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+    <use xlink:href="#lambang" transform="translate(176 444) scale(2.1)"/>
+  </g>
+
+  <g id="kepala">
+    <path id="wajah" d="M150 214 C150 150 196 112 256 112 C316 112 362 150 362 214 C362 282 318 334 256 336 C194 334 150 282 150 214 Z" fill="#edbb92" stroke="#1a1d2b" stroke-width="6"/>
+    <g id="pipi">
+      <ellipse cx="192" cy="274" rx="17" ry="9" fill="#ee8b7c" opacity="0.5"/>
+      <ellipse cx="320" cy="274" rx="17" ry="9" fill="#ee8b7c" opacity="0.5"/>
+    </g>
+    <path id="hidung" d="M252 262 Q258 270 264 264" fill="none" stroke="#b9775a" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <g id="mata" class="mata" data-state="idle">
+    <ellipse cx="212" cy="238" rx="13" ry="17" fill="#2a1a12"/>
+    <circle cx="217" cy="231" r="5" fill="#ffffff"/>
+    <circle cx="208" cy="246" r="2" fill="#ffffff" opacity="0.8"/>
+    <ellipse cx="300" cy="238" rx="13" ry="17" fill="#2a1a12"/>
+    <circle cx="305" cy="231" r="5" fill="#ffffff"/>
+    <circle cx="296" cy="246" r="2" fill="#ffffff" opacity="0.8"/>
+    <path d="M192 228 Q211 214 231 224 M192 228 L185 223 M281 224 Q301 214 320 228 M320 228 L327 223" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="alis" class="alis" data-state="idle">
+    <path d="M188 198 Q210 186 234 192 M278 192 Q302 186 324 198" fill="none" stroke="#1f2538" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g id="mulut" class="mulut" data-state="idle">
+    <path d="M238 292 Q258 304 278 288" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g id="tusuk">
+    <path d="M330 146 L406 70" stroke="#1a1d2b" stroke-width="16" stroke-linecap="round"/>
+    <path d="M330 146 L406 70" stroke="#0e2f56" stroke-width="9" stroke-linecap="round"/>
+    <path d="M346 126 L394 78" stroke="#3d6aa3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="rambut-depan">
+    <path d="M146 224 C140 146 188 90 254 86 C326 84 380 132 378 222 C370 190 354 170 326 162 Q332 172 328 184 Q304 160 262 154 Q228 150 206 140 Q172 158 160 204 Z" fill="#1f2538" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+    <path id="uban" d="M218 106 Q294 98 348 152 Q298 122 220 118 Z" fill="#d3d9e4"/>
+    <path d="M196 112 Q236 124 258 150 M298 148 Q332 154 350 178" fill="none" stroke="#141a28" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="aksesori">
+    <use xlink:href="#lambang" transform="translate(406 70) scale(3)"/>
+  </g>
+</svg>

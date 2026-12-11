@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1048 1144" width="1048" height="1144">
+  <title>Konsep A — Bu Laras: lembar 4 ekspresi kunci (bukti rig)</title>
+  <desc>Keempat panel memakai satu lapisan dasar yang sama (use #a-dasar). Yang berganti hanya grup .alis, .mata, .mulut, dan .efek. Pola ini yang dipakai komponen maskot: satu SVG, state ditukar lewat kelas/atribut.</desc>
+  <defs>
+    <g id="a-lambang">
+      <path d="M0 -10 Q2.4 -2.4 10 0 Q2.4 2.4 0 10 Q-2.4 2.4 -10 0 Q-2.4 -2.4 0 -10 Z" fill="#ffc93c" stroke="#1a1d2b" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M0 -3 L3 0 L0 3 L-3 0 Z" fill="#0e2f56"/>
+    </g>
+
+    <g id="a-dasar">
+      <g class="latar">
+        <rect width="512" height="512" rx="56" fill="#f5f0e6"/>
+        <circle cx="256" cy="236" r="200" fill="#e3ebf4"/>
+      </g>
+      <g class="rambut-belakang">
+        <path d="M140 214 C134 128 190 80 258 80 C332 80 386 128 380 214 L386 330 Q360 348 330 334 L326 300 L188 300 L184 312 Q156 326 134 310 Z" fill="#1f2538" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M369 236 L373 316" fill="none" stroke="#34405c" stroke-width="8" stroke-linecap="round"/>
+        <path d="M145 240 L144 294" fill="none" stroke="#34405c" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="leher">
+        <path d="M230 316 L282 316 L284 372 L228 372 Z" fill="#edbb92" stroke="#1a1d2b" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M231 326 Q256 344 281 326 L282 344 Q256 358 230 344 Z" fill="#d79a74"/>
+      </g>
+      <g class="badan">
+        <path d="M92 512 C92 436 128 394 196 378 L256 392 L316 378 C384 394 420 436 420 512 Z" fill="#0e2f56"/>
+        <path d="M353 391 C396 410 420 448 420 512 L384 512 C384 466 374 428 344 402 Z" fill="#0a2240"/>
+        <path d="M118 476 C122 438 148 408 190 392" fill="none" stroke="#2a5c94" stroke-width="8" stroke-linecap="round"/>
+        <path d="M92 512 C92 436 128 394 196 378 L256 392 L316 378 C384 394 420 436 420 512" fill="none" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M292 398 C282 440 264 478 240 512" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="283" cy="429" r="6" fill="#ffc93c" stroke="#1a1d2b" stroke-width="3"/>
+        <circle cx="271" cy="458" r="6" fill="#ffc93c" stroke="#1a1d2b" stroke-width="3"/>
+        <circle cx="257" cy="486" r="6" fill="#ffc93c" stroke="#1a1d2b" stroke-width="3"/>
+        <path d="M212 352 L300 352 L304 392 Q256 408 208 392 Z" fill="#163f70" stroke="#1a1d2b" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M216 361 L296 361" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+        <use xlink:href="#a-lambang" transform="translate(176 444) scale(2.1)"/>
+      </g>
+      <g class="kepala">
+        <path d="M150 214 C150 150 196 112 256 112 C316 112 362 150 362 214 C362 282 318 334 256 336 C194 334 150 282 150 214 Z" fill="#edbb92" stroke="#1a1d2b" stroke-width="6"/>
+        <ellipse cx="192" cy="274" rx="17" ry="9" fill="#ee8b7c" opacity="0.5"/>
+        <ellipse cx="320" cy="274" rx="17" ry="9" fill="#ee8b7c" opacity="0.5"/>
+        <path d="M252 262 Q258 270 264 264" fill="none" stroke="#b9775a" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <g class="tusuk">
+        <path d="M330 146 L406 70" stroke="#1a1d2b" stroke-width="16" stroke-linecap="round"/>
+        <path d="M330 146 L406 70" stroke="#0e2f56" stroke-width="9" stroke-linecap="round"/>
+        <path d="M346 126 L394 78" stroke="#3d6aa3" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="rambut-depan">
+        <path d="M146 224 C140 146 188 90 254 86 C326 84 380 132 378 222 C370 190 354 170 326 162 Q332 172 328 184 Q304 160 262 154 Q228 150 206 140 Q172 158 160 204 Z" fill="#1f2538" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M218 106 Q294 98 348 152 Q298 122 220 118 Z" fill="#d3d9e4"/>
+        <path d="M196 112 Q236 124 258 150 M298 148 Q332 154 350 178" fill="none" stroke="#141a28" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="aksesori">
+        <use xlink:href="#a-lambang" transform="translate(406 70) scale(3)"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1048" height="1144" fill="#ffffff"/>
+
+  <!-- IDLE -->
+  <g id="a-state-idle" data-state="idle">
+    <use xlink:href="#a-dasar"/>
+    <g id="a-idle-mata" class="mata">
+      <ellipse cx="212" cy="238" rx="13" ry="17" fill="#2a1a12"/>
+      <circle cx="217" cy="231" r="5" fill="#ffffff"/>
+      <circle cx="208" cy="246" r="2" fill="#ffffff" opacity="0.8"/>
+      <ellipse cx="300" cy="238" rx="13" ry="17" fill="#2a1a12"/>
+      <circle cx="305" cy="231" r="5" fill="#ffffff"/>
+      <circle cx="296" cy="246" r="2" fill="#ffffff" opacity="0.8"/>
+      <path d="M192 228 Q211 214 231 224 M192 228 L185 223 M281 224 Q301 214 320 228 M320 228 L327 223" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="a-idle-alis" class="alis">
+      <path d="M188 198 Q210 186 234 192 M278 192 Q302 186 324 198" fill="none" stroke="#1f2538" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="a-idle-mulut" class="mulut">
+      <path d="M238 292 Q258 304 278 288" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="a-idle-efek" class="efek"/>
+    <text x="16" y="548" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0e2f56">idle — tenang, yakin</text>
+  </g>
+
+  <!-- SERIOUS -->
+  <g id="a-state-serious" data-state="serious" transform="translate(536 0)">
+    <use xlink:href="#a-dasar"/>
+    <g id="a-serious-mata" class="mata">
+      <ellipse cx="212" cy="240" rx="13" ry="15" fill="#2a1a12"/>
+      <circle cx="216" cy="234" r="4" fill="#ffffff"/>
+      <ellipse cx="300" cy="240" rx="13" ry="15" fill="#2a1a12"/>
+      <circle cx="304" cy="234" r="4" fill="#ffffff"/>
+      <path d="M188 232 Q212 226 236 228 L236 212 L188 212 Z M276 228 Q300 226 324 232 L324 212 L276 212 Z" fill="#edbb92"/>
+      <path d="M190 232 Q212 226 234 228 M190 232 L184 229 M278 228 Q300 226 322 232 M322 232 L328 229" fill="none" stroke="#1a1d2b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="a-serious-alis" class="alis">
+      <path d="M188 190 Q212 192 234 202 M278 202 Q300 192 324 190" fill="none" stroke="#1f2538" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="a-serious-mulut" class="mulut">
+      <path d="M240 297 Q256 293 272 297" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="a-serious-efek" class="efek"/>
+    <text x="16" y="548" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0e2f56">serious — info resmi, tegas</text>
+  </g>
+
+  <!-- HAPPY -->
+  <g id="a-state-happy" data-state="happy" transform="translate(0 584)">
+    <use xlink:href="#a-dasar"/>
+    <g id="a-happy-mata" class="mata">
+      <path d="M194 244 Q212 224 230 244 M282 244 Q300 224 318 244" fill="none" stroke="#1a1d2b" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="a-happy-alis" class="alis">
+      <path d="M188 188 Q210 176 234 184 M278 184 Q302 176 324 188" fill="none" stroke="#1f2538" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="a-happy-mulut" class="mulut">
+      <path d="M230 284 Q256 290 282 284 Q278 318 256 320 Q234 318 230 284 Z" fill="#7e2a2a" stroke="#1a1d2b" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M237 288 Q256 292 275 288 L273 296 Q256 299 239 296 Z" fill="#ffffff"/>
+      <path d="M243 310 Q256 302 269 310 Q264 317 256 317 Q248 317 243 310 Z" fill="#e0716b"/>
+    </g>
+    <g id="a-happy-efek" class="efek">
+      <use xlink:href="#a-lambang" transform="translate(92 150) scale(1.4)"/>
+      <use xlink:href="#a-lambang" transform="translate(126 96) scale(0.9)"/>
+      <use xlink:href="#a-lambang" transform="translate(440 214) scale(1.1)"/>
+    </g>
+    <text x="16" y="548" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0e2f56">happy — jawaban tepat, sapaan</text>
+  </g>
+
+  <!-- THINKING -->
+  <g id="a-state-thinking" data-state="thinking" transform="translate(536 584)">
+    <use xlink:href="#a-dasar"/>
+    <g id="a-thinking-mata" class="mata">
+      <ellipse cx="217" cy="236" rx="13" ry="17" fill="#2a1a12"/>
+      <circle cx="222" cy="229" r="5" fill="#ffffff"/>
+      <ellipse cx="305" cy="236" rx="13" ry="17" fill="#2a1a12"/>
+      <circle cx="310" cy="229" r="5" fill="#ffffff"/>
+      <path d="M192 228 Q211 214 231 224 M192 228 L185 223 M281 224 Q301 214 320 228 M320 228 L327 223" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="a-thinking-alis" class="alis">
+      <path d="M188 186 Q210 172 234 182 M278 196 Q302 192 324 196" fill="none" stroke="#1f2538" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="a-thinking-mulut" class="mulut">
+      <path d="M248 298 Q260 292 274 297" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="a-thinking-efek" class="efek" fill="#ffffff" stroke="#1a1d2b" stroke-width="3">
+      <circle cx="118" cy="154" r="9"/>
+      <circle cx="92" cy="118" r="13"/>
+      <circle cx="64" cy="72" r="18"/>
+    </g>
+    <text x="16" y="548" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0e2f56">thinking — menimbang, loading</text>
+  </g>
+</svg>

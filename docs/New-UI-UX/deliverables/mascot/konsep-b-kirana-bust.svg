@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">
+  <title>Konsep B — Bu Kirana, Kepala Desa (kepala dan bahu)</title>
+  <desc>Maskot orisinal BeritaKonoha. Kerudung merah marun berbentuk kubah dengan lis keliman emas, bros lambang bintang-ketupat di dada kanan, jas biru tua berlis kuning, tahi lalat kecil di pipi kanan. Rig: grup alis, mata, mulut terpisah (state idle).</desc>
+  <defs>
+    <g id="lambang">
+      <path d="M0 -10 Q2.4 -2.4 10 0 Q2.4 2.4 0 10 Q-2.4 2.4 -10 0 Q-2.4 -2.4 0 -10 Z" fill="#ffc93c" stroke="#1a1d2b" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M0 -3 L3 0 L0 3 L-3 0 Z" fill="#0e2f56"/>
+    </g>
+  </defs>
+
+  <g id="latar">
+    <rect width="512" height="512" rx="56" fill="#f5f0e6"/>
+    <circle cx="256" cy="236" r="200" fill="#f3e2e2"/>
+  </g>
+
+  <g id="badan">
+    <path d="M60 512 C60 444 96 404 164 390 L348 390 C416 404 452 444 452 512 Z" fill="#0e2f56" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M84 512 C86 470 104 442 132 424" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/>
+    <path d="M428 512 C426 470 408 442 380 424" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g id="kepala">
+    <path id="wajah" d="M150 222 C150 152 196 108 256 108 C316 108 362 152 362 222 C362 292 318 348 256 350 C194 348 150 292 150 222 Z" fill="#e4ad84"/>
+  </g>
+
+  <g id="kerudung">
+    <path d="M256 62 C356 62 406 140 402 236 C400 300 394 352 404 392 C376 452 322 490 256 494 C190 490 136 452 108 392 C118 352 112 300 110 236 C106 140 156 62 256 62 Z M256 118 C318 118 354 162 352 226 C350 294 312 340 256 342 C200 340 162 294 160 226 C158 162 194 118 256 118 Z" fill="#7d2337" fill-rule="evenodd"/>
+    <path d="M118 236 C116 300 122 352 132 394 C152 432 180 462 216 484 C176 452 150 414 142 364 C136 320 136 280 142 236 C146 180 170 130 208 100 C160 118 120 168 118 236 Z" fill="#5c1727"/>
+    <path id="ciput" d="M164 206 C172 150 208 122 256 122 C304 122 340 150 348 206 C330 160 298 138 256 138 C214 138 182 160 164 206 Z" fill="#5c1727"/>
+    <path d="M236 344 C230 392 216 440 196 482 M290 342 C306 384 316 428 318 468" fill="none" stroke="#5c1727" stroke-width="5" stroke-linecap="round"/>
+    <path d="M198 84 Q256 70 314 84" fill="none" stroke="#a33a53" stroke-width="10" stroke-linecap="round"/>
+    <path d="M120 404 C148 454 198 484 256 488 C314 484 364 454 392 404" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M256 62 C356 62 406 140 402 236 C400 300 394 352 404 392 C376 452 322 490 256 494 C190 490 136 452 108 392 C118 352 112 300 110 236 C106 140 156 62 256 62 Z M256 118 C318 118 354 162 352 226 C350 294 312 340 256 342 C200 340 162 294 160 226 C158 162 194 118 256 118 Z" fill="none" stroke="#1a1d2b" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <g id="wajah-detail">
+    <g id="pipi">
+      <ellipse cx="194" cy="276" rx="16" ry="9" fill="#e9877a" opacity="0.5"/>
+      <ellipse cx="318" cy="276" rx="16" ry="9" fill="#e9877a" opacity="0.5"/>
+    </g>
+    <path id="hidung" d="M252 264 Q258 272 264 266" fill="none" stroke="#b47552" stroke-width="3.5" stroke-linecap="round"/>
+    <circle id="tahi-lalat" cx="326" cy="262" r="3.2" fill="#3b2418"/>
+  </g>
+
+  <g id="mata" class="mata" data-state="idle">
+    <ellipse cx="212" cy="240" rx="13" ry="16" fill="#2a1a12"/>
+    <circle cx="217" cy="235" r="4.5" fill="#ffffff"/>
+    <circle cx="208" cy="247" r="1.8" fill="#ffffff" opacity="0.8"/>
+    <ellipse cx="300" cy="240" rx="13" ry="16" fill="#2a1a12"/>
+    <circle cx="305" cy="235" r="4.5" fill="#ffffff"/>
+    <circle cx="296" cy="247" r="1.8" fill="#ffffff" opacity="0.8"/>
+    <path d="M190 236 Q212 222 234 234 L234 214 L190 214 Z M278 234 Q300 222 322 236 L322 214 L278 214 Z" fill="#e4ad84"/>
+    <path d="M190 236 Q212 222 234 234 M190 236 L182 232 M278 234 Q300 222 322 236 M322 236 L330 232" fill="none" stroke="#1a1d2b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="alis" class="alis" data-state="idle">
+    <path d="M192 202 Q212 190 232 196 M280 196 Q300 190 320 202" fill="none" stroke="#3b2418" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="mulut" class="mulut" data-state="idle">
+    <path d="M240 294 Q256 304 272 294" fill="none" stroke="#1a1d2b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g id="aksesori">
+    <use xlink:href="#lambang" transform="translate(318 404) scale(2.4)"/>
+  </g>
+</svg>

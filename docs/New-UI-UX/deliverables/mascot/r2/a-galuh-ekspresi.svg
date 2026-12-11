@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 800" width="1600" height="800">
+  <title>Konsep A R2: Bu Galuh, lembar 10 state</title>
+  <desc>Setiap panel = a-badan + a-kepala (dipakai bersama) + grup ber-id a-{state}-mata, a-{state}-alis, a-{state}-mulut, a-{state}-tangan. Panel adalah bust 512 yang diskalakan 0,5859. Tanpa efek tabur, tanpa lidah, tanpa loop.</desc>
+  <defs>
+    <g id="a-ketupat">
+      <path d="M0 -10 L10 0 L0 10 L-10 0 Z" fill="#ffc93c"/>
+      <path d="M5 -5 L10 0 L5 5 L0 0 Z M-5 -5 L0 0 L-5 5 L-10 0 Z" fill="#e3a724"/>
+      <path d="M5 -5 L-5 5 M-5 -5 L5 5" fill="none" stroke="#a8780f" stroke-width="1.2"/>
+      <path d="M0 -10 L10 0 L0 10 L-10 0 Z" fill="none" stroke="#a8780f" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M0 -10 C1 -14 4 -16 8 -16" fill="none" stroke="#a8780f" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M0 -10 C1 -14 4 -16 8 -16" fill="none" stroke="#ffc93c" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="a-h-buka" stroke-linejoin="round">
+      <path d="M-12 6 C-20 5 -27 -1 -25 -8 C-23 -13 -17 -11 -13 -5 Z"/>
+      <path d="M-14 16 C-17 4 -17 -10 -14 -20 C-11 -28 -4 -30 2 -29 C9 -28 14 -24 15 -16 C17 -6 16 6 13 16 C8 23 -9 23 -14 16 Z"/>
+      <path d="M-6 -27 L-6 -15 M1.5 -28.5 L1.5 -15 M8.5 -26 L8.5 -14" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="a-h-kepal" stroke-linejoin="round">
+      <path d="M-15 10 C-18 -4 -14 -17 -2 -18 C10 -19 17 -11 17 1 C17 12 9 19 -3 18 C-10 17 -14 15 -15 10 Z"/>
+      <path d="M-5 -17 C-3 -12 -3 -8 -5 -4 M4 -18 C6 -13 6 -9 4 -5 M12 -14 C13 -10 13 -7 11 -4 M-14 3 C-8 -1 2 0 8 4" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="a-h-tunjuk" stroke-linejoin="round">
+      <path d="M-15 12 C-17 0 -15 -12 -6 -15 L9 -15 C16 -11 18 0 16 10 C14 19 -10 21 -15 12 Z"/>
+      <path d="M-5 -13 C-6 -26 -5 -38 0 -40 C5 -41 8 -37 7 -28 L6 -13 Z"/>
+      <path d="M7 -9 C12 -7 13 -3 12 1 M-14 3 C-8 -1 0 0 6 3" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <clipPath id="a-klip-badan">
+      <path d="M66 512 C68 444 96 398 158 382 L214 368 C236 380 276 380 298 368 L354 382 C416 398 444 444 446 512 Z"/>
+    </clipPath>
+    <clipPath id="a-klip-panel"><rect width="512" height="512" rx="30"/></clipPath>
+    <g id="a-badan">
+      <g transform="translate(398 376) rotate(27)">
+        <rect x="-19" y="-112" width="38" height="224" rx="9" fill="#c9a35f"/>
+        <rect x="-19" y="-112" width="13" height="224" rx="6" fill="#a8823f"/>
+        <rect x="6" y="-104" width="6" height="208" rx="3" fill="#dfc184"/>
+        <path d="M-19 -40 H19 M-19 30 H19" stroke="#8a6a30" stroke-width="4"/>
+        <rect x="-19" y="-112" width="38" height="224" rx="9" fill="none" stroke="#6b5023" stroke-width="4"/>
+        <rect x="-22" y="-128" width="44" height="28" rx="8" fill="#0e2f56" stroke="#05142a" stroke-width="4"/>
+        <path d="M-20 -106 H20" stroke="#ffc93c" stroke-width="4"/>
+      </g>
+      <path d="M228 300 L226 380 L286 380 L284 300 Z" fill="#cd8f66" stroke="#9a5c3c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M227 318 C242 334 270 334 285 318 L285 346 C270 356 242 356 227 346 Z" fill="#b4724f"/>
+      <path d="M66 512 C68 444 96 398 158 382 L214 368 C236 380 276 380 298 368 L354 382 C416 398 444 444 446 512 Z" fill="#0e2f56" stroke="#05142a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M66 512 C68 444 96 398 158 382 L172 379 C130 402 112 448 114 512 Z" fill="#0a2444"/>
+      <path d="M352 392 C398 402 426 428 438 466 C420 440 392 416 346 400 Z" fill="#21497a"/>
+      <path d="M120 440 C112 466 110 490 112 512 M392 440 C400 466 402 490 400 512" fill="none" stroke="#071a33" stroke-width="3" stroke-linecap="round"/>
+      <path d="M222 368 C236 378 276 378 290 368 L260 444 Z" fill="#efe3c8" stroke="#b6a27a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M290 366 L314 372 L268 462 L252 446 Z" fill="#071a33"/>
+      <path d="M291 369 L256 446" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M198 372 L222 366 L306 512 L272 512 Z" fill="#071a33"/>
+      <path d="M223 369 L304 512" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/>
+      <g clip-path="url(#a-klip-badan)">
+        <path d="M410 364 L168 526" stroke="#3f2d1d" stroke-width="30"/>
+        <path d="M410 364 L168 526" stroke="#654a31" stroke-width="23"/>
+        <path d="M404 372 L172 528" stroke="#7d5f40" stroke-width="2" stroke-dasharray="7 6"/>
+      </g>
+      <use xlink:href="#a-ketupat" transform="translate(301 432) scale(1.8)"/>
+    </g>
+    <g id="a-kepala">
+      <circle cx="-104" cy="52" r="36" fill="#262a38" stroke="#11131b" stroke-width="3.5"/>
+      <path d="M-136 62 C-130 80 -112 90 -92 86 C-110 82 -124 74 -131 58 Z" fill="#1a1d28"/>
+      <path d="M-128 40 C-118 30 -100 28 -88 34" fill="none" stroke="#cdd2dc" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-133 58 C-122 48 -106 46 -94 52" fill="none" stroke="#a9b0bd" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-99 18 C-109 40 -111 62 -106 84" fill="none" stroke="#05142a" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-99 18 C-109 40 -111 62 -106 84" fill="none" stroke="#0e2f56" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-98 30 C-112 -10 -112 -80 -80 -122 C-54 -152 -14 -162 22 -158 C64 -154 98 -128 108 -84 C116 -48 112 -4 102 28 C96 40 88 40 86 30 L-86 30 C-88 40 -94 40 -98 30 Z" fill="#262a38" stroke="#11131b" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M84 -8 C96 -16 108 -6 106 10 C104 28 94 36 84 32 Z" fill="#e3a87e" stroke="#9a5c3c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-84 -8 C-96 -16 -108 -6 -106 10 C-104 28 -94 36 -84 32 Z" fill="#e3a87e" stroke="#9a5c3c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M95 2 C99 10 98 18 92 24 M-95 2 C-99 10 -98 18 -92 24" fill="none" stroke="#cd8f66" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 35 L100 40 L96 45 L92 40 Z M-96 35 L-92 40 L-96 45 L-100 40 Z" fill="#ffc93c" stroke="#a8780f" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M-84 -70 C-92 -30 -92 18 -86 44 C-80 72 -64 94 -40 108 C-24 117 -12 121 0 121 C12 121 24 117 40 108 C64 94 80 72 86 44 C92 18 92 -30 84 -70 C70 -102 -70 -102 -84 -70 Z" fill="#e3a87e" stroke="#9a5c3c" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M-84 -40 C-90 0 -88 30 -82 52 C-74 78 -58 98 -36 110 C-50 96 -60 76 -64 52 C-68 28 -70 0 -70 -40 Z" fill="#cd8f66"/>
+      <path d="M-86 -46 C-80 -64 -60 -76 -30 -80 L4 -90 C-20 -76 -54 -70 -72 -54 C-80 -46 -84 -36 -86 -28 Z" fill="#cd8f66"/>
+      <path d="M34 -92 C48 -86 64 -76 76 -62 C86 -48 88 -30 88 -10 L82 -12 C82 -32 78 -50 68 -62 C56 -74 44 -82 32 -86 Z" fill="#cd8f66"/>
+      <ellipse cx="52" cy="22" rx="14" ry="6" fill="#f1c39f" opacity="0.8"/>
+      <ellipse cx="-56" cy="36" rx="15" ry="7" fill="#e2876f" opacity="0.22"/>
+      <ellipse cx="56" cy="36" rx="15" ry="7" fill="#e2876f" opacity="0.22"/>
+      <path d="M-1 6 C-4 20 -8 32 -12 40 L-5 42 C-3 32 -1 20 -1 6 Z" fill="#cd8f66"/>
+      <path d="M3 4 C2 18 -3 31 -10 40 C-5 46 4 46 10 42" fill="none" stroke="#9a5c3c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-44 42 C-52 56 -50 70 -41 80 M45 40 C52 54 52 66 45 76" fill="none" stroke="#cd8f66" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-56 13 C-48 17 -36 18 -26 14 M26 14 C36 18 48 17 56 13" fill="none" stroke="#cd8f66" stroke-width="2.2" stroke-linecap="round"/>
+      <g stroke="#11131b" stroke-width="3" stroke-linejoin="round">
+        <path d="M36 -122 C4 -128 -52 -118 -84 -82 C-98 -64 -100 -30 -94 4 L-86 6 C-88 -22 -84 -46 -70 -62 C-52 -80 -22 -80 4 -90 C22 -97 32 -106 36 -122 Z" fill="#262a38"/>
+        <path d="M36 -122 C72 -122 102 -98 106 -56 C108 -30 106 -8 100 8 L88 6 C92 -22 88 -52 70 -74 C58 -88 44 -98 36 -122 Z" fill="#262a38"/>
+        <path d="M-50 -108 C-20 -120 14 -122 30 -116 C10 -114 -20 -110 -44 -100 Z" fill="#3e4459" stroke="none"/>
+        <path d="M-90 -40 C-94 -20 -92 -4 -88 2 C-90 -16 -88 -30 -84 -44 Z" fill="#1a1d28" stroke="none"/>
+        <path d="M36 -122 C40 -110 46 -100 56 -92" fill="none" stroke="#1a1d28"/>
+        <path id="a-uban-sapuan" d="M28 -119 C-6 -118 -44 -110 -70 -88 C-82 -76 -89 -64 -88 -54 L-82 -58 C-78 -70 -70 -78 -60 -85 C-38 -100 -6 -108 24 -111 Z" fill="#cdd2dc" stroke="#a9b0bd" stroke-width="1.5"/>
+        <path d="M6 -114 C-22 -110 -46 -100 -64 -86" fill="none" stroke="#f1f3f7" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="800" fill="#ffffff"/>
+  <text x="20" y="42" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#0e2f56">Konsep A R2 · Bu Galuh, Tetua Desa (Penjaga Gulungan) · 10 state</text>
+
+  <!-- 1 idle -->
+  <g id="a-st-idle" transform="translate(20 64)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-idle-mata">
+          <g id="a-idle-mata-k">
+            <path d="M18 2 C26 -9 50 -12 63 -3 C56 7 32 10 18 2 Z" fill="#f7f2ea"/>
+            <circle cx="41" cy="-1" r="7.5" fill="#4b2c1b"/><circle cx="41" cy="-0.5" r="3.8" fill="#1a0e09"/>
+            <path d="M15 1 C22 -16 54 -18 67 -4 L63 -3 C52 -6 30 -7 18 2 Z" fill="#d69a74"/>
+            <path d="M17 2 C28 -6 50 -7 65 -2" fill="none" stroke="#2b1b14" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M22 -12 C34 -18 52 -18 62 -11" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 6 C34 9 48 9 58 3" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+            <path d="M70 -1 L77 -4 M70 4 L76 6" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <use xlink:href="#a-idle-mata-k" transform="scale(-1 1)"/>
+          <circle cx="44" cy="-2" r="2" fill="#ffffff"/><circle cx="-38" cy="-2" r="2" fill="#ffffff"/>
+        </g>
+        <g id="a-idle-alis" fill="#2c2d38">
+          <path id="a-idle-alis-k" d="M14 -24 C30 -32 50 -37 69 -37 C71 -35 71 -32 68 -31 C50 -31 32 -26 17 -18 C14 -18 12 -21 14 -24 Z"/>
+          <use xlink:href="#a-idle-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-idle-mulut" fill="none" stroke-linecap="round">
+          <path d="M-25 71 C-12 77 8 77 25 67" stroke="#7a3a2d" stroke-width="4.2"/>
+          <path d="M25 67 C28 65 30 62 30 59" stroke="#7a3a2d" stroke-width="3"/>
+          <path d="M-11 83 C-3 87 8 86 14 82" stroke="#cd8f66" stroke-width="3.2"/>
+        </g>
+      </g>
+      <g id="a-idle-tangan" fill="none">
+        <path d="M420 540 L336 436" stroke="#05142a" stroke-width="48"/>
+        <path d="M420 540 L336 436" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M343.5 445.3 L336 436" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-kepal" transform="translate(324.7 422) rotate(-38.9) scale(1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">idle · tenang, siap</text>
+  </g>
+
+  <!-- 2 happy -->
+  <g id="a-st-happy" transform="translate(336 64)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-happy-mata" fill="none" stroke-linecap="round">
+          <path d="M18 3 C28 -8 50 -9 64 1 M-18 3 C-28 -8 -50 -9 -64 1" stroke="#2b1b14" stroke-width="4.5"/>
+          <path d="M24 9 C34 13 48 13 58 7 M-24 9 C-34 13 -48 13 -58 7" stroke="#b4724f" stroke-width="2.2"/>
+          <path d="M22 -12 C34 -18 52 -18 62 -11 M-22 -12 C-34 -18 -52 -18 -62 -11" stroke="#9a5c3c" stroke-width="2.2"/>
+          <path d="M70 0 L77 -3 M70 5 L77 7 M-70 0 L-77 -3 M-70 5 L-77 7" stroke="#b4724f" stroke-width="1.8"/>
+        </g>
+        <g id="a-happy-alis" fill="#2c2d38">
+          <path id="a-happy-alis-k" d="M14 -32 C30 -42 52 -46 70 -42 C72 -40 71 -37 68 -37 C52 -39 32 -35 17 -26 C14 -26 12 -29 14 -32 Z"/>
+          <use xlink:href="#a-happy-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-happy-mulut">
+          <path d="M-26 68 C-12 74 12 74 26 64 C22 84 -18 90 -26 68 Z" fill="#5b2620" stroke="#7a3a2d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-21 70 C-8 74 10 73 21 66 C20 71 18 73 16 74 C4 77 -10 77 -19 74 Z" fill="#fbf6ee"/>
+          <path d="M-10 88 C-2 91 8 90 14 86" fill="none" stroke="#cd8f66" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="a-happy-tangan" fill="none">
+        <path d="M432 540 L398 392" stroke="#05142a" stroke-width="48"/>
+        <path d="M432 540 L398 392" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M400.7 403.7 L398 392" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-buka" transform="translate(394 374.5) rotate(-12.9) scale(1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">happy · kabar baik</text>
+  </g>
+
+  <!-- 3 thinking -->
+  <g id="a-st-thinking" transform="translate(652 64)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-thinking-mata">
+          <path d="M18 2 C26 -9 50 -12 63 -3 C56 7 32 10 18 2 Z M-18 2 C-26 -9 -50 -12 -63 -3 C-56 7 -32 10 -18 2 Z" fill="#f7f2ea"/>
+          <circle cx="35" cy="-3" r="7.5" fill="#4b2c1b"/><circle cx="35" cy="-2.5" r="3.8" fill="#1a0e09"/>
+          <circle cx="-47" cy="-3" r="7.5" fill="#4b2c1b"/><circle cx="-47" cy="-2.5" r="3.8" fill="#1a0e09"/>
+          <path d="M15 1 C22 -16 54 -18 67 -4 L63 -3 C52 -9 30 -10 18 2 Z M-15 1 C-22 -16 -54 -18 -67 -4 L-63 -3 C-52 -9 -30 -10 -18 2 Z" fill="#d69a74"/>
+          <path d="M17 2 C28 -9 50 -10 65 -2 M-17 2 C-28 -9 -50 -10 -65 -2" fill="none" stroke="#2b1b14" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M22 -12 C34 -18 52 -18 62 -11 M-22 -12 C-34 -18 -52 -18 -62 -11" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M24 6 C34 9 48 9 58 3 M-24 6 C-34 9 -48 9 -58 3" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="38" cy="-4" r="2" fill="#ffffff"/><circle cx="-44" cy="-4" r="2" fill="#ffffff"/>
+        </g>
+        <g id="a-thinking-alis" fill="#2c2d38">
+          <path d="M14 -34 C30 -44 52 -48 70 -44 C72 -42 71 -39 68 -39 C52 -41 32 -37 17 -28 C14 -28 12 -31 14 -34 Z"/>
+          <path d="M-14 -20 C-30 -26 -50 -30 -69 -30 C-71 -28 -71 -25 -68 -24 C-50 -24 -32 -20 -17 -14 C-14 -14 -12 -17 -14 -20 Z"/>
+        </g>
+        <g id="a-thinking-mulut" fill="none" stroke-linecap="round">
+          <path d="M2 76 C8 72 16 72 22 75" stroke="#7a3a2d" stroke-width="4.2"/>
+          <path d="M22 75 C24 76 25 78 24 80" stroke="#7a3a2d" stroke-width="3"/>
+          <path d="M4 84 C10 86 16 85 19 83" stroke="#cd8f66" stroke-width="3"/>
+        </g>
+      </g>
+      <g id="a-thinking-tangan" fill="none">
+        <path d="M130 540 L214 364" stroke="#05142a" stroke-width="48"/>
+        <path d="M130 540 L214 364" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M208.8 374.8 L214 364" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-kepal" transform="translate(221.8 347.7) rotate(25.5) scale(-1.15 1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">thinking · menimbang</text>
+  </g>
+
+  <!-- 4 serious -->
+  <g id="a-st-serious" transform="translate(968 64)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-serious-mata">
+          <g id="a-serious-mata-k">
+            <path d="M18 2 C26 -9 50 -12 63 -3 C56 7 32 10 18 2 Z" fill="#f7f2ea"/>
+            <circle cx="41" cy="-0.5" r="7.5" fill="#4b2c1b"/><circle cx="41" cy="0" r="3.8" fill="#1a0e09"/>
+            <path d="M15 1 C22 -16 54 -18 67 -4 L64 -1 C52 -3 30 -3 18 2 Z" fill="#d69a74"/>
+            <path d="M17 2 C28 -2 50 -3 66 -1" fill="none" stroke="#2b1b14" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M22 -12 C34 -18 52 -18 62 -11" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 6 C34 9 48 9 58 3" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          </g>
+          <use xlink:href="#a-serious-mata-k" transform="scale(-1 1)"/>
+          <circle cx="44" cy="1" r="1.8" fill="#ffffff"/><circle cx="-38" cy="1" r="1.8" fill="#ffffff"/>
+        </g>
+        <g id="a-serious-alis" fill="#2c2d38">
+          <path id="a-serious-alis-k" d="M13 -18 C30 -28 50 -35 69 -36 C71 -34 71 -31 68 -30 C50 -28 32 -21 16 -11 C13 -11 11 -15 13 -18 Z"/>
+          <use xlink:href="#a-serious-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-serious-mulut" fill="none" stroke-linecap="round">
+          <path d="M-22 74 C-8 72 8 72 22 74" stroke="#7a3a2d" stroke-width="4.4"/>
+          <path d="M-22 74 L-25 77 M22 74 L25 77" stroke="#7a3a2d" stroke-width="3"/>
+          <path d="M-9 83 C-2 85 6 85 11 83" stroke="#cd8f66" stroke-width="3"/>
+        </g>
+      </g>
+      <g id="a-serious-tangan" fill="none">
+        <path d="M432 540 L384 378" stroke="#05142a" stroke-width="48"/>
+        <path d="M432 540 L384 378" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M387.4 389.5 L384 378" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-tunjuk" transform="translate(378.9 360.7) rotate(-16.5) scale(1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">serious · peringatan</text>
+  </g>
+
+  <!-- 5 surprised -->
+  <g id="a-st-surprised" transform="translate(1284 64)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-surprised-mata">
+          <g id="a-surprised-mata-k">
+            <path d="M16 2 C24 -14 54 -16 65 -3 C56 9 30 12 16 2 Z" fill="#f7f2ea"/>
+            <circle cx="41" cy="-1" r="6" fill="#4b2c1b"/><circle cx="41" cy="-1" r="3" fill="#1a0e09"/>
+            <path d="M16 2 C24 -14 54 -16 65 -3" fill="none" stroke="#2b1b14" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M22 -19 C34 -25 52 -25 62 -17" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 9 C36 12 48 11 58 5" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          </g>
+          <use xlink:href="#a-surprised-mata-k" transform="scale(-1 1)"/>
+          <circle cx="43.5" cy="-3" r="1.8" fill="#ffffff"/><circle cx="-38.5" cy="-3" r="1.8" fill="#ffffff"/>
+        </g>
+        <g id="a-surprised-alis" fill="#2c2d38">
+          <path id="a-surprised-alis-k" d="M14 -40 C28 -52 52 -56 70 -48 C72 -46 71 -43 68 -43 C52 -49 30 -46 17 -34 C14 -34 12 -37 14 -40 Z"/>
+          <use xlink:href="#a-surprised-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-surprised-mulut">
+          <ellipse cx="0" cy="78" rx="8" ry="10" fill="#5b2620" stroke="#7a3a2d" stroke-width="3"/>
+        </g>
+      </g>
+      <g id="a-surprised-tangan" fill="none">
+        <path d="M96 540 L136 404 M416 540 L376 404" stroke="#05142a" stroke-width="48"/>
+        <path d="M96 540 L136 404 M416 540 L376 404" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M132.6 415.5 L136 404 M379.4 415.5 L376 404" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-buka" transform="translate(141.1 386.7) rotate(16.4) scale(-1.15 1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+        <use xlink:href="#a-h-buka" transform="translate(370.9 386.7) rotate(-16.4) scale(1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">surprised · 404</text>
+  </g>
+
+  <!-- 6 teaching -->
+  <g id="a-st-teaching" transform="translate(20 430)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-teaching-mata">
+          <g id="a-teaching-mata-k">
+            <path d="M18 2 C26 -9 50 -12 63 -3 C56 7 32 10 18 2 Z" fill="#f7f2ea"/>
+            <circle cx="41" cy="-1" r="7.5" fill="#4b2c1b"/><circle cx="41" cy="-0.5" r="3.8" fill="#1a0e09"/>
+            <path d="M15 1 C22 -16 54 -18 67 -4 L64 -3 C52 -8 30 -9 18 2 Z" fill="#d69a74"/>
+            <path d="M17 2 C28 -8 50 -9 65 -2" fill="none" stroke="#2b1b14" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M22 -12 C34 -18 52 -18 62 -11" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 6 C34 9 48 9 58 3" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          </g>
+          <use xlink:href="#a-teaching-mata-k" transform="scale(-1 1)"/>
+          <circle cx="44" cy="-3" r="2" fill="#ffffff"/><circle cx="-38" cy="-3" r="2" fill="#ffffff"/>
+        </g>
+        <g id="a-teaching-alis" fill="#2c2d38">
+          <path d="M14 -30 C30 -39 50 -43 69 -42 C71 -40 71 -37 68 -36 C50 -36 32 -32 17 -24 C14 -24 12 -27 14 -30 Z"/>
+          <path d="M-14 -24 C-30 -32 -50 -37 -69 -37 C-71 -35 -71 -32 -68 -31 C-50 -31 -32 -26 -17 -18 C-14 -18 -12 -21 -14 -24 Z"/>
+        </g>
+        <g id="a-teaching-mulut">
+          <path d="M-16 70 C-6 74 8 74 18 69 C14 82 -10 85 -16 70 Z" fill="#5b2620" stroke="#7a3a2d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-12 71 C-4 74 8 74 14 70 L13 73 C4 76 -6 76 -11 74 Z" fill="#fbf6ee"/>
+        </g>
+      </g>
+      <g id="a-teaching-tangan" fill="none">
+        <path d="M120 540 L200 466 M380 520 L440 410" stroke="#05142a" stroke-width="48"/>
+        <path d="M120 540 L200 466 M380 520 L440 410" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M191.2 474.1 L200 466 M434.3 420.5 L440 410" stroke="#ffc93c" stroke-width="43"/>
+        <rect x="172" y="444" width="84" height="20" rx="10" fill="#efe3c8" stroke="#b6a27a" stroke-width="2.5"/>
+        <path d="M244 444 V464" stroke="#ffc93c" stroke-width="5"/>
+        <use xlink:href="#a-h-kepal" transform="translate(213.2 453.8) rotate(47.2) scale(-1.15 1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+        <use xlink:href="#a-h-tunjuk" transform="translate(448.6 394.2) rotate(28.6) scale(1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">teaching · menjelaskan</text>
+  </g>
+
+  <!-- 7 celebrating -->
+  <g id="a-st-celebrating" transform="translate(336 430)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-celebrating-mata" fill="none" stroke-linecap="round">
+          <path d="M19 4 C28 -10 50 -11 63 2 M-19 4 C-28 -10 -50 -11 -63 2" stroke="#2b1b14" stroke-width="4.8"/>
+          <path d="M24 10 C34 14 48 14 58 8 M-24 10 C-34 14 -48 14 -58 8" stroke="#b4724f" stroke-width="2.4"/>
+          <path d="M70 1 L78 -2 M70 6 L78 8 M-70 1 L-78 -2 M-70 6 L-78 8" stroke="#b4724f" stroke-width="1.8"/>
+        </g>
+        <g id="a-celebrating-alis" fill="#2c2d38">
+          <path id="a-celebrating-alis-k" d="M14 -36 C30 -47 52 -51 70 -47 C72 -45 71 -42 68 -42 C52 -44 32 -40 17 -30 C14 -30 12 -33 14 -36 Z"/>
+          <use xlink:href="#a-celebrating-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-celebrating-mulut">
+          <path d="M-30 66 C-14 74 14 74 30 62 C26 90 -22 96 -30 66 Z" fill="#5b2620" stroke="#7a3a2d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-25 68 C-10 74 12 73 25 64 C24 70 22 72 20 73 C6 77 -12 77 -23 73 Z" fill="#fbf6ee"/>
+        </g>
+      </g>
+      <g id="a-celebrating-tangan" fill="none" stroke-linejoin="round">
+        <path d="M150 420 L92 330 L88 262" stroke="#05142a" stroke-width="48" stroke-linecap="round"/>
+        <path d="M150 420 L92 330 L88 262" stroke="#0e2f56" stroke-width="42" stroke-linecap="round"/>
+        <path d="M88.7 274 L88 262" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-kepal" transform="translate(86.9 244) rotate(-3.4) scale(-1.15 1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">celebrating · lolos ambang</text>
+  </g>
+
+  <!-- 8 confused -->
+  <g id="a-st-confused" transform="translate(652 430)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-confused-mata">
+          <path d="M18 0 C30 -3 50 -3 64 -2" fill="none" stroke="#2b1b14" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M20 5 C32 7 50 6 62 2" fill="none" stroke="#2b1b14" stroke-width="3" stroke-linecap="round"/>
+          <path d="M70 -1 L77 -4 M70 4 L76 6" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M-18 2 C-26 -9 -50 -12 -63 -3 C-56 7 -32 10 -18 2 Z" fill="#f7f2ea"/>
+          <circle cx="-37" cy="-1" r="7.5" fill="#4b2c1b"/><circle cx="-37" cy="-0.5" r="3.8" fill="#1a0e09"/>
+          <path d="M-15 1 C-22 -16 -54 -18 -67 -4 L-64 -3 C-52 -8 -30 -9 -18 2 Z" fill="#d69a74"/>
+          <path d="M-17 2 C-28 -8 -50 -9 -65 -2" fill="none" stroke="#2b1b14" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-22 -12 C-34 -18 -52 -18 -62 -11" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="-34" cy="-3" r="2" fill="#ffffff"/>
+        </g>
+        <g id="a-confused-alis" fill="#2c2d38">
+          <path d="M13 -16 C30 -26 50 -32 69 -32 C71 -30 71 -27 68 -26 C50 -25 32 -19 16 -9 C13 -9 11 -13 13 -16 Z"/>
+          <path d="M-14 -36 C-26 -44 -36 -38 -46 -44 C-56 -50 -64 -46 -70 -44 C-72 -42 -71 -39 -68 -39 C-62 -41 -56 -44 -47 -38 C-36 -32 -26 -38 -17 -30 C-14 -30 -12 -33 -14 -36 Z"/>
+        </g>
+        <g id="a-confused-mulut" fill="none" stroke-linecap="round">
+          <path d="M-20 76 C-14 71 -6 79 2 74 C8 70 14 77 21 72" stroke="#7a3a2d" stroke-width="4"/>
+        </g>
+      </g>
+      <g id="a-confused-tangan" fill="none" stroke-linejoin="round">
+        <path d="M376 430 L436 318 L384 238" stroke="#05142a" stroke-width="48" stroke-linecap="round"/>
+        <path d="M376 430 L436 318 L384 238" stroke="#0e2f56" stroke-width="42" stroke-linecap="round"/>
+        <path d="M390.5 248.1 L384 238" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-buka" transform="translate(374.2 222.9) rotate(-33) scale(1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">confused · cari kosong</text>
+  </g>
+
+  <!-- 9 disappointed -->
+  <g id="a-st-disappointed" transform="translate(968 430)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-disappointed-mata">
+          <g id="a-disappointed-mata-k">
+            <path d="M18 2 C26 -9 50 -12 63 -3 C56 9 32 12 18 2 Z" fill="#f7f2ea"/>
+            <circle cx="41" cy="1.5" r="6.5" fill="#4b2c1b"/><circle cx="41" cy="2" r="3.4" fill="#1a0e09"/>
+            <path d="M15 1 C22 -16 54 -18 67 -4 L66 1 C52 -2 30 -4 18 2 Z" fill="#d69a74"/>
+            <path d="M17 2 C28 -3 50 -2 66 2" fill="none" stroke="#2b1b14" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M22 -12 C34 -18 52 -18 62 -11" fill="none" stroke="#9a5c3c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 8 C34 11 48 11 58 5" fill="none" stroke="#b4724f" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          </g>
+          <use xlink:href="#a-disappointed-mata-k" transform="scale(-1 1)"/>
+          <circle cx="43.5" cy="0.5" r="1.7" fill="#ffffff"/><circle cx="-38.5" cy="0.5" r="1.7" fill="#ffffff"/>
+        </g>
+        <g id="a-disappointed-alis" fill="#2c2d38">
+          <path id="a-disappointed-alis-k" d="M14 -36 C30 -36 50 -32 69 -27 C71 -25 70 -22 67 -22 C50 -26 32 -29 17 -29 C14 -30 12 -33 14 -36 Z"/>
+          <use xlink:href="#a-disappointed-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-disappointed-mulut" fill="none" stroke-linecap="round">
+          <path d="M-20 79 C-8 72 8 72 20 79" stroke="#7a3a2d" stroke-width="4.2"/>
+          <path d="M-8 86 C-2 88 4 88 8 86" stroke="#cd8f66" stroke-width="3"/>
+        </g>
+      </g>
+      <g id="a-disappointed-tangan" fill="none">
+        <path d="M100 540 L196 456" stroke="#05142a" stroke-width="48"/>
+        <path d="M100 540 L196 456" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M187 463.9 L196 456" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-buka" transform="translate(209.5 444.2) rotate(48.8) scale(-1.15 1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">disappointed · belum lolos</text>
+  </g>
+
+  <!-- 10 welcoming -->
+  <g id="a-st-welcoming" transform="translate(1284 430)">
+    <rect width="300" height="350" rx="18" fill="#f4efe4"/>
+    <g transform="scale(0.5859)"><g clip-path="url(#a-klip-panel)">
+      <use xlink:href="#a-badan"/>
+      <use xlink:href="#a-kepala" transform="translate(256 210)"/>
+      <g transform="translate(256 210)">
+        <g id="a-welcoming-mata" fill="none" stroke-linecap="round">
+          <path d="M18 2 C28 -6 50 -7 64 0 M-18 2 C-28 -6 -50 -7 -64 0" stroke="#2b1b14" stroke-width="4.5"/>
+          <path d="M24 8 C34 11 48 11 58 6 M-24 8 C-34 11 -48 11 -58 6" stroke="#b4724f" stroke-width="2.2"/>
+          <path d="M22 -12 C34 -18 52 -18 62 -11 M-22 -12 C-34 -18 -52 -18 -62 -11" stroke="#9a5c3c" stroke-width="2.2"/>
+          <path d="M70 0 L77 -3 M70 5 L77 7 M-70 0 L-77 -3 M-70 5 L-77 7" stroke="#b4724f" stroke-width="1.8"/>
+        </g>
+        <g id="a-welcoming-alis" fill="#2c2d38">
+          <path id="a-welcoming-alis-k" d="M14 -29 C30 -38 52 -42 70 -39 C72 -37 71 -34 68 -34 C52 -35 32 -31 17 -22 C14 -22 12 -25 14 -29 Z"/>
+          <use xlink:href="#a-welcoming-alis-k" transform="scale(-1 1)"/>
+        </g>
+        <g id="a-welcoming-mulut">
+          <path d="M-22 68 C-8 75 10 75 22 66 C18 80 -16 82 -22 68 Z" fill="#5b2620" stroke="#7a3a2d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-18 69 C-6 73 8 73 18 67 L17 70 C6 74 -8 74 -16 72 Z" fill="#fbf6ee"/>
+        </g>
+      </g>
+      <g id="a-welcoming-tangan" fill="none">
+        <path d="M176 540 L112 446" stroke="#05142a" stroke-width="48"/>
+        <path d="M176 540 L112 446" stroke="#0e2f56" stroke-width="42"/>
+        <path d="M118.8 455.9 L112 446" stroke="#ffc93c" stroke-width="43"/>
+        <use xlink:href="#a-h-buka" transform="translate(101.9 431.1) rotate(-34.2) scale(-1.15 1.15)" fill="#e3a87e" stroke="#9a5c3c" stroke-width="2.6"/>
+      </g>
+    </g></g>
+    <text x="150" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#0e2f56">welcoming · sapaan</text>
+  </g>
+</svg>

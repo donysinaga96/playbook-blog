@@ -1,0 +1,210 @@
+[
+ {
+  "vn": "desktop",
+  "name": "beranda",
+  "path": "/",
+  "status": 200,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 0,
+  "title": "Berita Konoha – Kabar pemerintahan dan panduan layanan publik untuk warga +62",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "desktop",
+  "name": "artikel",
+  "path": "/bantuan-sosial/panduan-pkh-kriteria-penerima-komponen-bantuan-pencairan",
+  "status": 200,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "title": "Panduan PKH 2026: Kriteria Penerima, Komponen, Kewajiban, dan Pencairan | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "desktop",
+  "name": "kategori",
+  "path": "/category/bantuan-sosial",
+  "status": 200,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "title": "Bantuan Sosial | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "desktop",
+  "name": "latihan-cpns",
+  "path": "/p/latihan-cpns",
+  "status": 200,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "title": "Latihan Ujian CPNS | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "desktop",
+  "name": "cari",
+  "path": "/search?q=bansos",
+  "status": 200,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "title": "Pencarian: bansos | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "desktop",
+  "name": "cari-kosong",
+  "path": "/search?q=zzzqxqxtidakada",
+  "status": 200,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "title": "Pencarian: zzzqxqxtidakada | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "desktop",
+  "name": "404",
+  "path": "/halaman-yang-tidak-ada-xyz",
+  "status": 404,
+  "sw": 1280,
+  "cw": 1280,
+  "h1": 1,
+  "title": "Halaman tidak ditemukan | Berita Konoha",
+  "broken": 0,
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ]
+ },
+ {
+  "vn": "mobile360",
+  "name": "beranda",
+  "path": "/",
+  "status": 200,
+  "sw": 360,
+  "cw": 360,
+  "h1": 0,
+  "title": "Berita Konoha – Kabar pemerintahan dan panduan layanan publik untuk warga +62",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile360",
+  "name": "artikel",
+  "path": "/bantuan-sosial/panduan-pkh-kriteria-penerima-komponen-bantuan-pencairan",
+  "status": 200,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "title": "Panduan PKH 2026: Kriteria Penerima, Komponen, Kewajiban, dan Pencairan | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile360",
+  "name": "kategori",
+  "path": "/category/bantuan-sosial",
+  "status": 200,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "title": "Bantuan Sosial | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile360",
+  "name": "latihan-cpns",
+  "path": "/p/latihan-cpns",
+  "status": 200,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "title": "Latihan Ujian CPNS | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile360",
+  "name": "cari",
+  "path": "/search?q=bansos",
+  "status": 200,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "title": "Pencarian: bansos | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile360",
+  "name": "cari-kosong",
+  "path": "/search?q=zzzqxqxtidakada",
+  "status": 200,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "title": "Pencarian: zzzqxqxtidakada | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile360",
+  "name": "404",
+  "path": "/halaman-yang-tidak-ada-xyz",
+  "status": 404,
+  "sw": 360,
+  "cw": 360,
+  "h1": 1,
+  "title": "Halaman tidak ditemukan | Berita Konoha",
+  "broken": 0,
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ]
+ },
+ {
+  "vn": "mobile320",
+  "name": "beranda",
+  "path": "/",
+  "status": 200,
+  "sw": 320,
+  "cw": 320,
+  "h1": 0,
+  "title": "Berita Konoha – Kabar pemerintahan dan panduan layanan publik untuk warga +62",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile320",
+  "name": "artikel",
+  "path": "/bantuan-sosial/panduan-pkh-kriteria-penerima-komponen-bantuan-pencairan",
+  "status": 200,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "title": "Panduan PKH 2026: Kriteria Penerima, Komponen, Kewajiban, dan Pencairan | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ },
+ {
+  "vn": "mobile320",
+  "name": "latihan-cpns",
+  "path": "/p/latihan-cpns",
+  "status": 200,
+  "sw": 320,
+  "cw": 320,
+  "h1": 1,
+  "title": "Latihan Ujian CPNS | Berita Konoha",
+  "broken": 0,
+  "errs": []
+ }
+]

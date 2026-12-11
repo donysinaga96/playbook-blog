@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Zilla;src:url(fonts/zilla-slab-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:SS3;src:url(fonts/source-sans-3-latin-400-normal.woff2)}
+@font-face{font-family:SS3;src:url(fonts/source-sans-3-latin-700-normal.woff2);font-weight:700}
+body{margin:0;background:#e9e6df;font-family:SS3,sans-serif;display:flex;gap:24px;padding:20px;flex-wrap:wrap}
+.ph{width:360px;background:#fff;box-shadow:0 0 0 1px #ccc}
+.ph.w320{width:320px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:3px solid #0e2f56;box-shadow:0 4px 0 -3px #0e2f56}
+header.navy{background:#0e2f56;border:0;box-shadow:none}
+.mark{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-decoration:none}
+.mark img{width:32px;height:32px;flex:none}
+.wm{font:700 22px/1 Zilla;color:#0e2f56;letter-spacing:-.01em;white-space:nowrap}
+.wm span{color:#5b6472}
+.navy .wm{color:#fff}.navy .wm span{color:#ffc93c}
+.btn{min-width:44px;height:44px;border:1.5px solid #0e2f56;background:#fff;color:#0e2f56;font:700 15px SS3;padding:0 10px;border-radius:2px}
+.navy .btn{background:transparent;color:#fff;border-color:#fff}
+.lab{font:12px monospace;color:#555;padding:6px 12px}
+main{padding:16px 12px}
+h1{font:700 28px/1.15 Zilla;color:#0f172a;margin:0 0 8px}
+p{font-size:17px;line-height:1.55;margin:0;color:#334155}
+</style></head><body>
+<div class="ph"><div class="lab">360 · kop putih · glif + Zilla 700</div><header><a class="mark"><img src="glyph-r2.svg" alt=""><span class="wm">BeritaKonoha<span>.id</span></span></a><button class="btn">Cari</button><button class="btn">Menu</button></header><main><h1>Berita Konoha</h1><p>Panduan urusan warga, info bansos dan CPNS, dan kabar pemerintahan.</p></main></div>
+<div class="ph"><div class="lab">360 · biru tua · glif + Zilla 700</div><header class="navy"><a class="mark"><img src="glyph-r2.svg" alt=""><span class="wm">BeritaKonoha<span>.id</span></span></a><button class="btn">Cari</button><button class="btn">Menu</button></header><main><h1>Berita Konoha</h1><p>Panduan urusan warga, info bansos dan CPNS, dan kabar pemerintahan.</p></main></div>
+<div class="ph w320"><div class="lab">320 · kop putih · tombol teks</div><header><a class="mark"><img src="glyph-r2.svg" alt=""><span class="wm">BeritaKonoha<span>.id</span></span></a><button class="btn">Cari</button><button class="btn">Menu</button></header></div>
+<script>document.fonts.ready.then(()=>{document.querySelectorAll('header').forEach(h=>{const o=h.scrollWidth>h.clientWidth;h.parentElement.querySelector('.lab').textContent+=' · overflow:'+o+' · wm '+Math.round(h.querySelector('.wm').getBoundingClientRect().width)+'px'});document.body.dataset.ready=1})</script>
+</body></html>

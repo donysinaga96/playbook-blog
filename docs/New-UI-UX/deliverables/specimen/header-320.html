@@ -1,0 +1,16 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>
+@font-face{font-family:Zilla;src:url(fonts/zilla-slab-latin-700-normal.woff2);font-weight:700}
+body{margin:0;background:#e9e6df;display:flex;gap:20px;padding:20px;flex-wrap:wrap;font-family:sans-serif}
+.ph{background:#fff;box-shadow:0 0 0 1px #ccc}
+.lab{font:12px monospace;color:#555;padding:6px 8px;width:300px}
+header{display:flex;align-items:center;padding:6px 8px;border-bottom:3px solid #0e2f56;box-shadow:0 4px 0 -3px #0e2f56}
+.mark{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.mark img{width:32px;height:32px;flex:none}
+.wm{font:700 22px/1 Zilla;color:#0e2f56;white-space:nowrap}.wm span{color:#5b6472}
+.ib{width:44px;height:44px;border:1.5px solid #0e2f56;background:#fff;border-radius:2px;display:grid;place-items:center;margin-left:4px;flex:none}
+.ib svg{width:22px;height:22px;stroke:#0e2f56;stroke-width:2.2;fill:none;stroke-linecap:round}
+</style></head><body>
+<div class="ph" style="width:320px"><div class="lab">320 · ikon 44 · pad 8 · gap 6/4</div><header><a class="mark"><img src="glyph-r2.svg" alt=""><span class="wm">BeritaKonoha<span>.id</span></span></a><button class="ib" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button class="ib" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header></div>
+<div class="ph" style="width:359px"><div class="lab">359 · ikon 44 (batas atas &lt;360)</div><header><a class="mark"><img src="glyph-r2.svg" alt=""><span class="wm">BeritaKonoha<span>.id</span></span></a><button class="ib" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button class="ib" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header></div>
+<script>document.fonts.ready.then(()=>{document.querySelectorAll('.ph').forEach(p=>{const h=p.querySelector('header'),w=p.querySelector('.wm'),m=p.querySelector('.mark');const clipped=w.scrollWidth>m.clientWidth-38;p.querySelector('.lab').textContent+=' · header '+Math.round(h.getBoundingClientRect().height)+'px · wm '+Math.round(w.getBoundingClientRect().width)+' · ruang mark '+Math.round(m.clientWidth)+' · terpotong:'+clipped});document.body.dataset.ready=1})</script>
+</body></html>

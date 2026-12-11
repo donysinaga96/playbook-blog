@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Glif BeritaKonoha R2: Ketupat Anyam (16 sampai 32 px)</title>
+  <desc>Lambang bersama ketiga konsep. Ubin biru tua #0e2f56, ketupat kuning bersisi lurus (bukan bintang berlengan cekung) dengan anyaman 2x2 dan dua helai janur di sudut atas. Celah anyaman memakai warna ubin; garis anyaman memakai emas gelap agar di grayscale tetap terbaca sebagai SATU bentuk terang di atas ubin gelap. Tidak pernah ditempatkan di dahi tokoh.</desc>
+  <rect id="ubin" width="512" height="512" rx="112" fill="#0e2f56"/>
+  <g id="ketupat-anyam">
+    <g id="janur">
+      <path d="M248 162 C254 120 280 88 324 68 L340 94 C302 110 282 136 272 168 Z" fill="#f0b227"/>
+      <path d="M246 160 C236 130 232 106 236 82 L262 84 C258 106 262 130 268 156 Z" fill="#ffd35a"/>
+    </g>
+    <g id="badan-ketupat">
+      <path d="M256 146 L328 218 L256 290 L184 218 Z" fill="#ffd35a"/>
+      <path d="M328 218 L400 290 L328 362 L256 290 Z" fill="#f0b227"/>
+      <path d="M256 290 L328 362 L256 434 L184 362 Z" fill="#ffc93c"/>
+      <path d="M184 218 L256 290 L184 362 L112 290 Z" fill="#e8a91f"/>
+      <path d="M292 182 L220 254 M292 254 L364 326 M292 326 L220 398 M148 254 L220 326" fill="none" stroke="#b98512" stroke-width="7" stroke-linecap="round"/>
+      <path d="M328 218 L184 362 M184 218 L328 362" fill="none" stroke="#0e2f56" stroke-width="16"/>
+    </g>
+  </g>
+</svg>
