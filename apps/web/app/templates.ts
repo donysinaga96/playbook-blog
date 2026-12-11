@@ -15,6 +15,15 @@ import news from '@framework/template-news'
 export const templateRegistry = createTemplateRegistry([base, civic, magazine, news], { fallback: 'base' })
 
 /**
+ * Bobot font isi yang di-preload bila bukan hanya 400. Civic menebalkan teks
+ * di layar pertama (pintu urusan, navigasi), jadi tanpa 700 hurufnya berganti
+ * setelah tampil dan menggeser tata letak (CLS).
+ */
+export const bodyPreloadWeights: Readonly<Record<string, readonly ('400' | '700')[]>> = {
+  civic: ['400', '700'],
+}
+
+/**
  * Cache komponen async per template & view agar tidak dibuat ulang di dalam
  * computed() setiap kali reaktif berubah (anti-pattern defineAsyncComponent).
  */

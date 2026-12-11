@@ -478,3 +478,49 @@ Salin `rekonsiliasi-tema.sql` ke VPS, lalu `/srv/blog/bin/tools psql -v ON_ERROR
 - **Browser (320, 360, 1280):** satu h1, tanpa overflow horizontal, target ketuk >= 44 px, tanpa galat konsol; Esc dialog, panah, A-E, `#set-tkp` diuji (`screenshots/m8/`, data contoh lokal).
 - **Tidak terpenuhi:** breadcrumb arena (`PageView` tanpa breadcrumb); "Skor terbaik · 3 hari lalu" (catatan skor tanpa tanggal, logika engine tidak diubah); hitung-naik skor (M18); data `reading` belum diisi (butuh daftar artikel yang benar-benar terbit) sehingga "Bahan bacaan"/"Pelajari lagi" belum tampil, dan tautan mati tidak divalidasi otomatis; maskot hasil dan cap tidak ada pada set tanpa ambang (SKB); gate S12(a) menunggu penilaian Orkestrator.
 - **Untuk M10:** arena berada di base, jadi perubahan ini (termasuk maskot) sudah tampil pada template `news` begitu kode di-deploy: jalankan `tools site:brand --site beritakonoha` bersamaan dengan deploy, kalau tidak gambar maskot 404. `practice.json` ikut image (tanpa aksi data). Pipeline CI belum dijalankan (belum di-push).
+
+---
+
+## 22. Hasil Milestone 9 (2026-12-11)
+
+- **JSON-LD (C-23, D3.1):** `apps/web/server/utils/site-structured-data.ts` hanya untuk site ber-`brand.json`: `Organization` (nama, url, logo) di beranda, `BreadcrumbList` di artikel dan rubrik, `publisher.logo` di Article. Core tidak berubah; site tanpa brand mendapat JSON-LD lama apa adanya.
+- **CLS huruf web:** template civic ikut mem-preload Source Sans 3 700 (`bodyPreloadWeights`). Byte font yang diunduh tetap 57.392 B; byte yang di-preload 41.796 -> 57.392 B (di atas anggaran preload 41,8 KB di spesifikasi, sengaja).
+- **A11y:** kontras `.practice-mode__desc` dan `.practice-q__source` di arena civic (axe serious), landmark "Rubrik" ganda di 404, `role="status"` pada h2 cari kosong.
+- **Lint:** `localStorage` ganda di `screenshots/m8/capture.mjs` (akan menggagalkan job `check`).
+
+Pengukuran lokal (4G lambat, CPU 4x, median 3 muat, data contoh), sebelum -> sesudah:
+
+| Halaman | CLS 360 | CLS 1280 | LCP 360 (ms) | LCP 1280 (ms) |
+|---|---|---|---|---|
+| beranda | 0,0264 -> 0,0000 | 0,0314 -> 0,0000 | 3109 -> 3195 | 3490 -> 3603 |
+| artikel | 0,0067 -> 0,0000 | 0,0128 -> 0,0000 | 3120 -> 3194 | 3129 -> 3175 |
+| rubrik | 0,0060 -> 0,0000 | 0,0103 -> 0,0000 | 3059 -> 3083 | 3072 -> 3095 |
+| cari kosong | 0,0087 -> 0,0000 | 0,0056 -> 0,0000 | 3051 -> 3054 | 3051 -> 3076 |
+| 404 | 0,0079 -> 0,0000 | 0,0624 -> 0,0000 | 3032 -> 3062 | 3032 -> 3101 |
+| arena | 0,0054 -> 0,0001 | 0,0043 -> 0,0000 | 3201 -> 3274 | 3219 -> 3285 |
+
+- CSS publik **116.012 B / 24.253 B gzip, tidak berubah** (ambang 27.871 B); chunk civic 7.799 -> 7.817 B gzip. HTML 18 halaman Dapur/Tekno identik setelah nama aset ber-hash dinormalkan.
+- axe (WCAG 2.2 AA + best-practice), termasuk laci menu, daftar isi, dan arena dari menu sampai hasil: 0 serious/critical. Satu h1 per halaman, tanpa overflow di 320/360/768/1280, cincin fokus 3 px pada urutan Tab, tanpa gerak saat reduced-motion, tanpa galat konsol selain status 404 halaman 404.
+- `vitest run` 946 lulus, 1 dilewati; `pnpm typecheck` lulus; `pnpm lint` hanya gagal di `.github/modernize/`; smoke (tanpa DB dan 4 host), gate, gate:admin, gate:proxy, gate:content lulus pada database sekali pakai.
+- **Tidak terpenuhi:** LCP lab di atas 2,5 dtk (sebelum dan sesudah); tag dan penulis masih h1 -> h3 (markup base); tag, halaman statis, dan arena tanpa breadcrumb sehingga tanpa `BreadcrumbList`; `WebSite` dan `author.url` tidak ditambah (di luar D3.1); Rich Results Test, pembaca layar, dan HP asli belum diuji; tinggi footer HP (D5.5) tidak diubah. Di luar cakupan: CLS beranda Dapur 320 = 0,2015 (template `news`, sama sebelum dan sesudah).
+
+### 22.1 Langkah M10 (pemilik/Orkestrator; belum ada yang dijalankan)
+
+Perintah VPS sebagai root di `/srv/blog`. Tidak ada migration baru di branch ini.
+
+0. Sebelum merge: setujui diff tampilan P7 (`screenshots/m2-sebelum-sesudah.png`), gate S12(a)/(b), kalimat maskot di `brand.json` oleh redaksi, keputusan footer D5.5. Pastikan pipeline MR hijau.
+1. Merge ke `main` (pipeline otomatis men-deploy). Arena baru langsung tampil di template `news`; tautan ikon dan gambar maskot 404 sampai langkah 2.
+2. Segera: `/srv/blog/bin/tools site:brand --site beritakonoha --dry-run`, lalu tanpa `--dry-run`. Cek `curl -sI https://<domain>/media/beritakonoha/brand/favicon.v1.svg` = 200.
+3. Rekonsiliasi: `/srv/blog/bin/tools psql -v ON_ERROR_STOP=1 -f - < rekonsiliasi-tema.sql > rekonsiliasi.txt`. Pastikan rubrik `cpns`, `bantuan-sosial`, `berita`, tag `urusan-populer` (dipasang pada artikel pilihan), dan halaman `/p/tentang-kami` ada.
+4. Admin > Media: unggah `brand/og-default.v1.png` dengan teks alternatif; Admin > Pengaturan: jadikan gambar OG bawaan.
+5. `/srv/blog/bin/tools psql -v ON_ERROR_STOP=1 -f - < beranda-civic.sql` (uji coba), lalu ulangi dengan `-v apply=1`. Baris `civic` dibuat tidak aktif.
+6. Admin > Tema: pilih Civic, periksa pratinjau (beranda, artikel, rubrik, cari, 404, arena) di 360 px, lalu "Simpan dan aktifkan". Halaman publik ter-cache hingga 60 dtk.
+7. Segera: Admin > Menu > "Urusan cepat", isi 6-8 butir termasuk "Latihan CPNS".
+8. Pantau 24 jam: `docker compose logs app | /srv/blog/bin/tools log:report`; cari log `brand config invalid` dan `page issue`; jalankan Rich Results Test untuk beranda, satu artikel, satu rubrik.
+9. Engineer: sinkronkan `agent-spec.json` (`site.template.key`, `homeLayout`, `renderingRules`, `verifiedOn`).
+
+**Rollback.**
+- Tampilan (tanpa deploy): Admin > Tema, pilih News, "Simpan dan aktifkan". Bila admin tidak bisa, di `tools psql`:
+  `BEGIN; UPDATE site_themes SET is_active=false WHERE site_id=(SELECT id FROM sites WHERE code='beritakonoha') AND template_key='civic'; UPDATE site_themes SET is_active=true WHERE site_id=(SELECT id FROM sites WHERE code='beritakonoha') AND template_key='news'; COMMIT;`
+- Kode (arena, base, JSON-LD): ganti tema ke News dulu, lalu `/srv/blog/bin/deploy rollback`, karena versi lama tidak mengenal template `civic`. Revert di `main` setelahnya agar push berikutnya tidak memasangnya lagi.
+- Berkas brand di media, menu `shortcuts`, dan baris `civic` boleh dibiarkan.

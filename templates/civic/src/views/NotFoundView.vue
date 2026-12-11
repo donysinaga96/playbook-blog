@@ -48,10 +48,7 @@ const shortcuts = computed(() => chrome?.value.menus['shortcuts'] ?? [])
         :items="shortcuts"
         heading
       />
-      <RubricLinks
-        :chrome="chrome ?? undefined"
-        label="Rubrik"
-      />
+      <RubricLinks :chrome="chrome ?? undefined" />
       <p class="cv-lost__home">
         <a :href="chrome?.site.homeHref ?? '/'">Kembali ke beranda</a>
       </p>

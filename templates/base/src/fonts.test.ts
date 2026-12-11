@@ -14,6 +14,14 @@ describe('fontPreloads', () => {
     expect(fontPreloads({ heading: 'Zilla Slab' }, '800')).toEqual(fontPreloads({ heading: 'Zilla Slab' }, '700'))
   })
 
+  it('bobot isi tambahan: 700 ikut di-preload hanya bila diminta', () => {
+    const font = { heading: 'Zilla Slab', body: 'Source Sans 3' }
+    const urls = fontPreloads(font, '700', ['400', '700'])
+    expect(urls).toHaveLength(3)
+    expect(urls[2]).toContain('source-sans-3-latin-700-normal')
+    expect(urls.slice(0, 2)).toEqual(fontPreloads(font, '700'))
+  })
+
   it('setiap font punya file untuk semua bobot judul', () => {
     for (const heading of FONTS) {
       for (const weight of HEADING_WEIGHTS) expect(fontPreloads({ heading }, weight)).toHaveLength(1)

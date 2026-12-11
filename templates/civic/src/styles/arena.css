@@ -287,3 +287,10 @@
     flex: 0 0 auto;
   }
 }
+
+/* ---------- Kontras teks kecil di atas latar bertinta ------------------- */
+/* Warna redup base terukur di bawah 4,5:1 di sini (WCAG 1.4.3). */
+.tpl-civic.tpl .practice-mode__desc,
+.tpl-civic.tpl .practice-q__source {
+  color: var(--cv-ink-soft);
+}

@@ -49,13 +49,20 @@ const FILES: Record<FontName, Record<Weight, string>> = {
 /**
  * URL font yang perlu di-preload untuk token huruf tema (unik, judul dulu).
  * Nama font atau bobot yang tidak dikenal dilewati (token sudah divalidasi
- * skema); bobot judul kosong = 700, sama dengan bawaan CSS.
+ * skema); bobot judul kosong = 700, sama dengan bawaan CSS. `bodyWeights`:
+ * bobot font isi yang tampil di layar pertama (bawaan hanya 400); template
+ * yang menebalkan teks di atas lipatan menambah 700 agar huruf tidak berganti
+ * setelah halaman tampil.
  */
-export function fontPreloads(font: { heading?: string; body?: string } | undefined, headingWeight?: string): string[] {
+export function fontPreloads(
+  font: { heading?: string; body?: string } | undefined,
+  headingWeight?: string,
+  bodyWeights: readonly Weight[] = ['400'],
+): string[] {
   const out: string[] = []
   const weight = (headingWeight ?? '700') as Weight
   const heading = font?.heading && FILES[font.heading as FontName]?.[weight]
-  const body = font?.body && FILES[font.body as FontName]?.['400']
-  for (const url of [heading, body]) if (url && !out.includes(url)) out.push(url)
+  const body = bodyWeights.map((w) => font?.body && FILES[font.body as FontName]?.[w])
+  for (const url of [heading, ...body]) if (url && !out.includes(url)) out.push(url)
   return out
 }

@@ -56,12 +56,11 @@ const shortcuts = computed(() => chrome?.value.menus['shortcuts'] ?? [])
     </template>
     <template v-else>
       <template v-if="empty">
-        <h2
-          class="cv-list__heading"
-          role="status"
-        >
-          Belum ketemu “{{ vm.query }}”
-        </h2>
+        <div role="status">
+          <h2 class="cv-list__heading">
+            Belum ketemu “{{ vm.query }}”
+          </h2>
+        </div>
         <SpeechBoard
           v-if="mascot"
           class="cv-speech--large"

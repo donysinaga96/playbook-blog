@@ -7,7 +7,7 @@
 -->
 <script setup lang="ts">
 import { fontPreloads, type BaseOptions } from '@framework/template-base'
-import { getTemplateLayout, getTemplateView, templateRegistry } from '../templates'
+import { bodyPreloadWeights, getTemplateLayout, getTemplateView, templateRegistry } from '../templates'
 
 const theme = useSiteTheme()
 const page = usePageState()
@@ -53,7 +53,7 @@ const links = computed(() => {
   const tokens = theme.value?.tokens as { font?: { heading?: string; body?: string }; weight?: { heading?: string } } | undefined
   // key dari nama file: di klien URL aset berbentuk absolut, di server relatif;
   // dengan key yang sama tag dari server diganti, bukan ditambah, saat hidrasi.
-  for (const href of fontPreloads(tokens?.font, tokens?.weight?.heading)) {
+  for (const href of fontPreloads(tokens?.font, tokens?.weight?.heading, bodyPreloadWeights[template.value.key])) {
     out.push({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous', key: `font-${href.split('/').pop()}` })
   }
   const meta = seo.value
@@ -76,7 +76,8 @@ const links = computed(() => {
 // Pratinjau tema di admin: tautan dan form dimatikan agar iframe tidak
 // berpindah ke alamat site di host admin; halaman dipilih dari panel pratinjau.
 const preview = useThemePreview()
-// JSON-LD artikel dari core (judul, penulis, citation dari referensi). '<' di-escape
+// JSON-LD dari core (artikel: judul, penulis, citation dari referensi), ditambah
+// server untuk site ber-brand (utils/site-structured-data.ts). '<' di-escape
 // agar teks konten (mis. judul referensi berisi tag penutup script) tidak bisa menutup tag.
 const jsonLd = computed(() => (seo.value?.jsonLd ? JSON.stringify(seo.value.jsonLd).replace(/</g, '\\u003c') : null))
 // Skrip AdSense sekali per halaman, hanya bila minimal satu slot diisi dan

@@ -1,4 +1,4 @@
-/* global document, window, localStorage */
+/* global document, window */
 // Tangkapan dan uji fungsi arena (M8) dari server lokal dengan data contoh:
 // pilih tes, pengarahan, soal, benar, salah, dialog, hasil. Pemakaian:
 //   node capture.mjs <dir> [questions.json]
