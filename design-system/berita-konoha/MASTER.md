@@ -1,99 +1,80 @@
 # Berita Konoha — Design System (MASTER)
 
-Sumber kebenaran tampilan Berita Konoha. Halaman yang punya aturan sendiri ditulis di `pages/<halaman>.md` dan menimpa aturan di sini.
+Sumber kebenaran tampilan Berita Konoha (`templateKey: civic`, mewarisi `templates/base` per [ADR-015](../../docs/adr/015-template-civic.md)). Halaman yang punya aturan sendiri ditulis di `pages/<halaman>.md` dan menimpa aturan di sini.
 
-- Disusun 29 Nov 2026 dengan skill **ui-ux-pro-max** ([nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), 155 ribu bintang, MIT).
-- Profil yang dipakai dari data skill: *Government/Public Service* (#13), *Government Portal / Civic Services* (#177), dan *News/Media Platform* (#66). Pasangan huruf yang dipakai: *Corporate Trust* (#16). Aturan UX diambil dari `quick-reference.md`.
-- Arah yang dipilih pemilik proyek: **A "Loket"** ([docs/desain/u2.md](../../docs/desain/u2.md)).
-- **Revisi U4 (29 Nov 2026):** identitas "karcis antrean" (logo, warna sorotan, Plus Jakarta Sans), tampilan blog yang lebih bergambar, dan perbaikan dari review UI/UX. Rincian dan alasannya: [docs/desain/u4.md](../../docs/desain/u4.md). Bagian di bawah sudah memuat revisi ini.
-- Implementasi: [docs/desain/u3.md](../../docs/desain/u3.md). Mockup: [docs/desain/u2/mockup/a2-beranda.html](../../docs/desain/u2/mockup/a2-beranda.html) dan [a2-artikel.html](../../docs/desain/u2/mockup/a2-artikel.html).
+- Disusun ulang pada Redesign Fase 2 (11 Des 2026) berdasarkan [FINAL-DESIGN-SPEC.md](../../docs/New-UI-UX/deliverables/FINAL-DESIGN-SPEC.md) dan disetujui Critic di [07-critic-final-approval.md](../../docs/New-UI-UX/deliverables/07-critic-final-approval.md).
+- Ringkasan implementasi dan laporan akhir: [FINAL-REPORT.md](../../docs/New-UI-UX/deliverables/FINAL-REPORT.md).
 
 ## Pembaca dan tugas
 
-- Lebih dari 80% pembaca membuka situs dari HP, kebanyakan Android kelas menengah ke bawah dengan kuota terbatas. Desain dibuat **mobile-first**; desktop adalah pengembangan dari tampilan HP.
-- Pembaca datang dengan satu urusan ("cara daftar bansos", "syarat SKCK"). Halaman harus menjawab cepat, menyebut biaya dan sumber resmi, lalu menawarkan 1–2 panduan serupa bila halaman ini bukan yang dicari.
+- Lebih dari 80% pembaca membuka situs dari HP Android kelas menengah ke bawah dengan kuota terbatas. Desain dibuat **mobile-first**; desktop (`≥ 1000 px`) adalah pengembangan tata letak dua/tiga kolom.
+- Pembaca datang dengan satu urusan ("cara daftar bansos", "syarat SKCK", "latihan CPNS"). Halaman harus menjawab cepat, menyorot biaya/kanal/syarat resmi, menyediakan "Urusan cepat", dan menawarkan langkah berikutnya yang nyata.
 
-## Gaya
+## Gaya dan identitas ("Map Warga")
 
-*Accessible & Ethical + Minimalism*, datar. Yang **dihindari** (anti-pattern dari profil Government): hiasan, kontras rendah, efek gerak, gradien, bayangan dekoratif, dan ikon yang tidak membawa informasi.
+Sudut pandang desain adalah **map berkas warga yang rapi** — bukan kop dinas dan bukan template SaaS generik:
 
-**Satu ciri khas (U4): karcis antrean.** Bentuk karcis kuning bertakik setengah lingkaran di kiri-kanan dipakai di logo, dan hanya untuk angka yang memang urutan: nomor langkah dan peringkat "Urusan paling dicari". Jangan dipakai sebagai hiasan di tempat lain. Foto selebar layar di HP hanya untuk artikel utama (hero) dan gambar di dalam artikel.
+- **Penanda visual khas:** garis ganda biru tua (`3 px + celah 3 px + 1 px`), stabilo kuning (`#ffc93c`) pada fakta kunci di kotak *Intinya*, **karcis antrean bertakik** untuk langkah bernomor, **tab map** sebagai `<h1>` halaman kategori, tab stabilo untuk "Urusan cepat", serta kontainer/kartu bersudut tajam (`0–2 px`, tanpa *pill* maupun gradien dekoratif).
+- **Merek & Maskot ([ADR-016](../../docs/adr/016-aset-maskot.md)):**
+  - **16–32 px (favicon):** glif **Ketupat Anyam** biru tua + kuning emas.
+  - **≥ 48 px (ikon aplikasi & avatar) serta sapaan web:** maskot resmi **Bu Galuh** (*Tetua Desa · tokoh fiksi*, konsep A — sanggul samping dengan dua helai uban alami + tabung gulungan bambu bersabuk Ketupat Anyam; 100% bebas elemen IP anime).
+  - **Wordmark header/footer:** `BeritaKonoha.id` Zilla Slab 700 dalam dua varian warna tetap (`wordmark-ink.v1.svg` dan `wordmark-light.v1.svg`) dimuat lewat `<img>`.
+  - **7 state web bust (`apps/web/scripts/sites/beritakonoha/brand.json`):** `welcoming`, `teaching`, `serious`, `confused`, `surprised`, `celebrating`, `idle`. Dipasang terbatas di papan tugas `.cv-board` pada beranda (`idle`), akhir artikel panduan (`teaching`/`serious`), cari kosong (`confused`), 404 (`surprised`), Tentang (`idle`), dan menu arena (`welcoming`). Tidak tampil di rubrik berita/politik (`noMascotCategories`) maupun layar hasil arena.
 
-Logo: [logo/logo-terang.svg](logo/logo-terang.svg) (untuk latar biru tua), [logo/logo-gelap.svg](logo/logo-gelap.svg) (latar putih), [logo/ikon.svg](logo/ikon.svg) (favicon, avatar). Huruf logo sudah diubah menjadi path, jadi tidak bergantung font di perangkat.
+## Warna (token L1 + L2 `--cv-*`)
 
-## Warna (token semantik)
+Token L1 di `site_themes` dan turunannya di `templates/civic/src/styles/tokens.css`:
 
-Rasio kontras dihitung terhadap latar tempat token dipakai. Target teks isi WCAG AAA (≥ 7:1).
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `--color-primary` / `--cv-primary` | `#0e2f56` | Kop/tab map, garis ganda, footer, tombol utama, fokus terang |
+| `--color-surface` / `--cv-sheet` | `#ffffff` | Latar utama dan teks panjang |
+| `--color-text` / `--cv-ink` | `#0f172a` | Teks isi dan judul |
+| `--color-accent` / `--cv-mark` | `#ffc93c` | Stabilo fakta kunci, karcis langkah, pita kiri Urusan cepat, garis atas Akademi |
+| `--cv-ink-soft` | `color-mix(in srgb, var(--color-text) 75%, var(--color-surface))` (`#4b515f`) | Meta tanggal, nama pembicara papan, label kecil (≥ 4,5:1) |
+| `--cv-paper` | `color-mix(in srgb, var(--color-accent) 14%, var(--color-surface))` (`#fff7e4`) | Pembuka beranda, laci menu, panel cari, sumber Intinya, kartu latihan |
+| `--cv-board` | `color-mix(in srgb, var(--color-accent) 28%, var(--color-surface))` (`#fff0c8`) | Papan tugas `.cv-board` dan host arena |
+| `--cv-hairline` / `--cv-control` | 16% / 62% teks di atas latar | Garis pemisah ledger & batas tombol/input |
+| `--cv-good` / `--cv-bad` / `--cv-warn` | `#166534` / `#a61b1b` / `#7c4a03` | Status saja (lulus ambang, belum mencapai, peringatan) |
 
-| Token | Nilai | Dipakai untuk | Kontras |
-|---|---|---|---|
-| `--c-bg` (token `surface`) | `#ffffff` | Latar halaman dan **semua teks panjang** | — |
-| `--c-text` (token `text`) | `#0f172a` | Teks isi, judul | 17,9:1 |
-| `--c-muted` | teks 75% + latar (≈ `#4b5262`) | Tanggal, keterangan foto, label kecil | ≈ 7,9:1 di putih, ≈ 7:1 di `--c-band` |
-| `--c-primary` (token `primary`) | `#0e2f56` | Header, pita cari, footer, tautan | 13,6:1 |
-| `--c-on-primary` | `#ffffff` | Teks di atas `--c-primary` | 13,6:1 |
-| `--c-band` | primer 7% + putih | Pita UI pendek (kotak panduan serupa, block tautan, sumber Intinya). **Tidak** untuk paragraf | — |
-| `--c-mark` (token `accent`) | `#ffc93c` | Karcis (logo, langkah, peringkat), stabilo biaya, tombol Cari di pita | teks 11,6:1 |
-| `--c-line` | `#cbd5e1` | Garis pemisah dekoratif | — |
-| `--c-control` | `#64748b` | Batas input dan tombol sekunder (non-teks, ≥ 3:1) | 4,8:1 |
-| `--c-share` | `#166534` | Tombol WhatsApp | teks 7,1:1 |
-| `--c-focus` | primer di putih / `#fcd34d` di header / sorotan di pita cari dan footer | Cincin fokus 3 px | ≥ 7,9:1 |
-
-Aturan latar:
-
-- **Teks panjang selalu di atas putih.** Warna latar hanya untuk blok pendek (header, pita cari, kolom label tabel Intinya).
-- Tidak ada teks abu-abu di atas abu-abu. Bila teks redup harus berada di `--c-band`, rasionya 6,9:1 (AA); hindari untuk paragraf.
-- Warna tidak menjadi satu-satunya pembawa arti: "Gratis" dan biaya selalu tertulis, bukan hanya diwarnai.
-- Tanpa mode gelap untuk sekarang. Bila nanti ditambah, rancang bersamaan dan uji kontras terpisah.
+Aturan warna:
+- Teks panjang selalu di atas `--cv-sheet` (`#ffffff`). Kuning `--cv-mark` tidak pernah dipakai sebagai warna teks di atas latar terang.
+- Warna status tidak menjadi satu-satunya pembawa arti (selalu disertai teks).
 
 ## Huruf
 
-| Peran | Huruf | Ukuran HP / desktop | Tinggi baris |
+| Peran | Huruf | Ukuran HP → desktop (`--cv-t-*`) | Tinggi baris |
 |---|---|---|---|
-| Judul artikel (h1) | Plus Jakarta Sans 800 | 28 / 42 px | 1,15 |
-| Subjudul (h2) | Plus Jakarta Sans 800 | 24 px | 1,25 |
-| Judul kartu, judul blok | Plus Jakarta Sans 800 | 17 / 21 px | 1,3 |
-| Teks isi | Source Sans 3 400 | **18 px** / 19 px | 1,65 |
-| Teks kecil (tanggal, caption) | Source Sans 3 400 | 15 px (minimum) | 1,5 |
-| Label tebal | Source Sans 3 700 | sama dengan konteks | — |
+| Dek pembuka beranda | Zilla Slab 700 | `24 → 40 px` (`--cv-t-dek`) | `1,15` |
+| Judul halaman (`h1`) | Zilla Slab 700 | `28 → 46 px` (`--cv-t-h1`) | `1,15–1,2` |
+| Subjudul (`h2`) | Zilla Slab 700 | `24 → 30 px` (`--cv-t-h2`) | `1,2` |
+| Judul kecil / kartu (`h3`) | Zilla Slab 700 | `20 → 22 px` (`--cv-t-h3`) | `1,25` |
+| Teks isi artikel | Source Sans 3 400 | `18 → 19 px` (`--cv-t-body`) | `1,65` |
+| UI & tombol | Source Sans 3 700 | `17 px` (`--cv-t-ui`) | `1,25–1,3` |
+| Meta & label kecil | Source Sans 3 400/700 | `15 px` (`--cv-t-small`, minimum) | `1,3–1,5` |
 
-- U4: judul memakai **Plus Jakarta Sans** (buatan Tokotype, foundry Indonesia, untuk identitas kota Jakarta) menggantikan Lexend. Hanya bobot 800 (±12 KB) yang diunduh. Bobot 800 bawaannya berspasi kata sempit, jadi judul diberi `word-spacing: 0.06em`.
-- Hanya dua font yang di-preload: Plus Jakarta Sans 800 dan Source Sans 3 400.
-- Judul section `text-wrap: balance`; judul kartu dan h1 `text-wrap: pretty` (balance memendekkan baris dan membuat kartu lebih tinggi).
-- Lebar baca 35–60 karakter di HP dan maksimal 70 karakter di desktop (kolom 680 px).
-- Tidak ada teks di bawah 15 px. Tidak ada huruf kapital semua untuk label.
-- URL dan kata panjang memakai `overflow-wrap: anywhere` (aturan `long-token-wrapping`).
+- **Kebijakan preload (fallback m14):** Untuk menjaga LCP 360 px pada jaringan 4G lemah, `civic` hanya mem-preload `Source Sans 3 400` (`15,7 KB`); `Zilla Slab 700` dimuat dengan `font-display: swap` disertai metrik fallback `@font-face` (`Zilla Slab Fallback` & `Source Sans 3 Fallback` ber-`size-adjust`) agar CLS tetap ~0.
+- `text-wrap: balance` pada `h1`–`h3` dan dek; `tabular-nums` pada angka skor/waktu; `overflow-wrap: anywhere` pada kata/URL panjang.
 
-## Jarak dan tata letak
+## Jarak, breakpoint, dan tata letak
 
-- Skala jarak 4/8: 4, 8, 12, 16, 24, 32, 48. Gutter HP 16 px.
-- Titik henti: 600 px (tablet kecil), 1000 px (desktop). Kontainer maksimal 1200 px; kolom artikel 680 px.
-- **Tanpa scroll ke samping di 320 px.** Uji di 320, 360, 768, dan 1280 px.
-- Isi utama tampil lebih dulu di HP. Kolom samping desktop (urusan populer, iklan) turun ke bawah atau disembunyikan di HP.
+- Skala spasi `--cv-s-1..9`: `4, 8, 12, 16, 24, 32, 48, 64, 96 px`. Gutter HP `16 px`, tablet `20 px`, desktop `24 px`. Kontainer maks `1200 px`, kolom baca `42.5rem` (`680 px`).
+- Breakpoint: `320 px` (xs), `360 px` (sm), `400 px` (tombol teks header), `600 px` (md), `1000 px` (lg / desktop 2–3 kolom).
+- **Tanpa overflow horizontal** dari `320 px` ke atas.
 
-## Interaksi
+## Interaksi dan aksesibilitas (WCAG 2.2 AA)
 
-- Target sentuh minimal **44 × 44 px**, jarak antartarget ≥ 8 px. Tautan di daftar dibuat satu baris penuh yang bisa diketuk.
-- **Tanpa ikon di navigasi.** Semua tombol berupa teks ("Cari", "Menu", "WhatsApp", "Salin tautan"). Ikon hanya dipakai bila membawa informasi dan selalu disertai teks.
-- Cincin fokus 3 px selalu terlihat; tidak ada `outline: none` tanpa pengganti.
-- Tanpa animasi, kecuali buka/tutup menu (≤ 200 ms, dimatikan bila `prefers-reduced-motion`).
-- `touch-action: manipulation` pada tombol.
+- Target sentuh minimum `--cv-tap` = **`44 × 44 px`** untuk kontrol interaktif (daftar isi memakai `44 px` pada `@media (pointer: coarse)`).
+- **Header responsif:** `< 400 px` memakai tombol ikon 44×44 dengan label aksesibel `"Cari"` / `"Menu"`; `≥ 400 px` memakai tombol teks; `≥ 1000 px` membuka kolom cari di header dan submenu rubrik `<details>` (tutup otomatis lewat `Esc` atau klik di luar).
+- Cincin fokus `3 px` `:focus-visible` global (kuning `--cv-mark` di atas latar biru tua); *skip link* ke `#isi`.
+- **Gerak terukur:** Animasi masuk maskot di artikel hanya berjalan sekali (`260 ms`) melalui `IntersectionObserver` bila slot berada di bawah lipatan; progres baca di bilah bagian memakai `animation-timeline: scroll(root)`. Pada `prefers-reduced-motion: reduce`, seluruh durasi gerak (`--cv-dur-*`) diset `0ms`.
+- Penuh SSR tanpa navigasi klien (`ADR-007`); panel cari (`<details>`), daftar isi inline, dan tautan menu footer `#menu-situs` tetap bekerja tanpa JavaScript.
 
-## Komponen
+## Komponen dan struktur utama
 
-Spesifikasi komponen bersama (header ringkas, lembar Intinya, artikel terkait, langkah bernomor, tombol bagikan, kotak cari, kartu daftar) serta aturan gambar dan kinerja ada di [design-system/komponen.md](../komponen.md), karena dipakai semua site (dipindah 3 Des 2026). Pilihan khusus Berita Konoha:
+Spesifikasi komponen bersama tetap terdokumentasi di [design-system/komponen.md](../komponen.md). Komponen khusus `templates/civic`:
 
-- Opsi tema `ornament: 'ticket'`: nomor langkah dan peringkat di **karcis sorotan** (persegi bertakik setengah lingkaran di kiri dan kanan).
-- Kosakata site: label cari "Cari panduan atau berita", contoh "Contoh: paspor, SKCK, cek bansos", indeks "Indeks berita". Judul section beranda ("Mau mengurus apa hari ini?", "Urusan paling dicari") diisi di layout tema.
-- Komponen 3 bagi pembaca Berita Konoha disebut "Panduan serupa".
-
-## Checklist sebelum rilis
-
-Status 29 Nov 2026 (U3 lokal, build produksi; lihat docs/desain/u3.md). Revisi U4 diperiksa ulang di dev server (docs/desain/u4.md); build produksi dan perangkat nyata belum.
-
-- [x] Kontras teks ≥ 7:1 untuk isi, ≥ 4,5:1 untuk semua teks lain; batas kontrol ≥ 3:1 (dengan token di atas; di produksi berlaku setelah token tema diisi)
-- [x] Tidak ada scroll ke samping di 320 px; kata panjang terpotong rapi
-- [x] Target sentuh ≥ 44 px untuk tombol dan daftar; tautan kecil (rubrik, penulis, sumber) ≥ 24 px; fokus terlihat; *skip link* ada
-- [x] Teks isi 18 px di HP, lebar baca ≤ 60 karakter
-- [x] Tidak ada ikon tanpa teks; tidak ada gradien atau bayangan dekoratif (bayangan hanya pada laci menu yang menutupi isi)
-- [x] Gambar punya dimensi dan varian srcset; LCP gambar hero `eager`; font utama di-preload
+- **Beranda (`HomeView.vue`):** Pembuka kertas krem (`<h1>` nama site kecil + garis ganda + dek Zilla + kotak cari + "Urusan cepat" dari menu `shortcuts` + sapaan `Bu Galuh` `idle`), sorotan, panduan pilihan, band latihan (`PracticeCallout`), ledger terbaru bertanggal, rubrik berpasangan, dan arsip.
+- **Artikel (`ArticleView.vue`):** Urutan mobile-first (*Intinya* bergaris ganda di atas lipatan → gambar → daftar isi inline > 6 bagian di `<details>` → isi berkarcis langkah → "Langkah berikutnya" dengan sumber resmi, ajakan latihan/maskot, & kotak cari), bilah bagian lengket `44 px` + dialog TOC, serta rel meta & daftar isi di desktop.
+- **Kategori, Cari, 404 (`CategoryView`, `SearchView`, `NotFoundView`):** Tab map `<h1>`, ledger seragam, paginasi "Halaman X dari Y" di HP, dan papan maskot + "Urusan cepat" + rubrik pada cari kosong dan 404.
+- **Footer (`CivicFooter.vue`):** Latar biru tua bergaris ganda, menu footer, penafian `copy.disclaimer` (`"BeritaKonoha bukan situs pemerintah."`), dan hak cipta. Blok "Urusan cepat" tampil di desktop (`≥ 1000 px`) dan disembunyikan di HP (`< 1000 px`) agar tinggi footer HP ringkas.

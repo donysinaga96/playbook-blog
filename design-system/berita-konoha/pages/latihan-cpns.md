@@ -1,34 +1,25 @@
 # Halaman Latihan CPNS (`/p/latihan-cpns`, viewKey `practice`)
 
-Aturan halaman ini menimpa [MASTER.md](../MASTER.md). Disusun 8 Des 2026 atas permintaan pemilik proyek: halaman latihan soal yang interaktif, ditemani pemandu animasi untuk setiap jenis tes. Keputusan teknisnya: [ADR-014](../../../docs/adr/014-arena-latihan-soal.md).
+Aturan halaman ini menimpa [MASTER.md](../MASTER.md) dan menggabungkan aturan arena bersama (`ADR-014`, `templates/base/src/components/practice/PracticeArena.vue`) dengan skin visual `templates/civic/src/styles/arena.css`.
 
 ## Yang berbeda dari MASTER
 
 | Aturan MASTER | Di halaman ini | Alasan |
 |---|---|---|
-| Tanpa animasi kecuali buka/tutup menu | Pemandu bergerak (bernapas, berkedip, melambai, bicara, melompat saat benar, menunduk saat salah), pilihan jawaban bergetar/berdenyut, cincin skor terisi, konfeti bila lolos | Pemandu yang hidup adalah inti permintaan; latihan terasa menemani, bukan formulir |
-| Tanpa ikon atau hiasan yang tidak membawa informasi | Empat karakter pemandu (ilustrasi SVG) | Karakter membedakan jenis tes dan membawa umpan balik (ekspresi + kalimat) |
-| Kolom isi 680 px | Arena sampai 960 px; block isi halaman di bawahnya tetap 680 px | Di desktop pemandu menempel di samping soal |
-| Bayangan hanya untuk laci menu | Bayangan tipis pada kartu tes yang disorot dan pada pemandu yang menempel di HP | Menandai elemen yang bisa diketuk / yang menutupi isi saat digulir |
+| Tanpa karakter 3D dan loop gerak | Empat mentor ninja chibi 3D (`Kak Bima`, `Prof. Sena`, `Mas Tegar`, `Mbak Rani`) di `templates/base/src/components/practice/guides/` | Pemandu membedakan jenis tes dan memberi umpan balik kontekstual |
+| Garis ganda biru tua di latar putih | Band pembuka Akademi biru tua *full-bleed* bergaris ganda kuning (`--cv-mark`) menempel langsung di bawah header | Menandai zona interaktif Akademi tanpa memutus keterbacaan |
+| Tanpa cap di halaman lain | Satu-satunya cap lingkaran bergaris ganda **"Latihan"** hanya muncul saat skor melewati ambang latihan proporsional | Penghargaan visual yang jelas namun tetap menegaskan status latihan |
+
+## Pemisahan Host Maskot dan Mentor
+
+- **Menu awal (`stage === 'menu'`):** Maskot **Bu Galuh** (`welcoming`, `72 px` HP / `120 px` desktop) tampil di dalam papan tugas krem (`.practice__host--mascot`), terpisah secara bidang dan skala dari barisan 4 mentor di biru tua.
+- **Layar hasil (`stage === 'result'`):** Hanya **mentor** set yang bersangkutan menjadi satu-satunya pembicara (keputusan D5.8 opsi A) untuk menjaga satu suara yang spesifik per tes dan mencegah benturan gaya vektor–3D.
+- **Kartu ujian:** Disusun sebagai stub mentor ber-perforasi vertikal (`#set-<key>` sebagai sasaran tautan dalam dari artikel/rubrik), tanpa rotasi sorotan otomatis dan tanpa *pill* atau konfeti.
 
 ## Yang tetap berlaku
 
-- Semua gerak mati bila `prefers-reduced-motion: reduce`; balon ucapan langsung tampil utuh.
-- Kalimat pemandu diumumkan sekali lewat `aria-live`; ilustrasi `aria-hidden`, nama pemandu selalu ditulis sebagai teks.
-- Warna tidak menjadi satu-satunya pembawa arti: setiap pilihan yang dinilai diberi label teks ("Benar", "Pilihanmu", "Nilai 4"), hasil diberi status tertulis.
-- Teks selalu di atas putih atau biru tua. Warna karakter hanya untuk garis, aksen, dan ilustrasi; teks berwarna karakter memakai varian gelapnya (≥ 7:1).
-- Target sentuh ≥ 44 px (pilihan jawaban, tombol, nomor soal); tanpa scroll ke samping di 320–360 px (diuji 360 dan 1280 px).
-- Tombol berupa teks. Papan ketik: A–E memilih, panah kiri/kanan pindah soal.
-
-## Pemandu
-
-| Tes | Pemandu | Karakter | Warna garis / teks |
-|---|---|---|---|
-| TWK | Kak Bima | ninja chibi rambut cokelat jabrik, syal merah putih | `#4f8a3c` / `#2c5320` |
-| TIU | Prof. Sena | ninja chibi berkacamata, sanggul, gulungan catatan | `#8b5e3c` / `#55361f` |
-| TKP | Mas Tegar | ninja chibi jabrik hitam, slayer kuning, senyum lebar | `#0f766e` / `#134e4a` |
-| SKB | Mbak Rani | ninja chibi rambut lurus berponi, kartu identitas pegawai | `#5b5e6e` / `#2f313a` |
-
-Sejak 10 Des 2026 pemandu berupa ninja chibi orisinal bergaya 3D (sebelumnya hewan SVG). Gambar dari pemilik proyek dipotong per karakter menjadi WebP transparan dengan dua pose (biasa, senang) di `templates/base/src/components/practice/guides/`. Ekspresi lain dibentuk gerak dan efek: sedih = menunduk + tetes, berpikir = miring + gelembung, melambai = bergoyang, bicara = berdenyut. Pose baru (mis. sedih) cukup ditambah sebagai file `<karakter>-<pose>.webp` 258x369 dengan latar transparan. Semua memakai ikat kepala dengan pelat berlambang bintang empat sudut milik Berita Konoha. Jangan meniru tokoh anime mana pun (bentuk rambut, warna baju, lambang desa): tokoh berhak cipta tidak boleh dipakai di site yang beriklan.
-
-Di HP (< 1000 px) pemandu menempel di atas soal agar petunjuk dan reaksinya selalu terlihat; di desktop menempel di kolom kiri.
+- Satu `<h1>` per tahap dan satu wilayah `aria-live="polite"` terpusat.
+- Semua gerak mati bila `prefers-reduced-motion: reduce`; dialog konfirmasi `alertdialog` mengelola fokus dan mendukung `Esc`.
+- Warna tidak menjadi satu-satunya pembawa arti: pilihan jawaban memakai label tertulis (`"Benar"`, `"Pilihanmu"`, `"Nilai 1–5"`), status hasil memakai teks lengkap (`"Di atas ambang latihan (proporsional)"` / `"Belum mencapai ambang latihan"`).
+- Target sentuh `≥ 44 px` untuk seluruh opsi A–E, tombol navigasi, peta nomor soal, dan tautan; kontrol keyboard `A–E` serta panah kiri/kanan berfungsi di tahap soal.
+- `localStorage` memakai kunci `practice:v1:<key>`; mengulang soal yang belum tepat saja tidak menimpa skor terbaik.
