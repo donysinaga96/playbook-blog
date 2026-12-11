@@ -18,6 +18,7 @@ const ALLOWED: [prefix: RegExp, reason: string][] = [
   [/^apps\/web\/scripts\/sites\//, 'skrip, data, dan aset khusus satu site'],
   [/^design-system\/(?!komponen\.md$)/, 'identitas visual per site (design-system/<site>/)'],
   [/^docs\//, 'dokumen, catatan desain, dan riwayat keputusan'],
+  [/^\.claude\//, 'definisi agent/skill orkestrasi, bukan kode aplikasi'],
   [/^TASKS\.md$/, 'daftar task'],
   [/^packages\/db\/migrations\//, 'migration yang sudah jalan di produksi tidak diedit'],
   [/^examples\//, 'contoh agent di luar workspace; satu agent memang untuk satu site'],
